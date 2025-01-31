@@ -1,5 +1,23 @@
 package com.core.tiles;
 
-public class RotationTile {
+public class RotationTile extends Tile {
 
+	public RotationTile(int i, int j, int sides) {
+		super(i, j, sides);
+	}
+
+	// TransitionTile logic
+	@Override
+	public void bind(Tile[][] tiles) {
+		/* The method has to correspond with the 
+		 * rotation movement.
+		*/
+	}
+
+	@Override
+	public void execute(int i, int j, boolean isDirect) {
+		/* The method has to correspond with the 
+		 * rotation movement.
+		*/
+	}
 }

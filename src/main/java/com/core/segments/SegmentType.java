@@ -13,4 +13,5 @@ public enum SegmentType {
         this.value = value;
     }
 
+    public int getType() { return this.value; }
 }
