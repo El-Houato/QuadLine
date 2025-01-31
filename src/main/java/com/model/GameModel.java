@@ -11,14 +11,14 @@ public class GameModel extends Observable {
 
     public void setState(String newState) {
         this.state = newState;
-        notifyObservers(this, newState, "state_changed");
+        this.notifyObservers(this, newState, "state_changed");
     }
 
-    public void update() {
-        notifyObservers(this, null, "update");
+    public void update(float deltaTime) {
+        this.notifyObservers(this, null, "update");
     }
 
     public String getState() {
-        return state;
+        return this.state;
     }
 }

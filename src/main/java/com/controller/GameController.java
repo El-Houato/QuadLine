@@ -1,4 +1,4 @@
-package com.controler;
+package com.controller;
 
 import com.util.Observer;
 import com.util.Observable;
@@ -10,10 +10,16 @@ public class GameController implements Observer {
 
     public GameController(GameModel model) {
         this.model = model;
+        this.model.addObserver(this);
     }
 
-    public void update() {
-        model.update();
+    public void setState(String newState) {
+        this.model.setState(newState);
+    }
+
+    // Controller logic
+    public void update(float deltaTime) {
+        this.model.update(deltaTime);
     }
 
     public void update(Observable o, Object arg, String action) {

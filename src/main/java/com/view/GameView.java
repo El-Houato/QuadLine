@@ -1,8 +1,9 @@
 package com.view;
 
-import com.model.GameModel;
 import com.util.Observable;
 import com.util.Observer;
+
+import com.model.GameModel;
 
 public class GameView implements Observer {
     private GameModel model;
@@ -12,15 +13,15 @@ public class GameView implements Observer {
         model.addObserver(this);
     }
 
-    @Override
     public void update(Observable o, Object arg, String action) {
         if (o instanceof GameModel) {
-            System.out.println("GameView updated: " + action + " - " + arg);
-        }
-        update();
-    }
+            GameModel model = (GameModel) o;
 
-    public void update() {
-        // Mise à jour de l'affichage en fonction du modèle
+            if (arg instanceof String) {
+                arg = (String) arg;
+
+                System.out.println("GameView updated: " + action + " - " + arg);
+            }
+        }
     }
 }

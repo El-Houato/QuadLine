@@ -1,5 +1,5 @@
 package com.util;
 
-public interface Observer<T> {
+public interface Observer {
     void update(Observable o, Object arg, String action);
 }
