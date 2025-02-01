@@ -6,6 +6,14 @@ import com.util.Observable;
 import com.core.segments.Segment;
 
 public class Tile extends Observable {
+    public enum Direction {
+        UP, DOWN, LEFT, RIGHT
+    }
+
+    public enum DirectionType {
+        DIRECT, INDIRECT
+    }
+
     protected final int[] pos;
     protected final int sides;
 

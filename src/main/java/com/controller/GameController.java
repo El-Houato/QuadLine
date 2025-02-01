@@ -17,6 +17,10 @@ public class GameController implements Observer {
         this.model.setState(newState);
     }
 
+    public void startTestLevel() {
+        this.model.startTestLevel();
+    }
+
     // Controller logic
     public void update(float deltaTime) {
         this.model.update(deltaTime);

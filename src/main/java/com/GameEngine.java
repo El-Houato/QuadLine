@@ -20,6 +20,7 @@ public class GameEngine {
 
     public void start() {
         this.controller.setState("Running");
+        this.controller.startTestLevel();
 
         this.gameLoop();
     }

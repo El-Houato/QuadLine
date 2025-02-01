@@ -1,9 +1,13 @@
 package com.model;
 
+import com.util.Observer;
 import com.util.Observable;
 
-public class GameModel extends Observable {
+import com.core.Level;
+
+public class GameModel extends Observable implements Observer {
     private String state;
+    private Level currentLevel = null;
 
     public GameModel() {
         
@@ -20,5 +24,20 @@ public class GameModel extends Observable {
 
     public String getState() {
         return this.state;
+    }
+
+    public void startTestLevel() {
+        this.currentLevel = new Level(5);
+        this.currentLevel.createTestLevel();
+        this.currentLevel.bindTiles();
+    }
+
+    // Observer interface
+    public void update(Observable o, Object arg, String action) {
+        if (o instanceof Level) {
+            Level model = (Level) o;
+
+            System.out.println("Update from {Level}");
+        }
     }
 }
