@@ -13,13 +13,13 @@ all: clean test run
 # Check OS type for rm and mkdir commands
 # Here before variables SPACES are NEEDED and no TABULATIONS
 ifeq ($(OS),Windows_NT)
-    RM = rmdir /s /q
-    MKDIR = mkdir
-    SEP = ;
+RM = rmdir /s /q
+MKDIR = mkdir
+SEP = ;
 else
-    RM = rm -rf
-    MKDIR = mkdir -p
-    SEP = :
+RM = rm -rf
+MKDIR = mkdir -p
+SEP = :
 endif
 
 # -------------------------
