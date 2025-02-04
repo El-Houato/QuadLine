@@ -57,15 +57,29 @@ public class Level extends Observable {
 		this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
 		
 		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
+
+		this.bindTiles();
 	}
 
 	// Level logic
-	public void bindTiles() {
+	private void bindTiles() {
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;
 
 				this.tiles[i][j].bind(this.graph);
+			}
+		}
+	}
+
+	// Displaying methods
+	public void display() {
+		System.out.println("Displaying current level in console:");
+		for (int i = 0; i < this.tiles.length; i++) {
+			for (int j = 0; j < this.tiles.length; j++) {
+				if (this.tiles[i][j] == null) continue;
+
+				this.tiles[i][j].display();
 			}
 		}
 	}

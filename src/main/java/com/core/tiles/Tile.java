@@ -61,13 +61,9 @@ public class Tile extends Observable {
     }
 
     public void addEdges(Node... nodes) {
-        System.out.println("---------- Nodes in tile ----------");
         for (int i = 0; i < nodes.length; i++) {
             this.nodes.add(nodes[i]);
-
-            System.out.println(nodes[i].toString());
         }
-        System.out.println();
     }
 
     // Tile logic
@@ -83,5 +79,13 @@ public class Tile extends Observable {
          * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
          * - for translation tiles: The same direction or the opposite
         */
+    }
+
+    // Displaying methods
+    public void display() {
+        System.out.println("---------- Tile nodes ----------");
+        for (int i = 0; i < this.nodes.size(); i++) {
+            System.out.println(this.nodes.get(i).toString());
+        }
     }
 }

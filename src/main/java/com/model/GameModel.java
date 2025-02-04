@@ -29,7 +29,7 @@ public class GameModel extends Observable implements Observer {
     public void startTestLevel() {
         this.currentLevel = new Level(5);
         this.currentLevel.createTestLevel();
-        this.currentLevel.bindTiles();
+        this.currentLevel.display();
     }
 
     // Observer interface

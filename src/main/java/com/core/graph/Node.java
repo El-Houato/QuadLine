@@ -28,10 +28,7 @@ public class Node {
 
 	// Node logic
 	public void bind(String label, Node to) {
-		this.paths.put(
-			this.coords[0] + "_" + this.coords[1] + "-" + label,
-			to
-		);
+		this.paths.put(label, to);
 	}
 
 	public void update() {
@@ -40,19 +37,29 @@ public class Node {
 	}
 
 	@Override
-    public boolean equals(Object o) {
-    	if (!(o instanceof Node)) return false;
+	public boolean equals(Object o) {
+		if (!(o instanceof Node)) return false;
 
-    	Node node = (Node) o;
+		Node node = (Node) o;
 
-    	return (
-    		this.coords[0] == node.coords[0]
-    		&& this.coords[1] == node.coords[1]
-    	);
-    }
+		return (
+			this.coords[0] == node.coords[0]
+			&& this.coords[1] == node.coords[1]
+		);
+	}
 
-    @Override
-    public String toString() {
-    	return "Node: (" + this.coords[0] + ", " + this.coords[1] + ")";
-    }
+	@Override
+	public String toString() {
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")";
+
+		String links = "";
+
+		for (String key : this.paths.keySet()) {
+			final Node linkedNode = this.paths.get(key);
+
+			links += "\t" + key + " -> Node: (" + linkedNode.coords[0] + ", " + linkedNode.coords[1] + ")\n";
+		}
+
+		return firstLine + "\n" + links;
+	}
 }

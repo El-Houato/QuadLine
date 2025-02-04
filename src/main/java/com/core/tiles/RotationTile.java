@@ -12,9 +12,26 @@ public class RotationTile extends Tile {
 	// TransitionTile logic
 	@Override
 	public void bind(Graph g) {
-		/* The method has to correspond with the 
-		 * rotation movement.
-		*/
+		// Get all adjascent edges (nodes)
+		final int i = this.pos[0] * 2;
+		final int j = this.pos[1] * 2;
+
+		// Bind nodes
+		for (int k = 0; k < this.nodes.size(); k++) {
+			// DirectionType : DIRECT
+			g.bindNodes(
+				this.nodes.get(k % this.sides),
+				i + "_" + j + "-cw",
+				this.nodes.get((k+1) % this.sides)
+			);
+
+			// DirectionType : INDIRECT
+			g.bindNodes(
+				this.nodes.get((k+1) % this.sides),
+				i + "_" + j + "-acw",
+				this.nodes.get(k % this.sides)
+			);
+		}
 	}
 
 	@Override

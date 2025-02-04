@@ -31,7 +31,7 @@ public class Graph {
 		}
 	}
 
-	public Node getNodeFromCoords(int i, int j) {
+	public Node getNodeByCoords(int i, int j) {
 		for (int k = 0; k < this.nodes.size(); i++) {
 			final Node node = this.nodes.get(k);
 
@@ -47,7 +47,7 @@ public class Graph {
 		this.nodes.remove(node);
 	}
 
-	public void bindNode(Node from, String label, Node to) {
+	public void bindNodes(Node from, String label, Node to) {
 		from.bind(label, to);
 	}
 
@@ -57,5 +57,13 @@ public class Graph {
 		}
 
 		return false;
+	}
+
+	// Displaying methods
+	public void display() {
+		System.out.println("---------- Graph nodes ----------");
+		for (int i = 0; i < this.nodes.size(); i++) {
+			System.out.println(this.nodes.get(i).toString());
+		}
 	}
 }
