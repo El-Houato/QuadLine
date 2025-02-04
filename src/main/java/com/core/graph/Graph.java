@@ -25,16 +25,16 @@ public class Graph {
 
 	public void addNodes(Node... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
-			if (this.nodeExists(nodes[i])) return;
+			if (this.nodeExists(nodes[i])) continue;
 
 			this.nodes.add(nodes[i]);
 		}
 	}
 
 	public Node getNodeByCoords(int i, int j) {
-		for (int k = 0; k < this.nodes.size(); i++) {
+		for (int k = 0; k < this.nodes.size(); k++) {
 			final Node node = this.nodes.get(k);
-
+			
 			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
 				return node;
 			}

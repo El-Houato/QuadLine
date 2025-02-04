@@ -5,6 +5,8 @@ import com.util.Observable;
 import com.core.graph.*;
 import com.core.tiles.*;
 
+import java.util.Optional;
+
 public class Level extends Observable {
 	private Tile[][] tiles;
 	private Graph graph;
@@ -30,10 +32,17 @@ public class Level extends Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		final Node node0 = new Node(i - 1, j);
-		final Node node1 = new Node(i, j - 1);
-		final Node node2 = new Node(i + 1, j);
-		final Node node3 = new Node(i, j + 1);
+		Node node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
+			.orElseGet(() -> new Node(i - 1, j));
+
+		Node node1 = Optional.ofNullable(this.graph.getNodeByCoords(i, j - 1))
+			.orElseGet(() -> new Node(i, j - 1));
+
+		Node node2 = Optional.ofNullable(this.graph.getNodeByCoords(i + 1, j))
+			.orElseGet(() -> new Node(i + 1, j));
+
+		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
+			.orElseGet(() -> new Node(i, j + 1));
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
