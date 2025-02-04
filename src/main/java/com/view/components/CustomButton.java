@@ -1,7 +1,17 @@
+package com.view.components;
 import javax.swing.*;
+
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class CustomButton extends JButton {
+
+    private Color color1 = new Color(255, 140, 0);
+    private Color color2 = new Color(255, 69, 0);
+    private Color hoverColor1 = new Color(255, 160, 50);
+    private Color hoverColor2 = new Color(255, 89, 50);
+    private boolean hovered = false;
 
     public CustomButton(String text) {
         super(text);
@@ -11,6 +21,30 @@ public class CustomButton extends JButton {
         setForeground(Color.WHITE);
         setFont(new Font("Arial", Font.BOLD, 16));
         setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                hovered = true;
+                repaint();
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                hovered = false;
+                repaint();
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                setForeground(Color.LIGHT_GRAY);
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                setForeground(Color.WHITE);
+            }
+        });
     }
 
     @Override
@@ -18,13 +52,13 @@ public class CustomButton extends JButton {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // Dégradé de couleurs pour le bouton
-        Color color1 = new Color(255, 140, 0); // Orange
-        Color color2 = new Color(255, 69, 0);  // Rouge
-        GradientPaint gp = new GradientPaint(0, 0, color1, 0, getHeight(), color2);
+        GradientPaint gp;
+        if (hovered) {
+            gp = new GradientPaint(0, 0, hoverColor1, 0, getHeight(), hoverColor2);
+        } else {
+            gp = new GradientPaint(0, 0, color1, 0, getHeight(), color2);
+        }
         g2.setPaint(gp);
-
-        // Dessiner le bouton avec des coins arrondis
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
 
         super.paintComponent(g);

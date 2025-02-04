@@ -1,8 +1,9 @@
 package com.model ;
 
 import javax.swing.*;
-import com.view.GameScene;
-import com.view.MainMenu;
+import com.view.GameSceneView;
+import com.view.MainMenuView;
+
 import java.awt.*;
 
 public class SceneManager extends JFrame {
@@ -27,8 +28,8 @@ public class SceneManager extends JFrame {
         mainPanel = new JPanel(cardLayout);
 
         // Ajout des scènes
-        mainPanel.add(new MainMenu(this), "MainMenu");
-        mainPanel.add(new GameScene(this), "GameScene");
+        mainPanel.add(new MainMenuView(this), "MainMenu");
+        mainPanel.add(new GameSceneView(this), "GameScene");
 
         getContentPane().add(mainPanel);
         showScene("MainMenu"); 
