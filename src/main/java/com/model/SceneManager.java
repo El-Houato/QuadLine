@@ -1,8 +1,11 @@
 package com.model ;
 
 import javax.swing.*;
-import com.view.GameSceneView;
+
+import com.view.ChallengeModeView;
+import com.view.FreeModeView;
 import com.view.MainMenuView;
+import com.view.StoryModeView;
 
 import java.awt.*;
 
@@ -29,7 +32,9 @@ public class SceneManager extends JFrame {
 
         // Added Scenes
         mainPanel.add(new MainMenuView(this), "MainMenu");
-        mainPanel.add(new GameSceneView(this), "GameScene");
+        mainPanel.add(new StoryModeView(this), "StoryMode");
+        mainPanel.add(new ChallengeModeView(this), "ChallengeMode");
+        mainPanel.add(new FreeModeView(this), "FreeMode");
 
         getContentPane().add(mainPanel);
         showScene("MainMenu"); 
@@ -41,9 +46,5 @@ public class SceneManager extends JFrame {
         cardLayout.show(mainPanel, sceneName);
         mainPanel.revalidate();
         mainPanel.repaint();
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(SceneManager::new);
     }
 }

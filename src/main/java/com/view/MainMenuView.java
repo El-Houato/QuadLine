@@ -1,4 +1,4 @@
-package com.view ;
+package com.view;
 
 import javax.swing.*;
 
@@ -11,16 +11,41 @@ public class MainMenuView extends JPanel {
     public MainMenuView(SceneManager manager) {
         setLayout(new BorderLayout());
 
+        // Titre du jeu
         JLabel title = new JLabel("QuadLine Game", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
-        
-        CustomButton startButton = new CustomButton ("Start");
-        startButton.setPreferredSize(new Dimension(200, 50));
-        startButton.addActionListener( _ -> manager.showScene("GameScene"));
 
+        // Panneau central pour les boutons
         JPanel centerPanel = new JPanel(new GridBagLayout());
-        centerPanel.add(startButton);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10); // Espacement entre les boutons
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridx = 0;
 
+        // Boutons pour les différents modes de jeu
+        CustomButton storyModeButton = new CustomButton("Story Mode");
+        storyModeButton.setPreferredSize(new Dimension(200, 50));
+        storyModeButton.addActionListener(_ -> manager.showScene("StoryMode"));
+
+        CustomButton challengeModeButton = new CustomButton("Challenge Mode");
+        challengeModeButton.setPreferredSize(new Dimension(200, 50));
+        challengeModeButton.addActionListener(_ -> manager.showScene("ChallengeMode"));
+
+        CustomButton freeModeButton = new CustomButton("Free Mode");
+        freeModeButton.setPreferredSize(new Dimension(200, 50));
+        freeModeButton.addActionListener(_ -> manager.showScene("FreeMode"));
+
+        // Ajout des boutons au panneau central
+        gbc.gridy = 0;
+        centerPanel.add(storyModeButton, gbc);
+
+        gbc.gridy = 1;
+        centerPanel.add(challengeModeButton, gbc);
+
+        gbc.gridy = 2;
+        centerPanel.add(freeModeButton, gbc);
+
+        // Ajout des composants au panneau principal
         add(title, BorderLayout.NORTH);
         add(centerPanel, BorderLayout.CENTER);
     }

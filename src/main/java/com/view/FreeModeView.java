@@ -1,27 +1,25 @@
-package com.view ;
+package com.view;
 
 import javax.swing.*;
-
 import com.model.SceneManager;
 import com.view.components.CustomButton;
-
 import java.awt.*;
 
-public class GameSceneView extends JPanel {
-    public GameSceneView(SceneManager manager) {
+public class FreeModeView extends JPanel {
+    public FreeModeView(SceneManager manager) {
         setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Test Level", JLabel.CENTER);
-        label.setFont(new Font("Arial", Font.BOLD, 32));
+        JLabel title = new JLabel("Free Mode", JLabel.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 32));
 
-        CustomButton backButton = new CustomButton("Back");
+        CustomButton backButton = new CustomButton("Back to Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
         backButton.addActionListener( _ -> manager.showScene("MainMenu"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(backButton);
 
-        add(label, BorderLayout.NORTH);
+        add(title, BorderLayout.NORTH);
         add(centerPanel, BorderLayout.CENTER);
     }
 }
