@@ -1,5 +1,7 @@
 package com.core.tiles;
 
+import com.core.graph.*;
+
 public class RotationTile extends Tile {
 	private Tile.DirectionType directionType = null;
 
@@ -9,7 +11,7 @@ public class RotationTile extends Tile {
 
 	// TransitionTile logic
 	@Override
-	public void bind(Tile[][] tiles) {
+	public void bind(Graph g) {
 		/* The method has to correspond with the 
 		 * rotation movement.
 		*/

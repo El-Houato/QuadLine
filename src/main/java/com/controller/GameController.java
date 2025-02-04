@@ -28,7 +28,7 @@ public class GameController implements Observer {
 
     public void update(Observable o, Object arg, String action) {
         if (o instanceof GameModel) {
-            System.out.println("GameController updated from GameModel: " + action);
+
         }
     }
 }

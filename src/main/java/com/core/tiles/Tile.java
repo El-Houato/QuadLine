@@ -3,7 +3,11 @@ package com.core.tiles;
 import com.util.Observer;
 import com.util.Observable;
 
+import com.core.graph.*;
 import com.core.segments.Segment;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Tile extends Observable {
     public enum Direction {
@@ -17,22 +21,14 @@ public class Tile extends Observable {
     protected final int[] pos;
     protected final int sides;
 
-    /* This mechanic is similar to the one used for cells automata.
-     * The goal here is to achieve a save of all the next segments 
-     * position without having to instantiate a second version of
-     * all the level tiles.
-     *
-     * This is known as the read and write mechanism.
-    */
-    protected final Segment[] currentSegments;
-    protected final Segment[] nextSegments;
+    protected ArrayList<Node> nodes;
 
     public Tile(int i, int j, int sides) {
         this.pos = new int[]{i, j}; // Set tile position
-        this.sides = sides;
 
-        this.currentSegments = new Segment[sides];
-        this.nextSegments = new Segment[sides];
+        this.nodes = new ArrayList<Node>();
+
+        this.sides = sides;
     }
 
     // Getters
@@ -45,24 +41,37 @@ public class Tile extends Observable {
     /** Creates a new instance of a Segment array to avoid modyfing the
      * real Segment[] array without permission.
      * 
-     * @return Segment[this.edges]
+     * @return Segment[this.nodes]
     */
-    public Segment[] getEdges() {
-        final Segment[] edges = new Segment[this.sides];
+    public Node[] getEdges() {
+        final Node[] nodes = new Node[this.sides];
 
         for (int i = 0; i < this.sides; i++) {
-            edges[i] = this.currentSegments[i];
+            nodes[i] = this.nodes.get(i);
         }
         
-        return edges;
+        return nodes;
     }
-    public Segment getEdge(int i) { return this.currentSegments[i]; }
 
-    // Setters:
-    // No setters are needed
+    public Node getEdge(int i) { return this.nodes.get(i); }
+
+    // Setters
+    public void addEdge(Node node) {
+        this.nodes.add(node);
+    }
+
+    public void addEdges(Node... nodes) {
+        System.out.println("---------- Nodes in tile ----------");
+        for (int i = 0; i < nodes.length; i++) {
+            this.nodes.add(nodes[i]);
+
+            System.out.println(nodes[i].toString());
+        }
+        System.out.println();
+    }
 
     // Tile logic
-    public void bind(Tile[][] tiles) {
+    public void bind(Graph g) {
         /* Tile class does absolutly nothing here
          * because it doesn't bind
          * with any other tile...

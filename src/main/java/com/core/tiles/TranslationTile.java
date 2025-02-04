@@ -1,5 +1,7 @@
 package com.core.tiles;
 
+import com.core.graph.*;
+
 public class TranslationTile extends Tile {
 	private final Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
@@ -10,9 +12,12 @@ public class TranslationTile extends Tile {
 		this.direction = dir;
 	}
 
+	// Getters
+	public Tile.Direction getDirection() { return this.direction; }
+
 	// TransitionTile logic
 	@Override
-	public void bind(Tile[][] tiles) {
+	public void bind(Graph g) {
 		/* The method has to correspond with the 
 		 * translation movement.
 		*/
