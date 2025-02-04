@@ -11,6 +11,7 @@ BIN_PATH_TEST := bin-test
 all: clean test run
 
 # Check OS type for rm and mkdir commands
+# Here before variables SPACES are NEEDED and no TABULATIONS
 ifeq ($(OS),Windows_NT)
     RM = rmdir /s /q
     MKDIR = mkdir
