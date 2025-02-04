@@ -6,8 +6,6 @@ import com.model.SceneManager;
 import com.view.components.CustomButton;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class MainMenuView extends JPanel {
     public MainMenuView(SceneManager manager) {
@@ -18,7 +16,7 @@ public class MainMenuView extends JPanel {
         
         CustomButton startButton = new CustomButton ("Start");
         startButton.setPreferredSize(new Dimension(200, 50));
-        startButton.addActionListener(e -> manager.showScene("GameScene"));
+        startButton.addActionListener( _ -> manager.showScene("GameScene"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(startButton);

@@ -16,7 +16,7 @@ public class GameSceneView extends JPanel {
 
         CustomButton backButton = new CustomButton("Back");
         backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(e -> manager.showScene("MainMenu"));
+        backButton.addActionListener( _ -> manager.showScene("MainMenu"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(backButton);

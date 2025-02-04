@@ -27,7 +27,7 @@ public class SceneManager extends JFrame {
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // Ajout des scènes
+        // Added Scenes
         mainPanel.add(new MainMenuView(this), "MainMenu");
         mainPanel.add(new GameSceneView(this), "GameScene");
 
