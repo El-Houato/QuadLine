@@ -1,5 +1,7 @@
 package com.core.graph;
 
+import com.core.segments.Segment;
+
 import java.util.HashMap;
 
 public class Node {
@@ -14,8 +16,8 @@ public class Node {
      *
      * This is known as the read and write mechanism.
     */
-    // current Segment
-    // nextSegment
+    private Segment currentSegment = null;
+    private Segment nextSegment = null;
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
@@ -31,9 +33,19 @@ public class Node {
 		this.paths.put(label, to);
 	}
 
+	public void moveSeg(String path) {
+		if (!this.paths.containsKey(path)) return;
+
+		this.paths.get(path).setNext(this.currentSegment);
+	}
+
+	public void setNext(Segment next) {
+		this.nextSegment = next;
+	}
+
 	public void update() {
-		// next segment becomes current segment
-		// next segments = null;
+		this.currentSegment = this.nextSegment;
+		this.nextSegment = null;
 	}
 
 	@Override
