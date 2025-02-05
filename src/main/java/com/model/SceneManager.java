@@ -8,13 +8,14 @@ import com.view.MainMenuView;
 import com.view.StoryModeView;
 
 import java.awt.*;
+import java.io.File;
 
 public class SceneManager extends JFrame {
     private CardLayout cardLayout;
     private JPanel mainPanel;
 
     public SceneManager() {
-        setTitle("QuadLine");
+        super("Quadline") ;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Initial screen size
@@ -26,6 +27,9 @@ public class SceneManager extends JFrame {
         int minWidth = (int) (1920 * 0.4);  
         int minHeight = (int) (1080 * 0.4); 
         setMinimumSize(new Dimension(minWidth, minHeight));
+
+        ImageIcon logo = new ImageIcon("assets/image/quadline.jpg");
+        setIconImage(logo.getImage());
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation(dim.width/2 - getWidth()/2, dim.height/2 - getHeight()/2) ;
