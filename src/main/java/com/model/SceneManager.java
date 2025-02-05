@@ -18,14 +18,17 @@ public class SceneManager extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Initial screen size
-        int width = (int) (1920 * 0.75);  
-        int height = (int) (1080 * 0.75); 
+        int width = (int) (1920 * 0.6);  
+        int height = (int) (1080 * 0.6); 
         setSize(width, height);
 
         // Minimal screen size
         int minWidth = (int) (1920 * 0.4);  
         int minHeight = (int) (1080 * 0.4); 
         setMinimumSize(new Dimension(minWidth, minHeight));
+
+        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation(dim.width/2 - getWidth()/2, dim.height/2 - getHeight()/2) ;
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
