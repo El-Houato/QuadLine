@@ -59,6 +59,17 @@ public class Graph {
 		return false;
 	}
 
+	public void execute(int i, int j, String movement) {
+		// Read and write algorithm (like cells automata)
+		for (int k = 0; k < this.nodes.size(); k++) {
+			this.nodes.get(k).moveSeg(i + "_" + j + "-" + movement);
+		}
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			this.nodes.get(k).update();
+		}
+	}
+
 	// Displaying methods
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");

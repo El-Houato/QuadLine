@@ -22,6 +22,9 @@ public class Node {
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
 
+		// To test
+		if (i == 3 && j == 4) this.currentSegment = new Segment(1, false);
+
 		this.paths = new HashMap<String, Node>();
 	}
 
@@ -64,7 +67,7 @@ public class Node {
 
 	@Override
 	public String toString() {
-		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")";
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (currentSegment != null ? ": has segment" : "");
 
 		String links = "";
 

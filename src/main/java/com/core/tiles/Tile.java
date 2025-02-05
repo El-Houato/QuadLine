@@ -74,7 +74,7 @@ public class Tile extends Observable {
         */
     }
 
-    public void execute(int x, int y, boolean isDirect) {
+    public void execute(Graph g) {
         /* Direct and indirect here respectivly refer to:
          * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
          * - for translation tiles: The same direction or the opposite

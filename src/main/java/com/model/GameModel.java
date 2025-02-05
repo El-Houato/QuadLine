@@ -29,6 +29,20 @@ public class GameModel extends Observable implements Observer {
     public void startTestLevel() {
         this.currentLevel = new Level(5);
         this.currentLevel.createTestLevel();
+
+        // Test and analyse functions
+        this.currentLevel.display();
+        this.currentLevel.execTest();
+
+        this.currentLevel.display();
+        this.currentLevel.execTest();
+
+        this.currentLevel.display();
+        this.currentLevel.execTest();
+
+        this.currentLevel.display();
+        this.currentLevel.execTest();
+
         this.currentLevel.display();
     }
 

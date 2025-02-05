@@ -35,9 +35,7 @@ public class RotationTile extends Tile {
 	}
 
 	@Override
-	public void execute(int i, int j, boolean isDirect) {
-		/* The method has to correspond with the 
-		 * rotation movement.
-		*/
+	public void execute(Graph g) {
+		g.execute(this.pos[0] * 2, this.pos[1] * 2, "cw");
 	}
 }

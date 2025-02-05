@@ -71,6 +71,10 @@ public class Level extends Observable {
 	}
 
 	// Level logic
+	public void execTest() {
+		this.graph.execute(2 * 2, 2 * 2, "cw");
+	}
+
 	private void bindTiles() {
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {

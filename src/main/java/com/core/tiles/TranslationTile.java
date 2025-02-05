@@ -53,8 +53,8 @@ public class TranslationTile extends Tile {
 		}
 
 		// Bind all the in front nodes
+		k = 1;
 		while((nextNode = g.getNodeByCoords(node.getIPos() + vOffset * k, node.getJPos() + hOffset * k)) != null){
-
 			g.bindNodes(
 				node,
 				i + "_" + j + "-tr",
@@ -66,18 +66,12 @@ public class TranslationTile extends Tile {
 				i + "_" + j + "-atr",
 				node
 			);
-
+			k++;
 		}
-		/* The method has to correspond with the 
-		 * translation movement.
-		*/
 	}
 
 	@Override
-	public void execute(int i, int j, boolean isDirect) {
-		/* The method has to correspond with the 
-		 * translation movement.
-		*/
-
+	public void execute(Graph g) {
+		
 	}
 }
