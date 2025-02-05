@@ -25,6 +25,8 @@ public class Node {
 
 	// Getters
 	public int[] getCoords() { return this.coords; }
+	public int getIPos() { return this.coords[0]; }
+    public int getJPos() { return this.coords[1]; }
 
 	// Node logic
 	public void bind(String label, Node to) {
