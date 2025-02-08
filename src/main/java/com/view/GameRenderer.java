@@ -1,6 +1,5 @@
 package com.view;
 
-import com.model.GameModel;
 import com.util.Observable;
 import com.util.Observer;
 
