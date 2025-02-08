@@ -1,7 +1,10 @@
 package com;
 
+import javax.swing.SwingUtilities;
+
 import com.controller.GameController;
 import com.model.GameModel;
+import com.model.SceneManager;
 import com.view.GameView;
 
 public class GameEngine {
@@ -12,6 +15,8 @@ public class GameEngine {
     private GameView view;
     private GameController controller;
 
+    private SceneManager sceneManager;
+
     public GameEngine() {
         this.model = new GameModel();
         this.view = new GameView(model);
@@ -19,10 +24,14 @@ public class GameEngine {
     }
 
     public void start() {
+        SwingUtilities.invokeLater(() -> {
+            sceneManager = new SceneManager(); 
+        });
+    
         this.controller.setState("Running");
-
-        this.gameLoop();
+        this.gameLoop(); 
     }
+    
 
     public void gameLoop() {
         long lastTime = System.nanoTime();
