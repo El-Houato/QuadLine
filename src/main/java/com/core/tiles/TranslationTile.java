@@ -13,9 +13,10 @@ public class TranslationTile extends Tile {
 	}
 
 	// Getters
-	public Tile.Direction getDirection() { return this.direction; }
+	public Tile.Direction getDirection() {
+		return this.direction;
+	}
 
-	// TransitionTile logic
 	@Override
 	public void bind(Graph g) {
 		final int i = this.pos[0] * 2;
@@ -25,53 +26,79 @@ public class TranslationTile extends Tile {
 		int hOffset = 0;
 		Node node = null;
 
-		if(this.direction == Tile.Direction.UP) {
+		if (this.direction == Tile.Direction.UP) {
 			vOffset = -2;
-			node = this.nodes.get(3);
-		}
-		if(this.direction == Tile.Direction.DOWN) {
-			vOffset = 2;
-			node = this.nodes.get(1);
-		}
-		if(this.direction == Tile.Direction.RIGHT) {
-			hOffset = 2;
-			node = this.nodes.get(0);
-		}
-		if(this.direction == Tile.Direction.LEFT) {
-			hOffset = -2;
 			node = this.nodes.get(2);
+			// System.out.println(node.getIPos() + " " + node.getJPos() + " UP");
+			// System.out.println("");
+		}
+		if (this.direction == Tile.Direction.DOWN) {
+			vOffset = 2;
+			node = this.nodes.get(0);
+			// System.out.println(node.getIPos() + " " + node.getJPos() + " DOWN");
+			// System.out.println("");
+		}
+		if (this.direction == Tile.Direction.RIGHT) {
+			hOffset = 2;
+			node = this.nodes.get(1);
+			// System.out.println(node.getIPos() + " " + node.getJPos() + " RIGHT");
+			// System.out.println("");
+		}
+		if (this.direction == Tile.Direction.LEFT) {
+			hOffset = -2;
+			node = this.nodes.get(3);
+			// System.out.println(node.getIPos() + " " + node.getJPos() + " LEFT");
+			// System.out.println("");
 		}
 
-		int k = 1;
 		Node nextNode;
 
 		// Get the farthest node
-		while((nextNode = g.getNodeByCoords(node.getIPos() - vOffset * k, node.getJPos() - hOffset * k)) != null){
-			//int[] coords = node.getCoords();
+		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset))!= null) {
 			node = nextNode;
-			k++;
 		}
 
-		// Bind all the in front nodes
-		k = 1;
-		while((nextNode = g.getNodeByCoords(node.getIPos() + vOffset * k, node.getJPos() + hOffset * k)) != null){
-			g.bindNodes(
-				node,
-				i + "_" + j + "-tr",
-				nextNode
-			);
 
-			g.bindNodes(
-				nextNode,
-				i + "_" + j + "-atr",
-				node
-			);
-			k++;
+		Node first = node;
+
+		//System.out.println("LAST : " + last.getIPos() + " " + last.getJPos());
+
+
+		while ((nextNode = g.getNodeByCoords(node.getIPos() - vOffset, node.getJPos() - hOffset)) != null) {
+			System.out.println("--------------------");
+			System.out.println(node.getIPos() + " " + node.getJPos());
+			System.out.println(nextNode.getIPos() + " " + nextNode.getJPos());
+			System.out.println("--------------------");
+		
+			// g.bindNodes(node, i + "_" + j + "-atr", nextNode); 
+
+			// g.bindNodes(nextNode, i + "_" + j + "-tr", node);
+		
+			node = nextNode;
 		}
+
+		Node last = node;
+
+		System.out.println("FIRST : " + first.getIPos() + " " + first.getJPos());
+		System.out.println("LAST : " + node.getIPos() + " " + node.getJPos());
+
+		// // Case to bind the nodes and the last
+		// g.bindNodes(last
+		// , i + "_" + j + "-atr"
+		// , first);
+
+		// g.bindNodes(last
+		// , i + "_" + j + "-tr"
+		// , first);
+
+		/*
+		 * The method has to correspond with the
+		 * translation movement.
+		 */
 	}
 
 	@Override
 	public void execute(Graph g) {
-		
+
 	}
 }
