@@ -1,0 +1,43 @@
+image: openjdk:11-jdk
+
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  BIN_PATH: "bin"
+
+before_script:
+  - echo "Setting up environment..."
+  - java -version
+  - javac -version
+
+build:
+  stage: build
+  script:
+    - echo "Compiling Java source files..."
+    - mkdir -p $BIN_PATH
+    - echo $(find src -name "*.java")
+    - javac -d $BIN_PATH $(find src -name "*.java")
+  artifacts:
+    paths:
+      - $BIN_PATH
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    # Exécute la classe de test principale (adapte le nom du package et de la classe si nécessaire)
+    - java -cp $BIN_PATH com.TestMain
+  dependencies:
+    - build
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying project..."
+    # Ajoute ici les commandes réelles de déploiement, par exemple un transfert vers un serveur ou autre.
+  environment:
+    name: production
+  when: manual
