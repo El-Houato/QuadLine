@@ -5,16 +5,16 @@ import com.model.SceneManager;
 import com.view.components.CustomButton;
 import java.awt.*;
 
-public class FreeModeView extends JPanel {
-    public FreeModeView(SceneManager manager) {
+public class MultiplayerModeView extends JPanel {
+    public MultiplayerModeView(SceneManager manager) {
         setLayout(new BorderLayout());
 
-        JLabel title = new JLabel("Free Mode", JLabel.CENTER);
+        JLabel title = new JLabel("1v1", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
         CustomButton backButton = new CustomButton("Back to Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener( _ -> manager.showScene("MainMenu"));
+        backButton.addActionListener(l -> manager.showScene("MainMenu"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(backButton);

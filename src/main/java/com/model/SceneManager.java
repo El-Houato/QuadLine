@@ -3,12 +3,12 @@ package com.model ;
 import javax.swing.*;
 
 import com.view.ChallengeModeView;
-import com.view.FreeModeView;
+
 import com.view.MainMenuView;
+import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
 
 import java.awt.*;
-import java.io.File;
 
 public class SceneManager extends JFrame {
     private CardLayout cardLayout;
@@ -41,7 +41,7 @@ public class SceneManager extends JFrame {
         mainPanel.add(new MainMenuView(this), "MainMenu");
         mainPanel.add(new StoryModeView(this), "StoryMode");
         mainPanel.add(new ChallengeModeView(this), "ChallengeMode");
-        mainPanel.add(new FreeModeView(this), "FreeMode");
+        mainPanel.add(new MultiplayerModeView(this), "MultiplayerMode");
 
         getContentPane().add(mainPanel);
         showScene("MainMenu"); 
