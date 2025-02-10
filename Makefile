@@ -11,14 +11,15 @@ BIN_PATH_TEST := bin-test
 all: clean test run
 
 # Check OS type for rm and mkdir commands
+# Here before variables SPACES are NEEDED and no TABULATIONS
 ifeq ($(OS),Windows_NT)
-	RM = rmdir /s /q
-	MKDIR = mkdir
-	SEP = ;
+RM = rmdir /s /q
+MKDIR = mkdir
+SEP = ;
 else
-	RM = rm -rf
-	MKDIR = mkdir -p
-	SEP = :
+RM = rm -rf
+MKDIR = mkdir -p
+SEP = :
 endif
 
 # -------------------------
@@ -32,6 +33,9 @@ compile.test:
 		\
 		$(wildcard $(SOURCE_PATH)/view/*.java) \
 		\
+		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/segments/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/tiles/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/controller/*.java) \
@@ -56,6 +60,9 @@ compile.main:
 		\
 		$(wildcard $(SOURCE_PATH)/view/*.java) \
 		\
+		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/segments/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/tiles/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/controller/*.java) \
