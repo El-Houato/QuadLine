@@ -7,7 +7,7 @@ import java.util.HashMap;
 public class Node {
 	private int[] coords;
 
-	private HashMap<String, Node> paths;
+	private HashMap<GraphLabel, Node> paths;
 
 	/* This mechanic is similar to the one used for cells automata.
      * The goal here is to achieve a save of all the next segments 
@@ -25,7 +25,7 @@ public class Node {
 		// To test
 		if (i == 3 && j == 4) this.currentSegment = new Segment(1, false);
 
-		this.paths = new HashMap<String, Node>();
+		this.paths = new HashMap<GraphLabel, Node>();
 	}
 
 	// Getters
@@ -34,11 +34,11 @@ public class Node {
     public int getJPos() { return this.coords[1]; }
 
 	// Node logic
-	public void bind(String label, Node to) {
+	public void bind(GraphLabel label, Node to) {
 		this.paths.put(label, to);
 	}
 
-	public void moveSeg(String path) {
+	public void moveSeg(GraphLabel path) {
 		if (!this.paths.containsKey(path)) return;
 
 		this.paths.get(path).setNext(this.currentSegment);
@@ -71,7 +71,7 @@ public class Node {
 
 		String links = "";
 
-		for (String key : this.paths.keySet()) {
+		for (GraphLabel key : this.paths.keySet()) {
 			final Node linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.coords[0] + ", " + linkedNode.coords[1] + ")\n";

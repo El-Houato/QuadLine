@@ -21,14 +21,14 @@ public class RotationTile extends Tile {
 			// DirectionType : DIRECT
 			g.bindNodes(
 				this.nodes.get(k % this.sides),
-				i + "_" + j + "-cw",
+				new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
 				this.nodes.get((k+1) % this.sides)
 			);
 
 			// DirectionType : INDIRECT
 			g.bindNodes(
 				this.nodes.get((k+1) % this.sides),
-				i + "_" + j + "-acw",
+				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
 				this.nodes.get(k % this.sides)
 			);
 		}
@@ -36,6 +36,6 @@ public class RotationTile extends Tile {
 
 	@Override
 	public void execute(Graph g) {
-		g.execute(this.pos[0] * 2, this.pos[1] * 2, "cw");
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 }

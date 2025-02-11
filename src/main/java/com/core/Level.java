@@ -72,7 +72,7 @@ public class Level extends Observable {
 
 	// Level logic
 	public void execTest() {
-		this.graph.execute(2 * 2, 2 * 2, "cw");
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
 	private void bindTiles() {

@@ -1,11 +1,13 @@
-package com.core.tiles;
+package com.core.graph;
 
 import java.util.Objects;
 
 public class GraphLabel {
 	public enum Action {
-		ROTATION,
-		TRANSLATION
+		DIRECT_ROTATION,
+		DIRECT_TRANSLATION,
+		INDIRECT_ROTATION,
+		INDIRECT_TRANSLATION
 	}
 
 	private final int i;

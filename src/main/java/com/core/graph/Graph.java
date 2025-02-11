@@ -47,7 +47,7 @@ public class Graph {
 		this.nodes.remove(node);
 	}
 
-	public void bindNodes(Node from, String label, Node to) {
+	public void bindNodes(Node from, GraphLabel label, Node to) {
 		from.bind(label, to);
 	}
 
@@ -59,10 +59,10 @@ public class Graph {
 		return false;
 	}
 
-	public void execute(int i, int j, String movement) {
+	public void execute(GraphLabel label) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
-			this.nodes.get(k).moveSeg(i + "_" + j + "-" + movement);
+			this.nodes.get(k).moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
