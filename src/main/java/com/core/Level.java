@@ -16,6 +16,18 @@ public class Level extends Observable {
 		this.graph = new Graph();
 	}
 
+	public Graph getGraph(){
+		return this.graph;
+	}
+
+	public int getSize() {
+		return tiles.length;
+	}
+
+	public Tile getTile(int i , int j){
+		return tiles[i][j];
+	}
+
 	/** Adds a tile to the tiles matrix and all its edges to the graph
 	 * It also avoids iterating throw the all tiles matrix
 	*/
