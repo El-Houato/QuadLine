@@ -2,14 +2,27 @@ package com.controller;
 
 import com.model.SoundManager;
 
+/**
+ * La classe SoundController gère la lecture des musiques et des effets sonores
+ * en fonction de l'état du jeu.
+ */
 public class SoundController {
     private SoundManager soundManager;
 
+    /**
+     * Constructeur de la classe SoundController.
+     * Initialise le SoundManager et charge les sons.
+     */
     public SoundController() {
         this.soundManager = new SoundManager();
         this.soundManager.loadSounds();
     }
 
+    /**
+     * Joue la musique appropriée en fonction de l'état du jeu.
+     * 
+     * @param scene L'état actuel du jeu (ex: "TITLE_SCREEN", "CHAPTER_0", etc.).
+     */
     public void playMusicForGameState(String scene) {
         switch (scene) {
             case "TITLE_SCREEN":
@@ -41,10 +54,18 @@ public class SoundController {
         }
     }
 
+    /**
+     * Joue un effet sonore spécifique.
+     * 
+     * @param effectName Le nom de l'effet sonore à jouer.
+     */
     public void playSoundEffect(String effectName) {
         soundManager.playSoundEffect(effectName);
     }
 
+    /**
+     * Arrête toutes les musiques en cours de lecture.
+     */
     public void stopAllSounds() {
         soundManager.stopCurrentMusic();
     }

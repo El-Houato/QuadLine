@@ -6,11 +6,21 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Classe pour gérer les musiques et les bruitages du jeu.
+ * Permet de charger, jouer et arrêter des musiques et des effets sonores.
+ */
 public class SoundManager {
+
+    // Pour stockers les sons sous la forme clé-valeur
     private static final Map<String, Clip> soundClips = new HashMap<>();
     private Clip currentMusic;
 
-    //TODO: Charger les autres musiques selon les besoin
+    // TODO: Charger les autres musiques selon les besoin
+
+    /**
+     * Méthode permettant de charger tout les sons du jeu.
+     */
     public void loadSounds() {
         addSound("MainMenuTheme", "assets/audio/ost/1-01. Main Menu Theme.wav");
         addSound("Chapter0", "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
@@ -22,7 +32,12 @@ public class SoundManager {
         System.out.println("MainMenuTheme loaded: " + soundClips.containsKey("MainMenuTheme"));
     }
 
-    // Ajouter un son
+    /**
+     * Permet d'ajouter un son à la liste des sons.
+     * 
+     * @param name     la clé unique du son
+     * @param filePath le chemin du fichier sonore
+     */
     private void addSound(String name, String filePath) {
         try {
             File file = new File(filePath);
@@ -35,19 +50,21 @@ public class SoundManager {
             Clip clip = AudioSystem.getClip();
             clip.open(audioInputStream);
             soundClips.put(name, clip);
-            System.out.println("Son ajouté : " + name);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             System.err.println("Erreur lors de l'ajout du son '" + name + "': " + e.getMessage());
         }
     }
 
-    // Jouer une musique
+    /**
+     * Permet de jouer une musique pendant l'exécution du jeu
+     * @param name la clé de la musique à jouer
+     * @param loop indique si la musique doit se relancer à l'infinie
+     */
     public void playMusic(String name, boolean loop) {
         stopCurrentMusic();
 
         currentMusic = soundClips.get(name);
-        System.out.println("Playing music: " + name);
-        System.out.println("MainMenuTheme exists: " + soundClips.containsKey("MainMenuTheme"));
+    
         if (currentMusic != null) {
             currentMusic.setFramePosition(0);
             if (loop) {
@@ -59,14 +76,19 @@ public class SoundManager {
         }
     }
 
-    // Stopper la musique actuelle
+    /**
+     * Arrête la musique en cours
+     */
     public void stopCurrentMusic() {
         if (currentMusic != null && currentMusic.isRunning()) {
             currentMusic.stop();
         }
     }
 
-    // Jouer un effet sonore
+    /**
+     * Permet de jouer un bruitage sans couper la musique
+     * @param name la clé du bruitage à produire
+     */
     public void playSoundEffect(String name) {
         Clip clip = soundClips.get(name);
         if (clip != null) {
@@ -80,12 +102,19 @@ public class SoundManager {
         }
     }
 
-    // Vérifier si un son existe
+    /**
+     * Vérifie si un son est bien présent dans la liste
+     * @param name la clé du son recherché
+     * @return
+     */
     public boolean hasSound(String name) {
         return soundClips.containsKey(name);
     }
 
-    // Obtenir le nombre de sons stockés
+    /**
+     * Indique le nombre de sons présent dans le jeu
+     * @return la nombre de son total du jeu
+     */
     public int getSoundCount() {
         return soundClips.size();
     }
