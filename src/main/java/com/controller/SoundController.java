@@ -7,6 +7,7 @@ public class SoundController {
 
     public SoundController() {
         this.soundManager = new SoundManager();
+        this.soundManager.loadSounds();
     }
 
     public void playMusicForGameState(String scene) {
