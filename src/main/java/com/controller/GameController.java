@@ -18,6 +18,10 @@ public class GameController implements Observer {
 
     public void setState(String newState) {
         this.model.setState(newState);
+        if (newState.equals("Running")) {
+            this.soundController.playMusicForGameState("TITLE_SCREEN");
+
+        }
     }
 
     // Controller logic
