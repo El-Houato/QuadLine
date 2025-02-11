@@ -5,9 +5,12 @@ import com.util.Observable;
 
 import com.core.graph.*;
 import com.core.segments.Segment;
+import com.ui.ImageLoader;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+
+import javax.swing.ImageIcon;
 
 public class Tile extends Observable {
     public enum Direction {
@@ -37,6 +40,10 @@ public class Tile extends Observable {
     public int[] getPos() { return this.pos; }
     public int getIPos() { return this.pos[0]; }
     public int getJPos() { return this.pos[1]; }
+
+     public ImageIcon getIcon() {
+        return ImageLoader.getImage(getType());
+    }
 
     /** Creates a new instance of a Segment array to avoid modyfing the
      * real Segment[] array without permission.

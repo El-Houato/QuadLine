@@ -1,58 +1,96 @@
 package com.ui;
 
+import com.core.Level;
+import com.core.graph.Node;
+import com.core.segments.Segment;
+import com.core.tiles.Tile;
+
 import javax.swing.*;
 import java.awt.*;
-import com.core.Level;
-import com.core.tiles.Tile;
-import com.core.graph.Node;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class LevelPanel extends JPanel {
-    private TileButton[][] buttons;
     private Level level;
+    private JButton[][] buttons;
 
     public LevelPanel(Level level) {
         this.level = level;
         int size = level.getSize();
-        this.setLayout(new GridLayout(size * 2, size * 2));
+        this.buttons = new JButton[size][size];
 
-        buttons = new TileButton[size * 2][size * 2];
+        this.setLayout(new GridLayout(size, size));
 
-        // Générer les boutons en fonction des tuiles
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
                 Tile tile = level.getTile(i, j);
+                JButton button = new JButton();
+                
                 if (tile != null) {
-                    addTileButtons(tile);
+                    button.setIcon(tile.getIcon());
+                    System.out.println("Tile Type : " + tile.getType());
+                    button.addActionListener(new TileClickListener(tile, this));
                 } else {
-                    addEmptyButtons(i, j);
+                    button.setEnabled(false);
                 }
+
+                buttons[i][j] = button;
+                this.add(button);
             }
         }
     }
 
-    private void addTileButtons(Tile tile) {
-        int i = tile.getIPos() * 2;
-        int j = tile.getJPos() * 2;
+    public void refresh() {
+        for (int i = 0; i < buttons.length; i++) {
+            for (int j = 0; j < buttons[i].length; j++) {
+                Tile tile = level.getTile(i, j);
+                Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
+    
+                if (node == null) {
+                    System.out.println("⚠️ No Node at (" + (i * 2) + ", " + (j * 2) + ")");
+                    continue;
+                }
+    
+                Segment segment = node.getCurrentSegment();
+                if (segment == null) {
+                    System.out.println("ℹ️ No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
+                } else {
+                    System.out.println("✅ Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
+                }
+    
+                if (tile != null && segment != null) {
+                    buttons[i][j].setText(getSegmentSymbol(segment));
+                } else {
+                    buttons[i][j].setText("");
+                }
+            }
+        }
+        this.repaint();
+    }
+    
 
-        buttons[i - 1][j] = createButton(i - 1, j, "UP");
-        buttons[i + 1][j] = createButton(i + 1, j,"DOWN");
-        buttons[i][j - 1] = createButton(i, j - 1, "LEFT");
-        buttons[i][j + 1] = createButton(i, j + 1, "RIGHT");
-
-        this.add(buttons[i - 1][j]);
-        this.add(buttons[i + 1][j]);
-        this.add(buttons[i][j - 1]);
-        this.add(buttons[i][j + 1]);
+    private String getSegmentSymbol(Segment segment) {
+        switch (segment.getType()) {
+            case ONE: return "●";
+            case TWO: return "◆";
+            case THREE: return "■";
+            default: return "○";
+        }
     }
 
-    private void addEmptyButtons(int i, int j) {
-        buttons[i * 2][j * 2] = new TileButton(i * 2, j * 2, "empty");
-        this.add(buttons[i * 2][j * 2]);
-    }
+    private class TileClickListener implements ActionListener {
+        private Tile tile;
+        private LevelPanel panel;
 
-    private TileButton createButton(int i, int j, String segmentType) {
-        TileButton button = new TileButton(i, j, segmentType);
-        button.addMouseListener(new TileButtonListener(level, button));
-        return button;
+        public TileClickListener(Tile tile, LevelPanel panel) {
+            this.tile = tile;
+            this.panel = panel;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            level.execTest();
+            panel.refresh();
+        }
     }
 }

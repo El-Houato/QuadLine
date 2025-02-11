@@ -1,6 +1,9 @@
 package com.core.tiles;
 
+import javax.swing.ImageIcon;
+
 import com.core.graph.*;
+import com.ui.ImageLoader;
 
 public class TranslationTile extends Tile {
 	private final Tile.Direction direction;
@@ -16,6 +19,14 @@ public class TranslationTile extends Tile {
 	public Tile.Direction getDirection() {
 		return this.direction;
 	}
+
+	@Override
+    public String getType() { return "TRANSLATION"; }
+
+    @Override
+    public ImageIcon getIcon() {
+        return ImageLoader.getImage(getType());
+    }
 
 	@Override
 	public void bind(Graph g) {
