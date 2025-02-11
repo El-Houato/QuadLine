@@ -9,7 +9,19 @@ public class SoundManager {
     private Map<String, Clip> soundClips = new HashMap<>();
     private Clip currentMusic;
 
-    public void loadSound(String name, String filePath) {
+    //TODO: Charger les autres musiques selon les besoin
+    public void loadSounds() {
+        loadSound("MainMenuTheme", "assets/audio/ost/1-01. Main Menu Theme.mp3");
+        loadSound("Chapter0", "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.mp3");
+        loadSound("Chapter1", "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.mp3");
+        // loadSound("Chapter2", "assets/audio/ost/1-04. Chapter 2.mp3");
+        loadSound("Chapter3", "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.mp3");
+        // loadSound("Chapter4", "assets/audio/ost/1-06. Chapter 4.mp3");
+        // loadSound("Chapter5", "assets/audio/ost/1-07. Chapter 5.mp3");
+
+    }
+
+    private void loadSound(String name, String filePath) {
         try {
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new File(filePath));
             Clip clip = AudioSystem.getClip();
@@ -21,7 +33,7 @@ public class SoundManager {
     }
 
     public void playMusic(String name, boolean loop) {
-        stopCurrentMusic(); 
+        stopCurrentMusic();
 
         currentMusic = soundClips.get(name);
         if (currentMusic != null) {

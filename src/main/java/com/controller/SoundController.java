@@ -5,14 +5,14 @@ import com.model.SoundManager;
 public class SoundController {
     private SoundManager soundManager;
 
-    public SoundController(SoundManager soundManager) {
-        this.soundManager = soundManager;
+    public SoundController() {
+        this.soundManager = new SoundManager();
     }
 
-    public void playMusicForGameState(String gameState) {
-        switch (gameState) {
-            case "TITLESCREEN":
-                soundManager.playMusic("MainMenu", true);
+    public void playMusicForGameState(String scene) {
+        switch (scene) {
+            case "TITLE_SCREEN":
+                soundManager.playMusic("MainMenuTheme", true);
                 break;
             case "CHAPTER_0":
                 soundManager.playMusic("Chapter0", true);

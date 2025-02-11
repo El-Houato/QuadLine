@@ -3,6 +3,7 @@ package com;
 import javax.swing.SwingUtilities;
 
 import com.controller.GameController;
+import com.controller.SoundController;
 import com.model.GameModel;
 import com.model.SceneManager;
 import com.view.GameView;
@@ -14,13 +15,15 @@ public class GameEngine {
     private GameModel model;
     private GameView view;
     private GameController controller;
+    private SoundController soundController;
 
     private SceneManager sceneManager;
 
     public GameEngine() {
         this.model = new GameModel();
         this.view = new GameView(model);
-        this.controller = new GameController(model);
+        this.soundController = new SoundController();
+        this.controller = new GameController(model, soundController);
     }
 
     public void start() {

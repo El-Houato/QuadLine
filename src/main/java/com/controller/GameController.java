@@ -7,9 +7,12 @@ import com.model.GameModel;
 
 public class GameController implements Observer {
     private GameModel model;
+    private SoundController soundController;
 
-    public GameController(GameModel model) {
+    public GameController(GameModel model, SoundController soundController) {
+
         this.model = model;
+        this.soundController = soundController;
         this.model.addObserver(this);
     }
 
