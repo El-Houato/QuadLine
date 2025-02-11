@@ -2,7 +2,7 @@ package com.core.tiles;
 
 import java.util.Objects;
 
-public class ActionIndentifier {
+public class GraphLabel {
 	public enum Action {
 		ROTATION,
 		TRANSLATION
@@ -12,7 +12,7 @@ public class ActionIndentifier {
 	private final int j;
 	private final Action action;
 
-	public ActionIndentifier(int i, int j, Action action) {
+	public GraphLabel(int i, int j, Action action) {
 		this.i = i;
 		this.j = j;
 		this.action = action;
@@ -22,7 +22,7 @@ public class ActionIndentifier {
 	public boolean equals(Object obj) {
 		if (this == obj) return true;
 		if (obj == null || getClass() != obj.getClass()) return false;
-		ActionIndentifier other = (ActionIndentifier) obj;
+		GraphLabel other = (GraphLabel) obj;
 
 		return (
 			this.i == other.i
