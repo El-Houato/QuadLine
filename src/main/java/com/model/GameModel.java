@@ -32,18 +32,18 @@ public class GameModel extends Observable implements Observer {
 
         // Test and analyse functions
         this.currentLevel.display();
-        this.currentLevel.execTest();
+        // this.currentLevel.execTest();
 
-        this.currentLevel.display();
-        this.currentLevel.execTest();
+        // this.currentLevel.display();
+        // this.currentLevel.execTest();
 
-        this.currentLevel.display();
-        this.currentLevel.execTest();
+        // this.currentLevel.display();
+        // this.currentLevel.execTest();
 
-        this.currentLevel.display();
-        this.currentLevel.execTest();
+        // this.currentLevel.display();
+        // this.currentLevel.execTest();
 
-        this.currentLevel.display();
+        // this.currentLevel.display();
     }
 
     // Observer interface
