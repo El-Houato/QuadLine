@@ -54,7 +54,7 @@ public class TranslationTile extends Tile {
 		Node nextNode;
 
 		// Get the farthest node
-		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset))!= null) {
+		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset)) != null) {
 			node = nextNode;
 		}
 
@@ -62,7 +62,6 @@ public class TranslationTile extends Tile {
 		Node first = node;
 
 		//System.out.println("LAST : " + last.getIPos() + " " + last.getJPos());
-
 
 		while ((nextNode = g.getNodeByCoords(node.getIPos() - vOffset, node.getJPos() - hOffset)) != null) {
 			System.out.println("--------------------");

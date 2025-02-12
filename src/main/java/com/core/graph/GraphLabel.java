@@ -4,8 +4,11 @@ import java.util.Objects;
 
 public class GraphLabel {
 	public enum Action {
+		// DIRECT
 		DIRECT_ROTATION,
 		DIRECT_TRANSLATION,
+
+		// INDIRECT
 		INDIRECT_ROTATION,
 		INDIRECT_TRANSLATION
 	}
@@ -23,7 +26,7 @@ public class GraphLabel {
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj) return true;
-		if (obj == null || getClass() != obj.getClass()) return false;
+		if (obj == null || this.getClass() != obj.getClass()) return false;
 		GraphLabel other = (GraphLabel) obj;
 
 		return (
@@ -40,6 +43,6 @@ public class GraphLabel {
 
 	@Override
 	public String toString() {
-		return this.i + "_" + this.j + "-" + this.action;
+		return "[(" + this.i + ", " + this.j + "): " + this.action + "]";
 	}
 }
