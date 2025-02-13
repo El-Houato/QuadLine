@@ -21,7 +21,7 @@ public class Tile extends Observable {
     protected final int[] pos;
     protected final int sides;
 
-    protected ArrayList<Node> nodes; // LEFT, UP, RIGHT, DOWN
+    protected ArrayList<Node> nodes; //  UP, LEFT, DOWN, RIGHT
 
     public Tile(int i, int j, int sides) {
         this.pos = new int[]{i, j}; // Set tile position

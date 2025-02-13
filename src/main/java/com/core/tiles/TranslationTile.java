@@ -19,81 +19,89 @@ public class TranslationTile extends Tile {
 
 	@Override
 	public void bind(Graph g) {
+		System.out.println("New translation tile binding:");
+
 		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
 		int vOffset = 0;
 		int hOffset = 0;
-		Node node = null;
 
+		Node node = null;
+		
 		if (this.direction == Tile.Direction.UP) {
-			vOffset = -2;
-			node = this.nodes.get(2);
-			// System.out.println(node.getIPos() + " " + node.getJPos() + " UP");
-			// System.out.println("");
-		}
-		if (this.direction == Tile.Direction.DOWN) {
 			vOffset = 2;
+			node = this.nodes.get(2);
+			System.out.println(node.getIPos() + " " + node.getJPos() + " UP Problem");
+		}
+
+		if (this.direction == Tile.Direction.DOWN) {
+			vOffset = -2;
 			node = this.nodes.get(0);
 			// System.out.println(node.getIPos() + " " + node.getJPos() + " DOWN");
-			// System.out.println("");
 		}
+
 		if (this.direction == Tile.Direction.RIGHT) {
-			hOffset = 2;
+			hOffset = -2;
 			node = this.nodes.get(1);
 			// System.out.println(node.getIPos() + " " + node.getJPos() + " RIGHT");
-			// System.out.println("");
 		}
+
 		if (this.direction == Tile.Direction.LEFT) {
-			hOffset = -2;
+			hOffset = 2;
 			node = this.nodes.get(3);
-			// System.out.println(node.getIPos() + " " + node.getJPos() + " LEFT");
-			// System.out.println("");
+			System.out.println(node.getIPos() + " " + node.getJPos() + " LEFT Problem");
 		}
+
+		System.out.println("Initial node for " + this.direction + ": " + node.getIPos() + " " + node.getJPos());
 
 		Node nextNode;
 
 		// Get the farthest node
-		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset)) != null) {
+		while ((nextNode = g.getNodeByCoords(node.getIPos() - vOffset, node.getJPos() - hOffset)) != null) {
+			System.out.println("Checking next: " + nextNode.getIPos() + " " + nextNode.getJPos());
+			// System.out.println("--------------------");
+			// System.out.println(node.getIPos() + " " + node.getJPos());
+			// System.out.println(nextNode.getIPos() + " " + nextNode.getJPos());
+			// System.out.println("--------------------");
 			node = nextNode;
 		}
+
+		System.out.println("Final MOST BEHIND node: " + node.getIPos() + " " + node.getJPos());
 
 
 		Node first = node;
 
-		//System.out.println("LAST : " + last.getIPos() + " " + last.getJPos());
+		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset)) != null) {
+			System.out.println("Binding: " + node.getIPos() + "," + node.getJPos() + " <-> " + nextNode.getIPos() + "," + nextNode.getJPos());
+			// System.out.println("--------------------");
+			// System.out.println(node.getIPos() + " " + node.getJPos());
+			// System.out.println(nextNode.getIPos() + " " + nextNode.getJPos());
+			// System.out.println("--------------------");
 
-		while ((nextNode = g.getNodeByCoords(node.getIPos() - vOffset, node.getJPos() - hOffset)) != null) {
-			System.out.println("--------------------");
-			System.out.println(node.getIPos() + " " + node.getJPos());
-			System.out.println(nextNode.getIPos() + " " + nextNode.getJPos());
-			System.out.println("--------------------");
-		
-			// g.bindNodes(node, i + "_" + j + "-atr", nextNode); 
-
-			// g.bindNodes(nextNode, i + "_" + j + "-tr", node);
+			g.bindNodes(nextNode, i + "_" + j + "-tr", node);
+			g.bindNodes(node, i + "_" + j + "-atr", nextNode);
 		
 			node = nextNode;
 		}
 
 		Node last = node;
 
-		System.out.println("FIRST : " + first.getIPos() + " " + first.getJPos());
-		System.out.println("LAST : " + node.getIPos() + " " + node.getJPos());
+		System.out.println("Most FORWARD : " + first.getIPos() + " " + first.getJPos());
+		System.out.println("Most BEHIND : " + last.getIPos() + " " + last.getJPos());
 
-		// // Case to bind the nodes and the last
-		// g.bindNodes(last
-		// , i + "_" + j + "-atr"
-		// , first);
+		//Case to bind the nodes and the last
+		g.bindNodes(
+			last,
+			i + "_" + j + "-atr",
+			first
+		);
 
-		// g.bindNodes(last
-		// , i + "_" + j + "-tr"
-		// , first);
-
-		/*
-		 * The method has to correspond with the
-		 * translation movement.
-		 */
+		g.bindNodes(
+			first,
+			i + "_" + j + "-tr",
+			last
+		);
 	}
 
 	@Override
