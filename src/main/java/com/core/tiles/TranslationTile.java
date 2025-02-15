@@ -137,6 +137,6 @@ public class TranslationTile extends Tile {
 
 	@Override
 	public void execute(Graph g) {
-
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
 	}
 }
