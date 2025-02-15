@@ -43,6 +43,34 @@ public class Graph {
 		return null;
 	}
 
+	public ArrayList<Node> getNodesByYAxis(int x) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getJPos() == x) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
+	public ArrayList<Node> getNodesByXAxis(int y) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getIPos() == y) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
 	public void removeNode(Node node) {
 		this.nodes.remove(node);
 	}

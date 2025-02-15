@@ -2,6 +2,8 @@ package com.core.tiles;
 
 import com.core.graph.*;
 
+import java.util.ArrayList;
+
 public class TranslationTile extends Tile {
 	private final Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
@@ -22,71 +24,115 @@ public class TranslationTile extends Tile {
 		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-		int vOffset = 0;
-		int hOffset = 0;
+		ArrayList<Node> sideNodes0 = null;
+		ArrayList<Node> nodes = null;
+		ArrayList<Node> sideNodes1 = null;
 
-		Node node = null;
-		Node nextNode; // Used after the if statements
-		Node first; // Used after the first while
-		Node last; // Used after the second while
-		
-		if (this.direction == Tile.Direction.UP) {
-			vOffset = 2;
-			node = this.nodes.get(2);
+		switch (this.direction) {
+			case UP: {
+				sideNodes0 = g.getNodesByYAxis(j - 1); // Left
+				nodes = g.getNodesByYAxis(j);
+				sideNodes1 = g.getNodesByYAxis(j + 1); // Right
+
+				sideNodes0.sort((a, b) -> -1 * Integer.compare(a.getIPos(), b.getIPos()));
+				nodes.sort((a, b) -> -1 * Integer.compare(a.getIPos(), b.getIPos()));
+				sideNodes1.sort((a, b) -> -1 * Integer.compare(a.getIPos(), b.getIPos()));
+
+				break;
+			}
+			case DOWN: {
+				sideNodes0 = g.getNodesByYAxis(j - 1); // Right
+				nodes = g.getNodesByYAxis(j);
+				sideNodes1 = g.getNodesByYAxis(j + 1); // Left
+
+				sideNodes0.sort((a, b) -> 1 * Integer.compare(a.getIPos(), b.getIPos()));
+				nodes.sort((a, b) -> 1 * Integer.compare(a.getIPos(), b.getIPos()));
+				sideNodes1.sort((a, b) -> 1 * Integer.compare(a.getIPos(), b.getIPos()));
+
+				break;
+			}
+
+			case LEFT: {
+				sideNodes0 = g.getNodesByXAxis(i - 1); // Top
+				nodes = g.getNodesByXAxis(i);
+				sideNodes1 = g.getNodesByXAxis(i + 1); // Bottom
+
+				sideNodes0.sort((a, b) -> -1 * Integer.compare(a.getJPos(), b.getJPos()));
+				nodes.sort((a, b) -> -1 * Integer.compare(a.getJPos(), b.getJPos()));
+				sideNodes1.sort((a, b) -> -1 * Integer.compare(a.getJPos(), b.getJPos()));
+
+				break;
+			}
+			case RIGHT: {
+				sideNodes0 = g.getNodesByXAxis(i - 1); // Bottom
+				nodes = g.getNodesByXAxis(i);
+				sideNodes1 = g.getNodesByXAxis(i + 1); // Top
+
+				sideNodes0.sort((a, b) -> 1 * Integer.compare(a.getJPos(), b.getJPos()));
+				nodes.sort((a, b) -> 1 * Integer.compare(a.getJPos(), b.getJPos()));
+				sideNodes1.sort((a, b) -> 1 * Integer.compare(a.getJPos(), b.getJPos()));
+
+				break;
+			}
 		}
 
-		if (this.direction == Tile.Direction.DOWN) {
-			vOffset = -2;
-			node = this.nodes.get(0);
-		}
+		// Three loops for binding sides nodes and nodes
+		// For middle nodes
+		int size = nodes.size();
+		for (int k = 0; k < size; k++) {
+			Node first = nodes.get(k % size);
+			Node second = nodes.get((k + 1) % size);
 
-		if (this.direction == Tile.Direction.RIGHT) {
-			hOffset = -2;
-			node = this.nodes.get(1);
-		}
-
-		if (this.direction == Tile.Direction.LEFT) {
-			hOffset = 2;
-			node = this.nodes.get(3);
-		}
-
-		// Get the farthest node
-		while ((nextNode = g.getNodeByCoords(node.getIPos() - vOffset, node.getJPos() - hOffset)) != null) {
-			node = nextNode;
-		}
-
-		first = node;
-
-		while ((nextNode = g.getNodeByCoords(node.getIPos() + vOffset, node.getJPos() + hOffset)) != null) {
 			g.bindNodes(
-				nextNode,
+				first,
 				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				node
+				second
 			);
 
 			g.bindNodes(
-				node,
+				second,
 				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				nextNode
+				first
 			);
-		
-			node = nextNode;
 		}
 
-		last = node;
+		// Side 0 (Left or Top)
+		size = sideNodes0.size();
+		for (int k = 0; k < size; k++) {
+			Node first = sideNodes0.get(k % size);
+			Node second = sideNodes0.get((k + 1) % size);
 
-		// Case to bind the nodes and the last
-		g.bindNodes(
-			first,
-			new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-			last
-		);
+			g.bindNodes(
+				first,
+				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+				second
+			);
 
-		g.bindNodes(
-			last,
-			new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-			first
-		);
+			g.bindNodes(
+				second,
+				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+				first
+			);
+		}
+
+		// Side 1 (Right or Bottom)
+		size = sideNodes1.size();
+		for (int k = 0; k < size; k++) {
+			Node first = sideNodes1.get(k % size);
+			Node second = sideNodes1.get((k + 1) % size);
+
+			g.bindNodes(
+				first,
+				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+				second
+			);
+
+			g.bindNodes(
+				second,
+				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+				first
+			);
+		}
 	}
 
 	@Override
