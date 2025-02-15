@@ -45,4 +45,26 @@ public class GraphLabel {
 	public String toString() {
 		return "[(" + this.i + ", " + this.j + "): " + this.action + "]";
 	}
+
+	public GraphLabel getReversedAction(int i, int j, Action action) {
+		Action resAction = action;
+		switch (action) {
+			case DIRECT_ROTATION: 
+            	resAction = Action.INDIRECT_ROTATION; 
+            	break;
+
+        	case DIRECT_TRANSLATION:
+        	    resAction = Action.INDIRECT_TRANSLATION;
+        	    break;
+
+			case INDIRECT_ROTATION: 
+				resAction = Action.DIRECT_ROTATION; 
+				break;
+
+			case INDIRECT_TRANSLATION:
+				resAction = Action.DIRECT_TRANSLATION;
+				break;
+		}
+		return new GraphLabel(i, j, resAction);
+	}
 }
