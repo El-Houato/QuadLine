@@ -62,13 +62,19 @@ public class Graph {
 	public void execute(GraphLabel label) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
-			this.nodes.get(k).moveSeg(label);
-			if (!this.nodes.get(k).getCurrentSegment().getIsHeavy()) {
-				this.nodes.get(k).moveSeg(label);
-			}
+			Node currentNode = this.nodes.get(k);
+
+        	if (!currentNode.getCurrentSegment().getIsHeavy()) {
+        	    currentNode.moveSeg(label);
+        	} 
 			else {
-				
-			}
+        	    GraphLabel reverse = label.getReversedAction();
+        	    Node previousNode = currentNode.getPaths().get(reverse); 
+
+        	    if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+        	        currentNode.moveSeg(label);
+        	    }
+        	}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {

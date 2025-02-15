@@ -35,6 +35,7 @@ public class Node {
     public int getJPos() { return this.coords[1]; }
 	public Segment getCurrentSegment() { return this.currentSegment; }
 	public Segment getNexSegment() { return this.nextSegment; }
+	public HashMap<GraphLabel, Node> getPaths() { return this.getPaths(); }
 
 	// Node logic
 	public void bind(GraphLabel label, Node to) {
@@ -82,13 +83,4 @@ public class Node {
 
 		return firstLine + "\n" + links;
 	}
-
-	public GraphLabel getKeyByValue(HashMap<GraphLabel, Node> map, Node value) {
-        for (Map.Entry<GraphLabel, Node> entry : map.entrySet()) {
-            if (entry.getValue().equals(value)) {
-                return entry.getKey();
-            }
-        }
-        return null;
-    }
 }

@@ -46,9 +46,9 @@ public class GraphLabel {
 		return "[(" + this.i + ", " + this.j + "): " + this.action + "]";
 	}
 
-	public GraphLabel getReversedAction(int i, int j, Action action) {
-		Action resAction = action;
-		switch (action) {
+	public GraphLabel getReversedAction() {
+		Action resAction = this.action;
+		switch (this.action) {
 			case DIRECT_ROTATION: 
             	resAction = Action.INDIRECT_ROTATION; 
             	break;
@@ -65,6 +65,6 @@ public class GraphLabel {
 				resAction = Action.DIRECT_TRANSLATION;
 				break;
 		}
-		return new GraphLabel(i, j, resAction);
+		return new GraphLabel(this.i, this.j, resAction);
 	}
 }
