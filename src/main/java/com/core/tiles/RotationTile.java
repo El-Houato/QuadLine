@@ -18,17 +18,17 @@ public class RotationTile extends Tile {
 
 		// Bind nodes
 		for (int k = 0; k < this.nodes.size(); k++) {
-			// DirectionType : DIRECT
+			// DirectionType : INDIRECT
 			g.bindNodes(
 				this.nodes.get(k % this.sides),
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
 				this.nodes.get((k+1) % this.sides)
 			);
 
-			// DirectionType : INDIRECT
+			// DirectionType : DIRECT
 			g.bindNodes(
 				this.nodes.get((k+1) % this.sides),
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+				new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
 				this.nodes.get(k % this.sides)
 			);
 		}
