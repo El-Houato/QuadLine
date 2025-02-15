@@ -3,6 +3,7 @@ package com.core.graph;
 import com.core.segments.Segment;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class Node {
 	private int[] coords;
@@ -32,6 +33,8 @@ public class Node {
 	public int[] getCoords() { return this.coords; }
 	public int getIPos() { return this.coords[0]; }
     public int getJPos() { return this.coords[1]; }
+	public Segment getCurrentSegment() { return this.currentSegment; }
+	public Segment getNexSegment() { return this.nextSegment; }
 
 	// Node logic
 	public void bind(GraphLabel label, Node to) {
@@ -79,4 +82,13 @@ public class Node {
 
 		return firstLine + "\n" + links;
 	}
+
+	public GraphLabel getKeyByValue(HashMap<GraphLabel, Node> map, Node value) {
+        for (Map.Entry<GraphLabel, Node> entry : map.entrySet()) {
+            if (entry.getValue().equals(value)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
 }

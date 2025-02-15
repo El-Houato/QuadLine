@@ -63,6 +63,12 @@ public class Graph {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).moveSeg(label);
+			if (!this.nodes.get(k).getCurrentSegment().getIsHeavy()) {
+				this.nodes.get(k).moveSeg(label);
+			}
+			else {
+				
+			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
