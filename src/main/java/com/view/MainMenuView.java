@@ -25,15 +25,15 @@ public class MainMenuView extends JPanel {
         // Boutons pour les différents modes de jeu
         CustomButton storyModeButton = new CustomButton("Story Mode");
         storyModeButton.setPreferredSize(new Dimension(200, 50));
-        storyModeButton.addActionListener(_ -> manager.showScene("StoryMode"));
+        storyModeButton.addActionListener(e -> manager.showScene("StoryMode"));
 
         CustomButton challengeModeButton = new CustomButton("Challenge Mode");
         challengeModeButton.setPreferredSize(new Dimension(200, 50));
-        challengeModeButton.addActionListener(_ -> manager.showScene("ChallengeMode"));
+        challengeModeButton.addActionListener(e -> manager.showScene("ChallengeMode"));
 
         CustomButton freeModeButton = new CustomButton("Free Mode");
         freeModeButton.setPreferredSize(new Dimension(200, 50));
-        freeModeButton.addActionListener(_ -> manager.showScene("FreeMode"));
+        freeModeButton.addActionListener(e -> manager.showScene("FreeMode"));
 
         // Ajout des boutons au panneau central
         gbc.gridy = 0;
