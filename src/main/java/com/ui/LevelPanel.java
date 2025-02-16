@@ -27,7 +27,8 @@ public class LevelPanel extends JPanel {
 				JButton button = new JButton();
 				
 				if (tile != null) {
-					button.setIcon(tile.getIcon());
+					button.setIcon(resizeImageIcon(tile.getIcon(), button));
+					button.setText("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
 					System.out.println("Tile Type : " + tile.getType());
 				} else {
 					button.setEnabled(false);
@@ -86,8 +87,8 @@ public class LevelPanel extends JPanel {
 	}
 
 	public static ImageIcon resizeImageIcon(ImageIcon icon, JButton button) {
-        int width = button.getWidth();
-        int height = button.getHeight();
+        int width = (int) (button.getWidth() * 0.5);  
+        int height = (int) (button.getHeight() * 0.5); 
 
         if (width <= 0 || height <= 0) {
             return icon; 

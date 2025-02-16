@@ -9,6 +9,22 @@ public class RotationTile extends Tile {
 		super(i, j, sides);
 	}
 
+	//Getters:
+	@Override
+	public String getType() { 
+		String res = "";
+		switch(this.directionType) {
+			case Tile.DirectionType.DIRECT:
+				res = "TRANSLATION-DIRECT";
+				break;
+			case Tile.DirectionType.INDIRECT:
+				res = "TRANSLATION-INDIRECT";
+				break;
+		}
+		return res;
+	}
+
+
 	// TransitionTile logic
 	@Override
 	public void bind(Graph g) {
