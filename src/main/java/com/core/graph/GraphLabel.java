@@ -50,12 +50,12 @@ public class GraphLabel {
 		Action resAction = this.action;
 		switch (this.action) {
 			case DIRECT_ROTATION: 
-            	resAction = Action.INDIRECT_ROTATION; 
-            	break;
+				resAction = Action.INDIRECT_ROTATION; 
+				break;
 
-        	case DIRECT_TRANSLATION:
-        	    resAction = Action.INDIRECT_TRANSLATION;
-        	    break;
+			case DIRECT_TRANSLATION:
+				resAction = Action.INDIRECT_TRANSLATION;
+				break;
 
 			case INDIRECT_ROTATION: 
 				resAction = Action.DIRECT_ROTATION; 

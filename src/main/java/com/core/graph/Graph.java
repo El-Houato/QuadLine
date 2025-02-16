@@ -64,17 +64,17 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 
-        	if (!currentNode.getCurrentSegment().getIsHeavy()) {
-        	    currentNode.moveSeg(label);
-        	} 
+			if (!currentNode.getCurrentSegment().getIsHeavy()) {
+				currentNode.moveSeg(label);
+			} 
 			else {
-        	    GraphLabel reverse = label.getReversedAction();
-        	    Node previousNode = currentNode.getPaths().get(reverse); 
+				GraphLabel reverse = label.getReversedAction();
+				Node previousNode = currentNode.getPaths().get(reverse); 
 
-        	    if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
-        	        currentNode.moveSeg(label);
-        	    }
-        	}
+				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+					currentNode.moveSeg(label);
+				}
+			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
