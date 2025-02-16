@@ -31,4 +31,9 @@ public class Segment {
 
 		this.isHeavy = isHeavy;
 	}
+
+	// Getters
+	public boolean getIsHeavy() {
+		return this.isHeavy;
+	}
 }
