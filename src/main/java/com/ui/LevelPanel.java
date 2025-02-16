@@ -84,4 +84,17 @@ public class LevelPanel extends JPanel {
 			default: return "○";
 		}
 	}
+
+	public static ImageIcon resizeImageIcon(ImageIcon icon, JButton button) {
+        int width = button.getWidth();
+        int height = button.getHeight();
+
+        if (width <= 0 || height <= 0) {
+            return icon; 
+        }
+
+        Image image = icon.getImage();
+        Image resizedImage = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(resizedImage);
+    }
 }
