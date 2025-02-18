@@ -9,6 +9,10 @@ public class Segment {
 		this.isHeavy = isHeavy;
 	}
 
+	public SegmentType getType(){
+		return this.type;
+	}
+
 	public Segment(int type, boolean isHeavy) {
 		switch (type) {
 			case 1: {

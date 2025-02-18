@@ -33,8 +33,10 @@ public class Node {
 	public int[] getCoords() { return this.coords; }
 	public int getIPos() { return this.coords[0]; }
 	public int getJPos() { return this.coords[1]; }
+
 	public Segment getCurrentSegment() { return this.currentSegment; }
 	public Segment getNexSegment() { return this.nextSegment; }
+	
 	public HashMap<GraphLabel, Node> getPaths() { return this.getPaths(); }
 
 	// Node logic
