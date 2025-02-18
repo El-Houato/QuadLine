@@ -26,16 +26,16 @@ public class TranslationTile extends Tile {
     public String getType() { 
 		String res = "";
 		switch(this.direction) {
-			case Tile.Direction.UP:
+			case UP:
 				res = "TRANSLATION-UP";
 				break;
-			case Tile.Direction.DOWN:
+			case DOWN:
 				res = "TRANSLATION-DOWN";
 				break;
-			case Tile.Direction.LEFT:
+			case LEFT:
 				res = "TRANSLATION-LEFT";
 				break;
-			case Tile.Direction.RIGHT:
+			case RIGHT:
 				res = "TRANSLATION-RIGHT";
 				break;
 		}
