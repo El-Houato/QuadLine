@@ -12,16 +12,7 @@ public class RotationTile extends Tile {
 	//Getters:
 	@Override
 	public String getType() { 
-		String res = "";
-		switch(this.directionType) {
-			case Tile.DirectionType.DIRECT:
-				res = "TRANSLATION-DIRECT";
-				break;
-			case Tile.DirectionType.INDIRECT:
-				res = "TRANSLATION-INDIRECT";
-				break;
-		}
-		return res;
+		return "ROTATION";
 	}
 
 

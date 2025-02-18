@@ -9,8 +9,7 @@ public class ImageLoader {
 
     static {
         images.put("INERT", new ImageIcon("assets/inert.png"));
-        images.put("ROTATION-DIRECT", new ImageIcon("assets/image/ROTATION-DIRECT.png"));
-        images.put("ROTATION-INDIRECT", new ImageIcon("assets/ROTATION-INDIRECT.png"));
+        images.put("ROTATION", new ImageIcon("assets/image/ROTATION.png"));
         images.put("TRANSLATION-UP", new ImageIcon("assets/image/UP.png"));
         images.put("TRANSLATION-DOWN", new ImageIcon("assets/image/DOWN.png"));
         images.put("TRANSLATION-LEFT", new ImageIcon("assets/image/LEFT.png"));

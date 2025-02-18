@@ -4,6 +4,7 @@ import com.ui.LevelPanel;
 import com.core.Level;
 import com.core.graph.Node;
 import com.core.segments.Segment;
+import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
@@ -27,7 +28,17 @@ public class LevelPanelController implements ActionListener{
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		JButton clickedButton = (JButton) e.getSource(); 
-        System.out.println("Bouton cliqué : " + clickedButton.getText());
+        Tile tile = (Tile) clickedButton.getClientProperty("tile");
+
+    	if (tile != null) {
+    	    System.out.println("Button clicked: " + clickedButton.getActionCommand());
+    	    System.out.println("Tile type: : " + tile.getType());
+
+    	    if (tile instanceof RotationTile) {
+    	        panel.rotateTile(clickedButton);
+				System.out.println("The image of the rotation tile turned!");
+    	    }
+    	}
 
 		panel.getLevel().execTest();
 		panel.refresh();

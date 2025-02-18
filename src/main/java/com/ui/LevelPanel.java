@@ -9,6 +9,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.AffineTransform;
+import java.awt.image.AffineTransformOp;
+import java.awt.image.BufferedImage;
 
 public class LevelPanel extends JPanel {
 	private Level level;
@@ -27,8 +30,9 @@ public class LevelPanel extends JPanel {
 				JButton button = new JButton();
 				
 				if (tile != null) {
-					button.setIcon(resizeImageIcon(tile.getIcon(), button));
-					button.setText("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
+					button.setIcon(tile.getIcon());
+					button.setActionCommand("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
+					button.putClientProperty("tile", tile);
 					System.out.println("Tile Type : " + tile.getType());
 				} else {
 					button.setEnabled(false);
@@ -98,4 +102,34 @@ public class LevelPanel extends JPanel {
         Image resizedImage = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(resizedImage);
     }
+
+	public void rotateTile(JButton rotationTile) {
+		Icon icon = rotationTile.getIcon();
+		if (icon instanceof ImageIcon) {
+			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
+			rotationTile.setIcon(rotatedIcon);
+		}
+	}
+	
+	private ImageIcon rotateImageIcon(ImageIcon icon) {
+		int w = icon.getIconWidth();
+		int h = icon.getIconHeight();
+	
+		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2d = img.createGraphics();
+		g2d.drawImage(icon.getImage(), 0, 0, null);
+		g2d.dispose();
+	
+		BufferedImage rotatedImg = new BufferedImage(h, w, BufferedImage.TYPE_INT_ARGB);
+		AffineTransform transform = new AffineTransform();
+		transform.translate(h / 2.0, w / 2.0);
+		transform.rotate(Math.toRadians(90));
+		transform.translate(-w / 2.0, -h / 2.0);
+	
+		AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
+		op.filter(img, rotatedImg);
+	
+		return new ImageIcon(rotatedImg);
+	}
+	
 }
