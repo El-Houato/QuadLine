@@ -1,6 +1,5 @@
 package com.core.tiles;
 
-import com.util.Observer;
 import com.util.Observable;
 
 import com.core.graph.*;

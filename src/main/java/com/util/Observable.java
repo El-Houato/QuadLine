@@ -3,7 +3,6 @@ package com.util;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.view.GameView;
 
 public abstract class Observable {
 	protected final List<Observer> observers = new ArrayList<Observer>();
