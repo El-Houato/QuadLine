@@ -1,4 +1,4 @@
-package com.ui;
+package com.view.ui;
 
 import javax.swing.*;
 import java.util.HashMap;

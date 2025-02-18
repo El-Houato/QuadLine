@@ -1,6 +1,6 @@
 package com.controller;
 
-import com.ui.LevelPanel;
+import com.view.ui.LevelPanel;
 import com.core.Level;
 import com.core.graph.Node;
 import com.core.segments.Segment;

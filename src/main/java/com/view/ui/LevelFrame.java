@@ -1,4 +1,4 @@
-package com.ui;
+package com.view.ui;
 
 import com.controller.LevelPanelController;
 import com.core.Level;

@@ -3,7 +3,7 @@ package com.core.tiles;
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
-import com.ui.ImageLoader;
+import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 

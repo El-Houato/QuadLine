@@ -1,4 +1,4 @@
-package com.ui;
+package com.view.ui;
 
 import com.core.Level;
 import com.core.graph.Node;
@@ -65,9 +65,9 @@ public class LevelPanel extends JPanel {
 	
 				Segment segment = node.getCurrentSegment();
 				if (segment == null) {
-					System.out.println("ℹ️ No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
+					System.out.println("[INFO] No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
 				} else {
-					System.out.println("✅ Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
+					System.out.println("[OK] Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
 				}
 	
 				if (tile != null && segment != null) {

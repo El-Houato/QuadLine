@@ -5,7 +5,7 @@ import com.util.Observable;
 
 import com.core.graph.*;
 import com.core.segments.Segment;
-import com.ui.ImageLoader;
+import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 import java.util.HashMap;
