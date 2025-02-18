@@ -29,7 +29,9 @@ public class GameEngine {
         });
     
         this.controller.setState("Running");
-        this.gameLoop(); 
+        this.controller.startTestLevel();
+
+        this.gameLoop();
     }
     
 

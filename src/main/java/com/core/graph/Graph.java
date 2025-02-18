@@ -1,0 +1,120 @@
+package com.core.graph;
+
+import java.util.ArrayList;
+
+public class Graph {
+	private ArrayList<Node> nodes;
+
+	public Graph() {
+		this.nodes = new ArrayList<Node>();
+	}
+
+	public void addNode(int i, int j) {
+		final Node node = new Node(i, j);
+
+		if (this.nodeExists(node)) return;
+
+		this.nodes.add(node);
+	}
+
+	public void addNode(Node node) {
+		if (this.nodeExists(node)) return;
+
+		this.nodes.add(node);
+	}
+
+	public void addNodes(Node... nodes) {
+		for (int i = 0; i < nodes.length; i++) {
+			if (this.nodeExists(nodes[i])) continue;
+
+			this.nodes.add(nodes[i]);
+		}
+	}
+
+	public Node getNodeByCoords(int i, int j) {
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+			
+			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
+				return node;
+			}
+		}
+
+		return null;
+	}
+
+	public ArrayList<Node> getNodesByYAxis(int x) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getJPos() == x) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
+	public ArrayList<Node> getNodesByXAxis(int y) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getIPos() == y) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
+	public void removeNode(Node node) {
+		this.nodes.remove(node);
+	}
+
+	public void bindNodes(Node from, GraphLabel label, Node to) {
+		from.bind(label, to);
+	}
+
+	public boolean nodeExists(Node node) {
+		for (int i = 0; i < this.nodes.size(); i++) {
+			if (this.nodes.get(i).equals(node)) return true;
+		}
+
+		return false;
+	}
+
+	public void execute(GraphLabel label) {
+		// Read and write algorithm (like cells automata)
+		for (int k = 0; k < this.nodes.size(); k++) {
+			Node currentNode = this.nodes.get(k);
+
+			if (!currentNode.getCurrentSegment().getIsHeavy()) {
+				currentNode.moveSeg(label);
+			} 
+			else {
+				GraphLabel reverse = label.getReversedAction();
+				Node previousNode = currentNode.getPaths().get(reverse); 
+
+				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+					currentNode.moveSeg(label);
+				}
+			}
+		}
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			this.nodes.get(k).update();
+		}
+	}
+
+	// Displaying methods
+	public void display() {
+		System.out.println("---------- Graph nodes ----------");
+		for (int i = 0; i < this.nodes.size(); i++) {
+			System.out.println(this.nodes.get(i).toString());
+		}
+	}
+}
