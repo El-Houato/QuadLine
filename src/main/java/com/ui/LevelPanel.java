@@ -7,8 +7,6 @@ import com.core.tiles.Tile;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
@@ -30,7 +28,8 @@ public class LevelPanel extends JPanel {
 				JButton button = new JButton();
 				
 				if (tile != null) {
-					button.setIcon(tile.getIcon());
+					Dimension sizeButton = button.getPreferredSize();
+					button.setIcon(resizeImageIcon(tile.getIcon(), sizeButton.width, sizeButton.height));
 					button.setActionCommand("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
 					button.putClientProperty("tile", tile);
 					System.out.println("Tile Type : " + tile.getType());
@@ -42,6 +41,7 @@ public class LevelPanel extends JPanel {
 				this.add(button);
 			}
 		}
+		
 	}
 
 	//Getters:
@@ -90,17 +90,29 @@ public class LevelPanel extends JPanel {
 		}
 	}
 
-	public static ImageIcon resizeImageIcon(ImageIcon icon, JButton button) {
-        int width = (int) (button.getWidth() * 0.5);  
-        int height = (int) (button.getHeight() * 0.5); 
+	public static ImageIcon resizeImageIcon(ImageIcon icon, int buttonWidth, int buttonHeight) {
+        if (icon == null) return null;
 
-        if (width <= 0 || height <= 0) {
-            return icon; 
-        }
+    	int imgWidth = icon.getIconWidth();
+    	int imgHeight = icon.getIconHeight();
+		
+    	int maxWidth = (int) (buttonWidth * 0.8);
+    	int maxHeight = (int) (buttonHeight * 0.8);
 
-        Image image = icon.getImage();
-        Image resizedImage = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        return new ImageIcon(resizedImage);
+    	double widthRatio = (double) maxWidth / imgWidth;
+    	double heightRatio = (double) maxHeight / imgHeight;
+    	double scaleFactor = Math.min(widthRatio, heightRatio); 
+
+    	int newWidth = (int) (imgWidth * scaleFactor);
+    	int newHeight = (int) (imgHeight * scaleFactor);
+
+    	if (newWidth <= 0 || newHeight <= 0) {
+    	    return icon; 
+    	}
+
+    	Image image = icon.getImage();
+    	Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+    	return new ImageIcon(resizedImage);
     }
 
 	public void rotateTile(JButton rotationTile) {

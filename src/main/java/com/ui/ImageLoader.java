@@ -9,13 +9,13 @@ public class ImageLoader {
 
     static {
         images.put("INERT", new ImageIcon("assets/inert.png"));
-        images.put("ROTATION", new ImageIcon("assets/image/ROTATION.png"));
-        images.put("TRANSLATION-UP", new ImageIcon("assets/image/UP.png"));
-        images.put("TRANSLATION-DOWN", new ImageIcon("assets/image/DOWN.png"));
-        images.put("TRANSLATION-LEFT", new ImageIcon("assets/image/LEFT.png"));
-        images.put("TRANSLATION-RIGHT", new ImageIcon("assets/image/RIGHT.png"));
+        images.put("ROTATION", new ImageIcon("assets/image/UP.jpg"));
+        images.put("TRANSLATION-UP", new ImageIcon("assets/image/UP.jpg"));
+        images.put("TRANSLATION-DOWN", new ImageIcon("assets/image/DOWN.jpg"));
+        images.put("TRANSLATION-LEFT", new ImageIcon("assets/image/LEFT.jpg"));
+        images.put("TRANSLATION-RIGHT", new ImageIcon("assets/image/RIGHT.jpg"));
     }
-
+    
     public static ImageIcon getImage(String type) {
         return images.getOrDefault(type, null);
     }
