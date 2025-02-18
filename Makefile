@@ -31,6 +31,7 @@ compile.test:
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
 		\
+		$(wildcard $(SOURCE_PATH)/view/components/*.java) \
 		$(wildcard $(SOURCE_PATH)/view/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \
@@ -58,6 +59,7 @@ compile.main:
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
 		\
+		$(wildcard $(SOURCE_PATH)/view/components/*.java) \
 		$(wildcard $(SOURCE_PATH)/view/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \

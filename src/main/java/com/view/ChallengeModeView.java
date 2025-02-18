@@ -14,7 +14,7 @@ public class ChallengeModeView extends JPanel {
 
         CustomButton backButton = new CustomButton("Back to Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener( e -> manager.showScene("MainMenu"));
+        backButton.addActionListener(e -> manager.showScene("MainMenu"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(backButton);

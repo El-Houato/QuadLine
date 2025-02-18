@@ -43,11 +43,39 @@ public class Graph {
 		return null;
 	}
 
+	public ArrayList<Node> getNodesByYAxis(int x) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getJPos() == x) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
+	public ArrayList<Node> getNodesByXAxis(int y) {
+		final ArrayList<Node> nodes = new ArrayList<Node>();
+
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node node = this.nodes.get(k);
+
+			if (node.getIPos() == y) {
+				nodes.add(node);
+			}
+		}
+
+		return nodes;
+	}
+
 	public void removeNode(Node node) {
 		this.nodes.remove(node);
 	}
 
-	public void bindNodes(Node from, String label, Node to) {
+	public void bindNodes(Node from, GraphLabel label, Node to) {
 		from.bind(label, to);
 	}
 
@@ -59,10 +87,22 @@ public class Graph {
 		return false;
 	}
 
-	public void execute(int i, int j, String movement) {
+	public void execute(GraphLabel label) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
-			this.nodes.get(k).moveSeg(i + "_" + j + "-" + movement);
+			Node currentNode = this.nodes.get(k);
+
+			if (!currentNode.getCurrentSegment().getIsHeavy()) {
+				currentNode.moveSeg(label);
+			} 
+			else {
+				GraphLabel reverse = label.getReversedAction();
+				Node previousNode = currentNode.getPaths().get(reverse); 
+
+				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+					currentNode.moveSeg(label);
+				}
+			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {

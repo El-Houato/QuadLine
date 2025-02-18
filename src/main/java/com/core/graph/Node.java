@@ -3,21 +3,22 @@ package com.core.graph;
 import com.core.segments.Segment;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class Node {
 	private int[] coords;
 
-	private HashMap<String, Node> paths;
+	private HashMap<GraphLabel, Node> paths;
 
 	/* This mechanic is similar to the one used for cells automata.
-     * The goal here is to achieve a save of all the next segments 
-     * position without having to instantiate a second version of
-     * all the level tiles.
-     *
-     * This is known as the read and write mechanism.
-    */
-    private Segment currentSegment = null;
-    private Segment nextSegment = null;
+	 * The goal here is to achieve a save of all the next segments 
+	 * position without having to instantiate a second version of
+	 * all the level tiles.
+	 *
+	 * This is known as the read and write mechanism.
+	*/
+	private Segment currentSegment = null;
+	private Segment nextSegment = null;
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
@@ -25,21 +26,25 @@ public class Node {
 		// To test
 		if (i == 3 && j == 4) this.currentSegment = new Segment(1, false);
 
-		this.paths = new HashMap<String, Node>();
+		this.paths = new HashMap<GraphLabel, Node>();
 	}
 
 	// Getters
 	public int[] getCoords() { return this.coords; }
 	public int getIPos() { return this.coords[0]; }
-    public int getJPos() { return this.coords[1]; }
+	public int getJPos() { return this.coords[1]; }
+
 	public Segment getCurrentSegment() { return this.currentSegment; }
+	public Segment getNexSegment() { return this.nextSegment; }
+	
+	public HashMap<GraphLabel, Node> getPaths() { return this.getPaths(); }
 
 	// Node logic
-	public void bind(String label, Node to) {
+	public void bind(GraphLabel label, Node to) {
 		this.paths.put(label, to);
 	}
 
-	public void moveSeg(String path) {
+	public void moveSeg(GraphLabel path) {
 		if (!this.paths.containsKey(path)) return;
 
 		this.paths.get(path).setNext(this.currentSegment);
@@ -72,7 +77,7 @@ public class Node {
 
 		String links = "";
 
-		for (String key : this.paths.keySet()) {
+		for (GraphLabel key : this.paths.keySet()) {
 			final Node linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.coords[0] + ", " + linkedNode.coords[1] + ")\n";

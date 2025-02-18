@@ -31,6 +31,14 @@ public class MainMenuView extends JPanel {
         challengeModeButton.setPreferredSize(new Dimension(200, 50));
         challengeModeButton.addActionListener(e -> manager.showScene("ChallengeMode"));
 
+        CustomButton survivalModeButton = new CustomButton("Survival Mode");
+        survivalModeButton.setPreferredSize(new Dimension(200, 50));
+        survivalModeButton.addActionListener(e -> manager.showScene("SurvivalMode"));
+
+        CustomButton multiplayerModeButton = new CustomButton("1v1");
+        multiplayerModeButton.setPreferredSize(new Dimension(200, 50));
+        multiplayerModeButton.addActionListener(e -> manager.showScene("1v1"));
+
         CustomButton freeModeButton = new CustomButton("Free Mode");
         freeModeButton.setPreferredSize(new Dimension(200, 50));
         freeModeButton.addActionListener(e -> manager.showScene("FreeMode"));
@@ -43,7 +51,10 @@ public class MainMenuView extends JPanel {
         centerPanel.add(challengeModeButton, gbc);
 
         gbc.gridy = 2;
-        centerPanel.add(freeModeButton, gbc);
+        centerPanel.add(survivalModeButton, gbc);
+        
+        gbc.gridy = 3;
+        centerPanel.add(multiplayerModeButton, gbc);
 
         // Ajout des composants au panneau principal
         add(title, BorderLayout.NORTH);
