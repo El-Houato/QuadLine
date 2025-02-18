@@ -1,5 +1,6 @@
 package com.ui;
 
+import com.controller.LevelPanelController;
 import com.core.Level;
 
 import javax.swing.*;
@@ -15,6 +16,7 @@ public class LevelFrame extends JFrame {
         level.createTestLevel();
 
         LevelPanel levelPanel = new LevelPanel(level);
+        LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
         add(levelPanel);
 
         setVisible(true);

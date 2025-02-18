@@ -21,7 +21,24 @@ public class TranslationTile extends Tile {
 	}
 
 	@Override
-    public String getType() { return "TRANSLATION"; }
+    public String getType() { 
+		String res = "";
+		switch(this.direction) {
+			case Tile.Direction.UP:
+				res = "TRANSLATION-UP";
+				break;
+			case Tile.Direction.DOWN:
+				res = "TRANSLATION-DOWN";
+				break;
+			case Tile.Direction.LEFT:
+				res = "TRANSLATION-LEFT";
+				break;
+			case Tile.Direction.RIGHT:
+				res = "TRANSLATION-RIGHT";
+				break;
+		}
+		return res;
+	}
 
     @Override
     public ImageIcon getIcon() {

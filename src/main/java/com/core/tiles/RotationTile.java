@@ -9,6 +9,13 @@ public class RotationTile extends Tile {
 		super(i, j, sides);
 	}
 
+	//Getters:
+	@Override
+	public String getType() { 
+		return "ROTATION";
+	}
+
+
 	// TransitionTile logic
 	@Override
 	public void bind(Graph g) {
