@@ -17,8 +17,8 @@ public class GameController implements Observer {
     public void setState(String newState) {
         this.model.setState(newState);
         if (newState.equals("Running")) {
-            // this.soundController.playMusicForGameState("TITLE_SCREEN"); // TODO: vérifier si c'est le bon endroit pour
-                                                                        // lancer la musique
+            // TODO: Changer l'endroit de l'appel de la musique
+            // SoundManager.playMusicForScene("TITLE_SCREEN", false);
         }
     }
 
