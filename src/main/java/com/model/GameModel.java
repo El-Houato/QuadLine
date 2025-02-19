@@ -5,7 +5,7 @@ import com.util.Observable;
 
 import com.core.Level;
 
-public class GameModel extends Observable implements Observer {
+public class GameModel implements Observer, Observable {
 	private String state;
 	private Level currentLevel = null;
 
