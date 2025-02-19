@@ -19,8 +19,8 @@ public class GameEngine {
 
     public GameEngine() {
         this.model = new GameModel();
-        this.view = new GameView(model);
-        this.controller = new GameController(model);
+        this.view = new GameView(this.model);
+        this.controller = new GameController(this.model, this.view);
     }
 
     public void start() {
