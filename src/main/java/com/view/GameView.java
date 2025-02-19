@@ -5,7 +5,7 @@ import com.util.Observer;
 
 import com.model.GameModel;
 
-public class GameView implements Observer {
+public class GameView extends Observable implements Observer {
     private GameModel model;
 
     public GameView(GameModel model) {
