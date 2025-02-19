@@ -1,4 +1,4 @@
-package com.model;
+package com.util.sound;
 
 import javax.sound.sampled.*;
 import java.io.File;
@@ -14,22 +14,25 @@ public class SoundManager {
 
     // Pour stockers les sons sous la forme clé-valeur
     private static final Map<String, Clip> soundClips = new HashMap<>();
-    private Clip currentMusic;
+    private static Clip currentMusic;
 
     // TODO: Charger les autres musiques selon les besoin
 
     /**
      * Méthode permettant de charger tout les sons du jeu.
      */
-    public void loadSounds() {
-        addSound("MainMenuTheme", "assets/audio/ost/1-01. Main Menu Theme.wav");
-        addSound("Chapter0", "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
-        addSound("Chapter1", "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        // addSound("Chapter2", "assets/audio/ost/1-04. Chapter 2.wav");
-        addSound("Chapter3", "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        // addSound("Chapter4", "assets/audio/ost/1-06. Chapter 4.wav");
-        // addSound("Chapter5", "assets/audio/ost/1-07. Chapter 5.wav");
-        System.out.println("MainMenuTheme loaded: " + soundClips.containsKey("MainMenuTheme"));
+    static {
+        addSound(SceneMusic.TITLE_SCREEN.getMusicName(), "assets/audio/ost/1-01. Main Menu Theme.wav");
+        addSound(SceneMusic.CHAPTER_0.getMusicName(), "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
+        addSound(SceneMusic.CHAPTER_1.getMusicName(), "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
+        // addSound(SceneMusic.CHAPTER_2.getMusicName(), "assets/audio/ost/1-04. Chapter
+        // 2.wav");
+        addSound(SceneMusic.CHAPTER_3.getMusicName(), "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
+        // addSound(SceneMusic.CHAPTER_4.getMusicName(), "assets/audio/ost/1-06. Chapter
+        // 4.wav");
+        // addSound(SceneMusic.CHAPTER_5.getMusicName(), "assets/audio/ost/1-07. Chapter
+        // 5.wav");
+
     }
 
     /**
@@ -38,7 +41,7 @@ public class SoundManager {
      * @param name     la clé unique du son
      * @param filePath le chemin du fichier sonore
      */
-    private void addSound(String name, String filePath) {
+    private static void addSound(String name, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -55,16 +58,21 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Permet de jouer une musique pendant l'exécution du jeu
-     * @param name la clé de la musique à jouer
-     * @param loop indique si la musique doit se relancer à l'infinie
-     */
-    public void playMusic(String name, boolean loop) {
+    public static void playMusicForScene(String scene, boolean loop) {
+        String musicName = SceneMusic.getMusicForScene(scene);
+        if (musicName != null) {
+            playMusic(musicName, loop);
+        } else {
+            System.err.println("Aucune musique trouvée pour la scène : " + scene);
+        }
+    }
+
+
+    public static void playMusic(String name, boolean loop) {
         stopCurrentMusic();
 
         currentMusic = soundClips.get(name);
-    
+
         if (currentMusic != null) {
             currentMusic.setFramePosition(0);
             if (loop) {
@@ -79,7 +87,7 @@ public class SoundManager {
     /**
      * Arrête la musique en cours
      */
-    public void stopCurrentMusic() {
+    public static void stopCurrentMusic() {
         if (currentMusic != null && currentMusic.isRunning()) {
             currentMusic.stop();
         }
@@ -87,9 +95,10 @@ public class SoundManager {
 
     /**
      * Permet de jouer un bruitage sans couper la musique
+     * 
      * @param name la clé du bruitage à produire
      */
-    public void playSoundEffect(String name) {
+    public static void playSoundEffect(String name) {
         Clip clip = soundClips.get(name);
         if (clip != null) {
             if (clip.isRunning()) {
@@ -104,18 +113,20 @@ public class SoundManager {
 
     /**
      * Vérifie si un son est bien présent dans la liste
+     * 
      * @param name la clé du son recherché
      * @return
      */
-    public boolean hasSound(String name) {
+    public static boolean hasSound(String name) {
         return soundClips.containsKey(name);
     }
 
     /**
      * Indique le nombre de sons présent dans le jeu
+     * 
      * @return la nombre de son total du jeu
      */
-    public int getSoundCount() {
+    public static int getSoundCount() {
         return soundClips.size();
     }
 }

@@ -7,19 +7,17 @@ import com.model.GameModel;
 
 public class GameController implements Observer {
     private GameModel model;
-    private SoundController soundController;
 
-    public GameController(GameModel model, SoundController soundController) {
+    public GameController(GameModel model) {
 
         this.model = model;
-        this.soundController = soundController;
         this.model.addObserver(this);
     }
 
     public void setState(String newState) {
         this.model.setState(newState);
         if (newState.equals("Running")) {
-            this.soundController.playMusicForGameState("TITLE_SCREEN"); // TODO: vérifier si c'est le bon endroit pour
+            // this.soundController.playMusicForGameState("TITLE_SCREEN"); // TODO: vérifier si c'est le bon endroit pour
                                                                         // lancer la musique
         }
     }
