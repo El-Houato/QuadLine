@@ -2,6 +2,7 @@ package com.controller;
 
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SceneMusic;
 import com.util.Observable;
 
 import com.model.GameModel;
@@ -24,14 +25,13 @@ public class GameController implements Observer {
         this.model.setState(newState);
         if (newState.equals("Running")) {
             // TODO: Changer l'endroit de l'appel de la musique
-            SoundManager.playMusicForScene("TITLE_SCREEN", false);
+            SoundManager.playMusicForScene(SceneMusic.TITLE_SCREEN, false);
         }
     }
 
     public void startTestLevel() {
         this.model.startTestLevel();
     }
-
 
     // Controller logic
     public void update(float deltaTime) {
@@ -44,7 +44,7 @@ public class GameController implements Observer {
         }
 
         if (o instanceof GameView) {
-            
+
         }
     }
 }

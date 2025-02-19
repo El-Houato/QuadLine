@@ -12,8 +12,19 @@ import java.util.Map;
  */
 public class SoundManager {
 
+    public static enum SceneMusic {
+
+        TITLE_SCREEN,
+        CHAPTER_0,
+        CHAPTER_1,
+        CHAPTER_2,
+        CHAPTER_3,
+        CHAPTER_4,
+        CHAPTER_5;
+    }
+
     // Pour stockers les sons sous la forme clé-valeur
-    private static final Map<String, Clip> soundClips = new HashMap<>();
+    private static final Map<SceneMusic, Clip> soundClips = new HashMap<>();
     private static Clip currentMusic;
 
     // TODO: Charger les autres musiques selon les besoin
@@ -22,15 +33,15 @@ public class SoundManager {
      * Méthode permettant de charger tout les sons du jeu.
      */
     static {
-        addSound(SceneMusic.TITLE_SCREEN.getMusicName(), "assets/audio/ost/1-01. Main Menu Theme.wav");
-        addSound(SceneMusic.CHAPTER_0.getMusicName(), "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
-        addSound(SceneMusic.CHAPTER_1.getMusicName(), "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        // addSound(SceneMusic.CHAPTER_2.getMusicName(), "assets/audio/ost/1-04. Chapter
+        addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
+        addSound(SceneMusic.CHAPTER_0, "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
+        addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
+        // addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter
         // 2.wav");
-        addSound(SceneMusic.CHAPTER_3.getMusicName(), "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        // addSound(SceneMusic.CHAPTER_4.getMusicName(), "assets/audio/ost/1-06. Chapter
+        addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
+        // addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter
         // 4.wav");
-        // addSound(SceneMusic.CHAPTER_5.getMusicName(), "assets/audio/ost/1-07. Chapter
+        // addSound(SceneMusic.CHAPTER_5, "assets/audio/ost/1-07. Chapter
         // 5.wav");
 
     }
@@ -41,7 +52,7 @@ public class SoundManager {
      * @param name     la clé unique du son
      * @param filePath le chemin du fichier sonore
      */
-    private static void addSound(String name, String filePath) {
+    private static void addSound(SceneMusic name, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -58,17 +69,15 @@ public class SoundManager {
         }
     }
 
-    public static void playMusicForScene(String scene, boolean loop) {
-        String musicName = SceneMusic.getMusicForScene(scene);
-        if (musicName != null) {
-            playMusic(musicName, loop);
+    public static void playMusicForScene(SceneMusic scene, boolean loop) {
+        if (scene != null) {
+            playMusic(scene, loop);
         } else {
             System.err.println("Aucune musique trouvée pour la scène : " + scene);
         }
     }
 
-
-    public static void playMusic(String name, boolean loop) {
+    public static void playMusic(SceneMusic name, boolean loop) {
         stopCurrentMusic();
 
         currentMusic = soundClips.get(name);
@@ -98,16 +107,17 @@ public class SoundManager {
      * 
      * @param name la clé du bruitage à produire
      */
-    public static void playSoundEffect(String name) {
-        Clip clip = soundClips.get(name);
-        if (clip != null) {
-            if (clip.isRunning()) {
-                clip.stop();
+    public static void playSoundEffect(SceneMusic name) {
+        try (Clip clip = soundClips.get(name)) {
+            if (clip != null) {
+                if (clip.isRunning()) {
+                    clip.stop();
+                }
+                clip.setFramePosition(0);
+                clip.start();
+            } else {
+                System.err.println("Aucun son trouvé pour la clé : " + name);
             }
-            clip.setFramePosition(0);
-            clip.start();
-        } else {
-            System.err.println("Aucun son trouvé pour la clé : " + name);
         }
     }
 
@@ -117,7 +127,7 @@ public class SoundManager {
      * @param name la clé du son recherché
      * @return
      */
-    public static boolean hasSound(String name) {
+    public static boolean hasSound(SceneMusic name) {
         return soundClips.containsKey(name);
     }
 
