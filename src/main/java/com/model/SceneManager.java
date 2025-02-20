@@ -1,29 +1,39 @@
 package com.model;
 
 import javax.swing.*;
-
 import com.view.ChallengeModeView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
-
 import java.awt.*;
 
 public class SceneManager extends JFrame {
+
+    public enum GameMode {
+        STORY_MODE,
+        CHALLENGE_MODE,
+        SURVIVAL_MODE,
+        MULTIPLAYER_MODE;
+    }
+
     private CardLayout cardLayout;
     private JPanel mainPanel;
+
+    private MainMenuView mainMenuView;
+    private StoryModeView storyModeView;
+    private ChallengeModeView challengeModeView;
+    private SurvivalModeView survivalModeView;
+    private MultiplayerModeView multiplayerModeView;
 
     public SceneManager() {
         super("Quadline");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Initial screen size
         int width = (int) (1920 * 0.6);
         int height = (int) (1080 * 0.6);
         setSize(width, height);
 
-        // Minimal screen size
         int minWidth = (int) (1920 * 0.4);
         int minHeight = (int) (1080 * 0.4);
         setMinimumSize(new Dimension(minWidth, minHeight));
@@ -37,22 +47,46 @@ public class SceneManager extends JFrame {
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // Added Scenes
-        mainPanel.add(new MainMenuView(this), "MainMenu");
-        mainPanel.add(new StoryModeView(this), "StoryMode");
-        mainPanel.add(new ChallengeModeView(this), "ChallengeMode");
-        mainPanel.add(new SurvivalModeView(this), "SurvivalMode");
-        mainPanel.add(new MultiplayerModeView(this), "1v1");
+        this.mainMenuView = new MainMenuView(this);
+        this.storyModeView = new StoryModeView(this);
+        this.challengeModeView = new ChallengeModeView(this);
+        this.survivalModeView = new SurvivalModeView(this);
+        this.multiplayerModeView = new MultiplayerModeView(this);
+
+        mainPanel.add(mainMenuView, "StoryMode");
+        mainPanel.add(challengeModeView, "ChallengeMode");
+        mainPanel.add(survivalModeView, "SurvivalMode");
+        mainPanel.add(multiplayerModeView, "1v1");
 
         getContentPane().add(mainPanel);
-        showScene("MainMenu");
+        showScene(GameMode.STORY_MODE);
 
         setVisible(true);
     }
 
-    public void showScene(String sceneName) {
+    public void showScene(GameMode mode) {
+        String sceneName = getSceneName(mode);
         cardLayout.show(mainPanel, sceneName);
         mainPanel.revalidate();
         mainPanel.repaint();
+    }
+
+    private String getSceneName(GameMode mode) {
+        switch (mode) {
+            case STORY_MODE:
+                return "StoryMode";
+            case CHALLENGE_MODE:
+                return "ChallengeMode";
+            case SURVIVAL_MODE:
+                return "SurvivalMode";
+            case MULTIPLAYER_MODE:
+                return "MultiplayerMode";
+            default:
+                throw new IllegalArgumentException("Mode inconnu: " + mode);
+        }
+    }
+
+    public MainMenuView getMainMenuView() {
+        return this.mainMenuView;
     }
 }

@@ -6,8 +6,13 @@ import com.model.SceneManager;
 import com.view.components.CustomButton;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class MainMenuView extends JPanel {
+public class MainMenuView extends JPanel implements ActionListener{
+
+    private ActionListener actionListener;
+
     public MainMenuView(SceneManager manager) {
         setLayout(new BorderLayout());
 
@@ -25,23 +30,20 @@ public class MainMenuView extends JPanel {
         // Boutons pour les différents modes de jeu
         CustomButton storyModeButton = new CustomButton("Story Mode");
         storyModeButton.setPreferredSize(new Dimension(200, 50));
-        storyModeButton.addActionListener(e -> manager.showScene("StoryMode"));
+        storyModeButton.addActionListener(e -> notifyController("STORY_MODE"));
 
         CustomButton challengeModeButton = new CustomButton("Challenge Mode");
         challengeModeButton.setPreferredSize(new Dimension(200, 50));
-        challengeModeButton.addActionListener(e -> manager.showScene("ChallengeMode"));
+        challengeModeButton.addActionListener(e -> notifyController("CHALLENGE_MODE"));
 
         CustomButton survivalModeButton = new CustomButton("Survival Mode");
         survivalModeButton.setPreferredSize(new Dimension(200, 50));
-        survivalModeButton.addActionListener(e -> manager.showScene("SurvivalMode"));
+        survivalModeButton.addActionListener(e -> notifyController("SURVIVAL_MODE"));
 
-        CustomButton multiplayerModeButton = new CustomButton("1v1");
+        CustomButton multiplayerModeButton = new CustomButton("Multiplayer Mode");
         multiplayerModeButton.setPreferredSize(new Dimension(200, 50));
-        multiplayerModeButton.addActionListener(e -> manager.showScene("1v1"));
-
-        CustomButton freeModeButton = new CustomButton("Free Mode");
-        freeModeButton.setPreferredSize(new Dimension(200, 50));
-        freeModeButton.addActionListener(e -> manager.showScene("FreeMode"));
+        // multiplayerModeButton.addActionListener(e -> manager.showScene("1v1"));
+        multiplayerModeButton.addActionListener(e -> notifyController("MULTIPLAYER_MODE"));
 
         // Ajout des boutons au panneau central
         gbc.gridy = 0;
@@ -52,12 +54,27 @@ public class MainMenuView extends JPanel {
 
         gbc.gridy = 2;
         centerPanel.add(survivalModeButton, gbc);
-        
+
         gbc.gridy = 3;
         centerPanel.add(multiplayerModeButton, gbc);
 
         // Ajout des composants au panneau principal
         add(title, BorderLayout.NORTH);
         add(centerPanel, BorderLayout.CENTER);
+    }
+
+    public void setController(ActionListener actionListener) {
+        this.actionListener = actionListener;
+    }
+
+    private void notifyController(String mode) {
+        if (actionListener != null) {
+            actionListener.actionPerformed(new ActionEvent(this, ActionEvent.ACTION_PERFORMED, mode));
+        }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        
     }
 }

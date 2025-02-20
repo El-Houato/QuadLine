@@ -37,7 +37,7 @@ public class SurvivalModeView extends JPanel {
 
         CustomButton backButton = new CustomButton("Back to Main Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(l -> manager.showScene("MainMenu"));
+        // backButton.addActionListener(l -> manager.showScene("MainMenu"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
