@@ -11,6 +11,7 @@ import java.awt.*;
 public class SceneManager extends JFrame {
 
     public enum GameMode {
+        MAIN_SCREEN,
         STORY_MODE,
         CHALLENGE_MODE,
         SURVIVAL_MODE,
@@ -53,13 +54,14 @@ public class SceneManager extends JFrame {
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
 
-        mainPanel.add(mainMenuView, "StoryMode");
+        mainPanel.add(mainMenuView, "MainMenu");
+        mainPanel.add(storyModeView, "StoryMode");
         mainPanel.add(challengeModeView, "ChallengeMode");
         mainPanel.add(survivalModeView, "SurvivalMode");
-        mainPanel.add(multiplayerModeView, "1v1");
+        mainPanel.add(multiplayerModeView, "MultiplayerMode");
 
         getContentPane().add(mainPanel);
-        showScene(GameMode.STORY_MODE);
+        showScene(GameMode.MAIN_SCREEN);
 
         setVisible(true);
     }
@@ -73,6 +75,8 @@ public class SceneManager extends JFrame {
 
     private String getSceneName(GameMode mode) {
         switch (mode) {
+            case MAIN_SCREEN:
+                return "MainMenu";
             case STORY_MODE:
                 return "StoryMode";
             case CHALLENGE_MODE:
