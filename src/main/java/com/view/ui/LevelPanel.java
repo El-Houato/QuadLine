@@ -14,6 +14,7 @@ import java.awt.image.BufferedImage;
 public class LevelPanel extends JPanel {
 	private Level level;
 	private JButton[][] buttons;
+	private int cellSize = 100;
 
 	public LevelPanel(Level level) {
 		this.level = level;
@@ -21,6 +22,7 @@ public class LevelPanel extends JPanel {
 		this.buttons = new JButton[size][size];
 
 		this.setLayout(new GridLayout(size, size));
+		this.setPreferredSize(new Dimension(size * cellSize, size * cellSize));
 
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {

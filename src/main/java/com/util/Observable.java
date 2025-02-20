@@ -3,19 +3,18 @@ package com.util;
 import java.util.ArrayList;
 import java.util.List;
 
+public interface Observable {
+	final List<Observer> observers = new ArrayList<Observer>();
 
-public abstract class Observable {
-	protected final List<Observer> observers = new ArrayList<Observer>();
-
-	public void addObserver(Observer observer) {
+	default void addObserver(Observer observer) {
 		observers.add(observer);
 	}
 
-	public void removeObserver(Observer observer) {
+	default void removeObserver(Observer observer) {
 		this.observers.remove(observer);
 	}
 
-	protected void notifyObservers(Observable clazz, Object arg, String action) {
+	default void notifyObservers(Observable clazz, Object arg, String action) {
 		for (Observer observer : observers) {
 			observer.update(clazz, arg, action);
 		}

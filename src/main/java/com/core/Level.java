@@ -7,7 +7,7 @@ import com.core.tiles.*;
 
 import java.util.Optional;
 
-public class Level extends Observable {
+public class Level implements Observable {
 	private Tile[][] tiles;
 	private Graph graph;
 

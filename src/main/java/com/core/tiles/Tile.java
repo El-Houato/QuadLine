@@ -8,7 +8,7 @@ import com.view.ui.ImageLoader;
 import java.util.ArrayList;
 import javax.swing.ImageIcon;
 
-public class Tile extends Observable {
+public class Tile implements Observable {
 	public enum Direction {
 		UP, DOWN, LEFT, RIGHT
 	}
