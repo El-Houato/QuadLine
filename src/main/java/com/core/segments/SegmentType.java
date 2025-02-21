@@ -9,9 +9,18 @@ public enum SegmentType {
 
 	private final int value;
 
-	private SegmentType(int value) {
+	SegmentType(int value) {
 		this.value = value;
 	}
 
 	public int getType() { return this.value; }
+
+	public static SegmentType fromValue (int value) {
+		for (SegmentType type : values()) {
+			if (type.value == value){
+				return type;
+			}
+		}
+		return ZERO ;
+	}
 }

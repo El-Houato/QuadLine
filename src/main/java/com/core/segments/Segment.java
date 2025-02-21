@@ -13,31 +13,8 @@ public class Segment {
 		return this.type;
 	}
 
-	public Segment(int type, boolean isHeavy) {
-		switch (type) {
-			case 1: {
-				this.type = SegmentType.ONE;
-				break;
-			}
-			case 2: {
-				this.type = SegmentType.TWO;
-				break;
-			}
-			case 3: {
-				this.type = SegmentType.THREE;
-				break;
-			}
-			default: {
-				this.type = SegmentType.ZERO;
-				break;
-			}
-		}
-
-		this.isHeavy = isHeavy;
-	}
-
 	// Getters
-	public boolean getIsHeavy() {
+	public boolean isHeavy() {
 		return this.isHeavy;
 	}
 }
