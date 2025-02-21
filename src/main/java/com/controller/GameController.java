@@ -1,8 +1,6 @@
 package com.controller;
 
 import com.util.Observer;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SceneMusic;
 import com.util.Observable;
 
 import com.model.GameModel;
@@ -24,8 +22,6 @@ public class GameController implements Observer {
     public void setState(String newState) {
         this.model.setState(newState);
         if (newState.equals("Running")) {
-            // ! Discuter du placement de l'appel de la musique au lancement du jeu
-            SoundManager.playMusicForScene(SceneMusic.TITLE_SCREEN, true); 
         }
     }
 

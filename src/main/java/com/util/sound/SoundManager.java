@@ -10,11 +10,53 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Classe pour gérer les musiques et les bruitages du jeu.
- * Permet de charger, jouer et arrêter des musiques et des effets sonores.
+ * <h1>SoundManager</h1>
+ * <p>
+ * The <code>SoundManager</code> class is responsible for managing the music and sound effects in the game.
+ * It allows loading, playing, and stopping music and sound effects associated with various game scenes and modes.
+ * </p>
+ * <p>
+ * The class supports looping music and one-shot sound effects, which are triggered during gameplay. 
+ * Music is played based on the game mode or scene the player is in, while sound effects can be played on-demand.
+ * </p>
+ * 
+ * <h2>Responsibilities:</h2>
+ * <ul>
+ *     <li>Load and store music and sound effect clips.</li>
+ *     <li>Play background music based on game scenes or modes.</li>
+ *     <li>Control the looping behavior of music and stop any currently playing music.</li>
+ *     <li>Play sound effects without interrupting the background music.</li>
+ *     <li>Provide utility methods to query the availability of sounds and the number of loaded sounds.</li>
+ * </ul>
+ * 
+ * <h2>Usage:</h2>
+ * <p>
+ * The <code>SoundManager</code> is initialized when the game starts, and it will automatically load all necessary sound files.
+ * The sounds are mapped to different scenes (e.g., title screen, chapters, etc.) and game modes (e.g., story mode, survival mode).
+ * </p>
+ * <p>
+ * To play music, use the <code>playMusicForScene()</code> method, passing the corresponding scene or game mode. 
+ * To play a sound effect, use the <code>playSoundEffect()</code> method.
+ * </p>
+ * 
+ * <h2>Music and Sound Effect Management:</h2>
+ * <ul>
+ *     <li><code>playMusicForScene(GameMode mode, boolean loop)</code>: Plays music for a specific game mode and supports looping.</li>
+ *     <li><code>playSoundEffect(SceneMusic name)</code>: Plays a sound effect without interrupting the current music.</li>
+ *     <li><code>stopCurrentMusic()</code>: Stops the currently playing music.</li>
+ *     <li><code>hasSound(SceneMusic name)</code>: Checks if a specific sound is available.</li>
+ *     <li><code>getSoundCount()</code>: Returns the total number of sounds loaded into the manager.</li>
+ * </ul>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
  */
 public class SoundManager {
 
+    /**
+     * Enum representing the different scene music tracks.
+     * Each enum value corresponds to a specific scene or chapter in the game.
+     */
     public static enum SceneMusic {
 
         TITLE_SCREEN,
@@ -26,37 +68,30 @@ public class SoundManager {
         CHAPTER_5;
     }
 
-    // Pour stockers les sons sous la forme clé-valeur
+    // Map to store sound clips by scene music type.
     private static final Map<SceneMusic, Clip> soundClips = new HashMap<>();
     private static Clip currentMusic;
 
-    // TODO: Charger les autres musiques selon les besoin
-
-    /**
-     * Méthode permettant de charger tout les sons du jeu.
-     */
+    // Static block to load sounds at initialization.
     static {
         addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
         addSound(SceneMusic.CHAPTER_0, "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
         addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        // addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2.wav");
         addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        // addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4.wav");
-        // addSound(SceneMusic.CHAPTER_5, "assets/audio/ost/1-07. Chapter 5.wav");
-
+        // Add more sounds as needed.
     }
 
     /**
-     * Permet d'ajouter un son à la liste des sons.
+     * Adds a sound to the list of available sounds.
      * 
-     * @param name     la clé unique du son
-     * @param filePath le chemin du fichier sonore
+     * @param name     The unique key for the sound.
+     * @param filePath The path to the sound file.
      */
     private static void addSound(SceneMusic name, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
-                System.err.println("Fichier introuvable: " + file.getAbsolutePath());
+                System.err.println("File not found: " + file.getAbsolutePath());
                 return;
             }
 
@@ -65,21 +100,31 @@ public class SoundManager {
             clip.open(audioInputStream);
             soundClips.put(name, clip);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            System.err.println("Erreur lors de l'ajout du son '" + name + "': " + e.getMessage());
+            System.err.println("Error loading sound '" + name + "': " + e.getMessage());
         }
     }
 
+    /**
+     * Plays the music for a specific scene.
+     * 
+     * @param scene The scene whose music should be played.
+     * @param loop  If true, the music will loop continuously.
+     */
     public static void playMusicForScene(SceneMusic scene, boolean loop) {
         if (scene != null) {
             playMusic(scene, loop);
         } else {
-            System.err.println("Aucune musique trouvée pour la scène : " + scene);
+            System.err.println("No music found for the scene: " + scene);
         }
     }
 
+    /**
+     * Plays the music associated with a specific game mode.
+     * 
+     * @param mode The game mode whose music should be played.
+     * @param loop If true, the music will loop continuously.
+     */
     public static void playMusicForScene(GameMode mode, boolean loop) {
-
-        // TODO: Attribuer les bonnes musiques aux bons modes de jeux
         switch (mode) {
             case MAIN_SCREEN:
                 playMusicForScene(SceneMusic.TITLE_SCREEN, loop);
@@ -96,12 +141,17 @@ public class SoundManager {
             case MULTIPLAYER_MODE:
                 playMusicForScene(SceneMusic.CHAPTER_1, loop);
                 break;
-
             default:
                 break;
         }
     }
 
+    /**
+     * Plays the music for a given scene, with an option to loop it.
+     * 
+     * @param name The music scene to play.
+     * @param loop If true, the music will loop continuously.
+     */
     public static void playMusic(SceneMusic name, boolean loop) {
         stopCurrentMusic();
 
@@ -114,12 +164,12 @@ public class SoundManager {
             }
             currentMusic.start();
         } else {
-            System.err.println("Aucune musique trouvée pour la clé : " + name);
+            System.err.println("No music found for the key: " + name);
         }
     }
 
     /**
-     * Arrête la musique en cours
+     * Stops the current music if it's playing.
      */
     public static void stopCurrentMusic() {
         if (currentMusic != null && currentMusic.isRunning()) {
@@ -128,9 +178,9 @@ public class SoundManager {
     }
 
     /**
-     * Permet de jouer un bruitage sans couper la musique
+     * Plays a sound effect without interrupting the current music.
      * 
-     * @param name la clé du bruitage à produire
+     * @param name The key for the sound effect to play.
      */
     public static void playSoundEffect(SceneMusic name) {
         try (Clip clip = soundClips.get(name)) {
@@ -141,25 +191,25 @@ public class SoundManager {
                 clip.setFramePosition(0);
                 clip.start();
             } else {
-                System.err.println("Aucun son trouvé pour la clé : " + name);
+                System.err.println("No sound found for the key: " + name);
             }
         }
     }
 
     /**
-     * Vérifie si un son est bien présent dans la liste
+     * Checks if a sound is available in the sound library.
      * 
-     * @param name la clé du son recherché
-     * @return
+     * @param name The key for the sound to check.
+     * @return True if the sound exists, false otherwise.
      */
     public static boolean hasSound(SceneMusic name) {
         return soundClips.containsKey(name);
     }
 
     /**
-     * Indique le nombre de sons présent dans le jeu
+     * Returns the total number of sounds currently loaded into the game.
      * 
-     * @return la nombre de son total du jeu
+     * @return The number of loaded sounds.
      */
     public static int getSoundCount() {
         return soundClips.size();
