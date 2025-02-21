@@ -1,27 +1,31 @@
 package com.controller;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
-import com.view.MainMenuView;
+import com.util.Observable;
+import com.util.Observer;
 
-public class MenuController implements ActionListener {
+public class MenuController implements Observer {
 
     private SceneManager manager;
-    private MainMenuView view;
 
-    public MenuController(SceneManager manager, MainMenuView view) {
+    public MenuController(SceneManager manager) {
         this.manager = manager;
-        this.view = view;
-        this.view.setController(this); // Lier le contrôleur à la vue
+
+        this.manager.addObserver(this);
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
-        GameMode mode = GameMode.valueOf(e.getActionCommand());
-        manager.showScene(mode);
+    public void update(Observable o, Object arg, String action) {
+        if (action.equals("CHANGE_SCENE")) {
+
+            if (arg instanceof GameMode) {
+                GameMode mode = (GameMode) arg;
+                this.manager.showScene(mode);
+            }
+
+        }
+
     }
 
 }

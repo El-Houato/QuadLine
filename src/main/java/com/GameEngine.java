@@ -28,7 +28,7 @@ public class GameEngine {
     public void start() {
         SwingUtilities.invokeLater(() -> {
             sceneManager = new SceneManager();
-            this.menuController = new MenuController(sceneManager, sceneManager.getMainMenuView());
+            this.menuController = new MenuController(sceneManager);
         });
 
         this.controller.setState("Running");

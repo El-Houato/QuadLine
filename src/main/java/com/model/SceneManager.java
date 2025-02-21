@@ -1,6 +1,8 @@
 package com.model;
 
 import javax.swing.*;
+
+import com.util.Observable;
 import com.view.ChallengeModeView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
@@ -8,7 +10,7 @@ import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 import java.awt.*;
 
-public class SceneManager extends JFrame {
+public class SceneManager extends JFrame implements Observable {
 
     public enum GameMode {
         MAIN_SCREEN,
@@ -67,8 +69,8 @@ public class SceneManager extends JFrame {
     }
 
     public void showScene(GameMode mode) {
-        String sceneName = getSceneName(mode);
-        cardLayout.show(mainPanel, sceneName);
+
+        cardLayout.show(mainPanel, getSceneName(mode));
         mainPanel.revalidate();
         mainPanel.repaint();
     }
