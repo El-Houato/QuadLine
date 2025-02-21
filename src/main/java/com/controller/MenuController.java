@@ -4,6 +4,7 @@ import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.sound.SoundManager;
 
 public class MenuController implements Observer {
 
@@ -22,6 +23,7 @@ public class MenuController implements Observer {
             if (arg instanceof GameMode) {
                 GameMode mode = (GameMode) arg;
                 this.manager.showScene(mode);
+                SoundManager.playMusicForScene(mode, true);
             }
 
         }

@@ -27,6 +27,7 @@ endif
 # -------------------------
 compile.test:
 	@javac -d $(BIN_PATH_TEST) -sourcepath $(SOURCE_PATH):$(SOURCE_PATH_TEST) \
+		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
@@ -56,6 +57,7 @@ test: compile.test run.test
 # -------------------------
 compile.main:
 	@javac -d $(BIN_PATH) -sourcepath $(SOURCE_PATH) \
+		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \

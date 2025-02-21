@@ -2,6 +2,8 @@ package com.view;
 
 import javax.swing.*;
 import com.model.SceneManager;
+import com.model.SceneManager.GameMode;
+import com.util.Observable;
 import com.view.components.CustomButton;
 import java.awt.*;
 
@@ -10,7 +12,7 @@ import java.awt.*;
  */
 // TODO: Update la vue plus tard lorsque le jeu aura une vraie implémentation du
 // mode multijoueur
-public class MultiplayerModeView extends JPanel {
+public class MultiplayerModeView extends JPanel implements Observable {
 
     /**
      * Constructeur de la classe MultiplayerModeView
@@ -20,12 +22,12 @@ public class MultiplayerModeView extends JPanel {
     public MultiplayerModeView(SceneManager manager) {
         setLayout(new BorderLayout());
 
-        JLabel title = new JLabel("1v1", JLabel.CENTER);
+        JLabel title = new JLabel("Multiplayer", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
         CustomButton backButton = new CustomButton("Back to Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
-        // backButton.addActionListener(e -> manager.showScene("MainMenu"));
+        backButton.addActionListener(e -> notifyObservers(this, GameMode.MAIN_SCREEN, "CHANGE_SCENE"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(backButton);

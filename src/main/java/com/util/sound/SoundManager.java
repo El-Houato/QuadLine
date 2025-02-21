@@ -1,6 +1,9 @@
 package com.util.sound;
 
 import javax.sound.sampled.*;
+
+import com.model.SceneManager.GameMode;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -36,13 +39,10 @@ public class SoundManager {
         addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
         addSound(SceneMusic.CHAPTER_0, "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
         addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        // addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter
-        // 2.wav");
+        // addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2.wav");
         addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        // addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter
-        // 4.wav");
-        // addSound(SceneMusic.CHAPTER_5, "assets/audio/ost/1-07. Chapter
-        // 5.wav");
+        // addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4.wav");
+        // addSound(SceneMusic.CHAPTER_5, "assets/audio/ost/1-07. Chapter 5.wav");
 
     }
 
@@ -74,6 +74,31 @@ public class SoundManager {
             playMusic(scene, loop);
         } else {
             System.err.println("Aucune musique trouvée pour la scène : " + scene);
+        }
+    }
+
+    public static void playMusicForScene(GameMode mode, boolean loop) {
+
+        // TODO: Attribuer les bonnes musiques aux bons modes de jeux
+        switch (mode) {
+            case MAIN_SCREEN:
+                playMusicForScene(SceneMusic.TITLE_SCREEN, loop);
+                break;
+            case STORY_MODE:
+                playMusicForScene(SceneMusic.CHAPTER_0, loop);
+                break;
+            case CHALLENGE_MODE:
+                playMusicForScene(SceneMusic.CHAPTER_1, loop);
+                break;
+            case SURVIVAL_MODE:
+                playMusicForScene(SceneMusic.CHAPTER_3, loop);
+                break;
+            case MULTIPLAYER_MODE:
+                playMusicForScene(SceneMusic.CHAPTER_1, loop);
+                break;
+
+            default:
+                break;
         }
     }
 

@@ -24,8 +24,8 @@ public class GameController implements Observer {
     public void setState(String newState) {
         this.model.setState(newState);
         if (newState.equals("Running")) {
-            // TODO: Changer l'endroit de l'appel de la musique
-            SoundManager.playMusicForScene(SceneMusic.TITLE_SCREEN, false);
+            // ! Discuter du placement de l'appel de la musique au lancement du jeu
+            SoundManager.playMusicForScene(SceneMusic.TITLE_SCREEN, true); 
         }
     }
 
