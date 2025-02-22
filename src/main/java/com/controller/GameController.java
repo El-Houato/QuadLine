@@ -11,6 +11,7 @@ public class GameController implements Observer {
     private GameView view;
 
     public GameController(GameModel model, GameView view) {
+
         this.model = model;
         this.model.addObserver(this);
 
@@ -20,6 +21,8 @@ public class GameController implements Observer {
 
     public void setState(String newState) {
         this.model.setState(newState);
+        if (newState.equals("Running")) {
+        }
     }
 
     public void startTestLevel() {
@@ -37,7 +40,7 @@ public class GameController implements Observer {
         }
 
         if (o instanceof GameView) {
-            
+
         }
     }
 }

@@ -3,7 +3,6 @@ package com.core.graph;
 import com.core.segments.Segment;
 
 import java.util.HashMap;
-import java.util.Map;
 
 public class Node {
 	private int[] coords;

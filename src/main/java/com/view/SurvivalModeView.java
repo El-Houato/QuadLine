@@ -11,9 +11,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.model.SceneManager;
+import com.model.SceneManager.GameMode;
+import com.util.Observable;
 import com.view.components.CustomButton;
 
-public class SurvivalModeView extends JPanel {
+public class SurvivalModeView extends JPanel implements Observable {
 
     public SurvivalModeView(SceneManager manager) {
         this.setLayout(new BorderLayout());
@@ -37,7 +39,7 @@ public class SurvivalModeView extends JPanel {
 
         CustomButton backButton = new CustomButton("Back to Main Menu");
         backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(l -> manager.showScene("MainMenu"));
+        backButton.addActionListener(l -> notifyObservers(this, GameMode.MAIN_SCREEN, "CHANGE_SCENE"));
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
