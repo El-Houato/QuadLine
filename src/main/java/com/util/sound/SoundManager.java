@@ -12,40 +12,54 @@ import java.util.Map;
 /**
  * <h1>SoundManager</h1>
  * <p>
- * The <code>SoundManager</code> class is responsible for managing the music and sound effects in the game.
- * It allows loading, playing, and stopping music and sound effects associated with various game scenes and modes.
+ * The <code>SoundManager</code> class is responsible for managing the music and
+ * sound effects in the game.
+ * It allows loading, playing, and stopping music and sound effects associated
+ * with various game scenes and modes.
  * </p>
  * <p>
- * The class supports looping music and one-shot sound effects, which are triggered during gameplay. 
- * Music is played based on the game mode or scene the player is in, while sound effects can be played on-demand.
+ * The class supports looping music and one-shot sound effects, which are
+ * triggered during gameplay.
+ * Music is played based on the game mode or scene the player is in, while sound
+ * effects can be played on-demand.
  * </p>
  * 
  * <h2>Responsibilities:</h2>
  * <ul>
- *     <li>Load and store music and sound effect clips.</li>
- *     <li>Play background music based on game scenes or modes.</li>
- *     <li>Control the looping behavior of music and stop any currently playing music.</li>
- *     <li>Play sound effects without interrupting the background music.</li>
- *     <li>Provide utility methods to query the availability of sounds and the number of loaded sounds.</li>
+ * <li>Load and store music and sound effect clips.</li>
+ * <li>Play background music based on game scenes or modes.</li>
+ * <li>Control the looping behavior of music and stop any currently playing
+ * music.</li>
+ * <li>Play sound effects without interrupting the background music.</li>
+ * <li>Provide utility methods to query the availability of sounds and the
+ * number of loaded sounds.</li>
  * </ul>
  * 
  * <h2>Usage:</h2>
  * <p>
- * The <code>SoundManager</code> is initialized when the game starts, and it will automatically load all necessary sound files.
- * The sounds are mapped to different scenes (e.g., title screen, chapters, etc.) and game modes (e.g., story mode, survival mode).
+ * The <code>SoundManager</code> is initialized when the game starts, and it
+ * will automatically load all necessary sound files.
+ * The sounds are mapped to different scenes (e.g., title screen, chapters,
+ * etc.) and game modes (e.g., story mode, survival mode).
  * </p>
  * <p>
- * To play music, use the <code>playMusicForScene()</code> method, passing the corresponding scene or game mode. 
+ * To play music, use the <code>playMusicForScene()</code> method, passing the
+ * corresponding scene or game mode.
  * To play a sound effect, use the <code>playSoundEffect()</code> method.
  * </p>
  * 
  * <h2>Music and Sound Effect Management:</h2>
  * <ul>
- *     <li><code>playMusicForScene(GameMode mode, boolean loop)</code>: Plays music for a specific game mode and supports looping.</li>
- *     <li><code>playSoundEffect(SceneMusic name)</code>: Plays a sound effect without interrupting the current music.</li>
- *     <li><code>stopCurrentMusic()</code>: Stops the currently playing music.</li>
- *     <li><code>hasSound(SceneMusic name)</code>: Checks if a specific sound is available.</li>
- *     <li><code>getSoundCount()</code>: Returns the total number of sounds loaded into the manager.</li>
+ * <li><code>playMusicForScene(GameMode mode, boolean loop)</code>: Plays music
+ * for a specific game mode and supports looping.</li>
+ * <li><code>playSoundEffect(SceneMusic name)</code>: Plays a sound effect
+ * without interrupting the current music.</li>
+ * <li><code>play(SceneMusic name, boolean loop)</code>: Plays the currently playing music.</li>
+ * <li><code>stop()</code>: Stops the currently playing music.</li>
+ * <li><code>hasSound(SceneMusic name)</code>: Checks if a specific sound is
+ * available.</li>
+ * <li><code>getSoundCount()</code>: Returns the total number of sounds loaded
+ * into the manager.</li>
  * </ul>
  * 
  * @author Ouahid HOUAT
@@ -112,7 +126,7 @@ public class SoundManager {
      */
     public static void playMusicForScene(SceneMusic scene, boolean loop) {
         if (scene != null) {
-            playMusic(scene, loop);
+            play(scene, loop);
         } else {
             System.err.println("No music found for the scene: " + scene);
         }
@@ -127,19 +141,19 @@ public class SoundManager {
     public static void playMusicForScene(GameMode mode, boolean loop) {
         switch (mode) {
             case MAIN_SCREEN:
-                playMusicForScene(SceneMusic.TITLE_SCREEN, loop);
+                play(SceneMusic.TITLE_SCREEN, loop);
                 break;
             case STORY_MODE:
-                playMusicForScene(SceneMusic.CHAPTER_0, loop);
+                play(SceneMusic.CHAPTER_0, loop);
                 break;
             case CHALLENGE_MODE:
-                playMusicForScene(SceneMusic.CHAPTER_1, loop);
+                play(SceneMusic.CHAPTER_1, loop);
                 break;
             case SURVIVAL_MODE:
-                playMusicForScene(SceneMusic.CHAPTER_3, loop);
+                play(SceneMusic.CHAPTER_3, loop);
                 break;
             case MULTIPLAYER_MODE:
-                playMusicForScene(SceneMusic.CHAPTER_1, loop);
+                play(SceneMusic.CHAPTER_1, loop);
                 break;
             default:
                 break;
@@ -152,8 +166,8 @@ public class SoundManager {
      * @param name The music scene to play.
      * @param loop If true, the music will loop continuously.
      */
-    public static void playMusic(SceneMusic name, boolean loop) {
-        stopCurrentMusic();
+    public static void play(SceneMusic name, boolean loop) {
+        stop();
 
         currentMusic = soundClips.get(name);
 
@@ -171,7 +185,7 @@ public class SoundManager {
     /**
      * Stops the current music if it's playing.
      */
-    public static void stopCurrentMusic() {
+    public static void stop() {
         if (currentMusic != null && currentMusic.isRunning()) {
             currentMusic.stop();
         }
