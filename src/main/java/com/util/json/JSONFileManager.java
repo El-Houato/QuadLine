@@ -67,7 +67,6 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		current.put(keys[keys.length - 1], value);
 		this.saveToFile();
 	}
-	
 
 	public void create() {
 		this.jsonObject = new HashMap<>();
@@ -82,41 +81,49 @@ public class JSONFileManager implements JSONFileManagerInterface {
 			e.printStackTrace();
 		}
 	}
-	
+
 	private void saveToFile() {
 		try (FileWriter writer = new FileWriter(this.path)) {
-			writer.write(toJsonString(this.jsonObject));
+			writer.write(toJsonString(this.jsonObject, 0));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
-
-	private String toJsonString(Object obj) {
+	
+	private String toJsonString(Object obj, int indentLevel) {
+		String indent = "\t".repeat(indentLevel);
+		String indentInner = "\t".repeat(indentLevel + 1);
+	
 		if (obj instanceof Map) {
 			StringBuilder sb = new StringBuilder("{\n");
 			Map<String, Object> map = (Map<String, Object>) obj;
 			for (Map.Entry<String, Object> entry : map.entrySet()) {
-				sb.append("\t\"" + entry.getKey() + "\": " + toJsonString(entry.getValue()) + ",\n");
+				sb.append(indentInner)
+				  .append("\"").append(entry.getKey()).append("\": ")
+				  .append(toJsonString(entry.getValue(), indentLevel + 1))
+				  .append(",\n");
 			}
-			if (sb.length() > 2) sb.delete(sb.length() - 2, sb.length());
-			sb.append("\n}");
+			if (!map.isEmpty()) sb.delete(sb.length() - 2, sb.length());
+			sb.append("\n").append(indent).append("}");
 			return sb.toString();
 		} else if (obj instanceof List) {
 			StringBuilder sb = new StringBuilder("[\n");
 			List<?> list = (List<?>) obj;
 			for (Object item : list) {
-				sb.append("\t" + toJsonString(item) + ",\n");
+				sb.append(indentInner)
+				  .append(toJsonString(item, indentLevel + 1))
+				  .append(",\n");
 			}
-			if (sb.length() > 2) sb.delete(sb.length() - 2, sb.length());
-			sb.append("\n]");
+			if (!list.isEmpty()) sb.delete(sb.length() - 2, sb.length());
+			sb.append("\n").append(indent).append("]");
 			return sb.toString();
 		} else if (obj instanceof String) {
 			return "\"" + obj + "\"";
 		} else {
 			return obj.toString();
 		}
-	}
-	
+	}	
+
 	private Map<String, Object> parseJson(String json) {
 		Map<String, Object> map = new HashMap<>();
 		json = json.replaceAll("[{}]", "").trim();
@@ -132,4 +139,3 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		return map;
 	}
 }
-
