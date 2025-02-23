@@ -6,6 +6,8 @@ import com.core.segments.Segment;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
+
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
@@ -24,6 +26,8 @@ public class LevelPanel extends JPanel {
 		this.cells = new JPanel[size][size];
 
 		this.setLayout(new GridLayout(size, size));
+		((GridLayout) getLayout()).setHgap(10); 
+        ((GridLayout) getLayout()).setVgap(10);
 		this.setPreferredSize(new Dimension(size * cellSize, size * cellSize));
 
 		for (int i = 0; i < size; i++) {
@@ -38,6 +42,7 @@ public class LevelPanel extends JPanel {
 					t.setPos("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
 					t.setTile(tile);
 					t.notEmpty();
+					t.setPoint(new Point(i * 2, j * 2));
 					System.out.println("Tile Type : " + tile.getType());
 				} 
 
@@ -123,7 +128,7 @@ public class LevelPanel extends JPanel {
     	return new ImageIcon(resizedImage);
     }
 
-	public void rotateTile(JButton rotationTile) {
+	public void rotateTile(TileModel rotationTile) {
 		Icon icon = rotationTile.getIcon();
 		if (icon instanceof ImageIcon) {
 			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
