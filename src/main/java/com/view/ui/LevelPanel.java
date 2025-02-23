@@ -13,13 +13,15 @@ import java.awt.image.BufferedImage;
 
 public class LevelPanel extends JPanel {
 	private Level level;
-	private JButton[][] buttons;
+	private TileModel[][] tiles;
+	private JPanel[][] cells;
 	private int cellSize = 100;
 
 	public LevelPanel(Level level) {
 		this.level = level;
 		int size = level.getSize();
-		this.buttons = new JButton[size][size];
+		this.tiles = new TileModel[size][size];
+		this.cells = new JPanel[size][size];
 
 		this.setLayout(new GridLayout(size, size));
 		this.setPreferredSize(new Dimension(size * cellSize, size * cellSize));
@@ -27,36 +29,40 @@ public class LevelPanel extends JPanel {
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				Tile tile = level.getTile(i, j);
-				JButton button = new JButton();
+				TileModel t = new TileModel();
+				JPanel cell = new JPanel();
+				cell.setBackground(Color.LIGHT_GRAY);
 				
 				if (tile != null) {
-					Dimension sizeButton = button.getPreferredSize();
-					button.setIcon(resizeImageIcon(tile.getIcon(), sizeButton.width, sizeButton.height));
-					button.setActionCommand("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
-					button.putClientProperty("tile", tile);
+					t.setIcon(resizeImageIcon(tile.getIcon(), cellSize, cellSize));
+					t.setPos("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
+					t.setTile(tile);
+					t.notEmpty();
 					System.out.println("Tile Type : " + tile.getType());
-				} else {
-					button.setEnabled(false);
-				}
+				} 
 
-				buttons[i][j] = button;
-				this.add(button);
+				tiles[i][j] = t;
+				cells[i][j] = cell;
+				this.add(cell);
 			}
 		}
 		
 	}
 
 	//Getters:
-	public JButton[][] getButtons() {
-		return this.buttons;
+	public JPanel[][] getCells() {
+		return this.cells;
+	}
+	public TileModel[][] getTiles() {
+		return this.tiles;
 	}
 	public Level getLevel() {
 		return this.level;
 	}
 
 	public void refresh() {
-		for (int i = 0; i < buttons.length; i++) {
-			for (int j = 0; j < buttons[i].length; j++) {
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
 				Tile tile = level.getTile(i, j);
 				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
 	
@@ -73,9 +79,9 @@ public class LevelPanel extends JPanel {
 				}
 	
 				if (tile != null && segment != null) {
-					buttons[i][j].setText(getSegmentSymbol(segment));
+					tiles[i][j].setText(getSegmentSymbol(segment));
 				} else {
-					buttons[i][j].setText("");
+					tiles[i][j].setText("");
 				}
 			}
 		}
