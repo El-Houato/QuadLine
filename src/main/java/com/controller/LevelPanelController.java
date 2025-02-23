@@ -7,6 +7,7 @@ import com.core.graph.Node;
 import com.core.segments.Segment;
 import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
+import com.core.tiles.TranslationTile;
 
 import javax.swing.*;
 
@@ -49,6 +50,9 @@ public class LevelPanelController {
                                 panel.rotateTile(tile, cell);
                                 System.out.println("Rotation applied!");
                             }
+							if (tile.getTile() instanceof TranslationTile) {
+                                System.out.println("Translation applied!");
+                            }
                             Node testNode = panel.getLevel().getGraph().getNodeByCoords(x, y);
 							if (testNode == null) {
 							    System.out.println("No nodes found at coordinates ("+ x + "," + y + "), execTest canceled.");
@@ -76,6 +80,7 @@ public class LevelPanelController {
                 });
             }
         }
+		panel.refresh();
     }
 
 }

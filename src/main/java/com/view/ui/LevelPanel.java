@@ -34,8 +34,9 @@ public class LevelPanel extends JPanel {
 			for (int j = 0; j < size; j++) {
 				Tile tile = level.getTile(i, j);
 				TileModel t = new TileModel();
-				JPanel cell = new JPanel();
-				cell.setBackground(Color.LIGHT_GRAY);
+				JPanel cell = new JPanel(new GridBagLayout());
+				cell.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+				cell.setBackground(new Color(217, 217, 217));
 				
 				if (tile != null) {
 					t.setIcon(resizeImageIcon(tile.getIcon(), cellSize, cellSize));
@@ -47,7 +48,17 @@ public class LevelPanel extends JPanel {
 
 					JLabel tileLabel = new JLabel();
 					tileLabel.setIcon(t.getIcon());
-					cell.add(tileLabel);
+					tileLabel.setHorizontalAlignment(SwingConstants.CENTER);
+					tileLabel.setVerticalAlignment(SwingConstants.CENTER);
+					tileLabel.setPreferredSize(new Dimension(cellSize, cellSize));
+
+            		GridBagConstraints gbc = new GridBagConstraints();
+            		gbc.gridx = 0;
+            		gbc.gridy = 0;
+            		gbc.fill = GridBagConstraints.NONE; 
+            		gbc.anchor = GridBagConstraints.CENTER; 
+
+            		cell.add(tileLabel, gbc);
 				} 
 
 				tiles[i][j] = t;
@@ -97,7 +108,8 @@ public class LevelPanel extends JPanel {
 				}
 			}
 		}
-		this.repaint();
+		this.revalidate();
+    	this.repaint();
 	}
 	
 
@@ -110,14 +122,14 @@ public class LevelPanel extends JPanel {
 		}
 	}
 
-	public static ImageIcon resizeImageIcon(ImageIcon icon, int buttonWidth, int buttonHeight) {
+	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
         if (icon == null) return null;
 
     	int imgWidth = icon.getIconWidth();
     	int imgHeight = icon.getIconHeight();
 		
-    	int maxWidth = (int) (buttonWidth * 0.8);
-    	int maxHeight = (int) (buttonHeight * 0.8);
+    	int maxWidth = (int) (cellWidth * 0.3);
+    	int maxHeight = (int) (cellHeight * 0.3);
 
     	double widthRatio = (double) maxWidth / imgWidth;
     	double heightRatio = (double) maxHeight / imgHeight;
