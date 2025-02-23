@@ -39,6 +39,9 @@ public class TileModel {
 	public String getText() {
 		return this.text;
 	}
+	public boolean getEmpty() {
+		return this.empty;
+	}
 
 	//Setter
 	public void setPoint(Point p) {

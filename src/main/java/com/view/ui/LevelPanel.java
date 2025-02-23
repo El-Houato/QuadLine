@@ -44,6 +44,10 @@ public class LevelPanel extends JPanel {
 					t.notEmpty();
 					t.setPoint(new Point(i * 2, j * 2));
 					System.out.println("Tile Type : " + tile.getType());
+
+					JLabel tileLabel = new JLabel();
+					tileLabel.setIcon(t.getIcon());
+					cell.add(tileLabel);
 				} 
 
 				tiles[i][j] = t;
@@ -63,6 +67,9 @@ public class LevelPanel extends JPanel {
 	}
 	public Level getLevel() {
 		return this.level;
+	}
+	public int getCellSize() {
+		return this.cellSize;
 	}
 
 	public void refresh() {
@@ -128,11 +135,22 @@ public class LevelPanel extends JPanel {
     	return new ImageIcon(resizedImage);
     }
 
-	public void rotateTile(TileModel rotationTile) {
+	public void rotateTile(TileModel rotationTile, JPanel cell) {
 		Icon icon = rotationTile.getIcon();
 		if (icon instanceof ImageIcon) {
 			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-			rotationTile.setIcon(rotatedIcon);
+        	rotationTile.setIcon(rotatedIcon);
+			
+        	Component[] components = cell.getComponents();
+        	for (Component component : components) {
+        	    if (component instanceof JLabel) {
+        	        ((JLabel) component).setIcon(rotatedIcon);
+        	        break;
+        	    }
+        	}
+
+        	cell.revalidate();
+        	cell.repaint();
 		}
 	}
 	
