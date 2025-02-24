@@ -20,6 +20,20 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		this.path = path;
 	}
 
+	public void create() {
+		this.jsonObject = new HashMap<>();
+		Path filePath = Paths.get(this.path);
+	
+		try {
+			if (filePath.getParent() != null) {
+				Files.createDirectories(filePath.getParent());
+			}
+			this.saveToFile();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
 	private void open() {
 		try (BufferedReader reader = new BufferedReader(new FileReader(this.path))) {
 			StringBuilder content = new StringBuilder();
@@ -33,20 +47,23 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		}
 	}
 
-	public Object read(String key) {
-		this.open();
-		String[] keys = key.split("\\.");
-		Map<String, Object> current = this.jsonObject;
-
-		for (int i = 0; i < keys.length - 1; i++) {
-			if (!(current.get(keys[i]) instanceof Map)) {
-				return null;
+	private Map<String, Object> parseJson(String json) {
+		Map<String, Object> map = new HashMap<>();
+		json = json.replaceAll("[{}]", "").trim();
+		String[] pairs = json.split(",");
+		for (String pair : pairs) {
+			String[] keyValue = pair.split(":");
+			if (keyValue.length == 2) {
+				String key = keyValue[0].replace("\"", "").trim();
+				String value = keyValue[1].replace("\"", "").trim();
+				map.put(key, value.matches("\\d+") ? Integer.parseInt(value) : value);
 			}
-			current = (Map<String, Object>) current.get(keys[i]);
 		}
-
-		return current.get(keys[keys.length - 1]);
+		return map;
 	}
+	
+
+	//! Ecriture
 
 	public void write(String key, Object value) {
 		this.open();
@@ -68,28 +85,6 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		this.saveToFile();
 	}
 
-	public void create() {
-		this.jsonObject = new HashMap<>();
-		Path filePath = Paths.get(this.path);
-	
-		try {
-			if (filePath.getParent() != null) {
-				Files.createDirectories(filePath.getParent());
-			}
-			this.saveToFile();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-
-	private void saveToFile() {
-		try (FileWriter writer = new FileWriter(this.path)) {
-			writer.write(toJsonString(this.jsonObject, 0));
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	
 	private String toJsonString(Object obj, int indentLevel) {
 		String indent = "\t".repeat(indentLevel);
 		String indentInner = "\t".repeat(indentLevel + 1);
@@ -122,20 +117,58 @@ public class JSONFileManager implements JSONFileManagerInterface {
 		} else {
 			return obj.toString();
 		}
-	}	
+	}
 
-	private Map<String, Object> parseJson(String json) {
-		Map<String, Object> map = new HashMap<>();
-		json = json.replaceAll("[{}]", "").trim();
-		String[] pairs = json.split(",");
-		for (String pair : pairs) {
-			String[] keyValue = pair.split(":");
-			if (keyValue.length == 2) {
-				String key = keyValue[0].replace("\"", "").trim();
-				String value = keyValue[1].replace("\"", "").trim();
-				map.put(key, value.matches("\\d+") ? Integer.parseInt(value) : value);
+	private void saveToFile() {
+		try (FileWriter writer = new FileWriter(this.path)) {
+			writer.write(toJsonString(this.jsonObject, 0));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	//! Lecture
+
+	public Object read(String key) {
+		this.open();
+		return readValueByKey(this.jsonObject, key);
+	}
+	
+	private Object readValueByKey(Map<String, Object> root, String key) {
+		String[] keys = key.split("\\."); // Séparer la clé en parties (par exemple "tile.x" devient ["tile", "x"])
+		Map<String, Object> current = root;
+	
+		for (int i = 0; i < keys.length - 1; i++) {
+			String keyPart = keys[i];
+	
+			// Si la partie de la clé fait référence à un tableau (par exemple "sides[0]"), on doit le gérer
+			if (keyPart.contains("[")) {
+				String arrayName = keyPart.substring(0, keyPart.indexOf("["));
+				int index = Integer.parseInt(keyPart.substring(keyPart.indexOf("[") + 1, keyPart.indexOf("]")));
+	
+				// Naviguer dans l'objet parent
+				Object obj = current.get(arrayName);
+				if (obj instanceof List) {
+					List<?> list = (List<?>) obj;
+					if (index < list.size()) {
+						current = (Map<String, Object>) list.get(index); // Extraire l'élément du tableau
+					} else {
+						return null; // Index invalide
+					}
+				} else {
+					return null; // Si l'élément n'est pas un tableau, retourner null
+				}
+			} else {
+				// Sinon, c'est un attribut d'objet simple
+				Object obj = current.get(keyPart);
+				if (obj instanceof Map) {
+					current = (Map<String, Object>) obj; // Naviguer dans le sous-objet
+				} else {
+					return obj; // Retourner la valeur si on atteint la clé finale
+				}
 			}
 		}
-		return map;
+		// Retourner la valeur de la dernière clé
+		return current.get(keys[keys.length - 1]);
 	}
 }
