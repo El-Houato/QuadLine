@@ -50,6 +50,16 @@ public class StoryModeView extends JPanel implements Observable {
         rightButton.setBorderPainted(false);
         rightButton.setFocusPainted(false);
         rightButton.setOpaque(false);
+        rightButton.putClientProperty("action", "NEXT_CHAPTER");
+        rightButton.addActionListener(e-> notifyObservers(this, rightButton, "CHANGE_CHAPTER"));
+
+        JButton leftButton = new JButton(leftIcon);
+        leftButton.setContentAreaFilled(false);
+        leftButton.setBorderPainted(false);
+        leftButton.setFocusPainted(false);
+        leftButton.setOpaque(false);
+        leftButton.putClientProperty("action", "PREVIOUS_CHAPTER");
+        leftButton.addActionListener(e-> notifyObservers(this, leftButton, "CHANGE_CHAPTER"));
 
         rightButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -62,13 +72,6 @@ public class StoryModeView extends JPanel implements Observable {
                 rightButton.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
             }
         });
-
-        JButton leftButton = new JButton(leftIcon);
-        leftButton.setContentAreaFilled(false);
-        leftButton.setBorderPainted(false);
-        leftButton.setFocusPainted(false);
-        leftButton.setOpaque(false);
-
         leftButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 leftButton.setIcon(leftHoverIcon);
@@ -81,6 +84,7 @@ public class StoryModeView extends JPanel implements Observable {
                 leftButton.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
             }
         });
+
         JLabel title = new JLabel("Chapter X", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 

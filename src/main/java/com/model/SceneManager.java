@@ -137,4 +137,14 @@ public class SceneManager extends JFrame implements Observable {
                 throw new IllegalArgumentException("Unknown mode: " + mode);
         }
     }
+
+    public void nextChapter() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'nextChapter'");
+    }
+
+    public void previousChapter() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'previousChapter'");
+    }
 }
