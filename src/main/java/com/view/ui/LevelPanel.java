@@ -6,6 +6,8 @@ import com.core.segments.Segment;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
+
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
@@ -13,48 +15,77 @@ import java.awt.image.BufferedImage;
 
 public class LevelPanel extends JPanel {
 	private Level level;
-	private JButton[][] buttons;
+	private TileModel[][] tiles;
+	private JPanel[][] cells;
+	private int cellSize = 100;
 
 	public LevelPanel(Level level) {
 		this.level = level;
 		int size = level.getSize();
-		this.buttons = new JButton[size][size];
+		this.tiles = new TileModel[size][size];
+		this.cells = new JPanel[size][size];
 
 		this.setLayout(new GridLayout(size, size));
+		((GridLayout) getLayout()).setHgap(10); 
+        ((GridLayout) getLayout()).setVgap(10);
+		this.setPreferredSize(new Dimension(size * cellSize, size * cellSize));
 
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				Tile tile = level.getTile(i, j);
-				JButton button = new JButton();
+				TileModel t = new TileModel();
+				JPanel cell = new JPanel(new GridBagLayout());
+				cell.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+				cell.setBackground(new Color(217, 217, 217));
 				
 				if (tile != null) {
-					Dimension sizeButton = button.getPreferredSize();
-					button.setIcon(resizeImageIcon(tile.getIcon(), sizeButton.width, sizeButton.height));
-					button.setActionCommand("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
-					button.putClientProperty("tile", tile);
+					t.setIcon(resizeImageIcon(tile.getIcon(), cellSize, cellSize));
+					t.setPos("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
+					t.setTile(tile);
+					t.notEmpty();
+					t.setPoint(new Point(i * 2, j * 2));
 					System.out.println("Tile Type : " + tile.getType());
-				} else {
-					button.setEnabled(false);
-				}
 
-				buttons[i][j] = button;
-				this.add(button);
+					JLabel tileLabel = new JLabel();
+					tileLabel.setIcon(t.getIcon());
+					tileLabel.setHorizontalAlignment(SwingConstants.CENTER);
+					tileLabel.setVerticalAlignment(SwingConstants.CENTER);
+					tileLabel.setPreferredSize(new Dimension(cellSize, cellSize));
+
+            		GridBagConstraints gbc = new GridBagConstraints();
+            		gbc.gridx = 0;
+            		gbc.gridy = 0;
+            		gbc.fill = GridBagConstraints.NONE; 
+            		gbc.anchor = GridBagConstraints.CENTER; 
+
+            		cell.add(tileLabel, gbc);
+				} 
+
+				tiles[i][j] = t;
+				cells[i][j] = cell;
+				this.add(cell);
 			}
 		}
 		
 	}
 
 	//Getters:
-	public JButton[][] getButtons() {
-		return this.buttons;
+	public JPanel[][] getCells() {
+		return this.cells;
+	}
+	public TileModel[][] getTiles() {
+		return this.tiles;
 	}
 	public Level getLevel() {
 		return this.level;
 	}
+	public int getCellSize() {
+		return this.cellSize;
+	}
 
 	public void refresh() {
-		for (int i = 0; i < buttons.length; i++) {
-			for (int j = 0; j < buttons[i].length; j++) {
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
 				Tile tile = level.getTile(i, j);
 				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
 	
@@ -71,13 +102,14 @@ public class LevelPanel extends JPanel {
 				}
 	
 				if (tile != null && segment != null) {
-					buttons[i][j].setText(getSegmentSymbol(segment));
+					tiles[i][j].setText(getSegmentSymbol(segment));
 				} else {
-					buttons[i][j].setText("");
+					tiles[i][j].setText("");
 				}
 			}
 		}
-		this.repaint();
+		this.revalidate();
+    	this.repaint();
 	}
 	
 
@@ -90,14 +122,14 @@ public class LevelPanel extends JPanel {
 		}
 	}
 
-	public static ImageIcon resizeImageIcon(ImageIcon icon, int buttonWidth, int buttonHeight) {
+	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
         if (icon == null) return null;
 
     	int imgWidth = icon.getIconWidth();
     	int imgHeight = icon.getIconHeight();
 		
-    	int maxWidth = (int) (buttonWidth * 0.8);
-    	int maxHeight = (int) (buttonHeight * 0.8);
+    	int maxWidth = (int) (cellWidth * 0.3);
+    	int maxHeight = (int) (cellHeight * 0.3);
 
     	double widthRatio = (double) maxWidth / imgWidth;
     	double heightRatio = (double) maxHeight / imgHeight;
@@ -115,11 +147,22 @@ public class LevelPanel extends JPanel {
     	return new ImageIcon(resizedImage);
     }
 
-	public void rotateTile(JButton rotationTile) {
+	public void rotateTile(TileModel rotationTile, JPanel cell) {
 		Icon icon = rotationTile.getIcon();
 		if (icon instanceof ImageIcon) {
 			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-			rotationTile.setIcon(rotatedIcon);
+        	rotationTile.setIcon(rotatedIcon);
+			
+        	Component[] components = cell.getComponents();
+        	for (Component component : components) {
+        	    if (component instanceof JLabel) {
+        	        ((JLabel) component).setIcon(rotatedIcon);
+        	        break;
+        	    }
+        	}
+
+        	cell.revalidate();
+        	cell.repaint();
 		}
 	}
 	

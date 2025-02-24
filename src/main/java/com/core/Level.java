@@ -7,7 +7,7 @@ import com.core.tiles.*;
 
 import java.util.Optional;
 
-public class Level extends Observable {
+public class Level implements Observable {
 	private Tile[][] tiles;
 	private Graph graph;
 
@@ -44,6 +44,8 @@ public class Level extends Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
+		Node centralNode = Optional.ofNullable(this.graph.getNodeByCoords(i, j))
+        .orElseGet(() -> new Node(i, j)); //added
 		Node node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
 			.orElseGet(() -> new Node(i - 1, j));
 
@@ -56,8 +58,8 @@ public class Level extends Observable {
 		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
 			.orElseGet(() -> new Node(i, j + 1));
 
-		this.graph.addNodes(node0, node1, node2, node3);
-		tile.addEdges(node0, node1, node2, node3);
+		this.graph.addNodes(centralNode, node0, node1, node2, node3);
+		tile.addEdges(centralNode, node0, node1, node2, node3);
 	}
 
 	// Level TEST
