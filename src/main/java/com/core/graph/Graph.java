@@ -92,7 +92,7 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 
-			if (!currentNode.getCurrentSegment().getIsHeavy()) {
+			if (!currentNode.getCurrentSegment().isHeavy()) {
 				currentNode.moveSeg(label);
 			} 
 			else {

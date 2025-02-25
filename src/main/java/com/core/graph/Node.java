@@ -1,6 +1,7 @@
 package com.core.graph;
 
 import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,7 +25,7 @@ public class Node {
 		this.coords = new int[]{i, j};
 
 		// To test
-		if (i == 3 && j == 4) this.currentSegment = new Segment(1, false);
+		if (i == 3 && j == 4) this.currentSegment = new Segment(SegmentType.ONE, false);
 
 		this.paths = new HashMap<GraphLabel, Node>();
 	}
