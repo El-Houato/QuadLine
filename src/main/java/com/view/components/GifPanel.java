@@ -20,4 +20,9 @@ public class GifPanel extends JPanel {
         super.paintComponent(g);
         g.drawImage(backgroundGif.getImage(), 0, 0, getWidth(), getHeight(), this);
     }
+
+    public void setImage(String backgroundPath) {
+        backgroundGif = new ImageIcon(backgroundPath);
+        repaint();
+    }
 }

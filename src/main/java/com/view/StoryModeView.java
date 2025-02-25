@@ -4,21 +4,27 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import com.model.SceneManager;
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
-public class StoryModeView extends JPanel implements Observable {
+public class StoryModeView extends JPanel implements Observable, Observer {
     private ChapterView chapterView;
     private JLabel title;
     private GifPanel gifPanel;
 
+
+    private SceneManager manager;
     private int chapterId;
 
     public StoryModeView(SceneManager manager) {
         this.chapterId = 0; // Stocke l’ID du chapitre
+        this.manager = manager;
+        manager.addObserver(this);
+
         setLayout(new BorderLayout());
 
         // Définir le titre dynamique
@@ -124,5 +130,22 @@ public class StoryModeView extends JPanel implements Observable {
         gifPanel.add(chapterView, BorderLayout.CENTER);
 
         add(gifPanel);
+    }
+
+
+    @Override
+    public void update(Observable o, Object arg, String action) {
+        if (action.equals("UPDATE_CHAPTER")) {
+            if (arg instanceof Integer) {
+                chapterId = (Integer) arg;
+                title.setText("Chapter " + chapterId);
+                String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
+                gifPanel.setImage(backgroundPath);
+                chapterView = new ChapterView(manager, chapterId);
+                gifPanel.add(chapterView, BorderLayout.CENTER);
+                revalidate();
+                repaint();
+            }
+        }
     }
 }

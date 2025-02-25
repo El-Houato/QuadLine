@@ -3,10 +3,12 @@ package com.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ChapterManager {
+import com.util.Observable;
+
+public class ChapterManager implements Observable {
     private List<ChapterModel> chapters;
 
-    // TODO: Stocker le dernier chapitre complété pour l'attribut currentChapterIndex
+    // TODO: Stocker le dernier chapitre complété pour l'attribut
     private int currentChapterIndex = 0; // Indice du chapitre par défaut
 
     public ChapterManager() {
@@ -35,6 +37,14 @@ public class ChapterManager {
             return true;
         }
         return false; // Déjà au dernier chapitre
+    }
+
+    public boolean previousChapter() {
+        if (currentChapterIndex > 0) {
+            currentChapterIndex--;
+            return true;
+        }
+        return false; // Déjà au premier chapitre
     }
 
     // Récupérer le chapitre actuel

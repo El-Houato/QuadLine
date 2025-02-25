@@ -47,6 +47,8 @@ public class SceneManager extends JFrame implements Observable {
     private SurvivalModeView survivalModeView; // View for the survival mode
     private MultiplayerModeView multiplayerModeView; // View for the multiplayer mode
 
+    private int currentChapter = 0; // Current chapter in the story mode
+
     /**
      * Constructor that sets up the window and initializes views for each game mode.
      * It also sets the layout and the initial scene to be shown.
@@ -140,10 +142,16 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void nextChapter() {
-        
+        currentChapter++;
+        notifyObservers(this,currentChapter, "UPDATE_CHAPTER");
     }
 
     public void previousChapter() {
-        
+        currentChapter--;
+        notifyObservers(this,currentChapter, "UPDATE_CHAPTER");
+    }
+
+    public int getCurrentChapter() {
+        return currentChapter;
     }
 }
