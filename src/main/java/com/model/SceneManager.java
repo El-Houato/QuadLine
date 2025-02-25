@@ -20,6 +20,7 @@ import java.awt.*;
  * for each
  * mode and ensuring the appropriate music is played.
  * 
+ * @author Marc Younan
  * @author Ouahid HOUAT
  * @version 1.0
  */
@@ -139,12 +140,10 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void nextChapter() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'nextChapter'");
+        
     }
 
     public void previousChapter() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'previousChapter'");
+        
     }
 }
