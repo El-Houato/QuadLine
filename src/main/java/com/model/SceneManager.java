@@ -20,6 +20,7 @@ import java.awt.*;
  * for each
  * mode and ensuring the appropriate music is played.
  * 
+ * @author Marc Younan
  * @author Ouahid HOUAT
  * @version 1.0
  */

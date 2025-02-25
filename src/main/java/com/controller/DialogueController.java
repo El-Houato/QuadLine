@@ -4,11 +4,9 @@ import com.model.CharacterModel;
 import com.model.DialogueModel;
 import com.util.Observable;
 
-import java.awt.image.BufferedImage;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class DialogueController {
     private List<DialogueModel> dialogues;
