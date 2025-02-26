@@ -36,7 +36,6 @@ import com.util.Observer;
  * can react to scene changes.
  * </p>
  * 
- * @author Ouahid HOUAT
  * @version 1.0
  */
 public class MenuController implements Observer {
@@ -61,8 +60,6 @@ public class MenuController implements Observer {
      */
     public MenuController(SceneManager manager) {
         this.manager = manager;
-
-        // Registering as an observer to receive updates from the SceneManager
         this.manager.addObserver(this);
     }
 
@@ -88,15 +85,10 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        // When the action is to change the scene, perform the update
         if (action.equals("CHANGE_SCENE")) {
-
-            // Ensure the argument is of the correct type (GameMode)
             if (arg instanceof GameMode) {
                 GameMode mode = (GameMode) arg;
-                // Change the scene to the selected game mode
                 this.manager.showScene(mode);
-
             }
         }
 
