@@ -68,7 +68,7 @@ public class LevelPanelController {
                                     panel.getLevel().execTest();
                                     panel.refresh();
                                 } else {
-                                    System.out.println("No segment found" + x + "n" + y +", execTest canceled.");
+                                    System.out.println("No segment found " + x + " and " + y +", execTest canceled.");
                                 }
                             } else {
                                 System.out.println("No nodes found, execTest canceled.");

@@ -27,17 +27,15 @@ public class LevelPanel extends JPanel {
 		this.tiles = new TileModel[size][size];
 		this.cells = new JPanel[size][size];
 
-		this.setLayout(new GridLayout(size, size));
-		((GridLayout) getLayout()).setHgap(10); 
-        ((GridLayout) getLayout()).setVgap(10);
+		this.setLayout(new GridLayout(size, size,10,10));
 		this.setPreferredSize(new Dimension(size * cellSize, size * cellSize));
 
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				Tile tile = level.getTile(i, j);
 				TileModel t = new TileModel();
-				JPanel cell = new JPanel(new GridBagLayout());
-				cell.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+				JPanel cell = new JPanel();
+				cell.setLayout(new FlowLayout());
 				cell.setBackground(new Color(217, 217, 217));
 				
 				if (tile != null) {
@@ -101,7 +99,6 @@ public class LevelPanel extends JPanel {
 			if (tileX >= 0 && tileX < tiles.length && tileY >= 0 && tileY < tiles[0].length) {
 				JPanel cell = cells[tileX][tileY];
 
-
 				boolean alreadyDisplayed = false;
 				for (Component comp : cell.getComponents()) {
 					if (comp instanceof SegmentView) {
@@ -116,14 +113,27 @@ public class LevelPanel extends JPanel {
 					if (position != null) {
 						System.out.println("[DEBUG] : Checking position at " + position);
 						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position);
-						segmentView.setPreferredSize(new Dimension(cellSize, cellSize)); 
-						cell.add(segmentView);
-						cell.revalidate();
-						cell.repaint();
+						segmentView.setBounds(10, 10, 80, 80);
+						if (segmentView!=null) {
+							System.out.println("[DEBUG] segmentView ajouté à (" + tileX + ", " + tileY + ")");
+							
+							System.out.println("[DEBUG] segmentView size : " + segmentView.getWidth() + "x" + segmentView.getHeight());
+							System.out.println("[DEBUG] segmentView is visible ? " + segmentView.isVisible());
+
+							cell.add(segmentView);
+							cell.revalidate();
+							cell.repaint();
+
+							for (Component comp : cell.getComponents()) {
+								System.out.println(" - " + comp.getClass().getSimpleName() + " | Size: " + comp.getSize());
+							}
+							System.out.println("[DEBUG] Total composants : " + cell.getComponentCount());
+						}
 					}
 					
 				}
 			}
+
 			this.revalidate();
 			this.repaint();
 		}

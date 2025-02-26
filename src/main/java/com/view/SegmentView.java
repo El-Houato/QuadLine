@@ -17,14 +17,17 @@ public class SegmentView extends JPanel{
 
     public SegmentView(Segment segment, SegmentPosition position){
         this.segment = segment;
-        this.setOpaque(false) ;
         this.position = position; 
+        this.setOpaque(false) ;
         this.setPreferredSize(new Dimension(80, 80));
+        this.setSize(new Dimension(80,80));
+        System.out.println("SegmentView Created");
     }
 
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
+        System.out.println("RENTRE DANS PAINTCOMPONENTS");
         if (segment == null) {
             System.out.println("[DEBUG] : This segment is null");
             return;
@@ -34,18 +37,23 @@ public class SegmentView extends JPanel{
         g2d.setStroke(new BasicStroke(segment.isHeavy() ? 4 : 2));
         g2d.setColor(getColorForType(segment.getType()));
 
+        int w = getWidth();
+        int h = getHeight();
+        int midX = w / 2;
+        int midY = h / 2;
+
         switch (position) {
             case UP:
-                g2d.drawLine(getWidth() / 2, 0, getWidth() / 2, getHeight() / 4);
+                g2d.drawLine(midX, 0, midX, h / 4);
                 break;
             case DOWN:
-                g2d.drawLine(getWidth() / 2, getHeight(), getWidth() / 2, getHeight() * 3 / 4);
+                g2d.drawLine(midX, h, midX, h * 3 / 4);
                 break;
             case LEFT:
-                g2d.drawLine(0, getHeight() / 2, getWidth() / 4, getHeight() / 2);
+                g2d.drawLine(0, midY, w / 4, midY);
                 break;
             case RIGHT:
-                g2d.drawLine(getWidth(), getHeight() / 2, getWidth() * 3 / 4, getHeight() / 2);
+                g2d.drawLine(w, midY, w * 3 / 4, midY);
                 break;
         }
     }
