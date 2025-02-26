@@ -12,18 +12,18 @@ public class SegmentView extends JPanel{
     public SegmentView(Segment segment){
         this.segment = segment;
         this.setOpaque(false) ;
+        this.setPreferredSize(new Dimension(80, 80));
     }
 
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
-
         if (segment == null) return;
 
         Graphics2D g2d = (Graphics2D) g; 
         g2d.setStroke(new BasicStroke(segment.isHeavy() ? 4 : 2));
 
-       g2d.setColor(getColorForType(segment.getType()));
+        g2d.setColor(getColorForType(segment.getType()));
         g2d.drawLine(10, getHeight()/2, getWidth() - 10, getHeight()/2);
     }
 

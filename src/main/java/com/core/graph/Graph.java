@@ -9,6 +9,10 @@ public class Graph {
 		this.nodes = new ArrayList<Node>();
 	}
 
+	public ArrayList<Node> getNodes(){
+		return nodes;
+	}
+
 	public void addNode(int i, int j) {
 		final Node node = new Node(i, j);
 

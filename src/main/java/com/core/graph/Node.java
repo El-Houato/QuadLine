@@ -25,7 +25,10 @@ public class Node {
 		this.coords = new int[]{i, j};
 
 		// To test
-		if (i == 3 && j == 4) this.currentSegment = new Segment(SegmentType.ONE, false);
+		if (i == 3 && j == 4) {
+			this.currentSegment = new Segment(SegmentType.ONE, false);
+			System.out.println("[DEBUG] Segment ajouté au Node (" + i + ", " + j + ")");
+		}
 
 		this.paths = new HashMap<GraphLabel, Node>();
 	}

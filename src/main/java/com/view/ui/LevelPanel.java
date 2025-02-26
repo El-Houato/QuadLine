@@ -4,6 +4,7 @@ import com.core.Level;
 import com.core.graph.Node;
 import com.core.segments.Segment;
 import com.core.tiles.Tile;
+import com.view.SegmentView;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -84,33 +85,35 @@ public class LevelPanel extends JPanel {
 	}
 
 	public void refresh() {
-		for (int i = 0; i < tiles.length; i++) {
-			for (int j = 0; j < tiles[i].length; j++) {
-				Tile tile = level.getTile(i, j);
-				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
+		System.out.println("Refreshing view...");
+		for (Node node : level.getGraph().getNodes()) {
+			int x = node.getCoords()[0];
+			int y = node.getCoords()[1];
 	
-				if (node == null) {
-					System.out.println("⚠️ No Node at (" + (i * 2) + ", " + (j * 2) + ")");
-					continue;
-				}
-	
-				Segment segment = node.getCurrentSegment();
-				if (segment == null) {
-					System.out.println("[INFO] No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
+			int tileX = x / 2; 
+			int tileY = y / 2;
+			if (tileX >= 0 && tileX < tiles.length && tileY >= 0 && tileY < tiles[0].length) {
+				JPanel cell = cells[tileX][tileY];
+
+				if (node.getCurrentSegment() == null) {
+					System.out.println("[INFO] No Segment at Node (" + x + ", " + y + ")");
 				} else {
-					System.out.println("[OK] Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
+					System.out.println("[OK] Segment found at Node (" + x + ", " + y + "): " + getSegmentSymbol(node.getCurrentSegment()));
+					System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
+					SegmentView segmentView = new SegmentView(node.getCurrentSegment());
+					segmentView.setPreferredSize(new Dimension(cellSize, cellSize)); // Ajustement de la taille
+					cell.add(segmentView);
 				}
-	
-				if (tile != null && segment != null) {
-					tiles[i][j].setText(getSegmentSymbol(segment));
-				} else {
-					tiles[i][j].setText("");
-				}
+				
+				cell.revalidate();
+				cell.repaint();
 			}
 		}
+
 		this.revalidate();
-    	this.repaint();
+		this.repaint();
 	}
+	
 	
 
 	private String getSegmentSymbol(Segment segment) {
