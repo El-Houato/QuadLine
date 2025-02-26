@@ -4,14 +4,13 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import com.model.SceneManager;
 import com.util.Observable;
-import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
-public class ChapterView extends JPanel implements Observable, Observer {
+public class ChapterView extends JPanel implements Observable {
     private JLabel title;
     private GifPanel gifPanel;
     private SceneManager manager;
@@ -20,12 +19,11 @@ public class ChapterView extends JPanel implements Observable, Observer {
     public ChapterView(SceneManager manager, int chapterId) {
         this.chapterId = chapterId;
         this.manager = manager;
-        this.manager.addObserver(this);
 
         setLayout(new BorderLayout());
 
         // Définir le titre dynamique
-        title = new JLabel("Chapter " + chapterId, JLabel.CENTER);
+        title = new JLabel("Chapter " + (chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
         title.setForeground(Color.WHITE);
 
@@ -144,24 +142,10 @@ public class ChapterView extends JPanel implements Observable, Observer {
 
     public void updateChapter(int chapterId) {
         this.chapterId = chapterId;
-        title.setText("Chapter " + chapterId);
+        title.setText("Chapter " + (chapterId + 1));
         String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
         gifPanel.setImage(backgroundPath);
         revalidate();
         repaint();
-    }
-
-    @Override
-    public void update(Observable o, Object arg, String action) {
-        if (action.equals("UPDATE_CHAPTER")) {
-            if (arg instanceof Integer) {
-                chapterId = (Integer) arg;
-                title.setText("Chapter " + chapterId);
-                String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
-                gifPanel.setImage(backgroundPath);
-                revalidate();
-                repaint();
-            }
-        }
     }
 }
