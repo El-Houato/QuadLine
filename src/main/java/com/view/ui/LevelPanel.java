@@ -5,6 +5,7 @@ import com.core.graph.Node;
 import com.core.segments.Segment;
 import com.core.tiles.Tile;
 import com.view.SegmentView;
+import com.view.SegmentView.SegmentPosition;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -85,45 +86,60 @@ public class LevelPanel extends JPanel {
 	}
 
 	public void refresh() {
-		System.out.println("Refreshing view...");
+		System.out.println("Refreshing Level Panel view...");
 		for (Node node : level.getGraph().getNodes()) {
+			if (node.getCurrentSegment() == null) continue;
+
 			int x = node.getCoords()[0];
 			int y = node.getCoords()[1];
+
+			System.out.println("[OK] Segment found at Node(" + x + ", "+y+")");
 	
 			int tileX = x / 2; 
 			int tileY = y / 2;
+			
 			if (tileX >= 0 && tileX < tiles.length && tileY >= 0 && tileY < tiles[0].length) {
 				JPanel cell = cells[tileX][tileY];
 
-				if (node.getCurrentSegment() == null) {
-					System.out.println("[INFO] No Segment at Node (" + x + ", " + y + ")");
-				} else {
-					System.out.println("[OK] Segment found at Node (" + x + ", " + y + "): " + getSegmentSymbol(node.getCurrentSegment()));
-					System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
-					SegmentView segmentView = new SegmentView(node.getCurrentSegment());
-					segmentView.setPreferredSize(new Dimension(cellSize, cellSize)); // Ajustement de la taille
-					cell.add(segmentView);
+
+				boolean alreadyDisplayed = false;
+				for (Component comp : cell.getComponents()) {
+					if (comp instanceof SegmentView) {
+						alreadyDisplayed = true;
+						break;
+					}
 				}
-				
-				cell.revalidate();
-				cell.repaint();
+
+				if (!alreadyDisplayed) {
+					System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
+					SegmentPosition position = getSegmentPosition(x,y);
+					if (position != null) {
+						System.out.println("[DEBUG] : Checking position at " + position);
+						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position);
+						segmentView.setPreferredSize(new Dimension(cellSize, cellSize)); 
+						cell.add(segmentView);
+						cell.revalidate();
+						cell.repaint();
+					}
+					
+				}
 			}
-		}
-
-		this.revalidate();
-		this.repaint();
-	}
-	
-	
-
-	private String getSegmentSymbol(Segment segment) {
-		switch (segment.getType()) {
-			case ONE: return "●";
-			case TWO: return "◆";
-			case THREE: return "■";
-			default: return "○";
+			this.revalidate();
+			this.repaint();
 		}
 	}
+
+	public static SegmentPosition getSegmentPosition(int x, int y) {
+		if (x % 2 == 0 && y % 2 == 1) {
+			return SegmentPosition.LEFT;
+		} else if (x % 2 == 1 && y % 2 == 1) {
+			return SegmentPosition.RIGHT;
+		} else if (x % 2 == 1 && y % 2 == 0) {
+			return SegmentPosition.DOWN;
+		} else {
+			return SegmentPosition.UP;
+		}
+	}	
 
 	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
         if (icon == null) return null;
