@@ -4,6 +4,8 @@ SOURCE_PATH_TEST := src/test/java/com
 BIN_PATH := bin
 BIN_PATH_TEST := bin-test
 
+JUNIT_JAR := lib/junit-platform-console-standalone-1.12.0.jar
+
 .PHONY: test run all clean compile.test run.test compile.main run.main
 
 .test: compile.test run.test
@@ -11,7 +13,6 @@ BIN_PATH_TEST := bin-test
 all: clean test run
 
 # Check OS type for rm and mkdir commands
-# Here before variables SPACES are NEEDED and no TABULATIONS
 ifeq ($(OS),Windows_NT)
 RM = rmdir /s /q
 MKDIR = mkdir
@@ -27,6 +28,7 @@ endif
 # -------------------------
 compile.test:
 	@javac -d $(BIN_PATH_TEST) -sourcepath $(SOURCE_PATH):$(SOURCE_PATH_TEST) \
+		-classpath "$(JUNIT_JAR)$(SEP)$(BIN_PATH_TEST)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
@@ -48,7 +50,7 @@ compile.test:
 		$(wildcard $(SOURCE_PATH_TEST)/*.java)
 
 run.test:
-	@java -ea -cp $(BIN_PATH_TEST) com.TestMain
+	@java -jar "$(JUNIT_JAR)" --class-path "$(BIN_PATH_TEST)" --scan-class-path
 
 test: compile.test run.test
 

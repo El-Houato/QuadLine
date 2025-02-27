@@ -54,7 +54,8 @@ import java.util.Map;
  * for a specific game mode and supports looping.</li>
  * <li><code>playSoundEffect(SceneMusic name)</code>: Plays a sound effect
  * without interrupting the current music.</li>
- * <li><code>play(SceneMusic name, boolean loop)</code>: Plays the currently playing music.</li>
+ * <li><code>play(SceneMusic name, boolean loop)</code>: Plays the currently
+ * playing music.</li>
  * <li><code>stop()</code>: Stops the currently playing music.</li>
  * <li><code>hasSound(SceneMusic name)</code>: Checks if a specific sound is
  * available.</li>
@@ -192,6 +193,15 @@ public class SoundManager {
     }
 
     /**
+     * Vérifie si une musique est actuellement en cours de lecture.
+     * 
+     * @return true si une musique est en train de jouer, sinon false.
+     */
+    public static boolean isMusicPlaying() {
+        return currentMusic != null && currentMusic.isRunning();
+    }
+
+    /**
      * Plays a sound effect without interrupting the current music.
      * 
      * @param name The key for the sound effect to play.
@@ -206,6 +216,26 @@ public class SoundManager {
                 clip.start();
             } else {
                 System.err.println("No sound found for the key: " + name);
+            }
+        }
+    }
+
+    /**
+     * Définit le volume de la musique en cours de lecture.
+     * 
+     * @param volume Le niveau de volume, entre 0.0 (silencieux) et 1.0 (volume
+     *               maximum).
+     */
+    public static void setMusicVolume(float volume) {
+        if (currentMusic != null) {
+            try {
+                FloatControl gainControl = (FloatControl) currentMusic.getControl(FloatControl.Type.MASTER_GAIN);
+                float min = gainControl.getMinimum();
+                float max = gainControl.getMaximum();
+                float gain = min + (max - min) * volume;
+                gainControl.setValue(gain);
+            } catch (IllegalArgumentException e) {
+                System.err.println("Le contrôle du volume n'est pas disponible : " + e.getMessage());
             }
         }
     }
