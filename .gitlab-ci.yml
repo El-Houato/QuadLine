@@ -7,6 +7,7 @@ stages:
 
 variables:
   BIN_PATH: "bin"
+  JUNIT_JAR: "libs/junit-platform-console-standalone-1.12.0.jar"  # Chemin local du fichier
 
 before_script:
   - echo "Setting up environment..."
@@ -18,8 +19,7 @@ build:
   script:
     - echo "Compiling Java source files..."
     - mkdir -p $BIN_PATH
-    - echo $(find src -name "*.java")
-    - javac -d $BIN_PATH $(find src -name "*.java")
+    - javac -d $BIN_PATH -cp $JUNIT_JAR $(find src -name "*.java")
   artifacts:
     paths:
       - $BIN_PATH
@@ -28,8 +28,7 @@ test:
   stage: test
   script:
     - echo "Running tests..."
-    # Exécute la classe de test principale (adapte le nom du package et de la classe si nécessaire)
-    - java -cp $BIN_PATH com.TestMain
+    - java -jar $JUNIT_JAR -cp $BIN_PATH --select-package com
   dependencies:
     - build
 
@@ -37,7 +36,6 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying project..."
-    # Ajoute ici les commandes réelles de déploiement, par exemple un transfert vers un serveur ou autre.
   environment:
     name: production
   when: manual
