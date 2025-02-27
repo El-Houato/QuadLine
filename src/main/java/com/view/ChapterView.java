@@ -23,7 +23,7 @@ public class ChapterView extends JPanel implements Observable {
         setLayout(new BorderLayout());
 
         // Définir le titre dynamique
-        title = new JLabel("Chapter " + (chapterId + 1), JLabel.CENTER);
+        title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
         title.setForeground(Color.WHITE);
 
