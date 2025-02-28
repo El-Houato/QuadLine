@@ -2,13 +2,11 @@ package com.view.ui;
 
 import com.core.Level;
 import com.core.graph.Node;
-import com.core.segments.Segment;
 import com.core.tiles.Tile;
 import com.view.SegmentView;
 import com.view.SegmentView.SegmentPosition;
 
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
@@ -35,7 +33,7 @@ public class LevelPanel extends JPanel {
 				Tile tile = level.getTile(i, j);
 				TileModel t = new TileModel();
 				JPanel cell = new JPanel();
-				cell.setLayout(new FlowLayout());
+				cell.setLayout(new GridLayout(3,3));
 				cell.setBackground(new Color(217, 217, 217));
 				
 				if (tile != null) {
@@ -120,7 +118,7 @@ public class LevelPanel extends JPanel {
 							System.out.println("[DEBUG] segmentView size : " + segmentView.getWidth() + "x" + segmentView.getHeight());
 							System.out.println("[DEBUG] segmentView is visible ? " + segmentView.isVisible());
 
-							cell.add(segmentView);
+							cell.add(segmentView,0);
 							cell.revalidate();
 							cell.repaint();
 
