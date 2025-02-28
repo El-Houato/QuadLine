@@ -33,7 +33,6 @@ public class LevelPanel extends JPanel {
 				Tile tile = level.getTile(i, j);
 				TileModel t = new TileModel();
 				JPanel cell = new JPanel();
-				cell.setLayout(new GridLayout(3,3));
 				cell.setBackground(new Color(217, 217, 217));
 				
 				if (tile != null) {
@@ -104,49 +103,53 @@ public class LevelPanel extends JPanel {
 						break;
 					}
 				}
-
 				if (!alreadyDisplayed) {
 					System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
-					SegmentPosition position = getSegmentPosition(x,y);
+					SegmentPosition position = getSegmentPosition(x, y);
 					if (position != null) {
 						System.out.println("[DEBUG] : Checking position at " + position);
-						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position);
-						segmentView.setSegmentBounds(cellSize,position);
-						if (segmentView!=null) {
-							System.out.println("[DEBUG] segmentView ajouté à (" + tileX + ", " + tileY + ")");
-							
-							System.out.println("[DEBUG] segmentView size : " + segmentView.getWidth() + "x" + segmentView.getHeight());
-							System.out.println("[DEBUG] segmentView is visible ? " + segmentView.isVisible());
-
-							cell.add(segmentView,0);
-							cell.revalidate();
-							cell.repaint();
-
-							for (Component comp : cell.getComponents()) {
-								System.out.println(" - " + comp.getClass().getSimpleName() + " | Size: " + comp.getSize());
-							}
-							System.out.println("[DEBUG] Total composants : " + cell.getComponentCount());
+						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position, cellSize);
+				
+						cell.setLayout(new GridBagLayout());
+						GridBagConstraints gbc = new GridBagConstraints();
+						
+						if (position == SegmentPosition.DOWN) {
+							gbc.gridx = 0;
+							gbc.gridy = 1; // En bas de la cellule
+							gbc.anchor = GridBagConstraints.SOUTH; // Ancrer en bas
+							gbc.weighty = 1.0; // Forcer le placement vers le bas
+						} else {
+							gbc.gridx = 0;
+							gbc.gridy = 0; // Autres positions, en haut
+							gbc.anchor = GridBagConstraints.CENTER;
 						}
+				
+						cell.add(segmentView, gbc);
+						segmentView.repaint();
+						cell.revalidate();
+						cell.repaint();
 					}
-					
 				}
+				
 			}
-
-			this.revalidate();
-			this.repaint();
 		}
+		this.revalidate();
+		this.repaint();
 	}
 
 	public static SegmentPosition getSegmentPosition(int x, int y) {
+		SegmentPosition pos;
 		if (x % 2 == 0 && y % 2 == 1) {
-			return SegmentPosition.LEFT;
+			pos = SegmentPosition.UP;
 		} else if (x % 2 == 1 && y % 2 == 1) {
-			return SegmentPosition.RIGHT;
+			pos = SegmentPosition.RIGHT;
 		} else if (x % 2 == 1 && y % 2 == 0) {
-			return SegmentPosition.DOWN;
+			pos = SegmentPosition.DOWN;
 		} else {
-			return SegmentPosition.UP;
+			pos = SegmentPosition.LEFT;
 		}
+		System.out.println("[DEBUG] Segment at (" + x + "," + y + ") -> Position: " + pos);
+		return pos;
 	}
 
 	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
