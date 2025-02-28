@@ -4,8 +4,6 @@ import java.util.ArrayList;
 
 import com.core.segments.Segment;
 
-
-
 public class Graph {
 	private ArrayList<Node> nodes;
 
