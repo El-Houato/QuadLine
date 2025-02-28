@@ -27,7 +27,6 @@ public class SegmentView extends JPanel{
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
-        System.out.println("RENTRE DANS PAINTCOMPONENTS");
         if (segment == null) {
             System.out.println("[DEBUG] : This segment is null");
             return;
@@ -39,21 +38,19 @@ public class SegmentView extends JPanel{
 
         int w = getWidth();
         int h = getHeight();
-        int midX = w / 2;
-        int midY = h / 2;
 
         switch (position) {
             case UP:
-                g2d.drawLine(midX, 0, midX, h / 4);
+                g2d.drawLine(w / 2, h, w / 2, 0);
                 break;
             case DOWN:
-                g2d.drawLine(midX, h, midX, h * 3 / 4);
+                g2d.drawLine(w / 2, 0, w / 2, h);
                 break;
             case LEFT:
-                g2d.drawLine(0, midY, w / 4, midY);
+                g2d.drawLine(w, h / 2, 0, h / 2);
                 break;
             case RIGHT:
-                g2d.drawLine(w, midY, w * 3 / 4, midY);
+                g2d.drawLine(0, h / 2, w, h / 2);
                 break;
         }
     }
@@ -70,5 +67,24 @@ public class SegmentView extends JPanel{
     public void setSegment(Segment segment){
         this.segment = segment;
         repaint();
+    }
+
+    public void setSegmentBounds(int cellSize, SegmentPosition postion) {
+        int segmentSize = cellSize / 3; 
+        int offset = cellSize / 3;
+        switch (position) {
+            case UP:
+                this.setBounds(offset, 0, segmentSize, segmentSize);
+                break;
+            case DOWN:
+                this.setBounds(offset, 2 * offset, segmentSize, segmentSize);
+                break;
+            case LEFT:
+                this.setBounds(0, offset, segmentSize, segmentSize);
+                break;
+            case RIGHT:
+                this.setBounds(2 * offset, offset, segmentSize, segmentSize);
+                break;
+        }
     }
 }

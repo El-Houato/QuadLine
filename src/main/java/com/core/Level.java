@@ -60,6 +60,9 @@ public class Level implements Observable {
 
 		this.graph.addNodes(centralNode, node0, node1, node2, node3);
 		tile.addEdges(centralNode, node0, node1, node2, node3);
+
+		System.out.println("[DEBUG] Création du Node : (" + i + ", " + j + ")");
+
 	}
 
 	// Level TEST

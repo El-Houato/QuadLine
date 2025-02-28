@@ -2,6 +2,10 @@ package com.core.graph;
 
 import java.util.ArrayList;
 
+import com.core.segments.Segment;
+
+
+
 public class Graph {
 	private ArrayList<Node> nodes;
 
@@ -95,7 +99,11 @@ public class Graph {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
-
+			Segment segment = currentNode.getCurrentSegment();
+			if (segment == null) {
+				System.out.println("[ERROR] Aucun segment sur ce node, annulation de l'exécution.");
+				return; // Empêche l'exécution si aucun segment n'est trouvé
+			}
 			if (!currentNode.getCurrentSegment().isHeavy()) {
 				currentNode.moveSeg(label);
 			} 

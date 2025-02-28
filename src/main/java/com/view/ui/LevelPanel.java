@@ -111,7 +111,7 @@ public class LevelPanel extends JPanel {
 					if (position != null) {
 						System.out.println("[DEBUG] : Checking position at " + position);
 						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position);
-						segmentView.setBounds(10, 10, 80, 80);
+						segmentView.setSegmentBounds(cellSize,position);
 						if (segmentView!=null) {
 							System.out.println("[DEBUG] segmentView ajouté à (" + tileX + ", " + tileY + ")");
 							
@@ -147,7 +147,7 @@ public class LevelPanel extends JPanel {
 		} else {
 			return SegmentPosition.UP;
 		}
-	}	
+	}
 
 	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
         if (icon == null) return null;

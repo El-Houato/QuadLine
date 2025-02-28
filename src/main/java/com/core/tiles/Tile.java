@@ -40,6 +40,7 @@ public class Tile implements Observable {
 	public int[] getPos() { return this.pos; }
 	public int getIPos() { return this.pos[0]; }
 	public int getJPos() { return this.pos[1]; }
+	public ArrayList<Node> getNodes(){return this.nodes;}
 
 	public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());

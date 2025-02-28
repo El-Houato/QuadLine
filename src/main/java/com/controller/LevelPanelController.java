@@ -41,6 +41,7 @@ public class LevelPanelController {
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         System.out.println("Cell clicked at: (" + x + ", " + y + ")");
+                        
                         if (tile != null) {
                             System.out.println("Tile position: " + tile.getPos());
                             System.out.println("Tile has icon: " + (tile.getIcon() != null));
@@ -50,23 +51,33 @@ public class LevelPanelController {
                                 panel.rotateTile(tile, cell);
                                 System.out.println("Rotation applied!");
                             }
-							if (tile.getTile() instanceof TranslationTile) {
+							else if (tile.getTile() instanceof TranslationTile) {
                                 System.out.println("Translation applied!");
                             }
-                            Node testNode = panel.getLevel().getGraph().getNodeByCoords(x, y);
-							if (testNode == null) {
-							    System.out.println("No nodes found at coordinates ("+ x + "," + y + "), execTest canceled.");
-							    return;
-							}
-
-							System.out.println("Node found!");
 
                             Node node = panel.getLevel().getGraph().getNodeByCoords(x, y);
                             if (node != null) {
+
+                                System.out.println("[DEBUG] Vérification des Nodes de la Tile (" + x + ", " + y + ")");
+
+                                for (Node n : tile.getTile().getNodes()) {
+                                    System.out.println("[DEBUG] Node (" + n.getCoords()[0] + ", " + n.getCoords()[1] + ")");
+                                    if (n.getCurrentSegment() != null) {
+                                        panel.getLevel().execTest();
+                                        panel.refresh();
+                                        System.out.println("[DEBUG] Segment trouvé sur Node (" + n.getCoords()[0] + ", " + n.getCoords()[1] + ")");
+                                    } else {
+                                        System.out.println("[DEBUG] Aucun segment sur Node (" + n.getCoords()[0] + ", " + n.getCoords()[1] + ")");
+                                    }
+
+                                    System.out.println("------------------");
+                                }
+
+
                                 Segment segment = node.getCurrentSegment();
                                 if (segment != null) {
-                                    panel.getLevel().execTest();
-                                    panel.refresh();
+                                    //panel.getLevel().execTest();
+                                    //panel.refresh();
                                 } else {
                                     System.out.println("No segment found " + x + " and " + y +", execTest canceled.");
                                 }
@@ -82,5 +93,6 @@ public class LevelPanelController {
         }
 		panel.refresh();
     }
+    
 
 }
