@@ -6,6 +6,7 @@ import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
+import com.view.NavigationView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 import java.awt.*;
@@ -22,18 +23,21 @@ public class SceneManager extends JFrame implements Observable {
 
     private CardLayout cardLayout;
     private JPanel mainPanel;
+    private JPanel southPanel;
 
     private MainMenuView mainMenuView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
+    private NavigationView navigationView;
 
     private ChapterManager chapterManager;
 
     public SceneManager() {
         super("Quadline");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
         int width = (int) (1920 * 0.6);
         int height = (int) (1080 * 0.6);
@@ -51,20 +55,25 @@ public class SceneManager extends JFrame implements Observable {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
+        southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
         this.mainMenuView = new MainMenuView(this);
         this.storyModeView = new StoryModeView(this);
         this.challengeModeView = new ChallengeModeView(this);
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
+        this.navigationView = new NavigationView(this);
 
-        mainPanel.add(mainMenuView, "MainMenu");
-        mainPanel.add(storyModeView, "StoryMode");
-        mainPanel.add(challengeModeView, "ChallengeMode");
-        mainPanel.add(survivalModeView, "SurvivalMode");
-        mainPanel.add(multiplayerModeView, "MultiplayerMode");
+        mainPanel.add(this.mainMenuView, "MainMenu");
+        mainPanel.add(this.storyModeView, "StoryMode");
+        mainPanel.add(this.challengeModeView, "ChallengeMode");
+        mainPanel.add(this.survivalModeView, "SurvivalMode");
+        mainPanel.add(this.multiplayerModeView, "MultiplayerMode");
 
-        getContentPane().add(mainPanel);
+        southPanel.add(this.navigationView, BorderLayout.CENTER); // Ajout de navigationView au centre de southPanel
+
+        getContentPane().add(mainPanel, BorderLayout.CENTER);
+        getContentPane().add(southPanel, BorderLayout.SOUTH);
         showScene(GameMode.MAIN_SCREEN);
 
         chapterManager = new ChapterManager();
