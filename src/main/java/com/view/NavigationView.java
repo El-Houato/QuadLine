@@ -24,7 +24,6 @@ public class NavigationView extends JPanel implements Observable {
 
         // Bouton Home avec SVG
         SVGButton homeButton = new SVGButton("assets/image/buttons/HomeButton.svg");
-        homeButton.setPreferredSize(new Dimension(60, 60));
         homeButton.addActionListener(e -> notifyObservers(this, null, "GO_HOME"));
 
         // Boutons pour les différents modes de jeu
