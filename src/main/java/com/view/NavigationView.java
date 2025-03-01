@@ -27,20 +27,16 @@ public class NavigationView extends JPanel implements Observable {
         homeButton.addActionListener(e -> notifyObservers(this, null, "GO_HOME"));
 
         // Boutons pour les différents modes de jeu
-        CustomButton storyModeButton = new CustomButton("Story Mode");
-        storyModeButton.setPreferredSize(new Dimension(200, 50));
+        SVGButton storyModeButton = new SVGButton("assets/image/buttons/StoryButton.svg");
         storyModeButton.addActionListener(e -> notifyObservers(this, GameMode.STORY_MODE, "CHANGE_SCENE"));
 
-        CustomButton challengeModeButton = new CustomButton("Challenge Mode");
-        challengeModeButton.setPreferredSize(new Dimension(200, 50));
+        SVGButton challengeModeButton = new SVGButton("assets/image/buttons/TrialButton.svg");
         challengeModeButton.addActionListener(e -> notifyObservers(this, GameMode.CHALLENGE_MODE, "CHANGE_SCENE"));
 
-        CustomButton survivalModeButton = new CustomButton("Survival Mode");
-        survivalModeButton.setPreferredSize(new Dimension(200, 50));
+        SVGButton survivalModeButton = new SVGButton("assets/image/buttons/RushButton.svg");
         survivalModeButton.addActionListener(e -> notifyObservers(this, GameMode.SURVIVAL_MODE, "CHANGE_SCENE"));
 
-        CustomButton multiplayerModeButton = new CustomButton("Multiplayer Mode");
-        multiplayerModeButton.setPreferredSize(new Dimension(200, 50));
+        SVGButton multiplayerModeButton = new SVGButton("assets/image/buttons/MultiButton.svg");
         multiplayerModeButton.addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_SCENE"));
 
         // Chargement de l'image de fond

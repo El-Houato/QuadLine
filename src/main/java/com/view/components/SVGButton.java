@@ -16,7 +16,7 @@ public class SVGButton extends JButton {
 
     public SVGButton(String svgPath) {
         super();
-        setPreferredSize(new Dimension(80, 104)); // Taille par défaut du bouton plus grande
+        setPreferredSize(new Dimension(84, 104)); // Taille par défaut du bouton plus grande
         setBorderPainted(false); // Supprimer les bordures
         setContentAreaFilled(false); // Supprimer le remplissage du contenu
         setFocusPainted(false); // Supprimer le focus
