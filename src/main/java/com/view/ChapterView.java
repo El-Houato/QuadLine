@@ -100,11 +100,6 @@ public class ChapterView extends JPanel implements Observable {
             }
         });
 
-        // Bouton retour
-        CustomButton backButton = new CustomButton("Back to Menu");
-        backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(e -> notifyObservers(this, SceneManager.GameMode.MAIN_SCREEN, "CHANGE_SCENE"));
-
         // Panneau nord (titre)
         JPanel northPanel = new JPanel(new FlowLayout());
         northPanel.setOpaque(false);
@@ -116,7 +111,6 @@ public class ChapterView extends JPanel implements Observable {
         // Panneau sud (bouton retour)
         JPanel southPanel = new JPanel(new FlowLayout());
         southPanel.setOpaque(false);
-        southPanel.add(backButton);
         gifPanel.add(southPanel, BorderLayout.SOUTH);
 
         // Panneau central (boutons des niveaux)
