@@ -7,6 +7,12 @@ import javax.swing.*;
 
 import java.awt.*;
 
+/**
+ * Classe représentant l'affichage graphique d'un segment sur une tuile.
+ * Chaque segment peut être positionné sur un des bords de la tuile (UP, DOWN, LEFT, RIGHT).
+ * 
+ * Cette classe hérite de {@link JPanel} et utilise {@link Graphics2D} pour dessiner le segment.
+ */
 public class SegmentView extends JPanel{
     private Segment segment;
     private SegmentPosition position ;
@@ -15,6 +21,13 @@ public class SegmentView extends JPanel{
         UP, DOWN, LEFT, RIGHT
     }
 
+    /**
+     * Constructeur de la vue d'un segment.
+     *
+     * @param segment  Le segment à afficher.
+     * @param position La position du segment sur la tuile.
+     * @param cellSize La taille de la cellule dans la grille.
+     */
     public SegmentView(Segment segment, SegmentPosition position, int cellSize){
         this.segment = segment;
         this.position = position; 
@@ -22,6 +35,11 @@ public class SegmentView extends JPanel{
         setSegmentBounds(cellSize);
     }
 
+    /**
+     * Méthode de rendu du segment. Dessine une ligne selon sa position et son type.
+     *
+     * @param g L'objet {@link Graphics} utilisé pour le dessin.
+     */
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
@@ -37,7 +55,7 @@ public class SegmentView extends JPanel{
         int w = getWidth();
         int h = getHeight();
 
-        int padding = 10;
+        int padding = 20;
 
         switch (position) {
             case RIGHT:
@@ -55,6 +73,12 @@ public class SegmentView extends JPanel{
         }
     }
 
+    /**
+     * Retourne la couleur associée au type de segment.
+     *
+     * @param type Le type de segment ({@link SegmentType}).
+     * @return La couleur correspondant au type du segment.
+     */
     private Color getColorForType(SegmentType type) {
         switch (type) {
             case ONE: return Color.RED;
@@ -69,8 +93,13 @@ public class SegmentView extends JPanel{
         repaint();
     }
 
+    /**
+     * Définit la position et la taille de la vue du segment dans la cellule.
+     *
+     * @param cellSize La taille de la cellule contenant le segment.
+     */
     public void setSegmentBounds(int cellSize) {
-        int segmentSize = cellSize / 3;
+        int segmentSize = cellSize / 2;
         int offset = (cellSize - segmentSize) / 2;
     
         switch (position) {

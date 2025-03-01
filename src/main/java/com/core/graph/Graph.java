@@ -94,27 +94,27 @@ public class Graph {
 	}
 
 	public void execute(GraphLabel label) {
+		System.out.println("[DEBUG] execute() called with label: " + label);
 		// Read and write algorithm (like cells automata)
+
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentSegment();
-			if (segment == null) {
-				System.out.println("[ERROR] Aucun segment sur ce node, annulation de l'exécution.");
-				return; // Empêche l'exécution si aucun segment n'est trouvé
-			}
-			if (!currentNode.getCurrentSegment().isHeavy()) {
-				currentNode.moveSeg(label);
-			} 
-			else {
-				GraphLabel reverse = label.getReversedAction();
-				Node previousNode = currentNode.getPaths().get(reverse); 
-
-				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+			if (segment != null) {
+				System.out.println("[DEBUG] un segment a ete trouve");
+				if (!currentNode.getCurrentSegment().isHeavy()) {
 					currentNode.moveSeg(label);
+				} 
+				else {
+					GraphLabel reverse = label.getReversedAction();
+					Node previousNode = currentNode.getPaths().get(reverse); 
+
+					if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+						currentNode.moveSeg(label);
+					}
 				}
 			}
 		}
-
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}

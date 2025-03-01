@@ -96,41 +96,55 @@ public class LevelPanel extends JPanel {
 			if (tileX >= 0 && tileX < tiles.length && tileY >= 0 && tileY < tiles[0].length) {
 				JPanel cell = cells[tileX][tileY];
 
-				boolean alreadyDisplayed = false;
+				Component toRemove = null;
 				for (Component comp : cell.getComponents()) {
 					if (comp instanceof SegmentView) {
-						alreadyDisplayed = true;
+						toRemove = comp;
 						break;
 					}
 				}
-				if (!alreadyDisplayed) {
-					System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
-					SegmentPosition position = getSegmentPosition(x, y);
-					if (position != null) {
-						System.out.println("[DEBUG] : Checking position at " + position);
-						SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position, cellSize);
-				
-						cell.setLayout(new GridBagLayout());
-						GridBagConstraints gbc = new GridBagConstraints();
-						
-						if (position == SegmentPosition.DOWN) {
-							gbc.gridx = 0;
-							gbc.gridy = 1; // En bas de la cellule
-							gbc.anchor = GridBagConstraints.SOUTH; // Ancrer en bas
-							gbc.weighty = 1.0; // Forcer le placement vers le bas
-						} else {
-							gbc.gridx = 0;
-							gbc.gridy = 0; // Autres positions, en haut
-							gbc.anchor = GridBagConstraints.CENTER;
-						}
-				
-						cell.add(segmentView, gbc);
-						segmentView.repaint();
-						cell.revalidate();
-						cell.repaint();
-					}
+				if (toRemove != null) {
+					cell.remove(toRemove);
 				}
+
+				System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
+				SegmentPosition position = getSegmentPosition(x, y);
+				if (position != null) {
+					System.out.println("[DEBUG] : Checking position at " + position);
+					SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position, cellSize);
 				
+					cell.setLayout(new GridBagLayout());
+					GridBagConstraints gbc = new GridBagConstraints();
+					gbc.fill = GridBagConstraints.NONE;
+			
+					switch (position) {
+						case DOWN:
+							gbc.gridx = 0;
+							gbc.gridy = 1;
+							gbc.anchor = GridBagConstraints.SOUTH;
+							break;
+						case UP:
+							gbc.gridx = 0;
+							gbc.gridy = 0;
+							gbc.anchor = GridBagConstraints.NORTH;
+							break;
+						case LEFT:
+							gbc.gridx = 0;
+							gbc.gridy = 0;
+							gbc.anchor = GridBagConstraints.WEST;
+							break;
+						case RIGHT:
+							gbc.gridx = 1;
+							gbc.gridy = 0;
+							gbc.anchor = GridBagConstraints.EAST;
+							break;
+					}
+
+					cell.add(segmentView, gbc);
+					segmentView.repaint();
+					cell.revalidate();
+					cell.repaint();
+				}		
 			}
 		}
 		this.revalidate();
@@ -138,18 +152,21 @@ public class LevelPanel extends JPanel {
 	}
 
 	public static SegmentPosition getSegmentPosition(int x, int y) {
-		SegmentPosition pos;
-		if (x % 2 == 0 && y % 2 == 1) {
-			pos = SegmentPosition.UP;
-		} else if (x % 2 == 1 && y % 2 == 1) {
-			pos = SegmentPosition.RIGHT;
-		} else if (x % 2 == 1 && y % 2 == 0) {
-			pos = SegmentPosition.DOWN;
+		int offsetX = x % 2;
+		int offsetY = y % 2;
+	
+		if (offsetX == 0 && offsetY == 1) {
+			return SegmentPosition.DOWN;
+		} else if (offsetX == 1 && offsetY == 1) {
+			return SegmentPosition.LEFT;
+		} else if (offsetX == 1 && offsetY == 0) {
+			return SegmentPosition.RIGHT;
+		} else if (offsetX == 0 && offsetY == 0) {
+			return SegmentPosition.UP;
 		} else {
-			pos = SegmentPosition.LEFT;
+			System.out.println("ERREUR : Position non reconnue pour (" + x + "," + y + ")");
+			return null; 
 		}
-		System.out.println("[DEBUG] Segment at (" + x + "," + y + ") -> Position: " + pos);
-		return pos;
 	}
 
 	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
