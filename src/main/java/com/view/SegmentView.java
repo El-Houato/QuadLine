@@ -16,6 +16,7 @@ import java.awt.*;
 public class SegmentView extends JPanel{
     private Segment segment;
     private SegmentPosition position ;
+    private int cellSize ;
 
     public enum SegmentPosition {
         UP, DOWN, LEFT, RIGHT
@@ -31,6 +32,7 @@ public class SegmentView extends JPanel{
     public SegmentView(Segment segment, SegmentPosition position, int cellSize){
         this.segment = segment;
         this.position = position; 
+        this.cellSize=cellSize;
         this.setOpaque(false) ;
         setSegmentBounds(cellSize);
     }
@@ -60,15 +62,19 @@ public class SegmentView extends JPanel{
         switch (position) {
             case RIGHT:
                 g2d.drawLine(w / 2, h-padding, w / 2, padding);
+                this.setBounds(cellSize - 5, 0, 5, cellSize);
                 break;
             case LEFT:
                 g2d.drawLine(w / 2, padding, w / 2, h-padding);
+                this.setBounds(0, 0, 5, cellSize); 
                 break;
             case UP:
                 g2d.drawLine(padding, h / 2, w-padding, h / 2);
+                this.setBounds(0, 0, cellSize, 5); 
                 break;
             case DOWN:
                 g2d.drawLine(padding, h / 2, w-padding, h / 2);
+                this.setBounds(0, cellSize - 5, cellSize, 5); 
                 break;
         }
     }

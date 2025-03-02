@@ -7,6 +7,7 @@ import com.view.SegmentView;
 import com.view.SegmentView.SegmentPosition;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
@@ -49,13 +50,7 @@ public class LevelPanel extends JPanel {
 					tileLabel.setVerticalAlignment(SwingConstants.CENTER);
 					tileLabel.setPreferredSize(new Dimension(cellSize, cellSize));
 
-            		GridBagConstraints gbc = new GridBagConstraints();
-            		gbc.gridx = 0;
-            		gbc.gridy = 0;
-            		gbc.fill = GridBagConstraints.NONE; 
-            		gbc.anchor = GridBagConstraints.CENTER; 
-
-            		cell.add(tileLabel, gbc);
+            		cell.add(tileLabel);
 				} 
 
 				tiles[i][j] = t;
@@ -106,44 +101,14 @@ public class LevelPanel extends JPanel {
 				if (toRemove != null) {
 					cell.remove(toRemove);
 				}
-
-				System.out.println("Adding SegmentView to (" + tileX + ", " + tileY + ")");
 				SegmentPosition position = getSegmentPosition(x, y);
 				if (position != null) {
 					System.out.println("[DEBUG] : Checking position at " + position);
 					SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position, cellSize);
 				
-					cell.setLayout(new GridBagLayout());
-					GridBagConstraints gbc = new GridBagConstraints();
-					gbc.fill = GridBagConstraints.NONE;
-			
-					switch (position) {
-						case DOWN:
-							gbc.gridx = 0;
-							gbc.gridy = 1;
-							gbc.anchor = GridBagConstraints.SOUTH;
-							break;
-						case UP:
-							gbc.gridx = 0;
-							gbc.gridy = 0;
-							gbc.anchor = GridBagConstraints.NORTH;
-							break;
-						case LEFT:
-							gbc.gridx = 0;
-							gbc.gridy = 0;
-							gbc.anchor = GridBagConstraints.WEST;
-							break;
-						case RIGHT:
-							gbc.gridx = 1;
-							gbc.gridy = 0;
-							gbc.anchor = GridBagConstraints.EAST;
-							break;
-					}
-
-					cell.add(segmentView, gbc);
-					segmentView.repaint();
-					cell.revalidate();
-					cell.repaint();
+					cell.setLayout(null);
+					cell.setBorder(new LineBorder(Color.BLACK, 1));
+					cell.add(segmentView);
 				}		
 			}
 		}
