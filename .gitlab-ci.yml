@@ -7,7 +7,8 @@ stages:
 
 variables:
   BIN_PATH: "bin"
-  JUNIT_JAR: "lib/junit-platform-console-standalone-1.12.0.jar"  # Chemin local du fichier
+  JUNIT_JAR: "lib/junit-platform-console-standalone-1.12.0.jar"
+  SVG_JAR: "lib/svgSalamander-1.1.4.jar"
 
 before_script:
   - echo "Setting up environment..."
@@ -19,7 +20,7 @@ build:
   script:
     - echo "Compiling Java source files..."
     - mkdir -p $BIN_PATH
-    - javac -d $BIN_PATH -sourcepath src/main/java -cp $JUNIT_JAR $(find src/main/java -name "*.java")
+    - javac -d $BIN_PATH -sourcepath src/main/java -cp "$JUNIT_JAR:$SVG_JAR" $(find src/main/java -name "*.java")
   artifacts:
     paths:
       - $BIN_PATH
@@ -28,7 +29,7 @@ test:
   stage: test
   script:
     - echo "Running tests..."
-    - java -jar $JUNIT_JAR --class-path "$BIN_PATH" --scan-class-path
+    - java -jar $JUNIT_JAR --class-path "$BIN_PATH:$SVG_JAR" --scan-class-path
   dependencies:
     - build
 

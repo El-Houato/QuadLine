@@ -88,7 +88,11 @@ public class MenuController implements Observer {
         if (action.equals("CHANGE_SCENE")) {
             if (arg instanceof GameMode) {
                 GameMode mode = (GameMode) arg;
-                this.manager.showScene(mode);
+                if (this.manager.gameMode != mode) {
+                    this.manager.showScene(mode);
+                    this.manager.gameMode = mode;
+                }
+
             }
         }
 
