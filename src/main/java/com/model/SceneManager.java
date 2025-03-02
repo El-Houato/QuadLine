@@ -34,6 +34,8 @@ public class SceneManager extends JFrame implements Observable {
 
     private ChapterManager chapterManager;
 
+    public GameMode gameMode;
+
     public SceneManager() {
         super("Quadline");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -64,6 +66,8 @@ public class SceneManager extends JFrame implements Observable {
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
 
+        this.gameMode = GameMode.MAIN_SCREEN;
+
         mainPanel.add(this.mainMenuView, "MainMenu");
         mainPanel.add(this.storyModeView, "StoryMode");
         mainPanel.add(this.challengeModeView, "ChallengeMode");
@@ -74,7 +78,7 @@ public class SceneManager extends JFrame implements Observable {
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
-        showScene(GameMode.MAIN_SCREEN);
+        showScene(gameMode);
 
         chapterManager = new ChapterManager();
 
