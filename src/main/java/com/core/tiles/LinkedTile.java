@@ -19,10 +19,11 @@ public class LinkedTile extends Tile {
 	}
 
 	/** Lie cette tuile à une autre pour partager les actions */
-	public void addLinkedTile(LinkedTile tile) {
-		if (tile != null && !linkedTiles.contains(tile)) {
-			linkedTiles.add(tile);
-			tile.addLinkedTile(this);
+	public void addLinkedTile(Tile tile) {
+		if (tile != null && tile instanceof LinkedTile && !linkedTiles.contains(tile)) {
+			LinkedTile linkedTile = (LinkedTile) tile;
+			linkedTiles.add(linkedTile);
+			linkedTile.addLinkedTile(this);
 		}
 	}
 
