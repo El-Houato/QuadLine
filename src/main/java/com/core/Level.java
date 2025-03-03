@@ -82,6 +82,33 @@ public class Level implements Observable {
 		this.bindTiles();
 	}
 
+	
+	public void createLinkedTestLevel(){
+		if (this.tiles.length != 3){
+			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
+		}
+		System.out.println("🛠️ Creating test level with Linked Tiles...");
+
+		LinkedTile t1 = new LinkedTile(0, 0, 4);
+		TranslationTile t2 = new TranslationTile(0,1,4, Tile.Direction.RIGHT);
+		LinkedRotationTile t3 = new LinkedRotationTile(0, 2, 4);
+
+		this.addTile(t1);
+		this.addTile(t2);
+		this.addTile(t3);
+
+		t1.addLinkedTile(t3);
+		t3.addLinkedRotationTile(t1);
+
+		this.bindTiles();
+	}
+
+	// Teste si la liaison fonctionne en exécutant une rotation
+	public void execLinkedTest() {
+		System.out.println("🚀 Executing test on LinkedRotationTile...");
+		this.getTile(0, 2).execute(graph);
+	}
+
 	// Level logic
 	public void execTest() {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
