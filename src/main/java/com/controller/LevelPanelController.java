@@ -46,7 +46,7 @@ public class LevelPanelController {
                             
                         boolean segmentFound = false;
                         for (Node node : tile.getTile().getNodes()) {
-                            if (node.getCurrentSegment() != null) {
+                            if (node.getCurrentContent() != null) {
                                 System.out.println("[DEBUG] Segment found on Node (" + node.getCoords()[0] + ", " + node.getCoords()[1] + ")");
                                 segmentFound = true;
                                 break;

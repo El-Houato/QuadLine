@@ -78,7 +78,7 @@ public class LevelPanel extends JPanel {
 	public void refresh() {
 		System.out.println("Refreshing Level Panel view...");
 		for (Node node : level.getGraph().getNodes()) {
-			if (node.getCurrentSegment() == null) continue;
+			if (node.getCurrentContent() == null) continue;
 
 			int x = node.getCoords()[0];
 			int y = node.getCoords()[1];
@@ -104,7 +104,7 @@ public class LevelPanel extends JPanel {
 				SegmentPosition position = getSegmentPosition(x, y);
 				if (position != null) {
 					System.out.println("[DEBUG] : Checking position at " + position);
-					SegmentView segmentView = new SegmentView(node.getCurrentSegment(), position, cellSize);
+					SegmentView segmentView = new SegmentView(node.getCurrentContent(), position, cellSize);
 				
 					cell.setLayout(null);
 					cell.setBorder(new LineBorder(Color.BLACK, 1));

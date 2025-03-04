@@ -2,6 +2,8 @@ package com.core;
 
 import com.util.Observable;
 
+import java.util.ArrayList;
+
 import com.core.graph.*;
 import com.core.tiles.*;
 
@@ -9,24 +11,20 @@ import java.util.Optional;
 
 public class Level implements Observable {
 	private Tile[][] tiles;
-	private Graph graph;
+	private QuadLineGraph graph;
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
-		this.graph = new Graph();
+		this.graph = new QuadLineGraph();
 	}
 
-	public Graph getGraph(){
+	public QuadLineGraph getGraph(){
 		return this.graph;
 	}
 
-	public int getSize() {
-		return tiles.length;
-	}
+	public int getSize() { return tiles.length; }
 
-	public Tile getTile(int i , int j){
-		return tiles[i][j];
-	}
+	public Tile getTile(int i , int j){ return tiles[i][j]; }
 
 	/** Adds a tile to the tiles matrix and all its edges to the graph
 	 * It also avoids iterating throw the all tiles matrix
@@ -100,6 +98,37 @@ public class Level implements Observable {
 				this.tiles[i][j].bind(this.graph);
 			}
 		}
+	}
+
+	/**
+	 * Level solver method:
+	 * This method is implemented following the back-traching 
+	 * algorithm and some memoisation, increasing the solver efficiency.
+	*/
+
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, GraphLabel[] possiblePaths, int depth) {
+		if (depth == 0) return currentPath;
+
+		// if (/* isValid */) return currentPath;
+
+		// Get all possible paths
+		for (int i = 0; i < 10; i++) {
+			// Add path to the list
+			// Call back
+			this.backtrack(currentPath, possiblePaths, depth - 1);
+			// Pop element
+		}
+
+		return null;
+	}
+
+	public GraphLabel[] solve(int depth) {
+		if (depth < 1) return null;
+
+		// Get possible paths
+		final GraphLabel[] possiblePaths = null;
+
+		return this.backtrack(new ArrayList<GraphLabel>(), possiblePaths, depth).toArray(new GraphLabel[0]);
 	}
 
 	// Displaying methods

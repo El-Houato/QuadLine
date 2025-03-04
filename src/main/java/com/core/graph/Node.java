@@ -6,10 +6,10 @@ import com.core.segments.SegmentType;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Node {
+public class Node<T> {
 	private int[] coords;
 
-	private HashMap<GraphLabel, Node> paths;
+	private HashMap<GraphLabel, Node<T>> paths;
 
 	/* This mechanic is similar to the one used for cells automata.
 	 * The goal here is to achieve a save of all the next segments 
@@ -18,19 +18,19 @@ public class Node {
 	 *
 	 * This is known as the read and write mechanism.
 	*/
-	private Segment currentSegment = null;
-	private Segment nextSegment = null;
+	private T currentContent = null;
+	private T nextContent = null;
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
 
 		// To test
-		if (i == 3 && j == 4) {
-			this.currentSegment = new Segment(SegmentType.ONE, false);
+		/*if (i == 3 && j == 4) {
+			this.currentContent = new Segment(SegmentType.ONE, false);
 			System.out.println("[DEBUG] Segment ajouté au Node (" + i + ", " + j + ")");
-		}
+		}*/
 
-		this.paths = new HashMap<GraphLabel, Node>();
+		this.paths = new HashMap<GraphLabel, Node<T>>();
 	}
 
 	// Getters
@@ -38,29 +38,29 @@ public class Node {
 	public int getIPos() { return this.coords[0]; }
 	public int getJPos() { return this.coords[1]; }
 
-	public Segment getCurrentSegment() { return this.currentSegment; }
-	public Segment getNexSegment() { return this.nextSegment; }
+	public T getCurrentContent() { return this.currentContent; }
+	public T getNextContent() { return this.nextContent; }
 	
-	public HashMap<GraphLabel, Node> getPaths() { return this.getPaths(); }
+	public HashMap<GraphLabel, Node<T>> getPaths() { return this.getPaths(); }
 
 	// Node logic
-	public void bind(GraphLabel label, Node to) {
+	public void bind(GraphLabel label, Node<T> to) {
 		this.paths.put(label, to);
 	}
 
 	public void moveSeg(GraphLabel path) {
 		if (!this.paths.containsKey(path)) return;
 
-		this.paths.get(path).setNext(this.currentSegment);
+		this.paths.get(path).setNext(this.currentContent);
 	}
 
-	public void setNext(Segment next) {
-		this.nextSegment = next;
+	public void setNext(T next) {
+		this.nextContent = next;
 	}
 
 	public void update() {
-		this.currentSegment = this.nextSegment;
-		this.nextSegment = null;
+		this.currentContent = this.nextContent;
+		this.nextContent = null;
 	}
 
 	@Override
@@ -77,7 +77,7 @@ public class Node {
 
 	@Override
 	public String toString() {
-		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (currentSegment != null ? ": has segment" : "");
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has segment" : "");
 
 		String links = "";
 

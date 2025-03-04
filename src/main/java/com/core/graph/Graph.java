@@ -4,16 +4,14 @@ import java.util.ArrayList;
 
 import com.core.segments.Segment;
 
-public class Graph {
-	private ArrayList<Node> nodes;
+public class Graph<T> {
+	protected ArrayList<Node<T>> nodes;
 
 	public Graph() {
-		this.nodes = new ArrayList<Node>();
+		this.nodes = new ArrayList<Node<T>>();
 	}
 
-	public ArrayList<Node> getNodes(){
-		return nodes;
-	}
+	public ArrayList<Node<T>> getNodes(){ return nodes; }
 
 	public void addNode(int i, int j) {
 		final Node node = new Node(i, j);
@@ -23,13 +21,13 @@ public class Graph {
 		this.nodes.add(node);
 	}
 
-	public void addNode(Node node) {
+	public void addNode(Node<T> node) {
 		if (this.nodeExists(node)) return;
 
 		this.nodes.add(node);
 	}
 
-	public void addNodes(Node... nodes) {
+	public void addNodes(Node<T>... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			if (this.nodeExists(nodes[i])) continue;
 
@@ -39,7 +37,7 @@ public class Graph {
 
 	public Node getNodeByCoords(int i, int j) {
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node node = this.nodes.get(k);
+			final Node<T> node = this.nodes.get(k);
 			
 			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
 				return node;
@@ -49,11 +47,11 @@ public class Graph {
 		return null;
 	}
 
-	public ArrayList<Node> getNodesByYAxis(int x) {
-		final ArrayList<Node> nodes = new ArrayList<Node>();
+	public ArrayList<Node<T>> getNodesByYAxis(int x) {
+		final ArrayList<Node<T>> nodes = new ArrayList<Node<T>>();
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node node = this.nodes.get(k);
+			final Node<T> node = this.nodes.get(k);
 
 			if (node.getJPos() == x) {
 				nodes.add(node);
@@ -63,11 +61,11 @@ public class Graph {
 		return nodes;
 	}
 
-	public ArrayList<Node> getNodesByXAxis(int y) {
-		final ArrayList<Node> nodes = new ArrayList<Node>();
+	public ArrayList<Node<T>> getNodesByXAxis(int y) {
+		final ArrayList<Node<T>> nodes = new ArrayList<Node<T>>();
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node node = this.nodes.get(k);
+			final Node<T> node = this.nodes.get(k);
 
 			if (node.getIPos() == y) {
 				nodes.add(node);
@@ -77,47 +75,20 @@ public class Graph {
 		return nodes;
 	}
 
-	public void removeNode(Node node) {
+	public void removeNode(Node<T> node) {
 		this.nodes.remove(node);
 	}
 
-	public void bindNodes(Node from, GraphLabel label, Node to) {
+	public void bindNodes(Node<T> from, GraphLabel label, Node<T> to) {
 		from.bind(label, to);
 	}
 
-	public boolean nodeExists(Node node) {
+	public boolean nodeExists(Node<T> node) {
 		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(node)) return true;
 		}
 
 		return false;
-	}
-
-	public void execute(GraphLabel label) {
-		System.out.println("[DEBUG] execute() called with label: " + label);
-		// Read and write algorithm (like cells automata)
-
-		for (int k = 0; k < this.nodes.size(); k++) {
-			Node currentNode = this.nodes.get(k);
-			Segment segment = currentNode.getCurrentSegment();
-			if (segment != null) {
-				System.out.println("[DEBUG] un segment a ete trouve");
-				if (!currentNode.getCurrentSegment().isHeavy()) {
-					currentNode.moveSeg(label);
-				} 
-				else {
-					GraphLabel reverse = label.getReversedAction();
-					Node previousNode = currentNode.getPaths().get(reverse); 
-
-					if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
-						currentNode.moveSeg(label);
-					}
-				}
-			}
-		}
-		for (int k = 0; k < this.nodes.size(); k++) {
-			this.nodes.get(k).update();
-		}
 	}
 
 	// Displaying methods
