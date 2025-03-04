@@ -4,11 +4,11 @@ import java.util.ArrayList;
 
 import com.core.segments.*;
 
-public class QuadLineGraph extends Graph<Segment> {
+public class QuadLineGraph extends Graph<QuadLineNode> {
 
 	public QuadLineGraph() {
 		super();
-		this.nodes = new ArrayList<Node<Segment>>();
+		this.nodes = new ArrayList<QuadLineNode>();
 	}
 
 	// QuadLineGraph logic
@@ -17,7 +17,7 @@ public class QuadLineGraph extends Graph<Segment> {
 		// Read and write algorithm (like cells automata)
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			Node<Segment> currentNode = this.nodes.get(k);
+			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 			
 			if (segment == null) continue;
@@ -30,7 +30,7 @@ public class QuadLineGraph extends Graph<Segment> {
 			} 
 
 			GraphLabel reverse = label.getReversedAction();
-			Node<Segment> previousNode = currentNode.getPaths().get(reverse); 
+			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
 
 			if (
 				previousNode != null &&
@@ -41,5 +41,13 @@ public class QuadLineGraph extends Graph<Segment> {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
+	}
+
+	public GraphLabel[] getPossibleMoves() {
+		for (QuadLineNode node : this.nodes) {
+			if (node.isEmpty()) continue;			
+		}
+
+		return null;
 	}
 }

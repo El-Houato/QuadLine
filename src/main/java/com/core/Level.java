@@ -44,20 +44,20 @@ public class Level implements Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		Node<Segment> centralNode = Optional.ofNullable(this.graph.getNodeByCoords(i, j))
-        .orElseGet(() -> new Node<Segment>(i, j));
+		QuadLineNode centralNode = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j))
+        .orElseGet(() -> new QuadLineNode(i, j));
 
-		Node<Segment> node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
-		.orElseGet(() -> new Node<Segment>(i - 1, j));
+		QuadLineNode node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
+		.orElseGet(() -> new QuadLineNode(i - 1, j));
 
-		Node<Segment> node1 = Optional.ofNullable(this.graph.getNodeByCoords(i, j - 1))
-		.orElseGet(() -> new Node<Segment>(i, j - 1));
+		QuadLineNode node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
+		.orElseGet(() -> new QuadLineNode(i, j - 1));
 
-		Node<Segment> node2 = Optional.ofNullable(this.graph.getNodeByCoords(i + 1, j))
-		.orElseGet(() -> new Node<Segment>(i + 1, j));
+		QuadLineNode node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
+		.orElseGet(() -> new QuadLineNode(i + 1, j));
 
-		Node<Segment> node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
-		.orElseGet(() -> new Node<Segment>(i, j + 1));
+		QuadLineNode node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
+		.orElseGet(() -> new QuadLineNode(i, j + 1));
 
 		this.graph.addNodes(centralNode, node0, node1, node2, node3);
 		tile.addEdges(centralNode, node0, node1, node2, node3);

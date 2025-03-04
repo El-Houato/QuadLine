@@ -1,8 +1,8 @@
 package com.view.ui;
 
 import com.core.Level;
-import com.core.graph.Node;
-import com.core.segments.Segment;
+import com.core.graph.*;
+import com.core.segments.*;
 import com.core.tiles.Tile;
 
 import com.view.components.SegmentComponent;
@@ -78,7 +78,7 @@ public class LevelPanel extends JPanel {
 
 	public void refresh() {
 		System.out.println("Refreshing Level Panel view...");
-		for (Node<Segment> node : level.getGraph().getNodes()) {
+		for (QuadLineNode node : level.getGraph().getNodes()) {
 			if (node.getCurrentContent() == null) continue;
 
 			int x = node.getCoords()[0];

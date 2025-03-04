@@ -23,12 +23,12 @@ public class Tile implements Observable {
 	protected final int[] pos;
 	protected final int sides;
 
-	protected ArrayList<Node<Segment>> nodes; //  UP, LEFT, DOWN, RIGHT
+	protected ArrayList<QuadLineNode> nodes; //  UP, LEFT, DOWN, RIGHT
 
 	public Tile(int i, int j, int sides) {
 		this.pos = new int[]{i, j}; // Set tile position
 
-		this.nodes = new ArrayList<Node<Segment>>();
+		this.nodes = new ArrayList<QuadLineNode>();
 
 		this.sides = sides;
 	}
@@ -39,7 +39,7 @@ public class Tile implements Observable {
 	public int[] getPos() { return this.pos; }
 	public int getIPos() { return this.pos[0]; }
 	public int getJPos() { return this.pos[1]; }
-	public ArrayList<Node<Segment>> getNodes(){ return this.nodes; }
+	public ArrayList<QuadLineNode> getNodes(){ return this.nodes; }
 
 	public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
@@ -50,9 +50,9 @@ public class Tile implements Observable {
 	 * 
 	 * @return Segment[this.nodes]
 	*/
-	public Node<Segment>[] getEdges() {
+	public QuadLineNode[] getEdges() {
 		@SuppressWarnings("unchecked") // Unchecked type casting
-		final Node<Segment>[] nodes = (Node<Segment>[]) new Node[this.sides];
+		final QuadLineNode[] nodes = (QuadLineNode[]) new Node[this.sides];
 
 		for (int i = 0; i < this.sides; i++) {
 			nodes[i] = this.nodes.get(i);
@@ -61,14 +61,14 @@ public class Tile implements Observable {
 		return nodes;
 	}
 
-	public Node<Segment> getEdge(int i) { return this.nodes.get(i); }
+	public QuadLineNode getEdge(int i) { return this.nodes.get(i); }
 
 	// Setters
-	public void addEdge(Node<Segment> node) {
+	public void addEdge(QuadLineNode node) {
 		this.nodes.add(node);
 	}
 
-	public void addEdges(Node<Segment>... nodes) {
+	public void addEdges(QuadLineNode... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			this.nodes.add(nodes[i]);
 		}

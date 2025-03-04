@@ -7,9 +7,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Node<T> {
-	private int[] coords;
+	protected int[] coords;
 
-	private HashMap<GraphLabel, Node<T>> paths;
+	protected HashMap<GraphLabel, Node<T>> paths;
 
 	/* This mechanic is similar to the one used for cells automata.
 	 * The goal here is to achieve a save of all the next segments 
@@ -18,8 +18,8 @@ public class Node<T> {
 	 *
 	 * This is known as the read and write mechanism.
 	*/
-	private T currentContent = null;
-	private T nextContent = null;
+	protected T currentContent = null;
+	protected T nextContent = null;
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
@@ -40,6 +40,8 @@ public class Node<T> {
 
 	public T getCurrentContent() { return this.currentContent; }
 	public T getNextContent() { return this.nextContent; }
+
+	public boolean isEmpty() { return this.nextContent != null; }
 	
 	public HashMap<GraphLabel, Node<T>> getPaths() { return this.getPaths(); }
 
@@ -61,18 +63,6 @@ public class Node<T> {
 	public void update() {
 		this.currentContent = this.nextContent;
 		this.nextContent = null;
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (!(o instanceof Node)) return false;
-
-		Node node = (Node) o;
-
-		return (
-			this.coords[0] == node.coords[0]
-			&& this.coords[1] == node.coords[1]
-		);
 	}
 
 	@Override

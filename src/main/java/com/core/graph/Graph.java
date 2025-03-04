@@ -4,30 +4,30 @@ import java.util.ArrayList;
 
 import com.core.segments.Segment;
 
-public class Graph<T> {
-	protected ArrayList<Node<T>> nodes;
+public class Graph<T extends Node> {
+	protected ArrayList<T> nodes;
 
 	public Graph() {
-		this.nodes = new ArrayList<Node<T>>();
+		this.nodes = new ArrayList<T>();
 	}
 
-	public ArrayList<Node<T>> getNodes(){ return nodes; }
+	public ArrayList<T> getNodes(){ return nodes; }
 
 	public void addNode(int i, int j) {
-		final Node<T> node = new Node<T>(i, j);
+		final T node = (T) new Node(i, j);
 
 		if (this.nodeExists(node)) return;
 
 		this.nodes.add(node);
 	}
 
-	public void addNode(Node<T> node) {
+	public void addNode(T node) {
 		if (this.nodeExists(node)) return;
 
 		this.nodes.add(node);
 	}
 
-	public void addNodes(Node<T>... nodes) {
+	public void addNodes(T... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			if (this.nodeExists(nodes[i])) continue;
 			
@@ -37,7 +37,7 @@ public class Graph<T> {
 
 	public Node getNodeByCoords(int i, int j) {
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node<T> node = this.nodes.get(k);
+			final T node = this.nodes.get(k);
 			
 			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
 				return node;
@@ -46,12 +46,12 @@ public class Graph<T> {
 
 		return null;
 	}
-	
-	public ArrayList<Node<T>> getNodesByYAxis(int x) {
-		final ArrayList<Node<T>> nodes = new ArrayList<Node<T>>();
+
+	public ArrayList<T> getNodesByYAxis(int x) {
+		final ArrayList<T> nodes = new ArrayList<T>();
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node<T> node = this.nodes.get(k);
+			final T node = this.nodes.get(k);
 
 			if (node.getJPos() == x) {
 				nodes.add(node);
@@ -61,11 +61,11 @@ public class Graph<T> {
 		return nodes;
 	}
 
-	public ArrayList<Node<T>> getNodesByXAxis(int y) {
-		final ArrayList<Node<T>> nodes = new ArrayList<Node<T>>();
+	public ArrayList<T> getNodesByXAxis(int y) {
+		final ArrayList<T> nodes = new ArrayList<T>();
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node<T> node = this.nodes.get(k);
+			final T node = this.nodes.get(k);
 
 			if (node.getIPos() == y) {
 				nodes.add(node);
@@ -75,15 +75,15 @@ public class Graph<T> {
 		return nodes;
 	}
 
-	public void removeNode(Node<T> node) {
+	public void removeNode(T node) {
 		this.nodes.remove(node);
 	}
 
-	public void bindNodes(Node<T> from, GraphLabel label, Node<T> to) {
+	public void bindNodes(T from, GraphLabel label, T to) {
 		from.bind(label, to);
 	}
 
-	public boolean nodeExists(Node<T> node) {
+	public boolean nodeExists(T node) {
 		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(node)) return true;
 		}

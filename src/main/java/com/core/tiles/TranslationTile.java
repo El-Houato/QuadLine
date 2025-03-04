@@ -55,9 +55,9 @@ public class TranslationTile extends Tile {
 		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-		ArrayList<Node<Segment>> sideNodes0 = null;
-		ArrayList<Node<Segment>> nodes = null;
-		ArrayList<Node<Segment>> sideNodes1 = null;
+		ArrayList<QuadLineNode> sideNodes0 = null;
+		ArrayList<QuadLineNode> nodes = null;
+		ArrayList<QuadLineNode> sideNodes1 = null;
 
 		switch (this.direction) {
 			case UP: {
@@ -111,8 +111,8 @@ public class TranslationTile extends Tile {
 		// For middle nodes
 		int size = nodes.size();
 		for (int k = 0; k < size; k++) {
-			Node first = nodes.get(k % size);
-			Node second = nodes.get((k + 1) % size);
+			QuadLineNode first = nodes.get(k % size);
+			QuadLineNode second = nodes.get((k + 1) % size);
 
 			g.bindNodes(
 				first,
@@ -130,8 +130,8 @@ public class TranslationTile extends Tile {
 		// Side 0 (Left or Top)
 		size = sideNodes0.size();
 		for (int k = 0; k < size; k++) {
-			Node first = sideNodes0.get(k % size);
-			Node second = sideNodes0.get((k + 1) % size);
+			QuadLineNode first = sideNodes0.get(k % size);
+			QuadLineNode second = sideNodes0.get((k + 1) % size);
 
 			g.bindNodes(
 				first,
@@ -149,8 +149,8 @@ public class TranslationTile extends Tile {
 		// Side 1 (Right or Bottom)
 		size = sideNodes1.size();
 		for (int k = 0; k < size; k++) {
-			Node first = sideNodes1.get(k % size);
-			Node second = sideNodes1.get((k + 1) % size);
+			QuadLineNode first = sideNodes1.get(k % size);
+			QuadLineNode second = sideNodes1.get((k + 1) % size);
 
 			g.bindNodes(
 				first,
