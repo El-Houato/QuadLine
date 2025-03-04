@@ -2,6 +2,8 @@ package com.core;
 
 import com.util.Observable;
 
+import com.core.segments.Segment;
+
 import java.util.ArrayList;
 
 import com.core.graph.*;
@@ -42,19 +44,20 @@ public class Level implements Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		Node centralNode = Optional.ofNullable(this.graph.getNodeByCoords(i, j))
-        .orElseGet(() -> new Node(i, j)); //added
-		Node node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
-			.orElseGet(() -> new Node(i - 1, j));
+		Node<Segment> centralNode = Optional.ofNullable(this.graph.getNodeByCoords(i, j))
+        .orElseGet(() -> new Node<Segment>(i, j));
 
-		Node node1 = Optional.ofNullable(this.graph.getNodeByCoords(i, j - 1))
-			.orElseGet(() -> new Node(i, j - 1));
+		Node<Segment> node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
+		.orElseGet(() -> new Node<Segment>(i - 1, j));
 
-		Node node2 = Optional.ofNullable(this.graph.getNodeByCoords(i + 1, j))
-			.orElseGet(() -> new Node(i + 1, j));
+		Node<Segment> node1 = Optional.ofNullable(this.graph.getNodeByCoords(i, j - 1))
+		.orElseGet(() -> new Node<Segment>(i, j - 1));
 
-		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
-			.orElseGet(() -> new Node(i, j + 1));
+		Node<Segment> node2 = Optional.ofNullable(this.graph.getNodeByCoords(i + 1, j))
+		.orElseGet(() -> new Node<Segment>(i + 1, j));
+
+		Node<Segment> node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
+		.orElseGet(() -> new Node<Segment>(i, j + 1));
 
 		this.graph.addNodes(centralNode, node0, node1, node2, node3);
 		tile.addEdges(centralNode, node0, node1, node2, node3);

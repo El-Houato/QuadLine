@@ -17,14 +17,14 @@ import java.awt.image.BufferedImage;
 
 public class LevelPanel extends JPanel {
 	private Level level;
-	private TileModel[][] tiles;
+	private TileUI[][] tiles;
 	private JPanel[][] cells;
 	private int cellSize = 100;
 
 	public LevelPanel(Level level) {
 		this.level = level;
 		int size = level.getSize();
-		this.tiles = new TileModel[size][size];
+		this.tiles = new TileUI[size][size];
 		this.cells = new JPanel[size][size];
 
 		this.setLayout(new GridLayout(size, size,10,10));
@@ -33,7 +33,7 @@ public class LevelPanel extends JPanel {
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				Tile tile = level.getTile(i, j);
-				TileModel t = new TileModel();
+				TileUI t = new TileUI();
 				JPanel cell = new JPanel();
 				cell.setBackground(new Color(217, 217, 217));
 				
@@ -66,7 +66,7 @@ public class LevelPanel extends JPanel {
 	public JPanel[][] getCells() {
 		return this.cells;
 	}
-	public TileModel[][] getTiles() {
+	public TileUI[][] getTiles() {
 		return this.tiles;
 	}
 	public Level getLevel() {
@@ -160,7 +160,7 @@ public class LevelPanel extends JPanel {
     	return new ImageIcon(resizedImage);
     }
 
-	public void rotateTile(TileModel rotationTile, JPanel cell) {
+	public void rotateTile(TileUI rotationTile, JPanel cell) {
 		Icon icon = rotationTile.getIcon();
 		if (icon instanceof ImageIcon) {
 			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);

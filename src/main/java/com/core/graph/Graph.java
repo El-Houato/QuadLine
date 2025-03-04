@@ -14,7 +14,7 @@ public class Graph<T> {
 	public ArrayList<Node<T>> getNodes(){ return nodes; }
 
 	public void addNode(int i, int j) {
-		final Node node = new Node(i, j);
+		final Node<T> node = new Node<T>(i, j);
 
 		if (this.nodeExists(node)) return;
 
@@ -30,7 +30,7 @@ public class Graph<T> {
 	public void addNodes(Node<T>... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			if (this.nodeExists(nodes[i])) continue;
-
+			
 			this.nodes.add(nodes[i]);
 		}
 	}
@@ -46,7 +46,7 @@ public class Graph<T> {
 
 		return null;
 	}
-
+	
 	public ArrayList<Node<T>> getNodesByYAxis(int x) {
 		final ArrayList<Node<T>> nodes = new ArrayList<Node<T>>();
 

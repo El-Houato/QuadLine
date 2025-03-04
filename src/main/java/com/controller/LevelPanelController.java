@@ -1,7 +1,7 @@
 package com.controller;
 
 import com.view.ui.LevelPanel;
-import com.view.ui.TileModel;
+import com.view.ui.TileUI;
 import com.core.graph.Node;
 import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
@@ -27,7 +27,7 @@ public class LevelPanelController {
             for (int j = 0; j < cells[i].length; j++) {
                 final int x = i * 2; 
                 final int y = j * 2; 
-                final TileModel tile = panel.getTiles()[i][j];
+                final TileUI tile = panel.getTiles()[i][j];
 				final JPanel cell= cells[i][j];
                 
                 cells[i][j].addMouseListener(new MouseAdapter() {

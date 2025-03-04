@@ -7,6 +7,7 @@ import com.core.segments.*;
 public class QuadLineGraph extends Graph<Segment> {
 
 	public QuadLineGraph() {
+		super();
 		this.nodes = new ArrayList<Node<Segment>>();
 	}
 

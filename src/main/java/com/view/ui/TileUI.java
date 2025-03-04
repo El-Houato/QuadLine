@@ -4,7 +4,7 @@ import javax.swing.ImageIcon;
 import java.awt.Point;
 import com.core.tiles.Tile;
 
-public class TileModel {
+public class TileUI {
 	private ImageIcon icon;
 	private String pos;
 	private String text;
@@ -12,11 +12,11 @@ public class TileModel {
 	private Point point;
 	boolean empty;
 
-	public TileModel() {
+	public TileUI() {
 		this.empty = true;
 	}
 
-	public TileModel(ImageIcon icon, int x, int y, Tile tile) {
+	public TileUI(ImageIcon icon, int x, int y, Tile tile) {
 		this.icon = icon;
 		this.pos = "Pos: ( "+ x + ", "+ y + " )";
 		this.tile = tile;
