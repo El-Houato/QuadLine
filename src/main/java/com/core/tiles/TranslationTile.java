@@ -3,6 +3,9 @@ package com.core.tiles;
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
+
+import com.core.segments.Segment;
+
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
@@ -48,13 +51,13 @@ public class TranslationTile extends Tile {
     }
 
 	@Override
-	public void bind(Graph g) {
+	public void bind(QuadLineGraph g) {
 		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-		ArrayList<Node> sideNodes0 = null;
-		ArrayList<Node> nodes = null;
-		ArrayList<Node> sideNodes1 = null;
+		ArrayList<Node<Segment>> sideNodes0 = null;
+		ArrayList<Node<Segment>> nodes = null;
+		ArrayList<Node<Segment>> sideNodes1 = null;
 
 		switch (this.direction) {
 			case UP: {
@@ -164,7 +167,7 @@ public class TranslationTile extends Tile {
 	}
 
 	@Override
-	public void execute(Graph g) {
+	public void execute(QuadLineGraph g) {
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
 	}
 }

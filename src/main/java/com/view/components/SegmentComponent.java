@@ -1,4 +1,4 @@
-package com.view;
+package com.view.components;
 
 import com.core.segments.Segment;
 import com.core.segments.SegmentType;
@@ -13,10 +13,10 @@ import java.awt.*;
  * 
  * Cette classe hérite de {@link JPanel} et utilise {@link Graphics2D} pour dessiner le segment.
  */
-public class SegmentView extends JPanel{
+public class SegmentComponent extends JPanel{
     private Segment segment;
-    private SegmentPosition position ;
-    private int cellSize ;
+    private SegmentPosition position;
+    private int cellSize;
 
     public enum SegmentPosition {
         UP, DOWN, LEFT, RIGHT
@@ -29,7 +29,7 @@ public class SegmentView extends JPanel{
      * @param position La position du segment sur la tuile.
      * @param cellSize La taille de la cellule dans la grille.
      */
-    public SegmentView(Segment segment, SegmentPosition position, int cellSize){
+    public SegmentComponent(Segment segment, SegmentPosition position, int cellSize){
         this.segment = segment;
         this.position = position; 
         this.cellSize=cellSize;

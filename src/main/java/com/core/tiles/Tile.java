@@ -2,6 +2,8 @@ package com.core.tiles;
 
 import com.util.Observable;
 
+import com.core.segments.Segment;
+
 import com.core.graph.*;
 import com.view.ui.ImageLoader;
 
@@ -21,12 +23,12 @@ public class Tile implements Observable {
 	protected final int[] pos;
 	protected final int sides;
 
-	protected ArrayList<Node> nodes; //  UP, LEFT, DOWN, RIGHT
+	protected ArrayList<Node<Segment>> nodes; //  UP, LEFT, DOWN, RIGHT
 
 	public Tile(int i, int j, int sides) {
 		this.pos = new int[]{i, j}; // Set tile position
 
-		this.nodes = new ArrayList<Node>();
+		this.nodes = new ArrayList<Node<Segment>>();
 
 		this.sides = sides;
 	}
@@ -37,7 +39,7 @@ public class Tile implements Observable {
 	public int[] getPos() { return this.pos; }
 	public int getIPos() { return this.pos[0]; }
 	public int getJPos() { return this.pos[1]; }
-	public ArrayList<Node> getNodes(){return this.nodes;}
+	public ArrayList<Node<Segment>> getNodes(){return this.nodes;}
 
 	public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
@@ -48,8 +50,9 @@ public class Tile implements Observable {
 	 * 
 	 * @return Segment[this.nodes]
 	*/
-	public Node[] getEdges() {
-		final Node[] nodes = new Node[this.sides];
+	public Node<Segment>[] getEdges() {
+		@SuppressWarnings("unchecked") // Unchecked type casting
+		final Node<Segment>[] nodes = (Node<Segment>[]) new Node[this.sides];
 
 		for (int i = 0; i < this.sides; i++) {
 			nodes[i] = this.nodes.get(i);
@@ -58,28 +61,28 @@ public class Tile implements Observable {
 		return nodes;
 	}
 
-	public Node getEdge(int i) { return this.nodes.get(i); }
+	public Node<Segment> getEdge(int i) { return this.nodes.get(i); }
 
 	// Setters
-	public void addEdge(Node node) {
+	public void addEdge(Node<Segment> node) {
 		this.nodes.add(node);
 	}
 
-	public void addEdges(Node... nodes) {
+	public void addEdges(Node<Segment>... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			this.nodes.add(nodes[i]);
 		}
 	}
 
 	// Tile logic
-	public void bind(Graph g) {
+	public void bind(QuadLineGraph g) {
 		/* Tile class does absolutly nothing here
 		 * because it doesn't bind
 		 * with any other tile...
 		*/
 	}
 
-	public void execute(Graph g) {
+	public void execute(QuadLineGraph g) {
 		/* Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite

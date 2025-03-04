@@ -2,9 +2,10 @@ package com.view.ui;
 
 import com.core.Level;
 import com.core.graph.Node;
+import com.core.segments.Segment;
 import com.core.tiles.Tile;
-import com.view.SegmentView;
-import com.view.SegmentView.SegmentPosition;
+
+import com.view.components.SegmentComponent;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -77,7 +78,7 @@ public class LevelPanel extends JPanel {
 
 	public void refresh() {
 		System.out.println("Refreshing Level Panel view...");
-		for (Node node : level.getGraph().getNodes()) {
+		for (Node<Segment> node : level.getGraph().getNodes()) {
 			if (node.getCurrentContent() == null) continue;
 
 			int x = node.getCoords()[0];
@@ -93,7 +94,7 @@ public class LevelPanel extends JPanel {
 
 				Component toRemove = null;
 				for (Component comp : cell.getComponents()) {
-					if (comp instanceof SegmentView) {
+					if (comp instanceof SegmentComponent) {
 						toRemove = comp;
 						break;
 					}
@@ -101,10 +102,10 @@ public class LevelPanel extends JPanel {
 				if (toRemove != null) {
 					cell.remove(toRemove);
 				}
-				SegmentPosition position = getSegmentPosition(x, y);
+				SegmentComponent.SegmentPosition position = getSegmentPosition(x, y);
 				if (position != null) {
 					System.out.println("[DEBUG] : Checking position at " + position);
-					SegmentView segmentView = new SegmentView(node.getCurrentContent(), position, cellSize);
+					SegmentComponent segmentView = new SegmentComponent(node.getCurrentContent(), position, cellSize);
 				
 					cell.setLayout(null);
 					cell.setBorder(new LineBorder(Color.BLACK, 1));
@@ -116,18 +117,18 @@ public class LevelPanel extends JPanel {
 		this.repaint();
 	}
 
-	public static SegmentPosition getSegmentPosition(int x, int y) {
+	public static SegmentComponent.SegmentPosition getSegmentPosition(int x, int y) {
 		int offsetX = x % 2;
 		int offsetY = y % 2;
 	
 		if (offsetX == 0 && offsetY == 1) {
-			return SegmentPosition.DOWN;
+			return SegmentComponent.SegmentPosition.DOWN;
 		} else if (offsetX == 1 && offsetY == 1) {
-			return SegmentPosition.LEFT;
+			return SegmentComponent.SegmentPosition.LEFT;
 		} else if (offsetX == 1 && offsetY == 0) {
-			return SegmentPosition.RIGHT;
+			return SegmentComponent.SegmentPosition.RIGHT;
 		} else if (offsetX == 0 && offsetY == 0) {
-			return SegmentPosition.UP;
+			return SegmentComponent.SegmentPosition.UP;
 		} else {
 			System.out.println("ERREUR : Position non reconnue pour (" + x + "," + y + ")");
 			return null; 
