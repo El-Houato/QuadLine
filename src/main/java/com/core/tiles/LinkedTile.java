@@ -1,6 +1,7 @@
 package com.core.tiles;
 
 import com.core.graph.Graph;
+import com.core.graph.GraphLabel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,4 +51,12 @@ public class LinkedTile extends Tile {
             System.out.println("Linked to tile at (" + linked.getIPos() + ", " + linked.getJPos() + ")");
         }
     }
+
+	public void applyRotation(Graph g) {
+		GraphLabel label = new GraphLabel(getIPos() * 2, getJPos() * 2, GraphLabel.Action.DIRECT_ROTATION);
+		g.execute(label);
+		System.out.println("[ROTATE] LinkedTile at (" + getIPos() + ", " + getJPos() + ") rotated.");
+	}
+	
+
 }

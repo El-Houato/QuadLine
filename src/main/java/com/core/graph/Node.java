@@ -47,11 +47,15 @@ public class Node {
 		if (!this.paths.containsKey(path)) {
 			System.out.println("[ERROR] No path found for " + path);
 			return;
+		} else {
+			System.out.println("[NO ERROR] Path found for " + path);
 		}
 	
 		if (this.currentSegment == null) {
 			System.out.println("[ERROR] moveSeg() called but no segment on " + this);
 			return;
+		} else {
+			System.out.println("[NO ERROR] segment detected on  " + this);
 		}
 	
 		Node nextNode = this.paths.get(path);
