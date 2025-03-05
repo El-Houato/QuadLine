@@ -1,5 +1,7 @@
 package com.core.graph;
 
+import com.util.graph.*;
+
 import com.core.segments.Segment;
 import com.core.segments.SegmentType;
 
@@ -12,16 +14,18 @@ public class QuadLineNode extends Node<Segment> {
 		super(i, j);
 	}
 
+	// TODO: Maybe false, depends of if the level can have more segments than garage or not
+	public boolean isValid() { return true; }
+
 	@Override
 	public boolean equals(Object o) {
-		if (!(o instanceof Node)) return false;
+		if (!(o instanceof QuadLineNode)) return false;
 
-		Node node = (Node) o;
+		QuadLineNode node = (QuadLineNode) o;
 
 		return (
 			this.coords[0] == node.coords[0]
 			&& this.coords[1] == node.coords[1]
 		);
 	}
-
 }

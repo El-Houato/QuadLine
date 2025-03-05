@@ -1,4 +1,4 @@
-package com.core.graph;
+package com.util.graph;
 
 import java.util.Objects;
 

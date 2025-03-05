@@ -1,5 +1,6 @@
 package com.core.tiles;
 
+import com.util.graph.GraphLabel;
 import com.core.graph.*;
 
 public class RotationTile extends Tile {

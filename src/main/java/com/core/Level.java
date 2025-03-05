@@ -6,6 +6,7 @@ import com.core.segments.Segment;
 
 import java.util.ArrayList;
 
+import com.util.graph.*;
 import com.core.graph.*;
 import com.core.tiles.*;
 
@@ -112,10 +113,9 @@ public class Level implements Observable {
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, GraphLabel[] possiblePaths, int depth) {
 		if (depth == 0) return currentPath;
 
-		// if (/* isValid */) return currentPath;
+		if (this.graph.isValid()) return currentPath;
 
-		// Get all possible paths
-		for (int i = 0; i < 10; i++) {
+		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			// Add path to the list
 			// Call back
 			this.backtrack(currentPath, possiblePaths, depth - 1);

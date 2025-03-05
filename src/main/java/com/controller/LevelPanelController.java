@@ -1,8 +1,9 @@
 package com.controller;
 
+import com.util.graph.Node;
+
 import com.view.ui.LevelPanel;
 import com.view.ui.TileUI;
-import com.core.graph.Node;
 import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
 import com.core.tiles.TranslationTile;

@@ -1,5 +1,7 @@
 package com.core.graph;
 
+import com.util.graph.*;
+
 import java.util.ArrayList;
 
 import com.core.segments.*;
@@ -41,6 +43,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
+	}
+
+	public boolean isValid() {
+		for (QuadLineNode node : this.nodes) {
+			if (!node.isValid()) return false;
+		}
+
+		return true;
 	}
 
 	public GraphLabel[] getPossibleMoves() {

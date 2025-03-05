@@ -4,6 +4,8 @@ import com.util.Observable;
 
 import com.core.segments.Segment;
 
+// import com.util.graph.*;
+import com.util.graph.GraphLabel;
 import com.core.graph.*;
 import com.view.ui.ImageLoader;
 
@@ -52,7 +54,7 @@ public class Tile implements Observable {
 	*/
 	public QuadLineNode[] getEdges() {
 		@SuppressWarnings("unchecked") // Unchecked type casting
-		final QuadLineNode[] nodes = (QuadLineNode[]) new Node[this.sides];
+		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
 		for (int i = 0; i < this.sides; i++) {
 			nodes[i] = this.nodes.get(i);

@@ -1,4 +1,4 @@
-package com.core.graph;
+package com.util.graph;
 
 import com.core.segments.Segment;
 import com.core.segments.SegmentType;
@@ -65,6 +65,7 @@ public class Node<T> {
 		this.nextContent = null;
 	}
 
+	// Displaying methods
 	@Override
 	public String toString() {
 		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has segment" : "");
