@@ -4,13 +4,12 @@ import com.util.Observable;
 
 import com.core.segments.Segment;
 
-// import com.util.graph.*;
 import com.util.graph.GraphLabel;
 import com.core.graph.*;
+
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
-
 import javax.swing.ImageIcon;
 
 public class Tile implements Observable {

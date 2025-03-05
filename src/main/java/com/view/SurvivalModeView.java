@@ -11,9 +11,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.model.SceneManager;
+import com.util.Observable;
 import com.view.components.CustomButton;
 
-public class SurvivalModeView extends JPanel {
+public class SurvivalModeView extends JPanel implements Observable {
 
     public SurvivalModeView(SceneManager manager) {
         this.setLayout(new BorderLayout());
@@ -35,10 +36,6 @@ public class SurvivalModeView extends JPanel {
          * tacticalButton.addActionListener(l-> manager.showScene("BlitzModeView"));
          */
 
-        CustomButton backButton = new CustomButton("Back to Main Menu");
-        backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(l -> manager.showScene("MainMenu"));
-
         JPanel centerPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10); // Espacement entre les boutons
@@ -49,9 +46,6 @@ public class SurvivalModeView extends JPanel {
 
         gbc.gridy = 1;
         centerPanel.add(blitzButton, gbc);
-
-        gbc.gridy = 2;
-        centerPanel.add(backButton, gbc);
 
         this.add(title, BorderLayout.NORTH);
         this.add(centerPanel, BorderLayout.CENTER);

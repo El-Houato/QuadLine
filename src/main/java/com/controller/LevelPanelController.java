@@ -4,6 +4,7 @@ import com.util.graph.Node;
 
 import com.view.ui.LevelPanel;
 import com.view.ui.TileUI;
+
 import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
 import com.core.tiles.TranslationTile;
@@ -15,7 +16,7 @@ import java.awt.event.MouseAdapter;
 
 public class LevelPanelController {
 	private LevelPanel panel;
-	
+
 	public LevelPanelController(LevelPanel panel) {
 		this.panel = panel;
 		addClickListeners();

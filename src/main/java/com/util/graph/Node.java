@@ -5,7 +5,6 @@ import com.core.segments.SegmentType;
 
 import java.util.Set;
 import java.util.HashMap;
-import java.util.Map;
 
 public class Node<T> {
 	protected int[] coords;
