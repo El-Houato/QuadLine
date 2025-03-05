@@ -7,5 +7,7 @@ public class TestLevel {
         level.display();  // Affichage des liaisons
 
         level.execLinkedTest();  // Exécution du test
+
+        level.display();
     }
 }

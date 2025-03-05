@@ -44,10 +44,26 @@ public class Node {
 	}
 
 	public void moveSeg(GraphLabel path) {
-		if (!this.paths.containsKey(path)) return;
-
-		this.paths.get(path).setNext(this.currentSegment);
+		if (!this.paths.containsKey(path)) {
+			System.out.println("[ERROR] No path found for " + path);
+			return;
+		}
+	
+		if (this.currentSegment == null) {
+			System.out.println("[ERROR] moveSeg() called but no segment on " + this);
+			return;
+		}
+	
+		Node nextNode = this.paths.get(path);
+		System.out.println("[DEBUG] Moving segment from " + this + " to " + nextNode);
+	
+		// Transférer le segment
+		nextNode.setNext(this.currentSegment);
+		this.currentSegment = null; // On enlève le segment du nœud actuel après l'avoir transféré
 	}
+	
+	
+	
 
 	public void setNext(Segment next) {
 		this.nextSegment = next;

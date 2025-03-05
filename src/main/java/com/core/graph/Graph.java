@@ -96,8 +96,9 @@ public class Graph {
 
 			if (currentNode != null) {
 				Segment currentSegment = currentNode.getCurrentSegment();
-	
+				
 				if (currentSegment != null && !currentSegment.getIsHeavy()) {
+					System.out.println("[DEBUG] Avant moveSeg: " + currentNode + " contient un segment.");
 					currentNode.moveSeg(label);
 				} else {
 					GraphLabel reverse = label.getReversedAction();
@@ -113,6 +114,13 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
+
+		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
+    	for (Node node : this.nodes) {
+			if (node.getCurrentSegment() != null) {
+				System.out.println(" - " + node);
+			}
+    	}
 	}
 
 	// Displaying methods
