@@ -2,6 +2,8 @@ package com.core.graph;
 
 import com.util.graph.*;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.ArrayList;
 
 import com.core.segments.*;
@@ -53,11 +55,29 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return true;
 	}
 
-	public GraphLabel[] getPossibleMoves() {
-		for (QuadLineNode node : this.nodes) {
-			if (node.isEmpty()) continue;			
+	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
+		for (int i = 0; i < paths.size(); i++) {
+			this.execute(paths.get(i));
 		}
 
-		return null;
+		final boolean isValidSolution = this.isValid();
+
+		for (int i = paths.size() - 1; i >= 0 ; i--) {
+			this.execute(paths.get(i).getReversedAction());
+		}
+
+		return isValidSolution;
+	}
+
+	public GraphLabel[] getPossibleMoves() {
+		Set<GraphLabel> paths = new HashSet<GraphLabel>();
+
+		for (QuadLineNode node : this.nodes) {
+			if (node.isEmpty()) continue;
+
+			paths.addAll(node.getPathKeys());
+		}
+
+		return paths.toArray(GraphLabel[]::new);
 	}
 }

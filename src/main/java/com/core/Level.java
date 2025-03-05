@@ -87,6 +87,8 @@ public class Level implements Observable {
 		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
 
 		this.bindTiles();
+
+		this.solve(3);
 	}
 
 	// Level logic
@@ -113,13 +115,12 @@ public class Level implements Observable {
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, GraphLabel[] possiblePaths, int depth) {
 		if (depth == 0) return currentPath;
 
-		if (this.graph.isValid()) return currentPath;
+		if (this.graph.isValid() || this.graph.isValidSolution(currentPath)) return currentPath;
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
-			// Add path to the list
-			// Call back
+			currentPath.add(path);
 			this.backtrack(currentPath, possiblePaths, depth - 1);
-			// Pop element
+			currentPath.remove(currentPath.size() - 1);
 		}
 
 		return null;

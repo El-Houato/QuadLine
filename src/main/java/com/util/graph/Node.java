@@ -3,6 +3,7 @@ package com.util.graph;
 import com.core.segments.Segment;
 import com.core.segments.SegmentType;
 
+import java.util.Set;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -40,6 +41,8 @@ public class Node<T> {
 
 	public T getCurrentContent() { return this.currentContent; }
 	public T getNextContent() { return this.nextContent; }
+
+	public Set<GraphLabel> getPathKeys() { return this.paths.keySet(); }
 
 	public boolean isEmpty() { return this.nextContent != null; }
 	
