@@ -59,12 +59,14 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
+        this.chapterManager = new ChapterManager();
         this.mainMenuView = new MainMenuView(this);
         this.storyModeView = new StoryModeView(this);
         this.challengeModeView = new ChallengeModeView(this);
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
+        
 
         this.gameMode = GameMode.MAIN_SCREEN;
 
@@ -79,8 +81,6 @@ public class SceneManager extends JFrame implements Observable {
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
         showScene(gameMode);
-
-        chapterManager = new ChapterManager();
 
         setVisible(true);
     }
@@ -110,18 +110,18 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void nextChapter() {
-        if (chapterManager.nextChapter()) {
-            notifyObservers(this, chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
+        if (this.chapterManager.nextChapter()) {
+            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
         }
     }
 
     public void previousChapter() {
-        if (chapterManager.previousChapter()) {
-            notifyObservers(this, chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
+        if (this.chapterManager.previousChapter()) {
+            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
         }
     }
 
     public int getCurrentChapter() {
-        return chapterManager.getCurrentChapter().getId();
+        return this.chapterManager.getCurrentChapter().getId();
     }
 }
