@@ -11,6 +11,7 @@ import java.util.Map;
 public class QuadLineTeleportationNode extends QuadLineNode {
 	private QuadLineTeleportationNode pairedNode;
 	private boolean isAnimating = false;
+	private static final long ANIMATION_DELAY = 500;
     
     public QuadLineTeleportationNode(int i, int j) {
         super(i, j);
@@ -27,6 +28,7 @@ public class QuadLineTeleportationNode extends QuadLineNode {
     
     public void checkForTeleportation() {
         if (this.pairedNode != null && this.getCurrentContent() != null) {
+			this.isAnimating = true;
             this.pairedNode.setNext(this.getCurrentContent());
             this.setNext(null);
         }
@@ -38,5 +40,18 @@ public class QuadLineTeleportationNode extends QuadLineNode {
     
     public void setAnimating(boolean animating) {
         isAnimating = animating;
+    }
+
+	@Override
+    public void update() {
+        if (this.isAnimating()) {
+            try {
+                Thread.sleep(ANIMATION_DELAY);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            this.setAnimating(false);
+        }
+        super.update();
     }
 }
