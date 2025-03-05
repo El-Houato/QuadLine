@@ -31,7 +31,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			if (!currentNode.getCurrentContent().isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
-			} 
+			}
+			
+			//Teleportation logic
+			if (currentNode instanceof QuadLineTeleportationNode) {
+                QuadLineTeleportationNode teleportNode = (QuadLineTeleportationNode) currentNode;
+                teleportNode.checkForTeleportation();
+            }
 
 			GraphLabel reverse = label.getReversedAction();
 			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
