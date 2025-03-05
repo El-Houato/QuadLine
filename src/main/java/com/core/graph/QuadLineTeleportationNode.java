@@ -9,8 +9,25 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class QuadLineTeleportationNode extends QuadLineNode {
-
-	public QuadLineTeleportationNode(int i, int j) {
-		super(i, j);
-	}
+	private QuadLineTeleportationNode pairedNode;
+    
+    public QuadLineTeleportationNode(int i, int j) {
+        super(i, j);
+        this.pairedNode = null;
+    }
+    
+    public void setPairedNode(QuadLineTeleportationNode node) {
+        this.pairedNode = node;
+    }
+    
+    public QuadLineTeleportationNode getPairedNode() {
+        return pairedNode;
+    }
+    
+    public void checkForTeleportation() {
+        if (this.pairedNode != null && this.getCurrentContent() != null) {
+            this.pairedNode.setNext(this.getCurrentContent());
+            this.setNext(null);
+        }
+    }
 }
