@@ -2,6 +2,8 @@ package com.core.graph;
 
 import java.util.ArrayList;
 
+import com.core.segments.*;
+
 public class Graph {
 	private ArrayList<Node> nodes;
 
@@ -92,15 +94,18 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 
-			if (currentNode != null && !currentNode.getCurrentSegment().getIsHeavy()) {
-				currentNode.moveSeg(label);
-			} 
-			else {
-				GraphLabel reverse = label.getReversedAction();
-				Node previousNode = currentNode.getPaths().get(reverse); 
-
-				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+			if (currentNode != null) {
+				Segment currentSegment = currentNode.getCurrentSegment();
+	
+				if (currentSegment != null && !currentSegment.getIsHeavy()) {
 					currentNode.moveSeg(label);
+				} else {
+					GraphLabel reverse = label.getReversedAction();
+					Node previousNode = currentNode.getPaths().get(reverse);
+	
+					if (previousNode != null && previousNode.getNexSegment() == currentSegment) {
+						currentNode.moveSeg(label);
+					}
 				}
 			}
 		}
