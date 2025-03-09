@@ -1,10 +1,10 @@
 package com.util.json;
 
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.file.*;
 import java.util.*;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 interface JSONFileManagerInterface {
 	Object read(String key);
@@ -35,17 +35,16 @@ public class JSONFileManager implements JSONFileManagerInterface {
 	}
 
 	private void open() {
-		try (BufferedReader reader = new BufferedReader(new FileReader(this.path))) {
-			StringBuilder content = new StringBuilder();
-			String line;
-			while ((line = reader.readLine()) != null) {
-				content.append(line);
-			}
-			this.jsonObject = parseJson(content.toString());
-		} catch (IOException e) {
-			this.jsonObject = new HashMap<>();
-		}
-	}
+        ObjectMapper objectMapper = new ObjectMapper();
+
+        try {
+            String content = Files.readString(Paths.get(this.path));
+            this.jsonObject = objectMapper.readValue(content, new TypeReference<Map<String, Object>>() {});
+        } catch (IOException e) {
+            this.jsonObject = new HashMap<>();
+            System.err.println("Erreur lors de la lecture du fichier JSON : " + e.getMessage());
+        }
+    }
 
 	private Map<String, Object> parseJson(String json) {
 		Map<String, Object> map = new HashMap<>();
@@ -130,45 +129,41 @@ public class JSONFileManager implements JSONFileManagerInterface {
 	//! Lecture
 
 	public Object read(String key) {
-		this.open();
-		return readValueByKey(this.jsonObject, key);
-	}
+        this.open();
+        return readValueByKey(this.jsonObject, key);
+    }
 	
 	private Object readValueByKey(Map<String, Object> root, String key) {
-		String[] keys = key.split("\\."); // Séparer la clé en parties (par exemple "tile.x" devient ["tile", "x"])
-		Map<String, Object> current = root;
-	
-		for (int i = 0; i < keys.length - 1; i++) {
-			String keyPart = keys[i];
-	
-			// Si la partie de la clé fait référence à un tableau (par exemple "sides[0]"), on doit le gérer
-			if (keyPart.contains("[")) {
-				String arrayName = keyPart.substring(0, keyPart.indexOf("["));
-				int index = Integer.parseInt(keyPart.substring(keyPart.indexOf("[") + 1, keyPart.indexOf("]")));
-	
-				// Naviguer dans l'objet parent
-				Object obj = current.get(arrayName);
-				if (obj instanceof List) {
-					List<?> list = (List<?>) obj;
-					if (index < list.size()) {
-						current = (Map<String, Object>) list.get(index); // Extraire l'élément du tableau
-					} else {
-						return null; // Index invalide
-					}
-				} else {
-					return null; // Si l'élément n'est pas un tableau, retourner null
-				}
-			} else {
-				// Sinon, c'est un attribut d'objet simple
-				Object obj = current.get(keyPart);
-				if (obj instanceof Map) {
-					current = (Map<String, Object>) obj; // Naviguer dans le sous-objet
-				} else {
-					return obj; // Retourner la valeur si on atteint la clé finale
-				}
-			}
-		}
-		// Retourner la valeur de la dernière clé
-		return current.get(keys[keys.length - 1]);
-	}
+        String[] keys = key.split("\\.");
+        Map<String, Object> current = root;
+
+        for (int i = 0; i < keys.length - 1; i++) {
+            String keyPart = keys[i];
+
+            if (keyPart.contains("[")) {
+                String arrayName = keyPart.substring(0, keyPart.indexOf("["));
+                int index = Integer.parseInt(keyPart.substring(keyPart.indexOf("[") + 1, keyPart.indexOf("]")));
+
+                Object obj = current.get(arrayName);
+                if (obj instanceof List) {
+                    List<?> list = (List<?>) obj;
+                    if (index < list.size()) {
+                        current = (Map<String, Object>) list.get(index);
+                    } else {
+                        return null;
+                    }
+                } else {
+                    return null;
+                }
+            } else {
+                Object obj = current.get(keyPart);
+                if (obj instanceof Map) {
+                    current = (Map<String, Object>) obj;
+                } else {
+                    return obj;
+                }
+            }
+        }
+        return current.get(keys[keys.length - 1]);
+    }
 }
