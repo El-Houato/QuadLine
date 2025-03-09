@@ -2,7 +2,6 @@ package com.model;
 
 import javax.swing.*;
 import com.util.Observable;
-import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
@@ -89,7 +88,6 @@ public class SceneManager extends JFrame implements Observable {
         cardLayout.show(mainPanel, getSceneName(mode));
         mainPanel.revalidate();
         mainPanel.repaint();
-        SoundManager.playMusicForScene(mode, true);
     }
 
     private String getSceneName(GameMode mode) {
