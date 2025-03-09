@@ -166,4 +166,41 @@ public class JSONFileManager implements JSONFileManagerInterface {
         }
         return current.get(keys[keys.length - 1]);
     }
+
+	public static void main(String[] args) {
+        // Remplacez "data.json" par le chemin de votre fichier JSON
+        JSONFileManager reader = new JSONFileManager("assets/level/level1.json");
+    
+        // Lire les valeurs spécifiques pour tile1
+        System.out.println("Position X de tile1 : " + reader.read("tile1.x"));    // Affiche 10
+        System.out.println("Position Y de tile1 : " + reader.read("tile1.y"));    // Affiche 20
+    
+        // Lire le tableau des côtés de tile1
+        List<Map<String, Object>> sidesTile1 = (List<Map<String, Object>>) reader.read("tile1.sides");
+    
+        // Accéder à un élément spécifique dans l'array de tile1
+        if (sidesTile1 != null && !sidesTile1.isEmpty()) {
+            Map<String, Object> firstSideTile1 = sidesTile1.get(0);
+            System.out.println("Premier côté de tile1 - type : " + firstSideTile1.get("type"));  // Affiche 1
+            System.out.println("Premier côté de tile1 - isGarage : " + firstSideTile1.get("isGarage"));  // Affiche true
+            System.out.println("Premier côté de tile1 - isHeavy : " + firstSideTile1.get("isHeavy"));  // Affiche false
+        }
+        
+        // Lire les valeurs spécifiques pour tile2
+        System.out.println("Position X de tile2 : " + reader.read("tile2.x"));    // Affiche 1
+        System.out.println("Position Y de tile2 : " + reader.read("tile2.y"));    // Affiche 2
+    
+        // Lire le tableau des côtés de tile2
+        List<Map<String, Object>> sidesTile2 = (List<Map<String, Object>>) reader.read("tile2.sides");
+    
+        // Accéder à un élément spécifique dans l'array de tile2
+        if (sidesTile2 != null && !sidesTile2.isEmpty()) {
+            for(int i = 0; i < 4 ; i++){
+                Map<String, Object> firstSideTile2 = sidesTile2.get(i);
+                System.out.println("Premier côté de tile2 - type : " + firstSideTile2.get("type"));
+                System.out.println("Premier côté de tile2 - isGarage : " + firstSideTile2.get("isGarage"));
+                System.out.println("Premier côté de tile2 - isHeavy : " + firstSideTile2.get("isHeavy"));
+            }
+        }
+    }
 }
