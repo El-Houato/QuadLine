@@ -50,7 +50,7 @@ public class SceneManager extends JFrame implements Observable {
         int minHeight = (int) (1080 * 0.4);
         setMinimumSize(new Dimension(minWidth, minHeight));
 
-        ImageIcon logo = new ImageIcon("assets/image/quadline.jpg");
+        ImageIcon logo = new ImageIcon("assets/image/quadline.png");
         setIconImage(logo.getImage());
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
