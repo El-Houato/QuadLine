@@ -1,5 +1,7 @@
 package com.controller;
 
+import javax.swing.JButton;
+
 import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
 import com.util.Observable;
@@ -93,6 +95,22 @@ public class MenuController implements Observer {
                 }
                 SoundManager.playMusicForGameMode(mode);
 
+            }
+        }
+
+        if (action.equals("CHANGE_LEVEL")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String level = (String) button.getClientProperty("action");
+                if (level != null) {
+                    String[] parts = level.split("_");//Permet de séparer le mot LEVEL_ et le numéro du niveau
+                    if (parts.length == 2) {
+                        // int levelId = Integer.parseInt(parts[1]);
+                        //this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la méthode nécessaire
+                        // this.manager.gameMode = GameMode.CHALLENGE_MODE;
+                    }
+                }
+                
             }
         }
     }
