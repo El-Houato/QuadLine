@@ -64,7 +64,7 @@ test: compile.test run.test
 # -------------------------
 compile.main:
 	@javac -d $(BIN_PATH) -sourcepath $(SOURCE_PATH) \
-		-classpath "$(SVG_JAR)$(SEP)$(BIN_PATH)" \
+		-classpath "$(SVG_JAR)$(SEP)$(BIN_PATH)$(SEP)$(JACKSON_CORE)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
