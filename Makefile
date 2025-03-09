@@ -7,6 +7,10 @@ BIN_PATH_TEST := bin-test
 JUNIT_JAR := lib/junit-platform-console-standalone-1.12.0.jar
 SVG_JAR := lib/svgSalamander-1.1.4.jar
 
+JACKSON_CORE := lib/jackson-core-2.15.0.jar
+JACKSON_ANNOTATION := lib/jackson-annotations-2.15.0.jar
+JACKSON_DATABIND := lib/jackson-databind-2.15.0.jar
+
 .PHONY: test run all clean compile.test run.test compile.main run.main
 
 .test: compile.test run.test
@@ -29,7 +33,7 @@ endif
 # -------------------------
 compile.test:
 	@javac -d $(BIN_PATH_TEST) -sourcepath $(SOURCE_PATH):$(SOURCE_PATH_TEST) \
-		-classpath "$(JUNIT_JAR)$(SEP)$(SVG_JAR)$(SEP)$(BIN_PATH_TEST)" \
+		-classpath "$(JUNIT_JAR)$(SEP)$(SVG_JAR)$(SEP)$(JACKSON_CORE)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)$(SEP)$(BIN_PATH_TEST)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
