@@ -51,7 +51,9 @@ public class SceneManager extends JFrame implements Observable {
         setMinimumSize(new Dimension(minWidth, minHeight));
 
         ImageIcon logo = new ImageIcon("assets/image/quadline.png");
-        setIconImage(logo.getImage());
+        Image image = logo.getImage().getScaledInstance(256,256, Image.SCALE_SMOOTH);
+        setIconImage(image);
+        
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation(dim.width / 2 - getWidth() / 2, dim.height / 2 - getHeight() / 2);
