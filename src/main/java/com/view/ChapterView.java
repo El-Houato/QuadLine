@@ -13,12 +13,10 @@ import java.io.File;
 public class ChapterView extends JPanel implements Observable {
     private JLabel title;
     private GifPanel gifPanel;
-    private SceneManager manager;
     private int chapterId;
 
     public ChapterView(SceneManager manager, int chapterId) {
         this.chapterId = chapterId;
-        this.manager = manager;
 
         setLayout(new BorderLayout());
 
