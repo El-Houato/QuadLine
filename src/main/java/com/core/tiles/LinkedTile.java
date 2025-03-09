@@ -1,12 +1,14 @@
 package com.core.tiles;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.core.graph.Graph;
 import com.core.graph.GraphLabel;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class LinkedTile extends AbstractLinkedTile {
+private static final Set<LinkedTile> executedTiles = new HashSet<>();
 
 	public LinkedTile(int i, int j, int sides) {
 		super(i, j, sides);
@@ -20,6 +22,10 @@ public class LinkedTile extends AbstractLinkedTile {
 	/** Exécute l'action et propage aux tuiles liées */
 	@Override
 	public void execute(Graph g) {
+		if (executedTiles.contains(this)) {
+            return; // Évite l'exécution répétée
+        }
+        executedTiles.add(this);
 		System.out.println("[INFO] Executing LinkedTile at (" + getIPos() + ", " + getJPos() + ")");
 
 		// Exécuter l'action pour cette tuile
@@ -30,6 +36,7 @@ public class LinkedTile extends AbstractLinkedTile {
 			System.out.println("[INFO] Propagating action to LinkedTile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
 			linkedTile.execute(g);
 		}
+		executedTiles.clear();
 	}
 
 	@Override
