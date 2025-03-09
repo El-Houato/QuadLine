@@ -35,7 +35,7 @@ import com.util.sound.SoundManager;
  * can react to scene changes.
  * </p>
  * 
- * @version 1.0
+ * @version 2.0
  */
 public class MenuController implements Observer {
 

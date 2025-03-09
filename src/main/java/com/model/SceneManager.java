@@ -2,6 +2,7 @@ package com.model;
 
 import javax.swing.*;
 import com.util.Observable;
+import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
 import com.view.ChapterView;
 import com.view.MainMenuView;
@@ -82,6 +83,7 @@ public class SceneManager extends JFrame implements Observable {
 
         chapterManager = new ChapterManager();
 
+        SoundManager.playMusicForGameMode(gameMode);
         setVisible(true);
     }
 

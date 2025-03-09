@@ -64,7 +64,7 @@ import java.util.Map;
  * </ul>
  * 
  * @author Ouahid HOUAT
- * @version 1.0
+ * @version 2.3
  */
 public class SoundManager {
 
@@ -170,13 +170,13 @@ public class SoundManager {
                 scene = SceneMusic.CHAPTER_0;
                 break;
             case CHALLENGE_MODE:
-                // scene = SceneMusic.CHALLENGE;
+                scene = SceneMusic.TITLE_SCREEN;
                 break;
             case SURVIVAL_MODE:
-                // scene = SceneMusic.SURVIVAL;
+                scene = SceneMusic.TITLE_SCREEN;
                 break;
             case MULTIPLAYER_MODE:
-                // scene = SceneMusic.MULTIPLAYER;
+                scene = SceneMusic.TITLE_SCREEN;
                 break;
         }
         if (scene != null) {
@@ -217,6 +217,9 @@ public class SoundManager {
      * @param loop If true, the music will loop continuously.
      */
     private static void play(SceneMusic name, boolean loop) {
+        if (currentMusic != null && currentMusic.isRunning() && currentMusic == soundClips.get(name)) {
+            return;
+        }
         stop();
 
         currentMusic = soundClips.get(name);
