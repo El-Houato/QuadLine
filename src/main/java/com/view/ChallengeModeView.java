@@ -1,13 +1,16 @@
 package com.view;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import com.model.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
+import com.view.components.ImagePanel;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
 import java.io.File;
 
 public class ChallengeModeView extends JPanel implements Observable {
@@ -19,17 +22,30 @@ public class ChallengeModeView extends JPanel implements Observable {
     private JPanel centerPanel; // Panel to hold level buttons
 
     public ChallengeModeView(SceneManager manager) {
+
         setLayout(new BorderLayout());
+
+        // Create the center panel with level buttons
+        BufferedImage background = null;
+        try {
+            background = ImageIO.read(new File("assets/image/blackCubeBackground.jpg"));
+        } catch (Exception e) {
+            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+        }
+        ImagePanel mainPanel = new ImagePanel(background);
+
+        mainPanel.setLayout(new BorderLayout());
+        add(mainPanel, BorderLayout.CENTER);
 
         JLabel title = new JLabel("Challenge Mode", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
-        // Create the center panel with level buttons
         centerPanel = new JPanel(new GridBagLayout());
+        centerPanel.setOpaque(false);
 
         // Add title and center panel to the main panel
-        add(title, BorderLayout.NORTH);
-        add(centerPanel, BorderLayout.CENTER);
+        mainPanel.add(title, BorderLayout.NORTH);
+        mainPanel.add(centerPanel, BorderLayout.CENTER);
 
         // Create and add navigation buttons
         Icon prevIcon = new ImageIcon("assets/image/buttons/leftArrow.png");
@@ -65,6 +81,7 @@ public class ChallengeModeView extends JPanel implements Observable {
         });
 
         JPanel leftPanel = new JPanel(new GridBagLayout());
+        leftPanel.setOpaque(false);
         GridBagConstraints leftGbc = new GridBagConstraints();
         leftGbc.gridx = 0;
         leftGbc.gridy = 0;
@@ -73,6 +90,7 @@ public class ChallengeModeView extends JPanel implements Observable {
         leftPanel.add(prevButton, leftGbc);
 
         JPanel rightPanel = new JPanel(new GridBagLayout());
+        rightPanel.setOpaque(false);
         GridBagConstraints rightGbc = new GridBagConstraints();
         rightGbc.gridx = 0;
         rightGbc.gridy = 0;
@@ -80,8 +98,8 @@ public class ChallengeModeView extends JPanel implements Observable {
         rightGbc.anchor = GridBagConstraints.CENTER;
         rightPanel.add(nextButton, rightGbc);
 
-        add(leftPanel, BorderLayout.WEST);
-        add(rightPanel, BorderLayout.EAST);
+        mainPanel.add(leftPanel, BorderLayout.WEST);
+        mainPanel.add(rightPanel, BorderLayout.EAST);
 
         // Load the first page
         updateLevelButtons();
@@ -90,7 +108,7 @@ public class ChallengeModeView extends JPanel implements Observable {
     private void showPreviousPage() {
         if (currentPage > 0) {
             currentPage--;
-            updateLevelButtons();
+            animatePageTransition(-1);
         }
     }
 
@@ -98,7 +116,52 @@ public class ChallengeModeView extends JPanel implements Observable {
         int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
         if (currentPage < totalPages - 1) {
             currentPage++;
-            updateLevelButtons();
+            animatePageTransition(1);
+        }
+    }
+
+    private void animatePageTransition(int direction) {
+        int animationDuration = 500; // Augmentez cette valeur pour ralentir l'animation (en millisecondes)
+        int framesPerSecond = 60; // Frames par seconde pour l'animation
+        int totalFrames = animationDuration * framesPerSecond / 1000;
+        int frameDelay = 1000 / framesPerSecond; // Délai entre chaque frame en millisecondes
+
+        int startX = centerPanel.getX();
+        int targetX = direction == 1 ? -getWidth() : getWidth(); // Inverser le sens de la transition
+
+        Timer timer = new Timer(frameDelay, new ActionListener() {
+            int frame = 0;
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (frame < totalFrames) {
+                    // Utilisation d'une fonction d'easing pour une transition fluide
+                    double progress = (double) frame / totalFrames;
+                    double easedProgress = easeInOutQuad(progress); // Appliquer la fonction d'easing
+                    int newX = startX + (int) (easedProgress * (targetX - startX));
+                    centerPanel.setLocation(newX, centerPanel.getY());
+                    frame++;
+                } else {
+                    ((Timer) e.getSource()).stop();
+                    centerPanel.setLocation(0, 0); // Réinitialiser la position après l'animation
+                    updateLevelButtons(); // Mettre à jour les boutons après la transition
+                }
+            }
+        });
+        timer.start();
+    }
+
+    /**
+     * Easing function for smooth transitions (quadratic easing in and out).
+     *
+     * @param t Progress (0 to 1).
+     * @return Eased progress.
+     */
+    private double easeInOutQuad(double t) {
+        if (t < 0.5) {
+            return 2 * t * t;
+        } else {
+            return -1 + (4 - 2 * t) * t;
         }
     }
 
