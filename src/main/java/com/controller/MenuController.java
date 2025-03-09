@@ -1,11 +1,10 @@
 package com.controller;
 
-import javax.swing.JButton;
-
 import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.sound.SoundManager;
 
 /**
  * <h1>MenuController</h1>
@@ -85,26 +84,15 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        if (action.equals("CHANGE_SCENE")) {
+        if (action.equals("CHANGE_GAMEMODE")) {
             if (arg instanceof GameMode) {
                 GameMode mode = (GameMode) arg;
                 if (this.manager.gameMode != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameMode = mode;
                 }
+                SoundManager.playMusicForGameMode(mode);
 
-            }
-        }
-
-        if (action.equals("CHANGE_CHAPTER")) {
-            if (arg instanceof JButton) {
-                JButton button = (JButton) arg;
-                String buttonAction = (String) button.getClientProperty("action");
-                if (buttonAction.equals("NEXT_CHAPTER")) {
-                    this.manager.nextChapter();
-                } else if (buttonAction.equals("PREVIOUS_CHAPTER")) {
-                    this.manager.previousChapter();
-                }
             }
         }
     }

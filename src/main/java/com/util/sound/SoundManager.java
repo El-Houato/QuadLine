@@ -160,6 +160,31 @@ public class SoundManager {
         }
     }
 
+    public static void playMusicForGameMode(GameMode mode) {
+        SceneMusic scene = null;
+        switch (mode) {
+            case MAIN_SCREEN:
+                scene = SceneMusic.TITLE_SCREEN;
+                break;
+            case STORY_MODE:
+                scene = SceneMusic.CHAPTER_0;
+                break;
+            case CHALLENGE_MODE:
+                // scene = SceneMusic.CHALLENGE;
+                break;
+            case SURVIVAL_MODE:
+                // scene = SceneMusic.SURVIVAL;
+                break;
+            case MULTIPLAYER_MODE:
+                // scene = SceneMusic.MULTIPLAYER;
+                break;
+        }
+        if (scene != null) {
+            playMusicForScene(scene);
+        }
+
+    }
+
     public static void playMusicForChapter(int chapterId) {
         SceneMusic scene = null;
         switch (chapterId) {
@@ -178,11 +203,11 @@ public class SoundManager {
             case 4:
                 scene = SceneMusic.CHAPTER_4;
                 break;
-            default:
-                scene = SceneMusic.CHAPTER_0;
-                break;
         }
-        playMusicForScene(scene);
+        if (scene != null) {
+            playMusicForScene(scene);
+        }
+
     }
 
     /**

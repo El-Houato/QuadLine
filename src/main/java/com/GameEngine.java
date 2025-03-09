@@ -2,6 +2,7 @@ package com;
 
 import javax.swing.SwingUtilities;
 
+import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
 import com.model.GameModel;
@@ -14,8 +15,14 @@ public class GameEngine {
 
     private GameModel model;
     private GameView view;
+
     private GameController controller;
+
+    @SuppressWarnings("unused")
     private MenuController menuController;
+    @SuppressWarnings("unused")
+    private ChapterController chapterController;
+
     private SceneManager sceneManager;
 
     public GameEngine() {
@@ -29,6 +36,7 @@ public class GameEngine {
         SwingUtilities.invokeLater(() -> {
             this.sceneManager = new SceneManager();
             this.menuController = new MenuController(sceneManager);
+            this.chapterController = new ChapterController(sceneManager);
         });
 
         this.controller.setState("Running");

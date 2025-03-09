@@ -3,6 +3,7 @@ package com.model;
 import javax.swing.*;
 import com.util.Observable;
 import com.view.ChallengeModeView;
+import com.view.ChapterView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
 import com.view.NavigationView;
@@ -121,5 +122,9 @@ public class SceneManager extends JFrame implements Observable {
 
     public int getCurrentChapter() {
         return chapterManager.getCurrentChapter().getId();
+    }
+
+    public ChapterView getChapterView() {
+        return this.storyModeView.getChapterView();
     }
 }
