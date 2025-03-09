@@ -99,6 +99,8 @@ public class Level implements Observable {
 
 		t1.addLinkedTile(t3);
 		t3.addLinkedRotationTile(t1);
+		t1.addLinkedTile(t2);
+    	//t2.addLinkedTile(t1);
 
 		this.bindTiles();
 	}

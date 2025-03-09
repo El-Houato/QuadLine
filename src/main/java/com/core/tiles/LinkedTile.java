@@ -19,14 +19,21 @@ public class LinkedTile extends Tile {
 		return "LINKED";
 	}
 
+	public List<LinkedTile> getLinkedTiles(){
+		return this.linkedTiles;
+	}
+
 	/** Lie cette tuile à une autre pour partager les actions */
 	public void addLinkedTile(Tile tile) {
-		if (tile != null && tile instanceof LinkedTile && !linkedTiles.contains(tile)) {
-			LinkedTile linkedTile = (LinkedTile) tile;
-			linkedTiles.add(linkedTile);
-			linkedTile.addLinkedTile(this);
+		if (tile != null && (tile instanceof LinkedTile || tile instanceof LinkedRotationTile) && !linkedTiles.contains(tile)) {
+			linkedTiles.add((LinkedTile) tile);
+			if (tile instanceof LinkedTile) {
+				((LinkedTile) tile).addLinkedTile(this);
+			} else if (tile instanceof LinkedRotationTile) {
+				((LinkedRotationTile) tile).addLinkedRotationTile(this);
+			}
 		}
-	}
+	}	
 
 	/** Exécute l'action et propage aux tuiles liées */
 	@Override
