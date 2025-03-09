@@ -34,6 +34,7 @@ public class Level implements Observable {
 	private void addTile(Tile tile) {
 		if (tile instanceof RotationTile) tile = (RotationTile) tile;
 		if (tile instanceof TranslationTile) tile = (TranslationTile) tile;
+		if (tile instanceof LinkedRotationTile) tile = (LinkedRotationTile) tile;
 
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
@@ -89,15 +90,13 @@ public class Level implements Observable {
 		}
 		System.out.println("Creating test level with Linked Tiles...");
 		
-		LinkedTile t1 = new LinkedTile(0, 1, 4);
+		Tile t1 = new Tile(0, 1, 4);
 		TranslationTile t2 = new TranslationTile(1,1,4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(2, 1, 4);
+		LinkedRotationTile t3 = new LinkedRotationTile(2, 1, 4, t1);
 
 		this.addTile(t1);
 		this.addTile(t2);
 		this.addTile(t3);
-
-		t1.addLinkedTile(t3);
 
 		this.bindTiles();
 	}
