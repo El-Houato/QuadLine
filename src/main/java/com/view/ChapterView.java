@@ -16,12 +16,12 @@ public class ChapterView extends JPanel implements Observable {
     private SceneManager manager;
     private int chapterId;
 
-    public ChapterView(SceneManager manager, int chapterId) {
-        this.chapterId = chapterId;
+    public ChapterView(SceneManager manager) {
         this.manager = manager;
 
         setLayout(new BorderLayout());
 
+        this.chapterId = this.manager.getCurrentChapter();
         // Définir le titre dynamique
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
