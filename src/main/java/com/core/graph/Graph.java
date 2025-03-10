@@ -89,7 +89,7 @@ public class Graph {
 		return false;
 	}
 
-	/*public void execute(GraphLabel label) {
+	public void execute(GraphLabel label) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
@@ -121,9 +121,9 @@ public class Graph {
 				System.out.println(" - " + node);
 			}
     	}
-	} */
+	} 
 
-	public void execute(GraphLabel label) {
+	/*public void execute(GraphLabel label) {
 		// Trouver le Node qui contient le segment
 		Node nodeWithSegment = null;
 	
@@ -154,7 +154,7 @@ public class Graph {
 				System.out.println(" - " + node);
 			}
 		}
-	}
+	}*/
 	
 
 	// Displaying methods

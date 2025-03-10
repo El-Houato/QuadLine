@@ -42,6 +42,7 @@ public class Level implements Observable {
 
 		// Add tile to tiles matrix
 		this.tiles[i/2][j/2] = tile;
+		System.out.println("tile : " + tile.getType()+ "tab pos :" + i/2 + " " + j/2);
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
@@ -56,6 +57,11 @@ public class Level implements Observable {
 
 		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
 			.orElseGet(() -> new Node(i, j + 1));
+
+		System.out.println(" coordone de node 0" + node0.getIPos()+ " " + node0.getJPos());
+		System.out.println(" coordone de node 1" + node1.getIPos()+ " " + node1.getJPos());
+		System.out.println(" coordone de node 2" + node2.getIPos()+ " " + node2.getJPos());
+		System.out.println(" coordone de node 3" + node3.getIPos()+ " " + node3.getJPos());
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
@@ -85,14 +91,14 @@ public class Level implements Observable {
 
 	
 	public void createLinkedTestLevel(){
-		if (this.tiles.length != 3){
+		if (this.tiles.length != 4){
 			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
 		}
 		System.out.println("Creating test level with Linked Tiles...");
 		
-		Tile t1 = new Tile(0, 1, 4);
-		TranslationTile t2 = new TranslationTile(1,1,4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(2, 1, 4, t1);
+		Tile t1 = new Tile(1, 2, 4);
+		TranslationTile t2 = new TranslationTile(2,2,4, Tile.Direction.RIGHT);
+		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
 
 		this.addTile(t1);
 		this.addTile(t2);
@@ -103,7 +109,8 @@ public class Level implements Observable {
 
 	public void execLinkedTest() {
 		System.out.println("Executing test on LinkedRotationTile...");
-		this.getTile(0, 1).execute(graph);
+		//this.getTile(0, 1).execute(graph);
+		//System.out.println("je lance l'exec a la tile 2 1");
 		this.getTile(2, 1 ).execute(graph);
 	}
 
