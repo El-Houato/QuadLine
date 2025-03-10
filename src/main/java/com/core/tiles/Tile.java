@@ -82,8 +82,6 @@ public class Tile implements Observable {
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite
 		*/
-
-		System.out.println("[ERROR] : tile execute called but is empty");
 	}
 
 	// Displaying methods

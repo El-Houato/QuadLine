@@ -103,7 +103,7 @@ public class Graph {
 				} else {
 					GraphLabel reverse = label.getReversedAction();
 					Node previousNode = currentNode.getPaths().get(reverse);
-	
+					// il y a une couille dans l'equation ici ....
 					if (previousNode != null && previousNode.getNexSegment() == currentSegment) {
 						currentNode.moveSeg(label);
 					}
