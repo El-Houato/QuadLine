@@ -12,7 +12,7 @@ public class StoryModeView extends JPanel implements Observable {
 
     public StoryModeView(SceneManager manager) {
         this.manager = manager;
-        this.chapterId = 0; // Stocke l’ID du chapitre
+        this.chapterId = this.manager.getChapterManager().getCurrentChapter().getId(); // Stocke l’ID du chapitre
 
         setLayout(new BorderLayout());
 

@@ -51,9 +51,8 @@ public class SceneManager extends JFrame implements Observable {
         setMinimumSize(new Dimension(minWidth, minHeight));
 
         ImageIcon logo = new ImageIcon("assets/image/quadline.png");
-        Image image = logo.getImage().getScaledInstance(256,256, Image.SCALE_SMOOTH);
+        Image image = logo.getImage().getScaledInstance(256, 256, Image.SCALE_SMOOTH);
         setIconImage(image);
-        
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation(dim.width / 2 - getWidth() / 2, dim.height / 2 - getHeight() / 2);
@@ -63,11 +62,13 @@ public class SceneManager extends JFrame implements Observable {
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
         this.mainMenuView = new MainMenuView(this);
+        this.chapterManager = new ChapterManager();
         this.storyModeView = new StoryModeView(this);
         this.challengeModeView = new ChallengeModeView(this);
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
+        
 
         this.gameMode = GameMode.MAIN_SCREEN;
 
@@ -82,8 +83,6 @@ public class SceneManager extends JFrame implements Observable {
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
         showScene(gameMode);
-
-        chapterManager = new ChapterManager();
 
         SoundManager.playMusicForGameMode(gameMode);
         setVisible(true);
@@ -130,5 +129,9 @@ public class SceneManager extends JFrame implements Observable {
 
     public ChapterView getChapterView() {
         return this.storyModeView.getChapterView();
+    }
+
+    public ChapterManager getChapterManager() {
+        return this.chapterManager;
     }
 }

@@ -9,7 +9,7 @@ public class ChapterManager implements Observable {
     private List<ChapterModel> chapters;
 
     // TODO: Stocker le dernier chapitre complété pour l'attribut
-    private int currentChapterIndex = 0; // Indice du chapitre par défaut
+    private int currentChapterIndex; // Indice du chapitre par défaut
 
     public ChapterManager() {
         chapters = new ArrayList<>();
@@ -54,5 +54,9 @@ public class ChapterManager implements Observable {
 
     public List<ChapterModel> getAllChapters() {
         return chapters;
+    }
+
+    public int getNumberOfChapters() {
+        return chapters.size();
     }
 }

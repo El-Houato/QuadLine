@@ -20,9 +20,10 @@ public class ChallengeModeView extends JPanel implements Observable {
     private final int LEVELS_PER_ROW = 5; // Levels per row
     private int currentPage = 0; // Current page index
     private JPanel centerPanel; // Panel to hold level buttons
+    private JButton prevButton; // Button to go to the previous page
+    private JButton nextButton; // Button to go to the next page
 
     public ChallengeModeView(SceneManager manager) {
-
         setLayout(new BorderLayout());
 
         // Create the center panel with level buttons
@@ -33,7 +34,6 @@ public class ChallengeModeView extends JPanel implements Observable {
             throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
         }
         ImagePanel mainPanel = new ImagePanel(background);
-
         mainPanel.setLayout(new BorderLayout());
         add(mainPanel, BorderLayout.CENTER);
 
@@ -54,12 +54,12 @@ public class ChallengeModeView extends JPanel implements Observable {
         Icon nextIcon = new ImageIcon("assets/image/buttons/rightArrow.png");
         nextIcon = new ImageIcon(((ImageIcon) nextIcon).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
 
-        JButton prevButton = new JButton(prevIcon);
+        prevButton = new JButton(prevIcon);
         prevButton.setPreferredSize(new Dimension(50, 50));
         prevButton.setBorderPainted(false);
         prevButton.setContentAreaFilled(false);
 
-        JButton nextButton = new JButton(nextIcon);
+        nextButton = new JButton(nextIcon);
         nextButton.setPreferredSize(new Dimension(50, 50));
         nextButton.setBorderPainted(false);
         nextButton.setContentAreaFilled(false);
@@ -103,12 +103,14 @@ public class ChallengeModeView extends JPanel implements Observable {
 
         // Load the first page
         updateLevelButtons();
+        updateNavigationButtons();
     }
 
     private void showPreviousPage() {
         if (currentPage > 0) {
             currentPage--;
             animatePageTransition(-1);
+            updateNavigationButtons();
         }
     }
 
@@ -117,6 +119,7 @@ public class ChallengeModeView extends JPanel implements Observable {
         if (currentPage < totalPages - 1) {
             currentPage++;
             animatePageTransition(1);
+            updateNavigationButtons();
         }
     }
 
@@ -183,8 +186,13 @@ public class ChallengeModeView extends JPanel implements Observable {
             gbc.gridy = (i - startLevel) / LEVELS_PER_ROW;
             centerPanel.add(button, gbc);
         }
-
         centerPanel.revalidate();
         centerPanel.repaint();
+    }
+
+    private void updateNavigationButtons() {
+        int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
+        prevButton.setVisible(currentPage > 0);
+        nextButton.setVisible(currentPage < totalPages - 1);
     }
 }

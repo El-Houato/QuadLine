@@ -26,6 +26,7 @@ public class ChapterController implements Observer {
                 } else if (buttonAction.equals("PREVIOUS_CHAPTER")) {
                     this.manager.previousChapter();
                 }
+                this.manager.getChapterView().updateNavigationButtons();
             }
         }
 
