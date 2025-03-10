@@ -1,5 +1,7 @@
 package com.controller;
 
+import com.util.Verbose;
+
 import com.model.CharacterModel;
 import com.model.DialogueModel;
 import com.util.Observable;
@@ -8,7 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-public class DialogueController {
+public class DialogueController implements Verbose {
     private List<DialogueModel> dialogues;
     private int currentIndex = 0;
 
@@ -43,21 +45,21 @@ public class DialogueController {
     }
 
     public void endDialogue() {
-        System.out.println("Fin du dialogue.");
+        this.log("Dialog end.");
     }
 
     private void showDialogue() {
         DialogueModel currentDialogue = dialogues.get(currentIndex);
-        System.out.println(currentDialogue.getSpeaker() + ": " + currentDialogue.getQuote());
+        this.log(currentDialogue.getSpeaker() + ": " + currentDialogue.getQuote());
 
         // Affiche les personnages visibles
         currentDialogue.getVisibleCharacters().forEach(character -> {
-            System.out.println("Personnage visible : " + character.getName());
+            this.log("Visible character: " + character.getName());
         });
 
         // Si un dialogue suivant existe, afficher un prompt de suite
         if (currentDialogue.getNextDialogue() != null) {
-            System.out.println("Appuyez sur 'N' pour passer au dialogue suivant.");
+            this.log("Press 'N' to go to next dialog.");
         }
     }
 
@@ -95,24 +97,24 @@ public class DialogueController {
 
         // Création de dialogues
         DialogueModel dialogue1 = new DialogueModel(
-                "1", 
-                "Alex: Salut Camille, comment ça va ?", 
-                Arrays.asList(camille), 
-                alex
+            "1", 
+            "Alex: Salut Camille, comment ça va ?", 
+            Arrays.asList(camille), 
+            alex
         );
         
         DialogueModel dialogue2 = new DialogueModel(
-                "2", 
-                "Camille: Ça va bien, et toi ?", 
-                Arrays.asList(alex), 
-                camille
+            "2", 
+            "Camille: Ça va bien, et toi ?", 
+            Arrays.asList(alex), 
+            camille
         );
         
         DialogueModel dialogue3 = new DialogueModel(
-                "3", 
-                "Alex: Bien, merci de demander !", 
-                Arrays.asList(camille), 
-                alex
+            "3", 
+            "Alex: Bien, merci de demander !", 
+            Arrays.asList(camille), 
+            alex
         );
         
         // Lier les dialogues entre eux

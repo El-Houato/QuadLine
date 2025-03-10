@@ -3,9 +3,11 @@ package com.model;
 import com.util.Observer;
 import com.util.Observable;
 
+import com.util.Verbose;
+
 import com.core.Level;
 
-public class GameModel implements Observer, Observable {
+public class GameModel implements Observer, Observable, Verbose {
 	private String state;
 	private Level currentLevel = null;
 
@@ -51,7 +53,7 @@ public class GameModel implements Observer, Observable {
 		if (o instanceof Level) {
 			Level model = (Level) o;
 
-			System.out.println("Update from {Level}");
+			this.log("Update from {Level}");
 		}
 	}
 }

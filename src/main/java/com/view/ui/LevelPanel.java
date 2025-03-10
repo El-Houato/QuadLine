@@ -1,5 +1,7 @@
 package com.view.ui;
 
+import com.util.Verbose;
+
 import com.core.Level;
 import com.core.graph.Node;
 import com.core.segments.Segment;
@@ -11,7 +13,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
 
-public class LevelPanel extends JPanel {
+public class LevelPanel extends JPanel implements Verbose {
 	private Level level;
 	private JButton[][] buttons;
 	private int cellSize = 100;
@@ -31,10 +33,12 @@ public class LevelPanel extends JPanel {
 				
 				if (tile != null) {
 					Dimension sizeButton = button.getPreferredSize();
+
 					button.setIcon(resizeImageIcon(tile.getIcon(), sizeButton.width, sizeButton.height));
 					button.setActionCommand("Pos: ( "+ i * 2 + ", "+ j * 2 + " )");
 					button.putClientProperty("tile", tile);
-					System.out.println("Tile Type : " + tile.getType());
+
+					this.log("Tile Type : " + tile.getType());
 				} else {
 					button.setEnabled(false);
 				}
@@ -61,15 +65,15 @@ public class LevelPanel extends JPanel {
 				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
 	
 				if (node == null) {
-					System.out.println("⚠️ No Node at (" + (i * 2) + ", " + (j * 2) + ")");
+					this.log("{ERROR} No Node at (" + (i * 2) + ", " + (j * 2) + ")");
 					continue;
 				}
 	
 				Segment segment = node.getCurrentSegment();
 				if (segment == null) {
-					System.out.println("[INFO] No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
+					this.log("{INFO} No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
 				} else {
-					System.out.println("[OK] Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
+					this.log("{OK} Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
 				}
 	
 				if (tile != null && segment != null) {

@@ -1,5 +1,7 @@
 package com.controller;
 
+import com.util.Verbose;
+
 import com.view.ui.LevelPanel;
 import com.core.tiles.RotationTile;
 import com.core.tiles.Tile;
@@ -8,7 +10,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class LevelPanelController implements ActionListener {
+public class LevelPanelController implements ActionListener, Verbose {
 	private LevelPanel panel;
 
 	public LevelPanelController(LevelPanel panel) {
@@ -27,12 +29,12 @@ public class LevelPanelController implements ActionListener {
 		Tile tile = (Tile) clickedButton.getClientProperty("tile");
 
 		if (tile != null) {
-			System.out.println("Button clicked: " + clickedButton.getActionCommand());
-			System.out.println("Tile type: : " + tile.getType());
+			this.log("Button clicked: " + clickedButton.getActionCommand());
+			this.log("Tile type: : " + tile.getType());
 
 			if (tile instanceof RotationTile) {
 				panel.rotateTile(clickedButton);
-				System.out.println("The image of the rotation tile turned!");
+				this.log("The image of the rotation tile turned!");
 			}
 		}
 
