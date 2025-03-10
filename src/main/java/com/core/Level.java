@@ -78,17 +78,22 @@ public class Level implements Observable {
 		 * > ◯ <
 		 *   ⋀
 		*/
-		this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
+		// this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
 
-		this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
+		// this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
 		this.addTile(new RotationTile(2, 2, 4));
-		this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
+
+		RotationTile rotationTile = new RotationTile(3, 2, 4);
+		this.addTile(rotationTile);
+
+		rotationTile.setGarage(0);
+		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
 		
-		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
+		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
 
 		this.bindTiles();
 
-		this.solve(3);
+		this.displaySolution(this.solve(3));
 	}
 
 	// Level logic
@@ -119,7 +124,10 @@ public class Level implements Observable {
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
-			this.backtrack(currentPath, possiblePaths, depth - 1);
+
+			final ArrayList<GraphLabel> result = this.backtrack(currentPath, possiblePaths, depth - 1);
+			if (result != null) return result;
+
 			currentPath.remove(currentPath.size() - 1);
 		}
 
@@ -132,10 +140,19 @@ public class Level implements Observable {
 		// Get possible paths
 		final GraphLabel[] possiblePaths = null;
 
-		return this.backtrack(new ArrayList<GraphLabel>(), possiblePaths, depth).toArray(new GraphLabel[0]);
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), possiblePaths, depth);
+        return (solution != null) ? solution.toArray(new GraphLabel[0]) : null;
 	}
 
 	// Displaying methods
+	public void displaySolution(GraphLabel[] solution) {
+		System.out.println("SOLUTION:");
+
+		for (GraphLabel label : solution) {
+			System.out.println("\t- " + label.toString());
+		}
+	}
+
 	public void display() {
 		System.out.println("Displaying current level in console:");
 		for (int i = 0; i < this.tiles.length; i++) {

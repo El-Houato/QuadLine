@@ -45,7 +45,7 @@ public class Node<T> {
 
 	public boolean isEmpty() { return this.nextContent != null; }
 	
-	public HashMap<GraphLabel, Node<T>> getPaths() { return this.getPaths(); }
+	public HashMap<GraphLabel, Node<T>> getPaths() { return this.paths; }
 
 	// Node logic
 	public void bind(GraphLabel label, Node<T> to) {

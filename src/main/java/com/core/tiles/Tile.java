@@ -40,7 +40,7 @@ public class Tile implements Observable {
 	public int[] getPos() { return this.pos; }
 	public int getIPos() { return this.pos[0]; }
 	public int getJPos() { return this.pos[1]; }
-	public ArrayList<QuadLineNode> getNodes(){ return this.nodes; }
+	public ArrayList<QuadLineNode> getNodes() { return this.nodes; }
 
 	public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
@@ -73,6 +73,12 @@ public class Tile implements Observable {
 		for (int i = 0; i < nodes.length; i++) {
 			this.nodes.add(nodes[i]);
 		}
+	}
+
+	public void setGarage(int i) {
+		if (this.nodes.size() <= i) return;
+
+		
 	}
 
 	// Tile logic
