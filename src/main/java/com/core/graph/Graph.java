@@ -89,7 +89,7 @@ public class Graph {
 		return false;
 	}
 
-	public void execute(GraphLabel label) {
+	/*public void execute(GraphLabel label) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
@@ -121,7 +121,41 @@ public class Graph {
 				System.out.println(" - " + node);
 			}
     	}
+	} */
+
+	public void execute(GraphLabel label) {
+		// Trouver le Node qui contient le segment
+		Node nodeWithSegment = null;
+	
+		for (Node node : this.nodes) {
+			if (node.getCurrentSegment() != null) {
+				nodeWithSegment = node;
+				break; // On s'arrête dès qu'on trouve un segment
+			}
+		}
+	
+		// Si on a trouvé un Node avec un segment, on applique moveSeg()
+		if (nodeWithSegment != null) {
+			System.out.println("[WALOO] Avant moveSeg: " + nodeWithSegment + " contient un segment.");
+			nodeWithSegment.moveSeg(label);
+		} else {
+			System.out.println("[ERROR] Aucun segment trouvé pour appliquer moveSeg !");
+		}
+	
+		// Mettre à jour les Nodes
+		for (Node node : this.nodes) {
+			node.update();
+		}
+	
+		// Debug : lister les Nodes avec un segment après exécution
+		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
+		for (Node node : this.nodes) {
+			if (node.getCurrentSegment() != null) {
+				System.out.println(" - " + node);
+			}
+		}
 	}
+	
 
 	// Displaying methods
 	public void display() {
