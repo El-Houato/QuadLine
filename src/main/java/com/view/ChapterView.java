@@ -152,6 +152,6 @@ public class ChapterView extends JPanel implements Observable {
 
     public void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters());
+        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters()-1);
     }
 }
