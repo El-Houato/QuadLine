@@ -1,6 +1,7 @@
 package com.core.tiles;
 
 import com.util.Observable;
+import com.util.Verbose;
 
 import com.core.graph.*;
 import com.view.ui.ImageLoader;
@@ -8,7 +9,7 @@ import com.view.ui.ImageLoader;
 import java.util.ArrayList;
 import javax.swing.ImageIcon;
 
-public class Tile implements Observable {
+public class Tile implements Observable, Verbose {
 	public enum Direction {
 		UP, DOWN, LEFT, RIGHT
 	}
@@ -86,9 +87,10 @@ public class Tile implements Observable {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("---------- Tile nodes ----------");
+		this.log("---------- Tile nodes ----------");
+		
 		for (int i = 0; i < this.nodes.size(); i++) {
-			System.out.println(this.nodes.get(i).toString());
+			this.log(this.nodes.get(i).toString());
 		}
 	}
 }
