@@ -61,14 +61,13 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
+        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         this.mainMenuView = new MainMenuView(this);
-        this.chapterManager = new ChapterManager();
         this.storyModeView = new StoryModeView(this);
         this.challengeModeView = new ChallengeModeView(this);
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
-        
 
         this.gameMode = GameMode.MAIN_SCREEN;
 
@@ -92,6 +91,7 @@ public class SceneManager extends JFrame implements Observable {
         cardLayout.show(mainPanel, getSceneName(mode));
         mainPanel.revalidate();
         mainPanel.repaint();
+        SoundManager.playMusicForGameMode(mode); // Jouer la musique pour le mode de jeu
     }
 
     private String getSceneName(GameMode mode) {
