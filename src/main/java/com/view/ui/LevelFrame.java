@@ -1,6 +1,7 @@
 package com.view.ui;
 
 import com.controller.LevelPanelController;
+import com.controller.MenuBarController;
 import com.core.Level;
 
 import java.awt.BorderLayout;
@@ -23,8 +24,12 @@ public class LevelFrame extends JFrame {
         JPanel container = new JPanel(new GridBagLayout()); 
         container.add(levelPanel); 
 
+        MenuBarView menu = new MenuBarView(level);
+        MenuBarController menuController = new MenuBarController(menu);
+
         this.setLayout(new BorderLayout());
         this.add(container, BorderLayout.CENTER); 
+        this.setJMenuBar(menu);
 
         this.setVisible(true);
     }
