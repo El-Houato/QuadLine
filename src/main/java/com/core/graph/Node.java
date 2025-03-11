@@ -23,7 +23,7 @@ public class Node {
 		this.coords = new int[]{i, j};
 
 		// To test
-		if (i == 2 && j == 5) this.currentSegment = new Segment(1, false);
+		if (i == 4 && j == 5) this.currentSegment = new Segment(1, false);
 
 		this.paths = new HashMap<GraphLabel, Node>();
 	}
@@ -48,12 +48,9 @@ public class Node {
 		if (!this.paths.containsKey(path)) {
 			System.out.println("[ERROR] No path found for " + path);
 			return;
-		} else {
-			System.out.println("[NO ERROR] Path found for " + path);
-		}
+		} 
 	
 		if (this.currentSegment == null) {
-			System.out.println("[ERROR] moveSeg() called but no segment on " + this);
 			return;
 		} else {
 			System.out.println("[NO ERROR] segment detected on  " + this);
@@ -62,20 +59,20 @@ public class Node {
 		Node nextNode = this.paths.get(path);
 		System.out.println("[DEBUG] Moving segment from " + this + " to " + nextNode);
 	
-		// Transférer le segment
 		nextNode.setNext(this.currentSegment);
-		this.currentSegment = null; // On enlève le segment du nœud actuel après l'avoir transféré
+		this.currentSegment = null; 
 	}
-	
-	
-	
 
 	public void setNext(Segment next) {
+		System.out.println("[DEBUG] setNext() appelé sur " + this + " avec segment: " + next);
 		this.nextSegment = next;
 	}
 
 	public void update() {
-		this.currentSegment = this.nextSegment;
+		System.out.println("le segment" + this.currentSegment+"est remplace par " + this.nextSegment);
+		if (this.nextSegment != null) {
+			this.currentSegment = this.nextSegment;
+		}
 		this.nextSegment = null;
 	}
 

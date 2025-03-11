@@ -95,21 +95,22 @@ public class Graph {
 			Node currentNode = this.nodes.get(k);
 
 			if (currentNode != null) {
+				System.out.println("[DEBUG] NODE "+ currentNode.getIPos()+ " " + currentNode.getJPos() + " found");
 				Segment currentSegment = currentNode.getCurrentSegment();
 				
-				if (currentSegment != null && !currentSegment.getIsHeavy()) {
+				if (currentSegment != null && !currentSegment.getIsHeavy() && currentNode.getPaths().containsKey(label)) {
 					System.out.println("[DEBUG] Avant moveSeg: " + currentNode + " contient un segment.");
 					currentNode.moveSeg(label);
-				} else {
-					GraphLabel reverse = label.getReversedAction();
-					Node previousNode = currentNode.getPaths().get(reverse);
-					// il y a une couille dans l'equation ici ....
-					if (previousNode != null && previousNode.getNexSegment() == currentSegment) {
-						currentNode.moveSeg(label);
-					}
-				}
+				} 
 			}
 		}
+
+		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
+    	for (Node node : this.nodes) {
+			if (node.getCurrentSegment() != null) {
+				System.out.println(" - " + node);
+			}
+    	}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();

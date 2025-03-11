@@ -111,7 +111,7 @@ public class Level implements Observable {
 		System.out.println("Executing test on LinkedRotationTile...");
 		//this.getTile(0, 1).execute(graph);
 		//System.out.println("je lance l'exec a la tile 2 1");
-		this.getTile(2, 2 ).execute(graph);
+		this.getTile(3, 2 ).execute(graph);
 	}
 
 	public void execTest() {

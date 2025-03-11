@@ -21,7 +21,6 @@ public class LinkedRotationTile extends Tile {
         final int i = this.pos[0] * 2;
         final int j = this.pos[1] * 2;
 
-        // Lier les nœuds avec les actions DIRECT et INDIRECT
         for (int k = 0; k < this.nodes.size(); k++) {
             g.bindNodes(
                 this.nodes.get(k % this.sides),
@@ -36,7 +35,6 @@ public class LinkedRotationTile extends Tile {
             );
         }
 
-        // Assurer que linkedTile utilise aussi les mêmes labels
         if (linkedTile != null) {
             bindLinkedTile(g);
             System.out.println("[BIND] LinkedRotationTile at (" + getIPos() + ", " + getJPos() +
@@ -65,21 +63,17 @@ public class LinkedRotationTile extends Tile {
 
     @Override
     public void execute(Graph g) {
-        // On exécute la rotation depuis la tuile liée (c'est elle qui doit tourner)
         GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
-        
         System.out.println("[EXECUTE] LinkedRotationTile at (" + getIPos() + ", " + getJPos() + ") executing " + actionLabel);
-        
         g.execute(actionLabel);
 
-        /*if (linkedTile != null) {
-            System.out.println("Il y a une linked tile quon va ex");
-            g.execute(actionLabel);
-            System.out.println("[EXECUTE] Propagated rotation to linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
-        }*/
+        if (linkedTile != null) {
+            System.out.println("[EXECUTE] Propagating rotation to linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+            
+        }
     }
 
-    // Affichage pour le debug
     @Override
     public void display() {
         super.display();
