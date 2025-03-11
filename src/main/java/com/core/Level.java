@@ -42,7 +42,6 @@ public class Level implements Observable {
 
 		// Add tile to tiles matrix
 		this.tiles[i/2][j/2] = tile;
-		System.out.println("tile : " + tile.getType()+ "tab pos :" + i/2 + " " + j/2);
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
@@ -57,11 +56,6 @@ public class Level implements Observable {
 
 		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
 			.orElseGet(() -> new Node(i, j + 1));
-
-		System.out.println(" coordone de node 0" + node0.getIPos()+ " " + node0.getJPos());
-		System.out.println(" coordone de node 1" + node1.getIPos()+ " " + node1.getJPos());
-		System.out.println(" coordone de node 2" + node2.getIPos()+ " " + node2.getJPos());
-		System.out.println(" coordone de node 3" + node3.getIPos()+ " " + node3.getJPos());
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
@@ -109,8 +103,6 @@ public class Level implements Observable {
 
 	public void execLinkedTest() {
 		System.out.println("Executing test on LinkedRotationTile...");
-		//this.getTile(0, 1).execute(graph);
-		//System.out.println("je lance l'exec a la tile 2 1");
 		this.getTile(3, 2 ).execute(graph);
 	}
 

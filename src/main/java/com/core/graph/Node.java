@@ -64,12 +64,10 @@ public class Node {
 	}
 
 	public void setNext(Segment next) {
-		System.out.println("[DEBUG] setNext() appelé sur " + this + " avec segment: " + next);
 		this.nextSegment = next;
 	}
 
 	public void update() {
-		System.out.println("le segment" + this.currentSegment+"est remplace par " + this.nextSegment);
 		if (this.nextSegment != null) {
 			this.currentSegment = this.nextSegment;
 		}

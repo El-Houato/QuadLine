@@ -95,7 +95,6 @@ public class Graph {
 			Node currentNode = this.nodes.get(k);
 
 			if (currentNode != null) {
-				System.out.println("[DEBUG] NODE "+ currentNode.getIPos()+ " " + currentNode.getJPos() + " found");
 				Segment currentSegment = currentNode.getCurrentSegment();
 				
 				if (currentSegment != null && !currentSegment.getIsHeavy() && currentNode.getPaths().containsKey(label)) {
@@ -123,39 +122,6 @@ public class Graph {
 			}
     	}
 	} 
-
-	/*public void execute(GraphLabel label) {
-		// Trouver le Node qui contient le segment
-		Node nodeWithSegment = null;
-	
-		for (Node node : this.nodes) {
-			if (node.getCurrentSegment() != null) {
-				nodeWithSegment = node;
-				break; // On s'arrête dès qu'on trouve un segment
-			}
-		}
-	
-		// Si on a trouvé un Node avec un segment, on applique moveSeg()
-		if (nodeWithSegment != null) {
-			System.out.println("[WALOO] Avant moveSeg: " + nodeWithSegment + " contient un segment.");
-			nodeWithSegment.moveSeg(label);
-		} else {
-			System.out.println("[ERROR] Aucun segment trouvé pour appliquer moveSeg !");
-		}
-	
-		// Mettre à jour les Nodes
-		for (Node node : this.nodes) {
-			node.update();
-		}
-	
-		// Debug : lister les Nodes avec un segment après exécution
-		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
-		for (Node node : this.nodes) {
-			if (node.getCurrentSegment() != null) {
-				System.out.println(" - " + node);
-			}
-		}
-	}*/
 	
 
 	// Displaying methods
