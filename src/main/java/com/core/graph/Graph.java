@@ -103,24 +103,9 @@ public class Graph {
 				} 
 			}
 		}
-
-		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
-    	for (Node node : this.nodes) {
-			if (node.getCurrentSegment() != null) {
-				System.out.println(" - " + node);
-			}
-    	}
-
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
-
-		System.out.println("[DEBUG] Après execution: Liste des Nodes avec un segment :");
-    	for (Node node : this.nodes) {
-			if (node.getCurrentSegment() != null) {
-				System.out.println(" - " + node);
-			}
-    	}
 	} 
 	
 
