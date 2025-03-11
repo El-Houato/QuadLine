@@ -46,6 +46,10 @@ public class GraphLabel {
 		return "[(" + this.i + ", " + this.j + "): " + this.action + "]";
 	}
 
+	public GraphLabel copy() {
+		return new GraphLabel(this.i, this.j, this.action);
+	}
+
 	public GraphLabel getReversedAction() {
 		Action resAction = this.action;
 		switch (this.action) {
@@ -66,5 +70,13 @@ public class GraphLabel {
 				break;
 		}
 		return new GraphLabel(this.i, this.j, resAction);
+	}
+
+	public boolean isDirectAction() {
+		switch (this.action) {
+			case DIRECT_ROTATION: 
+			case DIRECT_TRANSLATION: return true;
+			default: return false;
+		}
 	}
 }

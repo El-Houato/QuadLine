@@ -75,10 +75,8 @@ public class Tile implements Observable {
 		}
 	}
 
-	public void setGarage(int i) {
-		if (this.nodes.size() <= i) return;
-
-		
+	public void setEdge(int i, QuadLineNode node) {
+		this.nodes.set(i, node);
 	}
 
 	// Tile logic
@@ -100,6 +98,20 @@ public class Tile implements Observable {
 	public void display() {
 		System.out.println("---------- Tile nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
+
+			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
+				System.out.println(
+					((QuadLineGarageNode) this.nodes.get(i)).toString()
+				);
+				continue;
+			}
+			if (this.nodes.get(i) instanceof QuadLineTeleportationNode) {
+				System.out.println(
+					((QuadLineTeleportationNode) this.nodes.get(i)).toString()
+				);
+				continue;
+			}
+
 			System.out.println(this.nodes.get(i).toString());
 		}
 	}

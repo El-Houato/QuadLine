@@ -4,6 +4,9 @@ import java.util.ArrayList;
 
 import com.core.segments.Segment;
 
+import java.util.Set;
+import java.util.HashMap;
+
 public class Graph<T extends Node> {
 	protected ArrayList<T> nodes;
 
@@ -32,6 +35,40 @@ public class Graph<T extends Node> {
 			if (this.nodeExists(nodes[i])) continue;
 			
 			this.nodes.add(nodes[i]);
+		}
+	}
+
+	public void replaceNode(T newNode) {
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final Node oldNode = this.nodes.get(k);
+
+			if (oldNode.equals(newNode)) {
+				System.out.println("NODE FOUND");
+
+				HashMap<GraphLabel, T> paths = oldNode.getPaths();
+
+				// Set old bindings to new node
+				newNode.setPaths(paths);
+
+				// Replace old node by the new one
+				this.nodes.set(k, newNode);
+
+				// Get all nodes binded to the old node to 
+				// reset the bind and put it on the new one
+				for (GraphLabel path : paths.keySet()) {
+					System.out.println(path.toString());
+					
+					if (!path.isDirectAction()) {
+
+						T back_cell = paths.get(path);
+						if (back_cell == null) continue;
+
+						back_cell.getPaths().put(path.getReversedAction(), newNode);
+					}
+				}
+
+				break;
+			}
 		}
 	}
 

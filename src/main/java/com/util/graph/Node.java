@@ -7,6 +7,8 @@ import java.util.Set;
 import java.util.HashMap;
 
 public class Node<T> {
+	private boolean hasContentChanged = false;
+
 	protected int[] coords;
 
 	protected HashMap<GraphLabel, Node<T>> paths;
@@ -23,12 +25,6 @@ public class Node<T> {
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
-
-		// To test
-		/*if (i == 3 && j == 4) {
-			this.currentContent = new Segment(SegmentType.ONE, false);
-			System.out.println("[DEBUG] Segment ajouté au Node (" + i + ", " + j + ")");
-		}*/
 
 		this.paths = new HashMap<GraphLabel, Node<T>>();
 	}
@@ -47,6 +43,9 @@ public class Node<T> {
 	
 	public HashMap<GraphLabel, Node<T>> getPaths() { return this.paths; }
 
+	// Setters
+	public void setPaths(HashMap<GraphLabel, Node<T>> newPaths) { this.paths = newPaths; }
+
 	// Node logic
 	public void bind(GraphLabel label, Node<T> to) {
 		this.paths.put(label, to);
@@ -56,30 +55,40 @@ public class Node<T> {
 		if (!this.paths.containsKey(path)) return;
 
 		this.paths.get(path).setNext(this.currentContent);
+
+		this.hasContentChanged = true;
 	}
 
 	public void setNext(T next) {
 		this.nextContent = next;
+
+		this.hasContentChanged = true;
 	}
 
 	public void update() {
+		if (!this.hasContentChanged) return;
+		
 		this.currentContent = this.nextContent;
 		this.nextContent = null;
+
+		this.hasContentChanged = false;
 	}
 
 	// Displaying methods
 	@Override
 	public String toString() {
-		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has segment" : "");
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has content" : "");
 
-		String links = "";
+		// String links = "";
 
-		for (GraphLabel key : this.paths.keySet()) {
-			final Node linkedNode = this.paths.get(key);
+		// for (GraphLabel key : this.paths.keySet()) {
+		// 	final Node linkedNode = this.paths.get(key);
 
-			links += "\t" + key + " -> Node: (" + linkedNode.coords[0] + ", " + linkedNode.coords[1] + ")\n";
-		}
+		// 	links += "\t" + key + " -> Node: (" + linkedNode.coords[0] + ", " + linkedNode.coords[1] + ")\n";
+		// }
 
-		return firstLine + "\n" + links;
+		return firstLine;
+
+		// + "\n" + links;
 	}
 }

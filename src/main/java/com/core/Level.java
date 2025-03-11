@@ -45,8 +45,8 @@ public class Level implements Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		QuadLineNode centralNode = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j))
-        .orElseGet(() -> new QuadLineNode(i, j));
+		// QuadLineNode centralNode = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j))
+        // .orElseGet(() -> new QuadLineNode(i, j));
 
 		QuadLineNode node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
 		.orElseGet(() -> new QuadLineNode(i - 1, j));
@@ -60,11 +60,15 @@ public class Level implements Observable {
 		QuadLineNode node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
 		.orElseGet(() -> new QuadLineNode(i, j + 1));
 
-		this.graph.addNodes(centralNode, node0, node1, node2, node3);
-		tile.addEdges(centralNode, node0, node1, node2, node3);
+		this.graph.addNodes(
+			// centralNode,
+			node0, node1, node2, node3
+		);
 
-		System.out.println("[DEBUG] Création du Node : (" + i + ", " + j + ")");
-
+		tile.addEdges(
+			// centralNode,
+			node0, node1, node2, node3
+		);
 	}
 
 	// Level TEST
@@ -86,7 +90,11 @@ public class Level implements Observable {
 		RotationTile rotationTile = new RotationTile(3, 2, 4);
 		this.addTile(rotationTile);
 
-		rotationTile.setGarage(0);
+		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
+
+		this.graph.replaceNode(garage);
+		rotationTile.setEdge(1, garage);
+
 		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
 		
 		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
@@ -117,16 +125,31 @@ public class Level implements Observable {
 	 * algorithm and some memoisation, increasing the solver efficiency.
 	*/
 
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, GraphLabel[] possiblePaths, int depth) {
-		if (depth == 0) return currentPath;
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
+		if (depth < 0) return null;
 
-		if (this.graph.isValid() || this.graph.isValidSolution(currentPath)) return currentPath;
+		if (this.graph.isValidSolution(currentPath)) return currentPath;
 
-		for (GraphLabel path : this.graph.getPossibleMoves()) {
+		GraphLabel[] possibleMoves = new GraphLabel[]{
+			new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
+			new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
+			new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
+			new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
+		};
+
+		for (GraphLabel path : possibleMoves) {
 			currentPath.add(path);
 
-			final ArrayList<GraphLabel> result = this.backtrack(currentPath, possiblePaths, depth - 1);
-			if (result != null) return result;
+			// System.out.println("-------------------- depth: " + (3 - depth) +" --------------------");
+			// System.out.println("CURRENT PATH: ");
+			// for (int i = 0; i < currentPath.size(); i++) {
+			// 	System.out.println(currentPath.get(i));
+			// }
+
+			final ArrayList<GraphLabel> result = this.backtrack(currentPath, depth - 1);
+			if (result != null) {
+				return result;
+			}
 
 			currentPath.remove(currentPath.size() - 1);
 		}
@@ -135,17 +158,20 @@ public class Level implements Observable {
 	}
 
 	public GraphLabel[] solve(int depth) {
-		if (depth < 1) return null;
+		if (this.graph.isValid()) return new GraphLabel[0];
+		if (depth < 1) return new GraphLabel[0];
 
-		// Get possible paths
-		final GraphLabel[] possiblePaths = null;
-
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), possiblePaths, depth);
-        return (solution != null) ? solution.toArray(new GraphLabel[0]) : null;
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
+		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
 	}
 
 	// Displaying methods
 	public void displaySolution(GraphLabel[] solution) {
+		if (solution.length == 0) {
+			System.out.println("NO SOLUTION FOUND.");
+			return;
+		}
+
 		System.out.println("SOLUTION:");
 
 		for (GraphLabel label : solution) {
