@@ -3,7 +3,7 @@
 		"i": 1,
 		"j": 2,
 		"tiletype": "translation",
-		"direction": 3,
+		"direction": 4,
 		"directiontype":1,
 		"sides": [
 			{
@@ -32,7 +32,7 @@
 		"i": 2,
 		"j": 1,
 		"tiletype": "translation",
-		"direction": 5,
+		"direction": 6,
 		"sides": [
 			{
 				"type": 0,
@@ -88,7 +88,7 @@
 		"i": 2,
 		"j": 3,
 		"tiletype": "translation",
-		"direction": 4,
+		"direction": 5,
 		"sides": [
 			{
 				"type": 0,
@@ -116,7 +116,7 @@
 		"x": 3,
 		"y": 2,
 		"tiletype": "translation",
-		"direction": 2,
+		"direction": 3,
 		"sides": [
 			{
 				"type": 0,
