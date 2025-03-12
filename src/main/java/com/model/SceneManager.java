@@ -4,6 +4,7 @@ import javax.swing.*;
 import com.util.Observable;
 import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
+import com.view.ChapterView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
 import com.view.NavigationView;
@@ -49,8 +50,9 @@ public class SceneManager extends JFrame implements Observable {
         int minHeight = (int) (1080 * 0.4);
         setMinimumSize(new Dimension(minWidth, minHeight));
 
-        ImageIcon logo = new ImageIcon("assets/image/quadline.jpg");
-        setIconImage(logo.getImage());
+        ImageIcon logo = new ImageIcon("assets/image/quadline.png");
+        Image image = logo.getImage().getScaledInstance(256, 256, Image.SCALE_SMOOTH);
+        setIconImage(image);
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation(dim.width / 2 - getWidth() / 2, dim.height / 2 - getHeight() / 2);
@@ -59,12 +61,14 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
+        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         this.mainMenuView = new MainMenuView(this);
         this.storyModeView = new StoryModeView(this);
         this.challengeModeView = new ChallengeModeView(this);
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
+        
 
         this.gameMode = GameMode.MAIN_SCREEN;
 
@@ -80,8 +84,6 @@ public class SceneManager extends JFrame implements Observable {
         getContentPane().add(southPanel, BorderLayout.SOUTH);
         showScene(gameMode);
 
-        chapterManager = new ChapterManager();
-
         setVisible(true);
     }
 
@@ -89,7 +91,7 @@ public class SceneManager extends JFrame implements Observable {
         cardLayout.show(mainPanel, getSceneName(mode));
         mainPanel.revalidate();
         mainPanel.repaint();
-        SoundManager.playMusicForScene(mode, true);
+        SoundManager.playMusicForGameMode(mode); // Jouer la musique pour le mode de jeu
     }
 
     private String getSceneName(GameMode mode) {
@@ -110,18 +112,30 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void nextChapter() {
-        if (chapterManager.nextChapter()) {
-            notifyObservers(this, chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
+        if (this.chapterManager.nextChapter()) {
+            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
         }
     }
 
     public void previousChapter() {
-        if (chapterManager.previousChapter()) {
-            notifyObservers(this, chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
+        if (this.chapterManager.previousChapter()) {
+            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
         }
     }
 
     public int getCurrentChapter() {
         return chapterManager.getCurrentChapter().getId();
+    }
+
+    public ChapterView getChapterView() {
+        return this.storyModeView.getChapterView();
+    }
+
+    public ChapterManager getChapterManager() {
+        return this.chapterManager;
+    }
+
+    public ChallengeModeView getChallengeModeView() {
+        return this.challengeModeView;
     }
 }

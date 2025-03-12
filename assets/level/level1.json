@@ -1,0 +1,144 @@
+{
+	"nmb" : 5,
+	"tile1": {
+		"i": 1,
+		"j": 2,
+		"tiletype": "translation",
+		"direction": 4,
+		"directiontype":1,
+		"sides": [
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			}
+		]
+	},
+	"tile2": {
+		"i": 2,
+		"j": 1,
+		"tiletype": "translation",
+		"direction": 6,
+		"sides": [
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			}
+		]
+	},
+	"tile3": {
+		"i": 2,
+		"j": 2,
+		"tiletype": "rotation",
+		"direction": 0,
+		"sides": [
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			}
+		]
+	},
+	"tile4": {
+		"i": 2,
+		"j": 3,
+		"tiletype": "translation",
+		"direction": 5,
+		"sides": [
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			}
+		]
+	},
+	"tile5": {
+		"i": 3,
+		"j": 2,
+		"tiletype": "translation",
+		"direction": 3,
+		"sides": [
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			},
+			{
+				"type": 0,
+				"isGarage": false,
+				"isHeavy": false
+			}
+		]
+	}
+}

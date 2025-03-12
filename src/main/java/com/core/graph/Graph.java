@@ -1,10 +1,12 @@
 package com.core.graph;
 
+import com.util.Verbose;
+
 import java.util.ArrayList;
 
 import com.core.segments.*;
 
-public class Graph {
+public class Graph implements Verbose {
 	private ArrayList<Node> nodes;
 
 	public Graph() {
@@ -111,9 +113,9 @@ public class Graph {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("---------- Graph nodes ----------");
+		this.log("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
-			System.out.println(this.nodes.get(i).toString());
+			this.log(this.nodes.get(i).toString());
 		}
 	}
 }

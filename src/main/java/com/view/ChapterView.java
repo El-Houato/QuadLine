@@ -2,8 +2,11 @@ package com.view;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+
+import com.core.LevelManager;
 import com.model.SceneManager;
 import com.util.Observable;
+import com.util.json.JSONFileManager;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
@@ -13,15 +16,20 @@ import java.io.File;
 public class ChapterView extends JPanel implements Observable {
     private JLabel title;
     private GifPanel gifPanel;
-    private SceneManager manager;
     private int chapterId;
+    private JButton rightButton;
+    private JButton leftButton;
+    private SceneManager manager;
+
+    LevelManager levelManager = new LevelManager();
 
     public ChapterView(SceneManager manager, int chapterId) {
-        this.chapterId = chapterId;
         this.manager = manager;
+        this.chapterId = chapterId;
 
         setLayout(new BorderLayout());
 
+        this.chapterId = this.manager.getCurrentChapter();
         // Définir le titre dynamique
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
@@ -60,7 +68,7 @@ public class ChapterView extends JPanel implements Observable {
         Icon rightHoverIcon = new ImageIcon(rightHoverScaledImg);
         Icon leftHoverIcon = new ImageIcon(leftHoverScaledImg);
 
-        JButton rightButton = new JButton(rightIcon);
+        rightButton = new JButton(rightIcon);
         rightButton.setContentAreaFilled(false);
         rightButton.setBorderPainted(false);
         rightButton.setFocusPainted(false);
@@ -68,7 +76,7 @@ public class ChapterView extends JPanel implements Observable {
         rightButton.putClientProperty("action", "NEXT_CHAPTER");
         rightButton.addActionListener(e -> notifyObservers(this, rightButton, "CHANGE_CHAPTER"));
 
-        JButton leftButton = new JButton(leftIcon);
+        leftButton = new JButton(leftIcon);
         leftButton.setContentAreaFilled(false);
         leftButton.setBorderPainted(false);
         leftButton.setFocusPainted(false);
@@ -123,15 +131,24 @@ public class ChapterView extends JPanel implements Observable {
         gbc.gridx = 0;
 
         for (int i = 1; i <= 5; i++) {
+            int levelNumber = i;    
             CustomButton levelButton = new CustomButton("Level " + i);
             levelButton.setPreferredSize(new Dimension(200, 50));
-            levelButton.addActionListener(e -> notifyObservers(this, levelButton, "SELECT_LEVEL"));
+
+            levelButton.addActionListener(e -> {
+                levelManager.loadLevel(levelNumber); 
+                notifyObservers(this, levelButton, "SELECT_LEVEL");
+            });
+
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);
         }
         gifPanel.add(centerPanel, BorderLayout.CENTER);
 
         add(gifPanel);
+
+        // Initial update of navigation buttons
+        updateNavigationButtons();
     }
 
     public void updateChapter(int chapterId) {
@@ -141,5 +158,11 @@ public class ChapterView extends JPanel implements Observable {
         gifPanel.setImage(backgroundPath);
         revalidate();
         repaint();
+        updateNavigationButtons();
+    }
+
+    public void updateNavigationButtons() {
+        leftButton.setVisible(chapterId > 0);
+        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters()-1);
     }
 }

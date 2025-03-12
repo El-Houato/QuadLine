@@ -38,27 +38,27 @@ public class NavigationView extends JPanel implements Observable {
 
         // Bouton Home
         SVGButton homeButton = new SVGButton("assets/image/buttons/HomeButton.svg");
-        homeButton.addActionListener(e -> notifyObservers(this, GameMode.MAIN_SCREEN, "CHANGE_SCENE"));
+        homeButton.addActionListener(e -> notifyObservers(this, GameMode.MAIN_SCREEN, "CHANGE_GAMEMODE"));
         homeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Story Mode
         SVGButton storyModeButton = new SVGButton("assets/image/buttons/StoryButton.svg");
-        storyModeButton.addActionListener(e -> notifyObservers(this, GameMode.STORY_MODE, "CHANGE_SCENE"));
+        storyModeButton.addActionListener(e -> notifyObservers(this, GameMode.STORY_MODE, "CHANGE_GAMEMODE"));
         storyModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Challenge Mode
         SVGButton challengeModeButton = new SVGButton("assets/image/buttons/TrialButton.svg");
-        challengeModeButton.addActionListener(e -> notifyObservers(this, GameMode.CHALLENGE_MODE, "CHANGE_SCENE"));
+        challengeModeButton.addActionListener(e -> notifyObservers(this, GameMode.CHALLENGE_MODE, "CHANGE_GAMEMODE"));
         challengeModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Survival Mode
         SVGButton survivalModeButton = new SVGButton("assets/image/buttons/RushButton.svg");
-        survivalModeButton.addActionListener(e -> notifyObservers(this, GameMode.SURVIVAL_MODE, "CHANGE_SCENE"));
+        survivalModeButton.addActionListener(e -> notifyObservers(this, GameMode.SURVIVAL_MODE, "CHANGE_GAMEMODE"));
         survivalModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Multiplayer Mode
         SVGButton multiplayerModeButton = new SVGButton("assets/image/buttons/MultiButton.svg");
-        multiplayerModeButton.addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_SCENE"));
+        multiplayerModeButton.addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_GAMEMODE"));
         multiplayerModeButton.addMouseListener(handCursorAdapter);
 
         // Chargement de l'image de fond

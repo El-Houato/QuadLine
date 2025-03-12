@@ -1,14 +1,12 @@
-package com;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SceneMusic;
-import com.model.SceneManager;
 import static org.junit.Assert.assertTrue;
 
 public class SoundManagerTest {
@@ -19,19 +17,24 @@ public class SoundManagerTest {
         SoundManager.setMusicVolume(-80.0f); // -80 dB = volume au minimum
     }
 
+    @AfterEach
+    void stopAll() {
+        SoundManager.stop();
+    }
+
     @Test
     void testGetSoundCount() {
-        assertEquals(4, SoundManager.getSoundCount());
+        assertEquals(6, SoundManager.getSoundCount());
     }
 
     @Test
     void testHasSound() {
         assertEquals(true, SoundManager.hasSound(SceneMusic.TITLE_SCREEN));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_0));
+        assertEquals(true, SoundManager.hasSound(SceneMusic.STORYMODE));
         assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_1));
-        assertEquals(false, SoundManager.hasSound(SceneMusic.CHAPTER_2));
+        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_2));
         assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_3));
-        assertEquals(false, SoundManager.hasSound(SceneMusic.CHAPTER_4));
+        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_4));
         assertEquals(false, SoundManager.hasSound(SceneMusic.CHAPTER_5));
 
     }
@@ -46,14 +49,14 @@ public class SoundManagerTest {
 
     @Test
     void testPlayMusicForScene() {
-        SoundManager.playMusicForScene(SceneMusic.CHAPTER_0, true);
-        assertTrue(SoundManager.hasSound(SceneMusic.CHAPTER_0));
+        SoundManager.playMusicForScene(SceneMusic.STORYMODE);
+        assertTrue(SoundManager.hasSound(SceneMusic.STORYMODE));
     }
 
     @Test
     void testPlayMusicForScene2() {
-        SoundManager.playMusicForScene(SceneManager.GameMode.STORY_MODE, true);
-        assertTrue(SoundManager.hasSound(SceneMusic.CHAPTER_0));
+        SoundManager.playMusicForScene(SceneMusic.CHAPTER_2);
+        assertTrue(SoundManager.hasSound(SceneMusic.CHAPTER_2));
     }
 
     @Test

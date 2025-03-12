@@ -1,19 +1,24 @@
 package com.core;
 
 import com.util.Observable;
+import com.util.json.JSONFileManager;
+import com.util.Verbose;
 
 import com.core.graph.*;
 import com.core.tiles.*;
+import com.core.tiles.Tile.Direction;
 
 import java.util.Optional;
 
-public class Level implements Observable {
+public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private Graph graph;
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new Graph();
+
+		this.log("New level created.");
 	}
 
 	public Graph getGraph(){
@@ -61,26 +66,45 @@ public class Level implements Observable {
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
-	// Level TEST
-	public void createTestLevel() {
-		if (this.tiles.length != 5) {
+
+	public void createTestLevel(int levelNumber) {
+		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+		if (this.tiles.length != (int) reader.read("nmb") ) {
 			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
 		}
+		int index = 1;
+		while (true) {
+
+			String baseKey = "tile" + index;
+			System.out.println(index);
+			if(reader.read(baseKey + ".i") == null) {
+				break;
+			}
+
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
+			String tileType = (String) reader.read(baseKey + ".tiletype");
+			Integer direction = (Integer) reader.read(baseKey + ".direction");
+
+			if (tileType == null || direction == null || i == 0 || j == 0) {
+				throw new RuntimeException("Invalid tile data in level file.");
+			}
+
+			if ("translation".equals(tileType)) {
+				this.addTile(new TranslationTile(i, j, 4, Direction.fromInt(direction)));
+			} 
+			else if ("rotation".equals(tileType)) {
+				this.addTile(new RotationTile(i, j, 4));
+			}
+			index++;
+		}
+		this.bindTiles();
 
 		/* Level created:
 		 *   ⋁
 		 * > ◯ <
 		 *   ⋀
 		*/
-		this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
-
-		this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		this.addTile(new RotationTile(2, 2, 4));
-		this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
-		
-		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
-
-		this.bindTiles();
 	}
 
 	
@@ -111,6 +135,8 @@ public class Level implements Observable {
 	}
 
 	private void bindTiles() {
+		this.log("Binding tiles.");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;
@@ -122,7 +148,8 @@ public class Level implements Observable {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("Displaying current level in console:");
+		this.log("Displaying current level in console :");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;

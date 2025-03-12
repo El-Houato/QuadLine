@@ -6,6 +6,7 @@ import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.sound.SoundManager;
 
 /**
  * <h1>MenuController</h1>
@@ -36,7 +37,7 @@ import com.util.Observer;
  * can react to scene changes.
  * </p>
  * 
- * @version 1.0
+ * @version 2.0
  */
 public class MenuController implements Observer {
 
@@ -85,26 +86,47 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        if (action.equals("CHANGE_SCENE")) {
+        if (action.equals("CHANGE_GAMEMODE")) {
             if (arg instanceof GameMode) {
                 GameMode mode = (GameMode) arg;
                 if (this.manager.gameMode != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameMode = mode;
                 }
+                SoundManager.playMusicForGameMode(mode);
 
             }
         }
 
-        if (action.equals("CHANGE_CHAPTER")) {
+        if (action.equals("CHANGE_LEVEL")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String level = (String) button.getClientProperty("action");
+                if (level != null) {
+                    String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
+                    if (parts.length == 2) {
+                        // int levelId = Integer.parseInt(parts[1]);
+                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la
+                        // méthode nécessaire
+                        // this.manager.gameMode = GameMode.CHALLENGE_MODE;
+                    }
+                }
+
+            }
+        }
+
+        if (action.equals("UPDATE_PAGE")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
-                if (buttonAction.equals("NEXT_CHAPTER")) {
-                    this.manager.nextChapter();
-                } else if (buttonAction.equals("PREVIOUS_CHAPTER")) {
-                    this.manager.previousChapter();
+                if (buttonAction.equals("SHOW_NEXT_PAGE")) {
+                    this.manager.getChallengeModeView().showNextPage();
                 }
+
+                if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
+                    this.manager.getChallengeModeView().showPreviousPage();
+                }
+
             }
         }
     }

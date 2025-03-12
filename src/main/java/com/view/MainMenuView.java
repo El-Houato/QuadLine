@@ -3,10 +3,7 @@ package com.view;
 import javax.swing.*;
 
 import com.model.SceneManager;
-import com.model.SceneManager.GameMode;
 import com.util.Observable;
-import com.view.components.CustomButton;
-
 import java.awt.*;
 
 public class MainMenuView extends JPanel implements Observable {
@@ -18,7 +15,7 @@ public class MainMenuView extends JPanel implements Observable {
         JLabel title = new JLabel("QuadLine Game", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
-        // Panneau central pour les boutons
+        // Panneau central ajouter du contenu pour décorer le jeu
         JPanel centerPanel = new JPanel(new GridBagLayout());
         
 

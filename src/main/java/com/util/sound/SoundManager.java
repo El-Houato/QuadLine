@@ -64,7 +64,7 @@ import java.util.Map;
  * </ul>
  * 
  * @author Ouahid HOUAT
- * @version 1.0
+ * @version 2.3
  */
 public class SoundManager {
 
@@ -75,12 +75,13 @@ public class SoundManager {
     public static enum SceneMusic {
 
         TITLE_SCREEN,
-        CHAPTER_0,
+        STORYMODE,
         CHAPTER_1,
         CHAPTER_2,
         CHAPTER_3,
         CHAPTER_4,
         CHAPTER_5;
+
     }
 
     // Map to store sound clips by scene music type.
@@ -90,9 +91,24 @@ public class SoundManager {
     // Static block to load sounds at initialization.
     static {
         addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
-        addSound(SceneMusic.CHAPTER_0, "assets/audio/ost/1-02. Chapter 0 - Overture to Adventures.wav");
+        addSound(SceneMusic.STORYMODE, "assets/audio/ost/1-02. Searching The Truth.wav");
         addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
+        addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
         addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
+        addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4 - Final Chapter.wav");
+
+        // addSound(null, "assets/audio/ost/2-01. Examination - Moderato.wav");
+        // addSound(null, "assets/audio/ost/2-02. Examination - Allegro.wav");
+        // addSound(null, "assets/audio/ost/2-03. Deep Examination - Moderato.wav");
+        // addSound(null, "assets/audio/ost/2-04. Deep Examination - Allegro.wav");
+        // addSound(null, "assets/audio/ost/2-05. Prelude to Reflexion.wav");
+        // addSound(null, "assets/audio/ost/2-06. A New Era of Examination Begins.wav");
+
+        // addSound(null, "assets/audio/ost/3-01. The Fragrance Of Dark Coffee.wav");
+
+        // addSound(null, "assets/audio/ost/5-01. Theme (Unused).wav");
+        // addSound(null, "assets/audio/ost/5-02. Unused Theme.wav");
+
         // Add more sounds as needed.
     }
 
@@ -119,46 +135,55 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Plays the music for a specific scene.
-     * 
-     * @param scene The scene whose music should be played.
-     * @param loop  If true, the music will loop continuously.
-     */
-    public static void playMusicForScene(SceneMusic scene, boolean loop) {
-        if (scene != null) {
-            play(scene, loop);
-        } else {
-            System.err.println("No music found for the scene: " + scene);
-        }
-    }
+    public static void playMusicForScene(SceneMusic scene) {
+        switch (scene) {
+            case TITLE_SCREEN:
+                play(SceneMusic.TITLE_SCREEN, true);
+                break;
+            case STORYMODE:
+                play(SceneMusic.STORYMODE, true);
+                break;
+            case CHAPTER_1:
+                play(SceneMusic.CHAPTER_1, true);
+                break;
+            case CHAPTER_2:
+                play(SceneMusic.CHAPTER_2, true);
+                break;
+            case CHAPTER_3:
+                play(SceneMusic.CHAPTER_3, true);
+                break;
+            case CHAPTER_4:
+                play(SceneMusic.CHAPTER_4, true);
+                break;
 
-    /**
-     * Plays the music associated with a specific game mode.
-     * 
-     * @param mode The game mode whose music should be played.
-     * @param loop If true, the music will loop continuously.
-     */
-    public static void playMusicForScene(GameMode mode, boolean loop) {
-        switch (mode) {
-            case MAIN_SCREEN:
-                play(SceneMusic.TITLE_SCREEN, loop);
-                break;
-            case STORY_MODE:
-                play(SceneMusic.CHAPTER_0, loop);
-                break;
-            case CHALLENGE_MODE:
-                play(SceneMusic.CHAPTER_1, loop);
-                break;
-            case SURVIVAL_MODE:
-                play(SceneMusic.CHAPTER_3, loop);
-                break;
-            case MULTIPLAYER_MODE:
-                play(SceneMusic.CHAPTER_1, loop);
-                break;
             default:
                 break;
         }
+    }
+
+    public static void playMusicForGameMode(GameMode mode) {
+        SceneMusic scene = null;
+        switch (mode) {
+            case MAIN_SCREEN:
+                scene = SceneMusic.TITLE_SCREEN;
+                break;
+            case STORY_MODE:
+                scene = SceneMusic.STORYMODE;
+                break;
+            case CHALLENGE_MODE:
+                scene = SceneMusic.TITLE_SCREEN;
+                break;
+            case SURVIVAL_MODE:
+                scene = SceneMusic.TITLE_SCREEN;
+                break;
+            case MULTIPLAYER_MODE:
+                scene = SceneMusic.TITLE_SCREEN;
+                break;
+        }
+        if (scene != null) {
+            playMusicForScene(scene);
+        }
+
     }
 
     /**
@@ -168,6 +193,9 @@ public class SoundManager {
      * @param loop If true, the music will loop continuously.
      */
     public static void play(SceneMusic name, boolean loop) {
+        if (currentMusic != null && currentMusic.isRunning() && currentMusic == soundClips.get(name)) {
+            return;
+        }
         stop();
 
         currentMusic = soundClips.get(name);
