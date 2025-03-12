@@ -22,7 +22,7 @@ public class LevelPanel extends JPanel {
 
 	public LevelPanel(Level level) {
 		this.level = level;
-		this.undoRedo = new UndoRedoUI();
+		this.undoRedo = new UndoRedoUI(level.getGraph());
 		int size = level.getSize();
 		this.tiles = new TileModel[size][size];
 		this.cells = new JPanel[size][size];
