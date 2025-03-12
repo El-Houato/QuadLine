@@ -7,6 +7,10 @@ BIN_PATH_TEST := bin-test
 JUNIT_JAR := lib/junit-platform-console-standalone-1.12.0.jar
 SVG_JAR := lib/svgSalamander-1.1.4.jar
 
+JACKSON_CORE := lib/jackson-core-2.15.0.jar
+JACKSON_ANNOTATION := lib/jackson-annotations-2.15.0.jar
+JACKSON_DATABIND := lib/jackson-databind-2.15.0.jar
+
 .PHONY: test run all clean compile.test run.test compile.main run.main
 
 .test: compile.test run.test
@@ -29,8 +33,9 @@ endif
 # -------------------------
 compile.test:
 	@javac -d $(BIN_PATH_TEST) -sourcepath $(SOURCE_PATH):$(SOURCE_PATH_TEST) \
-		-classpath "$(JUNIT_JAR)$(SEP)$(SVG_JAR)$(SEP)$(BIN_PATH_TEST)" \
+		-classpath "$(JUNIT_JAR)$(SEP)$(SVG_JAR)$(SEP)$(BIN_PATH_TEST)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)$(SEP)$(JACKSON_CORE)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
@@ -60,8 +65,9 @@ test: compile.test run.test
 # -------------------------
 compile.main:
 	@javac -d $(BIN_PATH) -sourcepath $(SOURCE_PATH) \
-		-classpath "$(SVG_JAR)$(SEP)$(BIN_PATH)" \
+		-classpath "$(SVG_JAR)$(SEP)$(BIN_PATH)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)$(SEP)$(JACKSON_CORE)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
@@ -80,7 +86,7 @@ compile.main:
 		$(wildcard $(SOURCE_PATH)/*.java)
 
 run.main:
-	@java -cp "$(BIN_PATH)$(SEP)$(SVG_JAR)" com.Main
+	@java -cp "$(BIN_PATH)$(SEP)$(SVG_JAR)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)$(SEP)$(JACKSON_CORE)" com.Main
 
 run: compile.main run.main
 

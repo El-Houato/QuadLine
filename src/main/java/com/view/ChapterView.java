@@ -3,8 +3,10 @@ package com.view;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
+import com.core.LevelManager;
 import com.model.SceneManager;
 import com.util.Observable;
+import com.util.json.JSONFileManager;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
@@ -18,6 +20,8 @@ public class ChapterView extends JPanel implements Observable {
     private JButton rightButton;
     private JButton leftButton;
     private SceneManager manager;
+
+    LevelManager levelManager = new LevelManager();
 
     public ChapterView(SceneManager manager, int chapterId) {
         this.manager = manager;
@@ -127,9 +131,15 @@ public class ChapterView extends JPanel implements Observable {
         gbc.gridx = 0;
 
         for (int i = 1; i <= 5; i++) {
+            int levelNumber = i;    
             CustomButton levelButton = new CustomButton("Level " + i);
             levelButton.setPreferredSize(new Dimension(200, 50));
-            levelButton.addActionListener(e -> notifyObservers(this, levelButton, "SELECT_LEVEL"));
+
+            levelButton.addActionListener(e -> {
+                levelManager.loadLevel(levelNumber); 
+                notifyObservers(this, levelButton, "SELECT_LEVEL");
+            });
+
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);
         }
