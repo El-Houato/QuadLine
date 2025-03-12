@@ -15,12 +15,14 @@ import java.awt.image.BufferedImage;
 
 public class LevelPanel extends JPanel {
 	private Level level;
+	private UndoRedoUI undoRedo;
 	private TileModel[][] tiles;
 	private JPanel[][] cells;
 	private int cellSize = 100;
 
 	public LevelPanel(Level level) {
 		this.level = level;
+		this.undoRedo = new UndoRedoUI();
 		int size = level.getSize();
 		this.tiles = new TileModel[size][size];
 		this.cells = new JPanel[size][size];
@@ -81,6 +83,9 @@ public class LevelPanel extends JPanel {
 	}
 	public int getCellSize() {
 		return this.cellSize;
+	}
+	public UndoRedoUI getUndoRedo() {
+		return this.undoRedo;
 	}
 
 	public void refresh() {

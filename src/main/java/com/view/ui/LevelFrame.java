@@ -25,7 +25,7 @@ public class LevelFrame extends JFrame {
         container.add(levelPanel); 
 
         MenuBarView menu = new MenuBarView(level);
-        MenuBarController menuController = new MenuBarController(menu);
+        MenuBarController menuController = new MenuBarController(menu, levelPanel);
 
         this.setLayout(new BorderLayout());
         this.add(container, BorderLayout.CENTER); 
