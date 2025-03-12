@@ -61,7 +61,7 @@ public class LevelPanel extends JPanel {
 				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
 	
 				if (node == null) {
-					System.out.println("⚠️ No Node at (" + (i * 2) + ", " + (j * 2) + ")");
+					System.out.println("No Node at (" + (i * 2) + ", " + (j * 2) + ")");
 					continue;
 				}
 	
