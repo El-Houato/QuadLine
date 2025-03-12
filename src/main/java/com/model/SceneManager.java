@@ -83,7 +83,6 @@ public class SceneManager extends JFrame implements Observable {
         getContentPane().add(southPanel, BorderLayout.SOUTH);
         showScene(gameMode);
 
-        SoundManager.playMusicForGameMode(gameMode);
         setVisible(true);
     }
 

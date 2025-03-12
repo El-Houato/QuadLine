@@ -1,6 +1,7 @@
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,6 +15,11 @@ public class SoundManagerTest {
     void muteSound() {
         // Désactiver le son en mettant le volume à zéro
         SoundManager.setMusicVolume(-80.0f); // -80 dB = volume au minimum
+    }
+
+    @AfterEach
+    void stopAll() {
+        SoundManager.stop();
     }
 
     @Test
