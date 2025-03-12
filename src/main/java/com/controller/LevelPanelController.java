@@ -1,24 +1,13 @@
 package com.controller;
 
-import com.util.Verbose;
-
 import com.view.ui.LevelPanel;
 import com.view.ui.TileModel;
-import com.core.Level;
 import com.core.graph.Node;
 import com.core.segments.Segment;
 import com.core.tiles.RotationTile;
-import com.core.tiles.Tile;
 import com.core.tiles.TranslationTile;
-
 import javax.swing.*;
-
-import java.awt.Point;
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.event.MouseAdapter;
 
 public class LevelPanelController {
