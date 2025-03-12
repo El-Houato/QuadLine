@@ -1,9 +1,10 @@
 package com.core;
 
 import com.util.Observable;
-
+import com.util.json.JSONFileManager;
 import com.core.graph.*;
 import com.core.tiles.*;
+import com.core.tiles.Tile.Direction;
 
 import java.util.Optional;
 
@@ -66,20 +67,47 @@ public class Level implements Observable {
 			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
 		}
 
+		// Remplacez "data.json" par le chemin de votre fichier JSON
+        JSONFileManager reader = new JSONFileManager("assets/level/level1.json");
+		int index = 1;
+		while (true) {
+			String baseKey = "tile" + index;
+	
+			if (reader.read(baseKey + ".x") == null) {
+				break;
+			}
+
+			int x = (int) reader.read(baseKey + ".x");
+			int y = (int) reader.read(baseKey + ".y");
+			String tileType = (String) reader.read(baseKey + ".tiletype");
+			int direction = (int) reader.read(baseKey + ".direction");
+
+			if ("translation".equals(tileType)) {
+				this.addTile(new TranslationTile(x, y, 4, Direction.fromInt(direction)));
+			}
+			else if ("rotation".equals(tileType)) {
+				this.addTile(new RotationTile(x, y, 4));
+			}
+	
+			index++;
+		}
+
+		this.bindTiles();
+
 		/* Level created:
 		 *   ⋁
 		 * > ◯ <
 		 *   ⋀
 		*/
-		this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
+		// this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
 
-		this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		this.addTile(new RotationTile(2, 2, 4));
-		this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
+		// this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
+		// this.addTile(new RotationTile(2, 2, 4));
+		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
 		
-		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
+		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
 
-		this.bindTiles();
+		// this.bindTiles();
 	}
 
 	// Level logic
