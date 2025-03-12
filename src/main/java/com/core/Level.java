@@ -62,7 +62,6 @@ public class Level implements Observable {
 	}
 
 	public void createTestLevel(int levelNumber) {
-		// Remplacez "data.json" par le chemin de votre fichier JSON
         JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 
 		if (this.tiles.length != (int) reader.read("nmb") ) {
