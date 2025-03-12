@@ -35,6 +35,7 @@ compile.test:
 	@javac -d $(BIN_PATH_TEST) -sourcepath $(SOURCE_PATH):$(SOURCE_PATH_TEST) \
 		-classpath "$(JUNIT_JAR)$(SEP)$(SVG_JAR)$(SEP)$(JACKSON_CORE)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)$(SEP)$(BIN_PATH_TEST)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
@@ -66,6 +67,7 @@ compile.main:
 	@javac -d $(BIN_PATH) -sourcepath $(SOURCE_PATH) \
 		-classpath "$(SVG_JAR)$(SEP)$(BIN_PATH)$(SEP)$(JACKSON_CORE)$(SEP)$(JACKSON_ANNOTATION)$(SEP)$(JACKSON_DATABIND)" \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
