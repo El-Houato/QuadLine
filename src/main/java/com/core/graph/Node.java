@@ -23,7 +23,7 @@ public class Node {
 		this.coords = new int[]{i, j};
 
 		// To test
-		if (i == 3 && j == 4) this.currentSegment = new Segment(1, false);
+		if (i == 2 && j == 3) this.currentSegment = new Segment(1, false);
 
 		this.paths = new HashMap<GraphLabel, Node>();
 	}
@@ -36,7 +36,7 @@ public class Node {
 	public Segment getCurrentSegment() { return this.currentSegment; }
 	public Segment getNexSegment() { return this.nextSegment; }
 	
-	public HashMap<GraphLabel, Node> getPaths() { return this.getPaths(); }
+	public HashMap<GraphLabel, Node> getPaths() { return paths; }
 
 	// Node logic
 	public void bind(GraphLabel label, Node to) {
@@ -44,9 +44,23 @@ public class Node {
 	}
 
 	public void moveSeg(GraphLabel path) {
-		if (!this.paths.containsKey(path)) return;
-
-		this.paths.get(path).setNext(this.currentSegment);
+		System.out.println("[DEBUG] moveSeg() appelé sur " + this + " avec label " + path);
+		if (!this.paths.containsKey(path)) {
+			System.out.println("[ERROR] No path found for " + path);
+			return;
+		} 
+	
+		if (this.currentSegment == null) {
+			return;
+		} else {
+			System.out.println("[NO ERROR] segment detected on  " + this);
+		}
+	
+		Node nextNode = this.paths.get(path);
+		System.out.println("[DEBUG] Moving segment from " + this + " to " + nextNode);
+	
+		nextNode.setNext(this.currentSegment);
+		this.currentSegment = null; 
 	}
 
 	public void setNext(Segment next) {
@@ -54,7 +68,9 @@ public class Node {
 	}
 
 	public void update() {
-		this.currentSegment = this.nextSegment;
+		if (this.nextSegment != null) {
+			this.currentSegment = this.nextSegment;
+		}
 		this.nextSegment = null;
 	}
 

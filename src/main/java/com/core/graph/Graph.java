@@ -4,6 +4,8 @@ import com.util.Verbose;
 
 import java.util.ArrayList;
 
+import com.core.segments.*;
+
 public class Graph implements Verbose {
 	private ArrayList<Node> nodes;
 
@@ -94,23 +96,20 @@ public class Graph implements Verbose {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 
-			if (currentNode != null && !currentNode.getCurrentSegment().getIsHeavy()) {
-				currentNode.moveSeg(label);
-			} 
-			else {
-				GraphLabel reverse = label.getReversedAction();
-				Node previousNode = currentNode.getPaths().get(reverse); 
-
-				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+			if (currentNode != null) {
+				Segment currentSegment = currentNode.getCurrentSegment();
+				
+				if (currentSegment != null && !currentSegment.getIsHeavy() && currentNode.getPaths().containsKey(label)) {
+					System.out.println("[DEBUG] Avant moveSeg: " + currentNode + " contient un segment.");
 					currentNode.moveSeg(label);
-				}
+				} 
 			}
 		}
-
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
-	}
+	} 
+	
 
 	// Displaying methods
 	public void display() {

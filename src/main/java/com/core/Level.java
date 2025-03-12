@@ -39,6 +39,7 @@ public class Level implements Observable, Verbose {
 	private void addTile(Tile tile) {
 		if (tile instanceof RotationTile) tile = (RotationTile) tile;
 		if (tile instanceof TranslationTile) tile = (TranslationTile) tile;
+		if (tile instanceof LinkedRotationTile) tile = (LinkedRotationTile) tile;
 
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
@@ -106,7 +107,29 @@ public class Level implements Observable, Verbose {
 		*/
 	}
 
-	// Level logic
+	
+	public void createLinkedTestLevel(){
+		if (this.tiles.length != 4){
+			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
+		}
+		System.out.println("Creating test level with Linked Tiles...");
+		
+		Tile t1 = new Tile(1, 2, 4);
+		TranslationTile t2 = new TranslationTile(2,2,4, Tile.Direction.RIGHT);
+		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
+
+		this.addTile(t1);
+		this.addTile(t2);
+		this.addTile(t3);
+
+		this.bindTiles();
+	}
+
+	public void execLinkedTest() {
+		System.out.println("Executing test on LinkedRotationTile...");
+		this.getTile(3, 2 ).execute(graph);
+	}
+
 	public void execTest() {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
