@@ -104,16 +104,6 @@ public class Level implements Observable, Verbose {
 		 * > ◯ <
 		 *   ⋀
 		*/
-		
-		// this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
-
-		// this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		// this.addTile(new RotationTile(2, 2, 4));
-		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
-		
-		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
-
-		// this.bindTiles();
 	}
 
 	// Level logic
