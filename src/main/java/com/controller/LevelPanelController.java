@@ -65,7 +65,7 @@ public class LevelPanelController {
                             if (node != null) {
                                 Segment segment = node.getCurrentSegment();
                                 if (segment != null) {
-                                    panel.getLevel().execTest();
+                                    panel.getLevel().execTest(panel.getUndoRedo());
                                     panel.refresh();
                                 } else {
                                     System.out.println("No segment found, execTest canceled.");

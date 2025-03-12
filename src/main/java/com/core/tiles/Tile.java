@@ -6,6 +6,7 @@ import com.util.Observable;
 import com.core.graph.*;
 import com.core.segments.Segment;
 import com.view.ui.ImageLoader;
+import com.view.ui.UndoRedoUI;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -81,7 +82,7 @@ public class Tile implements Observable {
 		*/
 	}
 
-	public void execute(Graph g) {
+	public void execute(Graph g, UndoRedoUI undoRedo) {
 		/* Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite

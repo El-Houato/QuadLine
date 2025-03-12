@@ -2,6 +2,8 @@ package com.core.graph;
 
 import java.util.ArrayList;
 
+import com.view.ui.UndoRedoUI;
+
 public class Graph {
 	private ArrayList<Node> nodes;
 
@@ -87,7 +89,7 @@ public class Graph {
 		return false;
 	}
 
-	public void execute(GraphLabel label) {
+	public void execute(GraphLabel label, UndoRedoUI undoRedo) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
@@ -108,6 +110,7 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
+		undoRedo.getUndo().add(label);
 	}
 
 	// Displaying methods

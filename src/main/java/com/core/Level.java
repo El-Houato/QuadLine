@@ -1,7 +1,7 @@
 package com.core;
 
 import com.util.Observable;
-
+import com.view.ui.UndoRedoUI;
 import com.core.graph.*;
 import com.core.tiles.*;
 
@@ -85,9 +85,9 @@ public class Level implements Observable {
 	}
 
 	// Level logic
-	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
-		
+	public void execTest(UndoRedoUI undoRedo) {
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
+
 	}
 
 	private void bindTiles() {

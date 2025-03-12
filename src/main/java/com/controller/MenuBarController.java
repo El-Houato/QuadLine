@@ -24,15 +24,16 @@ public class MenuBarController {
 			}
 		});
 		this.menu.getUndo().addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				this.undoRedo.undoAction();
-				System.out.println("Action undone!");
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					MenuBarController.this.undoRedo.undoAction();
+					System.out.println("Action undone!");
 			}
 		});
 		this.menu.getRedo().addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				MenuBarController.this.undoRedo.redoAction();
 				System.out.println("Action redone!");
 			}
 		});
