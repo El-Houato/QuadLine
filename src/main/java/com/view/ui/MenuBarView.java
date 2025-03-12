@@ -4,6 +4,7 @@ import javax.swing.JMenuBar;
 
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.MediaTracker;
 
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
@@ -20,10 +21,15 @@ public class MenuBarView extends JMenuBar{
 
 	public MenuBarView (Level level) {
 		this.setPreferredSize(new Dimension(400, 70));
-		JMenu menu = new JMenu();
+		JMenu menu = new JMenu("Menu");
 		this.level = level;
+
 		ImageIcon undoIcon = new ImageIcon("assets/image/undo.png");
-		ImageIcon redoIcon = new ImageIcon("assets/image/undo.png");
+		ImageIcon redoIcon = new ImageIcon("assets/image/redo.png");
+
+		System.out.println("Taille de l'icône undo : " + undoIcon.getIconWidth() + "x" + undoIcon.getIconHeight());
+    	System.out.println("Taille de l'icône redo : " + redoIcon.getIconWidth() + "x" + redoIcon.getIconHeight());
+    
 		this.exit = new JMenuItem("Exit");
 		this.settings = new JMenuItem("Settings");
 		this.undo = new JMenuItem("Undo", resizedIcon(undoIcon));
@@ -53,6 +59,8 @@ public class MenuBarView extends JMenuBar{
 
 	public ImageIcon resizedIcon(ImageIcon icon) {
 		Image imageRedim = icon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+		ImageIcon newIcon = new ImageIcon(imageRedim);
+		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
 		return new ImageIcon(imageRedim);
 	}
 }
