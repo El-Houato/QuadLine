@@ -135,7 +135,7 @@ public class SoundManager {
         }
     }
 
-    private static void playMusicForScene(SceneMusic scene) {
+    public static void playMusicForScene(SceneMusic scene) {
         switch (scene) {
             case TITLE_SCREEN:
                 play(SceneMusic.TITLE_SCREEN, true);
@@ -192,7 +192,7 @@ public class SoundManager {
      * @param name The music scene to play.
      * @param loop If true, the music will loop continuously.
      */
-    private static void play(SceneMusic name, boolean loop) {
+    public static void play(SceneMusic name, boolean loop) {
         if (currentMusic != null && currentMusic.isRunning() && currentMusic == soundClips.get(name)) {
             return;
         }
