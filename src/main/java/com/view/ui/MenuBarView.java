@@ -1,6 +1,11 @@
 package com.view.ui;
 
 import javax.swing.JMenuBar;
+
+import java.awt.Dimension;
+import java.awt.Image;
+
+import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
@@ -14,12 +19,15 @@ public class MenuBarView extends JMenuBar{
 	private JMenuItem settings;
 
 	public MenuBarView (Level level) {
+		this.setPreferredSize(new Dimension(400, 70));
 		JMenu menu = new JMenu();
 		this.level = level;
-		this.undo = new JMenuItem("Undo");
-		this.redo = new JMenuItem("Redo");
+		ImageIcon undoIcon = new ImageIcon("assets/image/undo.png");
+		ImageIcon redoIcon = new ImageIcon("assets/image/undo.png");
 		this.exit = new JMenuItem("Exit");
 		this.settings = new JMenuItem("Settings");
+		this.undo = new JMenuItem("Undo", resizedIcon(undoIcon));
+		this.redo = new JMenuItem("Redo", resizedIcon(redoIcon));
 		menu.add(this.undo);
 		menu.add(this.redo);
 		menu.add(this.exit);
@@ -41,5 +49,10 @@ public class MenuBarView extends JMenuBar{
 	}
 	public Level getLevel() {
 		return this.level;
+	}
+
+	public ImageIcon resizedIcon(ImageIcon icon) {
+		Image imageRedim = icon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+		return new ImageIcon(imageRedim);
 	}
 }
