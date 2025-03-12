@@ -2,6 +2,7 @@ package com.view;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+
 import com.model.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
@@ -13,11 +14,14 @@ import java.io.File;
 public class ChapterView extends JPanel implements Observable {
     private JLabel title;
     private GifPanel gifPanel;
-    private SceneManager manager;
     private int chapterId;
+    private JButton rightButton;
+    private JButton leftButton;
+    private SceneManager manager;
 
-    public ChapterView(SceneManager manager) {
+    public ChapterView(SceneManager manager, int chapterId) {
         this.manager = manager;
+        this.chapterId = chapterId;
 
         setLayout(new BorderLayout());
 
@@ -60,7 +64,7 @@ public class ChapterView extends JPanel implements Observable {
         Icon rightHoverIcon = new ImageIcon(rightHoverScaledImg);
         Icon leftHoverIcon = new ImageIcon(leftHoverScaledImg);
 
-        JButton rightButton = new JButton(rightIcon);
+        rightButton = new JButton(rightIcon);
         rightButton.setContentAreaFilled(false);
         rightButton.setBorderPainted(false);
         rightButton.setFocusPainted(false);
@@ -68,7 +72,7 @@ public class ChapterView extends JPanel implements Observable {
         rightButton.putClientProperty("action", "NEXT_CHAPTER");
         rightButton.addActionListener(e -> notifyObservers(this, rightButton, "CHANGE_CHAPTER"));
 
-        JButton leftButton = new JButton(leftIcon);
+        leftButton = new JButton(leftIcon);
         leftButton.setContentAreaFilled(false);
         leftButton.setBorderPainted(false);
         leftButton.setFocusPainted(false);
@@ -132,6 +136,9 @@ public class ChapterView extends JPanel implements Observable {
         gifPanel.add(centerPanel, BorderLayout.CENTER);
 
         add(gifPanel);
+
+        // Initial update of navigation buttons
+        updateNavigationButtons();
     }
 
     public void updateChapter(int chapterId) {
@@ -141,5 +148,11 @@ public class ChapterView extends JPanel implements Observable {
         gifPanel.setImage(backgroundPath);
         revalidate();
         repaint();
+        updateNavigationButtons();
+    }
+
+    public void updateNavigationButtons() {
+        leftButton.setVisible(chapterId > 0);
+        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters()-1);
     }
 }
