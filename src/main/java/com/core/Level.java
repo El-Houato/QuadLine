@@ -68,27 +68,31 @@ public class Level implements Observable {
 		}
 
 		// Remplacez "data.json" par le chemin de votre fichier JSON
-        JSONFileManager reader = new JSONFileManager("assets/level/level1.json");
+		JSONFileManager reader = new JSONFileManager("assets/level/level1.json");
 		int index = 1;
 		while (true) {
+
 			String baseKey = "tile" + index;
-	
-			if (reader.read(baseKey + ".x") == null) {
+
+			if(reader.read(baseKey + ".i") == null) {
 				break;
 			}
 
-			int x = (int) reader.read(baseKey + ".x");
-			int y = (int) reader.read(baseKey + ".y");
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
-			int direction = (int) reader.read(baseKey + ".direction");
+			Integer direction = (Integer) reader.read(baseKey + ".direction");
 
-			if ("translation".equals(tileType)) {
-				this.addTile(new TranslationTile(x, y, 4, Direction.fromInt(direction)));
-			}
-			else if ("rotation".equals(tileType)) {
-				this.addTile(new RotationTile(x, y, 4));
+			if (tileType == null || direction == null) {
+				break;
 			}
 	
+			if ("translation".equals(tileType)) {
+				this.addTile(new TranslationTile(i, j, 4, Direction.fromInt(direction)));
+			} 
+			else if ("rotation".equals(tileType)) {
+				this.addTile(new RotationTile(i, j, 4));
+			}
 			index++;
 		}
 
