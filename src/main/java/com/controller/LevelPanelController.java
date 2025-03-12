@@ -1,5 +1,7 @@
 package com.controller;
 
+import com.util.Verbose;
+
 import com.view.ui.LevelPanel;
 import com.view.ui.TileModel;
 import com.core.Level;
@@ -21,7 +23,7 @@ import java.awt.event.MouseAdapter;
 
 public class LevelPanelController {
 	private LevelPanel panel;
-	
+
 	public LevelPanelController(LevelPanel panel) {
 		this.panel = panel;
 		addClickListeners();

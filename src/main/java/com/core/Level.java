@@ -2,18 +2,22 @@ package com.core;
 
 import com.util.Observable;
 
+import com.util.Verbose;
+
 import com.core.graph.*;
 import com.core.tiles.*;
 
 import java.util.Optional;
 
-public class Level implements Observable {
+public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private Graph graph;
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new Graph();
+
+		this.log("New level created.");
 	}
 
 	public Graph getGraph(){
@@ -90,6 +94,8 @@ public class Level implements Observable {
 	}
 
 	private void bindTiles() {
+		this.log("Binding tiles.");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;
@@ -101,7 +107,8 @@ public class Level implements Observable {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("Displaying current level in console:");
+		this.log("Displaying current level in console :");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;
