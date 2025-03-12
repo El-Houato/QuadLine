@@ -110,7 +110,13 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
+		//Undo Redo logic:
 		undoRedo.getUndo().add(label);
+		GraphLabel lastUndo = undoRedo.getUndo().get(undoRedo.getUndo().size() - 1);
+		GraphLabel lastRedo = undoRedo.getRedo().get(undoRedo.getRedo().size() - 1);
+		if (lastUndo.getReversedAction().getPos() == lastRedo.getReversedAction().getPos()) {
+			undoRedo.getRedo().remove(lastRedo);
+		}
 	}
 
 	// Displaying methods
