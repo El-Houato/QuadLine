@@ -113,10 +113,10 @@
       ]
   },
   "tile5": {
-      "i": 2,
-      "j": 2,
+      "i": 1,
+      "j": 3,
       "tiletype": "translation",
-      "direction": 4,
+      "direction": 3,
       "sides": [
           {
               "type": 0,

@@ -15,8 +15,8 @@ public class LevelFrame extends JFrame {
         this.setSize(1000, 800);
         this.setLocationRelativeTo(null);
 
-        Level level = new Level(5);
-        level.createTestLevel(2);
+        Level level = new Level(4);
+        level.createTestLevel(1);
 
         LevelPanel levelPanel = new LevelPanel(level);
         LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
