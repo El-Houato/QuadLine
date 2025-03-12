@@ -1,0 +1,62 @@
+{
+	"chapter1": {
+		"level1": true,
+		"level2": false,
+		"level3": false,
+		"level4": false,
+		"level5": false,
+		"level6": false,
+		"level7": false,
+		"level8": false,
+		"level9": false,
+		"level10": false
+	},
+	"chapter2": {
+		"level1": false,
+		"level2": false,
+		"level3": false,
+		"level4": false,
+		"level5": true,
+		"level6": false,
+		"level7": false,
+		"level8": false,
+		"level9": false,
+		"level10": false
+	},
+	"chapter3": {
+		"level1": false,
+		"level2": false,
+		"level3": true,
+		"level4": false,
+		"level5": false,
+		"level6": false,
+		"level7": false,
+		"level8": false,
+		"level9": false,
+		"level10": false
+	},
+	"chapter4": {
+		"level1": true,
+		"level2": false,
+		"level3": true,
+		"level4": false,
+		"level5": true,
+		"level6": false,
+		"level7": true,
+		"level8": false,
+		"level9": true,
+		"level10": false
+	},
+	"chapter5": {
+		"level1": false,
+		"level2": false,
+		"level3": false,
+		"level4": false,
+		"level5": false,
+		"level6": false,
+		"level7": false,
+		"level8": false,
+		"level9": false,
+		"level10": false
+	}
+}
