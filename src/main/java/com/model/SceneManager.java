@@ -133,4 +133,8 @@ public class SceneManager extends JFrame implements Observable {
     public ChapterManager getChapterManager() {
         return this.chapterManager;
     }
+
+    public ChallengeModeView getChallengeModeView() {
+        return this.challengeModeView;
+    }
 }

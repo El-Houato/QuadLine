@@ -114,5 +114,20 @@ public class MenuController implements Observer {
 
             }
         }
+
+        if (action.equals("UPDATE_PAGE")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String buttonAction = (String) button.getClientProperty("action");
+                if (buttonAction.equals("SHOW_NEXT_PAGE")) {
+                    this.manager.getChallengeModeView().showNextPage();
+                }
+
+                if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
+                    this.manager.getChallengeModeView().showPreviousPage();
+                }
+
+            }
+        }
     }
 }

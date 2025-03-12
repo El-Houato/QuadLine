@@ -58,30 +58,22 @@ public class ChallengeModeView extends JPanel implements Observable {
         prevButton.setPreferredSize(new Dimension(50, 50));
         prevButton.setBorderPainted(false);
         prevButton.setContentAreaFilled(false);
+        prevButton.putClientProperty("action", "SHOW_PREVIOUS_PAGE");
+        prevButton.addActionListener(e -> notifyObservers(this, prevButton, "UPDATE_PAGE"));
 
         nextButton = new JButton(nextIcon);
         nextButton.setPreferredSize(new Dimension(50, 50));
         nextButton.setBorderPainted(false);
         nextButton.setContentAreaFilled(false);
-
-        prevButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showPreviousPage();
-            }
-        });
+        nextButton.putClientProperty("action", "SHOW_NEXT_PAGE");
+        nextButton.addActionListener(e -> notifyObservers(this, nextButton, "UPDATE_PAGE"));
 
         prevButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         nextButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        nextButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showNextPage();
-            }
-        });
 
         JPanel leftPanel = new JPanel(new GridBagLayout());
         leftPanel.setOpaque(false);
+
         GridBagConstraints leftGbc = new GridBagConstraints();
         leftGbc.gridx = 0;
         leftGbc.gridy = 0;
@@ -106,7 +98,7 @@ public class ChallengeModeView extends JPanel implements Observable {
         updateNavigationButtons();
     }
 
-    private void showPreviousPage() {
+    public void showPreviousPage() {
         if (currentPage > 0) {
             currentPage--;
             animatePageTransition(-1);
@@ -114,7 +106,7 @@ public class ChallengeModeView extends JPanel implements Observable {
         }
     }
 
-    private void showNextPage() {
+    public void showNextPage() {
         int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
         if (currentPage < totalPages - 1) {
             currentPage++;
