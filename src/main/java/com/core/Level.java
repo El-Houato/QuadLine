@@ -62,13 +62,14 @@ public class Level implements Observable {
 	}
 
 	// Level TEST
-	public void createTestLevel() {
-		if (this.tiles.length != 5) {
+	public void createTestLevel(int levelNumber) {
+		// Remplacez "data.json" par le chemin de votre fichier JSON
+        JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+
+		if (this.tiles.length != (int) reader.read("nmb") ) {
 			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
 		}
 
-		// Remplacez "data.json" par le chemin de votre fichier JSON
-        JSONFileManager reader = new JSONFileManager("assets/level/level1.json");
 		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
@@ -91,23 +92,7 @@ public class Level implements Observable {
 	
 			index++;
 		}
-
 		this.bindTiles();
-
-		/* Level created:
-		 *   ⋁
-		 * > ◯ <
-		 *   ⋀
-		*/
-		// this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
-
-		// this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		// this.addTile(new RotationTile(2, 2, 4));
-		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
-		
-		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
-
-		// this.bindTiles();
 	}
 
 	// Level logic
