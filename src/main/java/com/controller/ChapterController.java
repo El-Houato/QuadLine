@@ -5,7 +5,6 @@ import javax.swing.JButton;
 import com.model.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
-import com.util.sound.SoundManager;
 
 public class ChapterController implements Observer {
     private SceneManager manager;
@@ -34,7 +33,6 @@ public class ChapterController implements Observer {
             if (arg instanceof Integer) {
                 int chapterId = (Integer) arg;
                 this.manager.getChapterView().updateChapter(chapterId);
-                SoundManager.playMusicForChapter(chapterId);
             }
         }
     }

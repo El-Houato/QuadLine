@@ -75,12 +75,13 @@ public class SoundManager {
     public static enum SceneMusic {
 
         TITLE_SCREEN,
-        CHAPTER_0,
+        STORYMODE,
         CHAPTER_1,
         CHAPTER_2,
         CHAPTER_3,
         CHAPTER_4,
         CHAPTER_5;
+
     }
 
     // Map to store sound clips by scene music type.
@@ -90,7 +91,7 @@ public class SoundManager {
     // Static block to load sounds at initialization.
     static {
         addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
-        addSound(SceneMusic.CHAPTER_0, "assets/audio/ost/1-02. Chapter 0 - Searching The Truth.wav");
+        addSound(SceneMusic.STORYMODE, "assets/audio/ost/1-02. Searching The Truth.wav");
         addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
         addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
         addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
@@ -139,8 +140,8 @@ public class SoundManager {
             case TITLE_SCREEN:
                 play(SceneMusic.TITLE_SCREEN, true);
                 break;
-            case CHAPTER_0:
-                play(SceneMusic.CHAPTER_0, true);
+            case STORYMODE:
+                play(SceneMusic.STORYMODE, true);
                 break;
             case CHAPTER_1:
                 play(SceneMusic.CHAPTER_1, true);
@@ -167,7 +168,7 @@ public class SoundManager {
                 scene = SceneMusic.TITLE_SCREEN;
                 break;
             case STORY_MODE:
-                scene = SceneMusic.CHAPTER_0;
+                scene = SceneMusic.STORYMODE;
                 break;
             case CHALLENGE_MODE:
                 scene = SceneMusic.TITLE_SCREEN;
@@ -177,31 +178,6 @@ public class SoundManager {
                 break;
             case MULTIPLAYER_MODE:
                 scene = SceneMusic.TITLE_SCREEN;
-                break;
-        }
-        if (scene != null) {
-            playMusicForScene(scene);
-        }
-
-    }
-
-    public static void playMusicForChapter(int chapterId) {
-        SceneMusic scene = null;
-        switch (chapterId) {
-            case 0:
-                scene = SceneMusic.CHAPTER_0;
-                break;
-            case 1:
-                scene = SceneMusic.CHAPTER_1;
-                break;
-            case 2:
-                scene = SceneMusic.CHAPTER_2;
-                break;
-            case 3:
-                scene = SceneMusic.CHAPTER_3;
-                break;
-            case 4:
-                scene = SceneMusic.CHAPTER_4;
                 break;
         }
         if (scene != null) {
