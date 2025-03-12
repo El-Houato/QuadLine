@@ -10,7 +10,7 @@ import javax.swing.ImageIcon;
 
 public class Tile implements Observable {
 	public enum Direction {
-		UP(2), DOWN(3), LEFT(4), RIGHT(5);
+		UP(3), DOWN(4), LEFT(5), RIGHT(6);
 		
 		private int value;
 
@@ -34,7 +34,7 @@ public class Tile implements Observable {
 	}
 
 	public enum DirectionType {
-		DIRECT(0), INDIRECT(1);
+		DIRECT(1), INDIRECT(2);
 		
 		public int value;
 
@@ -45,6 +45,16 @@ public class Tile implements Observable {
 		public int getValue() {
 			return value;
 		}
+
+		public static DirectionType fromInt(int value) {
+			for (DirectionType dir : DirectionType.values()) {
+				if (dir.getValue() == value) {
+					return dir;
+				}
+			}
+			throw new IllegalArgumentException("Valeur de DirectionType inconnue : " + value);
+		}
+
 	}
 
 	protected final int[] pos;
