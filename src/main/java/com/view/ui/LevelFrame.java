@@ -12,16 +12,16 @@ public class LevelFrame extends JFrame {
     public LevelFrame( Level level) {
         this.setTitle("QuadLine - Test Viewer");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1000, 800);
+        this.setSize((int) (1920 * 0.6), (int) (1080 * 0.6));
         this.setLocationRelativeTo(null);
 
         LevelPanel levelPanel = new LevelPanel(level);
-        LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
-        JPanel container = new JPanel(new GridBagLayout()); 
-        container.add(levelPanel); 
+        // LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
+        // JPanel container = new JPanel(); 
+        // container.add(levelPanel); 
 
         this.setLayout(new BorderLayout());
-        this.add(container, BorderLayout.CENTER); 
+        this.add(levelPanel, BorderLayout.CENTER); 
 
         this.setVisible(true);
     }

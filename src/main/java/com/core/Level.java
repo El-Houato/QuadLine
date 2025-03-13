@@ -134,6 +134,15 @@ public class Level implements Observable, Verbose {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
+	public void execute(int i, int j) {
+		if (this.tiles[i][j] == null) {
+			System.out.println("No tile");
+			return;
+		}
+
+		this.tiles[i][j].execute(this.graph);
+	}
+
 	private void bindTiles() {
 		this.log("Binding tiles.");
 

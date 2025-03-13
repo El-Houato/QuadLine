@@ -19,7 +19,7 @@ public class LevelPanelController {
 	}
 
 	private void addClickListeners() {
-        JPanel[][] cells = panel.getCells();
+        /*JPanel[][] cells = panel.getCells();
         
         for (int i = 0; i < cells.length; i++) {
             for (int j = 0; j < cells[i].length; j++) {
@@ -72,6 +72,9 @@ public class LevelPanelController {
             }
         }
 		panel.refresh();
+        */
+
+        
     }
 
 }
