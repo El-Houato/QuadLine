@@ -134,11 +134,9 @@ public class ChapterView extends JPanel implements Observable {
             int levelNumber = i;    
             CustomButton levelButton = new CustomButton("Level " + i);
             levelButton.setPreferredSize(new Dimension(200, 50));
+            levelButton.putClientProperty("action", levelNumber);
 
-            levelButton.addActionListener(e -> {
-                levelManager.loadLevel(levelNumber); 
-                notifyObservers(this, levelButton, "SELECT_LEVEL");
-            });
+            levelButton.addActionListener(e ->notifyObservers(this, levelButton, "LOAD_LEVEL"));
 
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);

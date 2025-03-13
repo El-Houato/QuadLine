@@ -9,14 +9,11 @@ import java.awt.GridBagLayout;
 import javax.swing.*;
 
 public class LevelFrame extends JFrame {
-    public LevelFrame() {
+    public LevelFrame( Level level) {
         this.setTitle("QuadLine - Test Viewer");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1000, 800);
         this.setLocationRelativeTo(null);
-
-        Level level = new Level(4);
-        level.createTestLevel(1);
 
         LevelPanel levelPanel = new LevelPanel(level);
         LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
@@ -29,7 +26,7 @@ public class LevelFrame extends JFrame {
         this.setVisible(true);
     }
 
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         SwingUtilities.invokeLater(LevelFrame::new);
-    }
+    }*/
 }

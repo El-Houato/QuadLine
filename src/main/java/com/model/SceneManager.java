@@ -19,7 +19,8 @@ public class SceneManager extends JFrame implements Observable {
         STORY_MODE,
         CHALLENGE_MODE,
         SURVIVAL_MODE,
-        MULTIPLAYER_MODE;
+        MULTIPLAYER_MODE,
+        IN_GAME;
     }
 
     private CardLayout cardLayout;
@@ -106,6 +107,8 @@ public class SceneManager extends JFrame implements Observable {
                 return "SurvivalMode";
             case MULTIPLAYER_MODE:
                 return "MultiplayerMode";
+            case IN_GAME:
+                return "Ingame";
             default:
                 throw new IllegalArgumentException("Unknown mode: " + mode);
         }

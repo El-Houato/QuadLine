@@ -2,11 +2,15 @@ package com.controller;
 
 import javax.swing.JButton;
 
+import com.core.Level;
+import com.core.LevelManager;
 import com.model.SceneManager;
 import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.ui.LevelFrame;
+import com.view.ui.LevelPanel;
 
 /**
  * <h1>MenuController</h1>
@@ -129,5 +133,16 @@ public class MenuController implements Observer {
 
             }
         }
+        if (action.equals("LOAD_LEVEL")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                int levelNumber = (int) button.getClientProperty("action");
+                Level level = LevelManager.loadLevel(levelNumber);
+                /*this.manager.getMainPanel().add(levelPanel,"Ingame");
+                this.manager.showScene(GameMode.IN_GAME);*/
+                LevelFrame levelFrame = new LevelFrame(level);
+            }
+        }
+
     }
 }
