@@ -104,6 +104,7 @@ public class Graph implements Verbose {
 					currentNode.moveSeg(label);
 				} 
 			}
+
 		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();

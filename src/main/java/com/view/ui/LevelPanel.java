@@ -18,6 +18,8 @@ import java.awt.image.BufferedImage;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 
+import java.util.ArrayList;
+
 public class LevelPanel extends JPanel implements Verbose {
 	private Level level;
 	private TileModel[][] tiles;
@@ -71,6 +73,8 @@ public class LevelPanel extends JPanel implements Verbose {
 		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight)/2;
 		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight)/2;
 
+		ArrayList<Node> visitedNodes = new ArrayList<Node>();
+
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
@@ -103,6 +107,10 @@ public class LevelPanel extends JPanel implements Verbose {
         		Node[] edges = tile.getEdges();
 
         		for (int k = 0; k < edges.length; k++) {
+        			if (visitedNodes.contains(edges[k])) continue;
+        			visitedNodes.add(edges[k]);
+
+        			System.out.println(edges[k].getCurrentSegment());
         			if (edges[k].getCurrentSegment() != null) {
         				int segXCoords = 0;
         				int segYCoords = 0;
