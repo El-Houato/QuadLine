@@ -117,31 +117,34 @@ public class LevelPanel extends JPanel implements Verbose {
         				int width = 0;
         				int height = 0;
 
+	        			final int x = horizontalLevelGap + ((edges[k].getJPos() + 1)/2) * (tileSize + segHeight);
+	        			final int y = verticalLevelGap + ((edges[k].getIPos() + 1)/2) * (tileSize + segHeight);
+
         				switch (k) {
         					case 0: {
-        						segXCoords = coordX;
-        						segYCoords = coordY;
+        						segXCoords = x;
+        						segYCoords = y;
         						width = tileSize;
         						height = segHeight;
         						break;
         					}
         					case 1: {
-        						segXCoords = coordX;
-        						segYCoords = coordY;
+        						segXCoords = x;
+        						segYCoords = y;
         						width = segHeight;
         						height = tileSize;
         						break;
         					}
         					case 2: {
-        						segXCoords = coordX;
-        						segYCoords = coordY - segHeight;
+        						segXCoords = x;
+        						segYCoords = y - segHeight;
         						width = tileSize;
         						height = segHeight;
         						break;
         					}
         					case 3: {
-        						segXCoords = coordX - segHeight;
-        						segYCoords = coordY;
+        						segXCoords = x - segHeight;
+        						segYCoords = y;
         						width = segHeight;
         						height = tileSize;
         						break;

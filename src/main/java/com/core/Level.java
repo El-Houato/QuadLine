@@ -69,9 +69,7 @@ public class Level implements Observable, Verbose {
 
 	public void createTestLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-		if (this.tiles.length != (int) reader.read("nmb") ) {
-			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
-		}
+		
 		int index = 1;
 		while (true) {
 
