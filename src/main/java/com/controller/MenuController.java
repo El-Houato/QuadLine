@@ -9,8 +9,7 @@ import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
-import com.view.ui.LevelFrame;
-import com.view.ui.LevelPanel;
+import com.view.ui.LevelView;
 
 /**
  * <h1>MenuController</h1>
@@ -110,8 +109,7 @@ public class MenuController implements Observer {
                     String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
                     if (parts.length == 2) {
                         // int levelId = Integer.parseInt(parts[1]);
-                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la
-                        // méthode nécessaire
+                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la méthode nécessaire
                         // this.manager.gameMode = GameMode.CHALLENGE_MODE;
                     }
                 }
@@ -138,9 +136,10 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
                 Level level = LevelManager.loadLevel(levelNumber);
-                /*this.manager.getMainPanel().add(levelPanel,"Ingame");
-                this.manager.showScene(GameMode.IN_GAME);*/
-                LevelFrame levelFrame = new LevelFrame(level);
+                LevelView levelView = new LevelView(level);
+                this.manager.addToMainPanel(levelView, "Ingame");
+                this.manager.showScene(GameMode.IN_GAME);
+                this.manager.setComponentVisible(this.manager.getNavigationView(),false);
             }
         }
 

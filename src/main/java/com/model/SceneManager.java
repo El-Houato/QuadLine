@@ -114,6 +114,16 @@ public class SceneManager extends JFrame implements Observable {
         }
     }
 
+    public void addToMainPanel(Component comp, String constraints){
+        this.mainPanel.add(comp, constraints);
+    }
+
+    public void setComponentVisible(Component component, boolean visible) {
+        if (component != null) {
+            component.setVisible(visible);
+        }
+    }
+
     public void nextChapter() {
         if (this.chapterManager.nextChapter()) {
             notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
@@ -141,4 +151,25 @@ public class SceneManager extends JFrame implements Observable {
     public ChallengeModeView getChallengeModeView() {
         return this.challengeModeView;
     }
+
+    public MainMenuView getMainMenuView() {
+        return mainMenuView;
+    }
+
+    public StoryModeView getStoryModeView() {
+        return storyModeView;
+    }
+
+    public SurvivalModeView getSurvivalModeView() {
+        return survivalModeView;
+    }
+
+    public MultiplayerModeView getMultiplayerModeView() {
+        return multiplayerModeView;
+    }
+
+    public NavigationView getNavigationView() {
+        return navigationView;
+    }
+
 }

@@ -6,7 +6,6 @@ import javax.swing.*;
 import com.core.LevelManager;
 import com.model.SceneManager;
 import com.util.Observable;
-import com.util.json.JSONFileManager;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
