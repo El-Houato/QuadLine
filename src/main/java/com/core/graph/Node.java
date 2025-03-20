@@ -22,13 +22,6 @@ public class Node {
 
 	public Node(int i, int j) {
 		this.coords = new int[]{i, j};
-
-		// To test
-		// if (!toTest) {
-			if (i == 1 && j == 4) this.currentSegment = new Segment(1, false);
-			// toTest = true;
-		// }
-
 		this.paths = new HashMap<GraphLabel, Node>();
 	}
 
@@ -104,4 +97,8 @@ public class Node {
 
 		return firstLine + "\n" + links;
 	}
+
+    public void setSegment(Segment segment) {
+		this.currentSegment = segment;
+    }
 }

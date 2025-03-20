@@ -5,6 +5,7 @@ import com.util.json.JSONFileManager;
 import com.util.Verbose;
 
 import com.core.graph.*;
+import com.core.segments.Segment;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 
@@ -67,7 +68,7 @@ public class Level implements Observable, Verbose {
 	}
 
 
-	public void createTestLevel(int levelNumber) {
+	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 		
 		int index = 1;
@@ -93,17 +94,29 @@ public class Level implements Observable, Verbose {
 			} 
 			else if ("rotation".equals(tileType)) {
 				this.addTile(new RotationTile(i, j, 4));
+			}else if ("inert".equals(tileType)) {
+				this.addTile(new Tile(i, j, 4));
 			}
 			index++;
 		}
-		this.bindTiles();
 
-		/* Level created:
-		 *   ⋁
-		 * > ◯ <
-		 *   ⋀
-		*/
+		int segmentX = (int) reader.read("Segment" + ".x");
+		int segmentY = (int) reader.read("Segment" + ".y");
+
+		this.placeSegment(segmentX, segmentY);
+		this.bindTiles();
 	}
+
+	private void placeSegment(int x, int y) {
+		Node targetNode = this.graph.getNodeByCoords(x, y);
+	
+		if (targetNode != null) {
+			targetNode.setSegment(new Segment(1, false)); // On place le segment
+		} else {
+			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
+		}
+	}
+	
 
 	
 	public void createLinkedTestLevel(){
