@@ -7,14 +7,12 @@ import com.controller.GameController;
 import com.controller.MenuController;
 import com.model.GameModel;
 import com.model.SceneManager;
-import com.view.GameView;
 
 public class GameEngine {
     private boolean isGameRunning = true;
     private final float fps = 60f;
 
     private GameModel model;
-    private GameView view;
 
     private GameController controller;
 
@@ -27,8 +25,7 @@ public class GameEngine {
 
     public GameEngine() {
         this.model = new GameModel();
-        this.view = new GameView(this.model);
-        this.controller = new GameController(this.model, this.view);
+        this.controller = new GameController(this.model);
 
     }
 

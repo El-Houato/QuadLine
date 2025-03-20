@@ -1,10 +1,8 @@
-package com.view.ui;
+/*package com.view.ui;
 
-import com.controller.LevelPanelController;
 import com.core.Level;
 
 import java.awt.BorderLayout;
-import java.awt.GridBagLayout;
 
 import javax.swing.*;
 
@@ -15,18 +13,11 @@ public class LevelFrame extends JFrame {
         this.setSize((int) (1920 * 0.6), (int) (1080 * 0.6));
         this.setLocationRelativeTo(null);
 
-        LevelPanel levelPanel = new LevelPanel(level);
-        // LevelPanelController levelPanelController = new LevelPanelController(levelPanel);
-        // JPanel container = new JPanel(); 
-        // container.add(levelPanel); 
+        LevelView levelPanel = new LevelView(level);
 
         this.setLayout(new BorderLayout());
         this.add(levelPanel, BorderLayout.CENTER); 
 
         this.setVisible(true);
     }
-
-    /*public static void main(String[] args) {
-        SwingUtilities.invokeLater(LevelFrame::new);
-    }*/
-}
+}*/

@@ -1,6 +1,6 @@
 package com.controller;
 
-import com.view.ui.LevelPanel;
+import com.view.ui.LevelView;
 import com.view.ui.TileModel;
 import com.core.graph.Node;
 import com.core.segments.Segment;
@@ -10,10 +10,12 @@ import javax.swing.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 
-public class LevelPanelController {
-	private LevelPanel panel;
 
-	public LevelPanelController(LevelPanel panel) {
+//TODO : Voir avec Sarah sur l'avenir de cette classe
+public class LevelPanelController {
+	private LevelView panel;
+
+	public LevelPanelController(LevelView panel) {
 		this.panel = panel;
 		addClickListeners();
 	}
