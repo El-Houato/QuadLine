@@ -3,8 +3,8 @@ package com.view;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
+import com.SceneManager;
 import com.core.LevelManager;
-import com.model.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
@@ -130,12 +130,12 @@ public class ChapterView extends JPanel implements Observable {
         gbc.gridx = 0;
 
         for (int i = 1; i <= 5; i++) {
-            int levelNumber = i;    
+            int levelNumber = i;
             CustomButton levelButton = new CustomButton("Level " + i);
             levelButton.setPreferredSize(new Dimension(200, 50));
             levelButton.putClientProperty("action", levelNumber);
 
-            levelButton.addActionListener(e ->notifyObservers(this, levelButton, "LOAD_LEVEL"));
+            levelButton.addActionListener(e -> notifyObservers(this, levelButton, "LOAD_LEVEL"));
 
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);
@@ -160,6 +160,6 @@ public class ChapterView extends JPanel implements Observable {
 
     public void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters()-1);
+        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters() - 1);
     }
 }

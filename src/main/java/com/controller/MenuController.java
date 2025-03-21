@@ -2,10 +2,10 @@ package com.controller;
 
 import javax.swing.JButton;
 
+import com.SceneManager;
+import com.SceneManager.GameMode;
 import com.core.Level;
 import com.core.LevelManager;
-import com.model.SceneManager;
-import com.model.SceneManager.GameMode;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;

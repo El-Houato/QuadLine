@@ -1,10 +1,8 @@
 package com.core.tiles;
 
-import com.util.Verbose;
-
 import com.core.graph.*;
 
-public class RotationTile extends Tile implements Verbose {
+public class RotationTile extends Tile {
 	private Tile.DirectionType directionType = null;
 
 	public RotationTile(int i, int j, int sides) {

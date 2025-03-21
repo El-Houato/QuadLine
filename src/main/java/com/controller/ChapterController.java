@@ -2,7 +2,7 @@ package com.controller;
 
 import javax.swing.JButton;
 
-import com.model.SceneManager;
+import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
 

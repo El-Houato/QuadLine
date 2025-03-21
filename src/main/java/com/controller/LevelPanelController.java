@@ -1,14 +1,6 @@
 package com.controller;
 
 import com.view.ui.LevelView;
-import com.view.ui.TileModel;
-import com.core.graph.Node;
-import com.core.segments.Segment;
-import com.core.tiles.RotationTile;
-import com.core.tiles.TranslationTile;
-import javax.swing.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseAdapter;
 
 
 //TODO : Voir avec Sarah sur l'avenir de cette classe

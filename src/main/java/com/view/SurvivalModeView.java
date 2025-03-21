@@ -10,7 +10,7 @@ import java.awt.Insets;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import com.model.SceneManager;
+import com.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
 

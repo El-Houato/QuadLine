@@ -6,7 +6,6 @@ import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
 import com.model.GameModel;
-import com.model.SceneManager;
 
 public class GameEngine {
     private boolean isGameRunning = true;

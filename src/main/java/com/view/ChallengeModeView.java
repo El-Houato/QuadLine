@@ -2,7 +2,8 @@ package com.view;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import com.model.SceneManager;
+
+import com.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
 import com.view.components.ImagePanel;

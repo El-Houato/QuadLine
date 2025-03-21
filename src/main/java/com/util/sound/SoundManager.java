@@ -2,7 +2,7 @@ package com.util.sound;
 
 import javax.sound.sampled.*;
 
-import com.model.SceneManager.GameMode;
+import com.SceneManager.GameMode;
 
 import java.io.File;
 import java.io.IOException;
@@ -179,6 +179,8 @@ public class SoundManager {
             case MULTIPLAYER_MODE:
                 scene = SceneMusic.TITLE_SCREEN;
                 break;
+            case IN_GAME:
+                break; // TODO : Uniformiser le GameScene et GameMode
         }
         if (scene != null) {
             playMusicForScene(scene);

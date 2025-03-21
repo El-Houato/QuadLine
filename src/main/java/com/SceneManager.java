@@ -1,6 +1,8 @@
-package com.model;
+package com;
 
 import javax.swing.*;
+
+import com.model.ChapterManager;
 import com.util.Observable;
 import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
@@ -69,7 +71,6 @@ public class SceneManager extends JFrame implements Observable {
         this.survivalModeView = new SurvivalModeView(this);
         this.multiplayerModeView = new MultiplayerModeView(this);
         this.navigationView = new NavigationView(this);
-        
 
         this.gameMode = GameMode.MAIN_SCREEN;
 
@@ -114,7 +115,7 @@ public class SceneManager extends JFrame implements Observable {
         }
     }
 
-    public void addToMainPanel(Component comp, String constraints){
+    public void addToMainPanel(Component comp, String constraints) {
         this.mainPanel.add(comp, constraints);
     }
 

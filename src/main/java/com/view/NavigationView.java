@@ -12,8 +12,8 @@ import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.model.SceneManager;
-import com.model.SceneManager.GameMode;
+import com.SceneManager;
+import com.SceneManager.GameMode;
 import com.util.Observable;
 import com.view.components.ImagePanel;
 import com.view.components.SVGButton;

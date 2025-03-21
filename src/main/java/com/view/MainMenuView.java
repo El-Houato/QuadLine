@@ -2,7 +2,7 @@ package com.view;
 
 import javax.swing.*;
 
-import com.model.SceneManager;
+import com.SceneManager;
 import com.util.Observable;
 import java.awt.*;
 
