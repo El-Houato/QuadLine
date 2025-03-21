@@ -14,6 +14,7 @@ public class ImageLoader {
         images.put("TRANSLATION-DOWN", new ImageIcon("assets/image/DOWN.png"));
         images.put("TRANSLATION-LEFT", new ImageIcon("assets/image/LEFT.png"));
         images.put("TRANSLATION-RIGHT", new ImageIcon("assets/image/RIGHT.png"));
+        images.put("LINKED_ROTATION", new ImageIcon("assets/image/LINKED_ROTATION.png"));
     }
     
     public static ImageIcon getImage(String type) {

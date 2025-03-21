@@ -91,6 +91,9 @@ public class LevelView extends JPanel implements Verbose {
         		if (tile == null) continue;
 
         		ImageIcon tileIcon = resizeImageIcon(tile.getIcon(), tileSize, tileSize);
+				System.out.println("showing tile" + tile);
+				System.out.println("tile icon" + tile.getIcon());
+				System.out.println("tile icon" + tile.getType());
         		g2d.drawImage(
         			tileIcon.getImage(),
         			coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,

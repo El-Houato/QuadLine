@@ -67,45 +67,77 @@ public class Level implements Observable, Verbose {
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
-
+	//TODO : Optimisez pour pas faire deux fois la boucle
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-		
+	
 		int index = 1;
 		while (true) {
-
 			String baseKey = "tile" + index;
-			System.out.println(index);
-			if(reader.read(baseKey + ".i") == null) {
+			if (reader.read(baseKey + ".i") == null) {
 				break;
 			}
-
+	
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
 			Integer direction = (Integer) reader.read(baseKey + ".direction");
-
-			if (tileType == null || direction == null || i == 0 || j == 0) {
+	
+			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-
+	
+			Tile newTile = null;
+	
 			if ("translation".equals(tileType)) {
-				this.addTile(new TranslationTile(i, j, 4, Direction.fromInt(direction)));
-			} 
-			else if ("rotation".equals(tileType)) {
-				this.addTile(new RotationTile(i, j, 4));
-			}else if ("inert".equals(tileType)) {
-				this.addTile(new Tile(i, j, 4));
+				newTile = new TranslationTile(i, j, 4, Direction.fromInt(direction));
+			} else if ("rotation".equals(tileType)) {
+				newTile = new RotationTile(i, j, 4);
+			} else if ("inert".equals(tileType)) {
+				newTile = new Tile(i, j, 4);
+			} else if ("linked_rotation".equals(tileType)) {
+				newTile = new LinkedRotationTile(i, j, 4, null); // On met `null` temporairement
 			}
+	
+			if (newTile != null) {
+				this.addTile(newTile);
+			}
+	
 			index++;
 		}
-
-		int segmentX = (int) reader.read("Segment" + ".x");
-		int segmentY = (int) reader.read("Segment" + ".y");
-
+	
+		// **Deuxième boucle pour relier les LinkedTiles**
+		index = 1;
+		while (true) {
+			String baseKey = "tile" + index;
+			if (reader.read(baseKey + ".i") == null) {
+				break;
+			}
+	
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
+	
+			Integer linkedTo = (Integer) reader.read(baseKey + ".linkedTo");
+			if (linkedTo != null && this.tiles[i][j] instanceof LinkedRotationTile) {
+				int linkedI = (int) reader.read("tile" + linkedTo + ".i");
+				int linkedJ = (int) reader.read("tile" + linkedTo + ".j");
+	
+				Tile linkedTile = this.tiles[linkedI][linkedJ];
+				if (linkedTile != null) {
+					((LinkedRotationTile) this.tiles[i][j]).setLinkedTile(linkedTile);
+				}
+			}
+	
+			index++;
+		}
+	
+		int segmentX = (int) reader.read("Segment.x");
+		int segmentY = (int) reader.read("Segment.y");
+	
 		this.placeSegment(segmentX, segmentY);
 		this.bindTiles();
 	}
+	
 
 	private void placeSegment(int x, int y) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
