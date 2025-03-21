@@ -5,8 +5,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.GameEngine.GameState;
 import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SceneMusic;
 import static org.junit.Assert.assertTrue;
 
 public class SoundManagerTest {
@@ -29,45 +29,45 @@ public class SoundManagerTest {
 
     @Test
     void testHasSound() {
-        assertEquals(true, SoundManager.hasSound(SceneMusic.TITLE_SCREEN));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.STORYMODE));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_1));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_2));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_3));
-        assertEquals(true, SoundManager.hasSound(SceneMusic.CHAPTER_4));
-        assertEquals(false, SoundManager.hasSound(SceneMusic.CHAPTER_5));
+        assertEquals(true, SoundManager.hasSound(GameState.TITLE_SCREEN));
+        assertEquals(true, SoundManager.hasSound(GameState.STORY_MODE));
+        assertEquals(true, SoundManager.hasSound(GameState.CHAPTER_1));
+        assertEquals(true, SoundManager.hasSound(GameState.CHAPTER_2));
+        assertEquals(true, SoundManager.hasSound(GameState.CHAPTER_3));
+        assertEquals(true, SoundManager.hasSound(GameState.CHAPTER_4));
+        assertEquals(false, SoundManager.hasSound(GameState.CHAPTER_5));
 
     }
 
     @Test
     void testPlay() {
 
-        SoundManager.play(SceneMusic.TITLE_SCREEN, false);
-        assertTrue(SoundManager.hasSound(SceneMusic.TITLE_SCREEN));
+        SoundManager.play(GameState.TITLE_SCREEN, false);
+        assertTrue(SoundManager.hasSound(GameState.TITLE_SCREEN));
 
     }
 
     @Test
-    void testPlayMusicForScene() {
-        SoundManager.playMusicForScene(SceneMusic.STORYMODE);
-        assertTrue(SoundManager.hasSound(SceneMusic.STORYMODE));
+    void testPlayMusic() {
+        SoundManager.playMusic(GameState.STORY_MODE);
+        assertTrue(SoundManager.hasSound(GameState.STORY_MODE));
     }
 
     @Test
-    void testPlayMusicForScene2() {
-        SoundManager.playMusicForScene(SceneMusic.CHAPTER_2);
-        assertTrue(SoundManager.hasSound(SceneMusic.CHAPTER_2));
+    void testPlayMusicF() {
+        SoundManager.playMusic(GameState.CHAPTER_2);
+        assertTrue(SoundManager.hasSound(GameState.CHAPTER_2));
     }
 
     @Test
     void testPlaySoundEffect() {
-        SoundManager.playSoundEffect(SceneMusic.TITLE_SCREEN);
-        assertTrue(SoundManager.hasSound(SceneMusic.TITLE_SCREEN));
+        SoundManager.playSoundEffect(GameState.TITLE_SCREEN);
+        assertTrue(SoundManager.hasSound(GameState.TITLE_SCREEN));
     }
 
     @Test
     void testStop() {
-        SoundManager.play(SceneMusic.TITLE_SCREEN, false);
+        SoundManager.play(GameState.TITLE_SCREEN, false);
         SoundManager.stop();
         assertFalse(SoundManager.isMusicPlaying());
     }

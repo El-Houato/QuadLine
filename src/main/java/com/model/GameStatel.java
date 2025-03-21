@@ -7,11 +7,11 @@ import com.util.Verbose;
 
 import com.core.Level;
 
-public class GameModel implements Observer, Observable, Verbose {
+public class GameStatel implements Observer, Observable, Verbose {
 	private String state;
 	private Level currentLevel = null;
 
-	public GameModel() {
+	public GameStatel() {
 		
 	}
 

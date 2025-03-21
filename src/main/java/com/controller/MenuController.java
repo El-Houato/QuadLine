@@ -3,7 +3,7 @@ package com.controller;
 import javax.swing.JButton;
 
 import com.SceneManager;
-import com.SceneManager.GameMode;
+import com.GameEngine.GameState;
 import com.core.Level;
 import com.core.LevelManager;
 import com.util.Observable;
@@ -83,20 +83,20 @@ public class MenuController implements Observer {
      * @param o      The {@link Observable} object (in this case,
      *               {@link SceneManager}) notifying the change.
      * @param arg    The argument associated with the event (in this case, the
-     *               {@link GameMode} to apply).
+     *               {@link GameState} to apply).
      * @param action The action that triggered the update, such as
      *               {@code "CHANGE_SCENE"}.
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        if (action.equals("CHANGE_GAMEMODE")) {
-            if (arg instanceof GameMode) {
-                GameMode mode = (GameMode) arg;
-                if (this.manager.gameMode != mode) {
+        if (action.equals("CHANGE_GAMESTATE")) {
+            if (arg instanceof GameState) {
+                GameState mode = (GameState) arg;
+                if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
-                    this.manager.gameMode = mode;
+                    this.manager.gameState = mode;
                 }
-                SoundManager.playMusicForGameMode(mode);
+                SoundManager.playMusic(mode);
 
             }
         }
@@ -109,9 +109,9 @@ public class MenuController implements Observer {
                     String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
                     if (parts.length == 2) {
                         // int levelId = Integer.parseInt(parts[1]);
-                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la
+                        // this.manager.showScene(GameState.CHALLENGE_MODE, levelId); //TODO: Créer la
                         // méthode nécessaire
-                        // this.manager.gameMode = GameMode.CHALLENGE_MODE;
+                        // this.manager.gameState = GameState.CHALLENGE_MODE;
                     }
                 }
 
@@ -140,9 +140,9 @@ public class MenuController implements Observer {
                 Level level = LevelManager.loadLevel(levelNumber);
                 LevelView levelView = new LevelView(level);
                 this.manager.addToMainPanel(levelView, "Ingame");
-                this.manager.showScene(GameMode.IN_GAME);
+                this.manager.showScene(GameState.IN_GAME);
                 // this.manager.setComponentVisible(this.manager.getNavigationView(),false);
-                //TODO: Revoir le getter
+                // TODO: Revoir le getter
             }
         }
 

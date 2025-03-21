@@ -6,7 +6,7 @@ import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
 import com.model.ChapterManager;
-import com.model.GameModel;
+import com.model.GameStatel;
 import com.view.ChallengeModeView;
 import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
@@ -15,13 +15,28 @@ import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 
 public class GameEngine {
+
+    public enum GameState {
+        TITLE_SCREEN,
+        STORY_MODE,
+        CHALLENGE_MODE,
+        SURVIVAL_MODE,
+        MULTIPLAYER_MODE,
+        IN_GAME,
+        CHAPTER_1,
+        CHAPTER_2,
+        CHAPTER_3,
+        CHAPTER_4,
+        CHAPTER_5;
+    }
+
     private boolean isGameRunning = true;
     private final float fps = 60f;
 
     private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
-    private GameModel model;
+    private GameStatel model;
 
     private MainMenuView mainMenuView;
     private StoryModeView storyModeView;
@@ -40,16 +55,11 @@ public class GameEngine {
         this.sceneManager = new SceneManager();
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
-        this.model = new GameModel();
+        this.model = new GameStatel();
 
         // * VIEW
+        instanciateAllViews();
 
-        this.mainMenuView = new MainMenuView();
-        this.storyModeView = new StoryModeView();
-        this.challengeModeView = new ChallengeModeView();
-        this.survivalModeView = new SurvivalModeView();
-        this.multiplayerModeView = new MultiplayerModeView();
-        this.navigationView = new NavigationView();
         // * CONTROLLER
         this.menuController = new MenuController(sceneManager);
         this.chapterController = new ChapterController(sceneManager);
@@ -92,6 +102,15 @@ public class GameEngine {
                 Thread.currentThread().interrupt();
             }
         }
+    }
+
+    private void instanciateAllViews() {
+        this.mainMenuView = new MainMenuView();
+        this.storyModeView = new StoryModeView();
+        this.challengeModeView = new ChallengeModeView();
+        this.survivalModeView = new SurvivalModeView();
+        this.multiplayerModeView = new MultiplayerModeView();
+        this.navigationView = new NavigationView();
     }
 
     private void addAllPanels() {

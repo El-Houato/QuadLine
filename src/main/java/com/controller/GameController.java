@@ -3,12 +3,12 @@ package com.controller;
 import com.util.Observer;
 import com.util.Observable;
 
-import com.model.GameModel;
+import com.model.GameStatel;
 
 public class GameController implements Observer {
-    private GameModel model;
+    private GameStatel model;
 
-    public GameController(GameModel model) {
+    public GameController(GameStatel model) {
 
         this.model = model;
         this.model.addObserver(this);
@@ -31,7 +31,7 @@ public class GameController implements Observer {
     }
 
     public void update(Observable o, Object arg, String action) {
-        if (o instanceof GameModel) {
+        if (o instanceof GameStatel) {
             
         }
     }

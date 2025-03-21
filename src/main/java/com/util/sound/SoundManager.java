@@ -2,7 +2,7 @@ package com.util.sound;
 
 import javax.sound.sampled.*;
 
-import com.SceneManager.GameMode;
+import com.GameEngine.GameState;
 
 import java.io.File;
 import java.io.IOException;
@@ -50,14 +50,14 @@ import java.util.Map;
  * 
  * <h2>Music and Sound Effect Management:</h2>
  * <ul>
- * <li><code>playMusicForScene(GameMode mode, boolean loop)</code>: Plays music
+ * <li><code>playMusicForScene(GameState mode, boolean loop)</code>: Plays music
  * for a specific game mode and supports looping.</li>
- * <li><code>playSoundEffect(SceneMusic name)</code>: Plays a sound effect
+ * <li><code>playSoundEffect(GameState name)</code>: Plays a sound effect
  * without interrupting the current music.</li>
- * <li><code>play(SceneMusic name, boolean loop)</code>: Plays the currently
+ * <li><code>play(GameState name, boolean loop)</code>: Plays the currently
  * playing music.</li>
  * <li><code>stop()</code>: Stops the currently playing music.</li>
- * <li><code>hasSound(SceneMusic name)</code>: Checks if a specific sound is
+ * <li><code>hasSound(GameState name)</code>: Checks if a specific sound is
  * available.</li>
  * <li><code>getSoundCount()</code>: Returns the total number of sounds loaded
  * into the manager.</li>
@@ -68,34 +68,18 @@ import java.util.Map;
  */
 public class SoundManager {
 
-    /**
-     * Enum representing the different scene music tracks.
-     * Each enum value corresponds to a specific scene or chapter in the game.
-     */
-    public static enum SceneMusic {
-
-        TITLE_SCREEN,
-        STORYMODE,
-        CHAPTER_1,
-        CHAPTER_2,
-        CHAPTER_3,
-        CHAPTER_4,
-        CHAPTER_5;
-
-    }
-
     // Map to store sound clips by scene music type.
-    private static final Map<SceneMusic, Clip> soundClips = new HashMap<>();
+    private static final Map<GameState, Clip> soundClips = new HashMap<>();
     private static Clip currentMusic;
 
     // Static block to load sounds at initialization.
     static {
-        addSound(SceneMusic.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
-        addSound(SceneMusic.STORYMODE, "assets/audio/ost/1-02. Searching The Truth.wav");
-        addSound(SceneMusic.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        addSound(SceneMusic.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
-        addSound(SceneMusic.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        addSound(SceneMusic.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4 - Final Chapter.wav");
+        addSound(GameState.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
+        addSound(GameState.STORY_MODE, "assets/audio/ost/1-02. Searching The Truth.wav");
+        addSound(GameState.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
+        addSound(GameState.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
+        addSound(GameState.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
+        addSound(GameState.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4 - Final Chapter.wav");
 
         // addSound(null, "assets/audio/ost/2-01. Examination - Moderato.wav");
         // addSound(null, "assets/audio/ost/2-02. Examination - Allegro.wav");
@@ -118,7 +102,7 @@ public class SoundManager {
      * @param name     The unique key for the sound.
      * @param filePath The path to the sound file.
      */
-    private static void addSound(SceneMusic name, String filePath) {
+    private static void addSound(GameState name, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -135,57 +119,31 @@ public class SoundManager {
         }
     }
 
-    public static void playMusicForScene(SceneMusic scene) {
+    public static void playMusic(GameState scene) {
         switch (scene) {
             case TITLE_SCREEN:
-                play(SceneMusic.TITLE_SCREEN, true);
+                play(GameState.TITLE_SCREEN, true);
                 break;
-            case STORYMODE:
-                play(SceneMusic.STORYMODE, true);
+            case STORY_MODE:
+                play(GameState.STORY_MODE, true);
                 break;
             case CHAPTER_1:
-                play(SceneMusic.CHAPTER_1, true);
+                play(GameState.CHAPTER_1, true);
                 break;
             case CHAPTER_2:
-                play(SceneMusic.CHAPTER_2, true);
+                play(GameState.CHAPTER_2, true);
                 break;
             case CHAPTER_3:
-                play(SceneMusic.CHAPTER_3, true);
+                play(GameState.CHAPTER_3, true);
                 break;
             case CHAPTER_4:
-                play(SceneMusic.CHAPTER_4, true);
+                play(GameState.CHAPTER_4, true);
                 break;
 
             default:
+                play(GameState.TITLE_SCREEN, true);
                 break;
         }
-    }
-
-    public static void playMusicForGameMode(GameMode mode) {
-        SceneMusic scene = null;
-        switch (mode) {
-            case MAIN_SCREEN:
-                scene = SceneMusic.TITLE_SCREEN;
-                break;
-            case STORY_MODE:
-                scene = SceneMusic.STORYMODE;
-                break;
-            case CHALLENGE_MODE:
-                scene = SceneMusic.TITLE_SCREEN;
-                break;
-            case SURVIVAL_MODE:
-                scene = SceneMusic.TITLE_SCREEN;
-                break;
-            case MULTIPLAYER_MODE:
-                scene = SceneMusic.TITLE_SCREEN;
-                break;
-            case IN_GAME:
-                break; // TODO : Uniformiser le GameScene et GameMode
-        }
-        if (scene != null) {
-            playMusicForScene(scene);
-        }
-
     }
 
     /**
@@ -194,7 +152,7 @@ public class SoundManager {
      * @param name The music scene to play.
      * @param loop If true, the music will loop continuously.
      */
-    public static void play(SceneMusic name, boolean loop) {
+    public static void play(GameState name, boolean loop) {
         if (currentMusic != null && currentMusic.isRunning() && currentMusic == soundClips.get(name)) {
             return;
         }
@@ -236,7 +194,7 @@ public class SoundManager {
      * 
      * @param name The key for the sound effect to play.
      */
-    public static void playSoundEffect(SceneMusic name) {
+    public static void playSoundEffect(GameState name) {
         try (Clip clip = soundClips.get(name)) {
             if (clip != null) {
                 if (clip.isRunning()) {
@@ -276,7 +234,7 @@ public class SoundManager {
      * @param name The key for the sound to check.
      * @return True if the sound exists, false otherwise.
      */
-    public static boolean hasSound(SceneMusic name) {
+    public static boolean hasSound(GameState name) {
         return soundClips.containsKey(name);
     }
 

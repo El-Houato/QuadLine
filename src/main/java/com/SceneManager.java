@@ -2,26 +2,18 @@ package com;
 
 import javax.swing.*;
 
+import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.sound.SoundManager;
 import java.awt.*;
 
 public class SceneManager extends JFrame implements Observable {
 
-    public enum GameMode {
-        MAIN_SCREEN,
-        STORY_MODE,
-        CHALLENGE_MODE,
-        SURVIVAL_MODE,
-        MULTIPLAYER_MODE,
-        IN_GAME;
-    }
-
     private CardLayout cardLayout;
     private JPanel mainPanel;
     private JPanel southPanel;
 
-    public GameMode gameMode;
+    public GameState gameState;
 
     public SceneManager() {
         super("Quadline");
@@ -47,25 +39,25 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
-        this.gameMode = GameMode.MAIN_SCREEN;
+        this.gameState = GameState.TITLE_SCREEN;
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
-        showScene(gameMode);
+        showScene(gameState);
 
         setVisible(true);
     }
 
-    public void showScene(GameMode mode) {
+    public void showScene(GameState mode) {
         cardLayout.show(mainPanel, getSceneName(mode));
         mainPanel.revalidate();
         mainPanel.repaint();
-        SoundManager.playMusicForGameMode(mode); // Jouer la musique pour le mode de jeu
+        SoundManager.playMusic(mode); // Jouer la musique pour le mode de jeu
     }
 
-    private String getSceneName(GameMode mode) {
+    private String getSceneName(GameState mode) {
         switch (mode) {
-            case MAIN_SCREEN:
+            case TITLE_SCREEN:
                 return "MainMenu";
             case STORY_MODE:
                 return "StoryMode";
