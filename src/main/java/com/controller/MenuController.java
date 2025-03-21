@@ -109,7 +109,8 @@ public class MenuController implements Observer {
                     String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
                     if (parts.length == 2) {
                         // int levelId = Integer.parseInt(parts[1]);
-                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la méthode nécessaire
+                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la
+                        // méthode nécessaire
                         // this.manager.gameMode = GameMode.CHALLENGE_MODE;
                     }
                 }
@@ -117,16 +118,17 @@ public class MenuController implements Observer {
             }
         }
 
+        // TODO: Gérer le changement de page correctement
         if (action.equals("UPDATE_PAGE")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("SHOW_NEXT_PAGE")) {
-                    this.manager.getChallengeModeView().showNextPage();
+                    // this.manager.getChallengeModeView().showNextPage();
                 }
 
                 if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
-                    this.manager.getChallengeModeView().showPreviousPage();
+                    // this.manager.getChallengeModeView().showPreviousPage();
                 }
 
             }
@@ -139,7 +141,8 @@ public class MenuController implements Observer {
                 LevelView levelView = new LevelView(level);
                 this.manager.addToMainPanel(levelView, "Ingame");
                 this.manager.showScene(GameMode.IN_GAME);
-                this.manager.setComponentVisible(this.manager.getNavigationView(),false);
+                // this.manager.setComponentVisible(this.manager.getNavigationView(),false);
+                //TODO: Revoir le getter
             }
         }
 

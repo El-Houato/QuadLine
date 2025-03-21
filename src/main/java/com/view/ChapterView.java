@@ -3,7 +3,6 @@ package com.view;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import com.SceneManager;
 import com.core.LevelManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
@@ -18,17 +17,16 @@ public class ChapterView extends JPanel implements Observable {
     private int chapterId;
     private JButton rightButton;
     private JButton leftButton;
-    private SceneManager manager;
 
     LevelManager levelManager = new LevelManager();
 
-    public ChapterView(SceneManager manager, int chapterId) {
-        this.manager = manager;
+    public ChapterView(int chapterId) {
+
         this.chapterId = chapterId;
 
         setLayout(new BorderLayout());
 
-        this.chapterId = this.manager.getCurrentChapter();
+        this.chapterId = 0; // TODO: Change Current chapter
         // Définir le titre dynamique
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
@@ -160,6 +158,6 @@ public class ChapterView extends JPanel implements Observable {
 
     public void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters() - 1);
+        rightButton.setVisible(chapterId < 5); // TODO: Généraliser cette partie du code
     }
 }

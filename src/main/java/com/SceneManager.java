@@ -2,16 +2,8 @@ package com;
 
 import javax.swing.*;
 
-import com.model.ChapterManager;
 import com.util.Observable;
 import com.util.sound.SoundManager;
-import com.view.ChallengeModeView;
-import com.view.ChapterView;
-import com.view.MainMenuView;
-import com.view.MultiplayerModeView;
-import com.view.NavigationView;
-import com.view.StoryModeView;
-import com.view.SurvivalModeView;
 import java.awt.*;
 
 public class SceneManager extends JFrame implements Observable {
@@ -28,15 +20,6 @@ public class SceneManager extends JFrame implements Observable {
     private CardLayout cardLayout;
     private JPanel mainPanel;
     private JPanel southPanel;
-
-    private MainMenuView mainMenuView;
-    private StoryModeView storyModeView;
-    private ChallengeModeView challengeModeView;
-    private SurvivalModeView survivalModeView;
-    private MultiplayerModeView multiplayerModeView;
-    private NavigationView navigationView;
-
-    private ChapterManager chapterManager;
 
     public GameMode gameMode;
 
@@ -64,23 +47,7 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
 
-        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
-        this.mainMenuView = new MainMenuView(this);
-        this.storyModeView = new StoryModeView(this);
-        this.challengeModeView = new ChallengeModeView(this);
-        this.survivalModeView = new SurvivalModeView(this);
-        this.multiplayerModeView = new MultiplayerModeView(this);
-        this.navigationView = new NavigationView(this);
-
         this.gameMode = GameMode.MAIN_SCREEN;
-
-        mainPanel.add(this.mainMenuView, "MainMenu");
-        mainPanel.add(this.storyModeView, "StoryMode");
-        mainPanel.add(this.challengeModeView, "ChallengeMode");
-        mainPanel.add(this.survivalModeView, "SurvivalMode");
-        mainPanel.add(this.multiplayerModeView, "MultiplayerMode");
-
-        southPanel.add(this.navigationView, BorderLayout.CENTER); // Ajout de navigationView au centre de southPanel
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
@@ -119,58 +86,66 @@ public class SceneManager extends JFrame implements Observable {
         this.mainPanel.add(comp, constraints);
     }
 
+    public void addToSouthPanel(Component comp) {
+        this.southPanel.add(comp); // Ajout de navigationView au centre de southPanel
+
+    }
+
     public void setComponentVisible(Component component, boolean visible) {
         if (component != null) {
             component.setVisible(visible);
         }
     }
 
-    public void nextChapter() {
-        if (this.chapterManager.nextChapter()) {
-            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
-        }
-    }
+    // ! Refonte de la logique des changements de chapitre nécessaire !!!
+    // public void nextChapter() {
+    // if (this.chapterManager.nextChapter()) {
+    // notifyObservers(this, this.chapterManager.getCurrentChapter().getId(),
+    // "UPDATE_CHAPTER");
+    // }
+    // }
 
-    public void previousChapter() {
-        if (this.chapterManager.previousChapter()) {
-            notifyObservers(this, this.chapterManager.getCurrentChapter().getId(), "UPDATE_CHAPTER");
-        }
-    }
+    // public void previousChapter() {
+    // if (this.chapterManager.previousChapter()) {
+    // notifyObservers(this, this.chapterManager.getCurrentChapter().getId(),
+    // "UPDATE_CHAPTER");
+    // }
+    // }
 
-    public int getCurrentChapter() {
-        return chapterManager.getCurrentChapter().getId();
-    }
+    // public int getCurrentChapter() {
+    // return chapterManager.getCurrentChapter().getId();
+    // }
 
-    public ChapterView getChapterView() {
-        return this.storyModeView.getChapterView();
-    }
+    // public ChapterView getChapterView() {
+    // return this.storyModeView.getChapterView();
+    // }
 
-    public ChapterManager getChapterManager() {
-        return this.chapterManager;
-    }
+    // public ChapterManager getChapterManager() {
+    // return this.chapterManager;
+    // }
 
-    public ChallengeModeView getChallengeModeView() {
-        return this.challengeModeView;
-    }
+    // public ChallengeModeView getChallengeModeView() {
+    // return this.challengeModeView;
+    // }
 
-    public MainMenuView getMainMenuView() {
-        return mainMenuView;
-    }
+    // public MainMenuView getMainMenuView() {
+    // return mainMenuView;
+    // }
 
-    public StoryModeView getStoryModeView() {
-        return storyModeView;
-    }
+    // public StoryModeView getStoryModeView() {
+    // return storyModeView;
+    // }
 
-    public SurvivalModeView getSurvivalModeView() {
-        return survivalModeView;
-    }
+    // public SurvivalModeView getSurvivalModeView() {
+    // return survivalModeView;
+    // }
 
-    public MultiplayerModeView getMultiplayerModeView() {
-        return multiplayerModeView;
-    }
+    // public MultiplayerModeView getMultiplayerModeView() {
+    // return multiplayerModeView;
+    // }
 
-    public NavigationView getNavigationView() {
-        return navigationView;
-    }
+    // public NavigationView getNavigationView() {
+    // return navigationView;
+    // }
 
 }

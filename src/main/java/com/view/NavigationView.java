@@ -12,7 +12,6 @@ import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.SceneManager;
 import com.SceneManager.GameMode;
 import com.util.Observable;
 import com.view.components.ImagePanel;
@@ -20,7 +19,7 @@ import com.view.components.SVGButton;
 
 public class NavigationView extends JPanel implements Observable {
 
-    public NavigationView(SceneManager manager) {
+    public NavigationView() {
         setLayout(new BorderLayout());
 
         // Méthode pour changer le curseur
@@ -58,7 +57,8 @@ public class NavigationView extends JPanel implements Observable {
 
         // Bouton Multiplayer Mode
         SVGButton multiplayerModeButton = new SVGButton("assets/image/buttons/MultiButton.svg");
-        multiplayerModeButton.addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_GAMEMODE"));
+        multiplayerModeButton
+                .addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_GAMEMODE"));
         multiplayerModeButton.addMouseListener(handCursorAdapter);
 
         // Chargement de l'image de fond

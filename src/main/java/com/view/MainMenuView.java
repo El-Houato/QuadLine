@@ -2,13 +2,12 @@ package com.view;
 
 import javax.swing.*;
 
-import com.SceneManager;
 import com.util.Observable;
 import java.awt.*;
 
 public class MainMenuView extends JPanel implements Observable {
 
-    public MainMenuView(SceneManager manager) {
+    public MainMenuView() {
         setLayout(new BorderLayout());
 
         // Titre du jeu

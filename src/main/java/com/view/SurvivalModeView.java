@@ -10,13 +10,12 @@ import java.awt.Insets;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import com.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
 
 public class SurvivalModeView extends JPanel implements Observable {
 
-    public SurvivalModeView(SceneManager manager) {
+    public SurvivalModeView() {
         this.setLayout(new BorderLayout());
 
         JLabel title = new JLabel("Survival Mode", JLabel.CENTER);

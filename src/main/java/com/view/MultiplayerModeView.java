@@ -2,7 +2,6 @@ package com.view;
 
 import javax.swing.*;
 
-import com.SceneManager;
 import com.util.Observable;
 import java.awt.*;
 
@@ -18,7 +17,7 @@ public class MultiplayerModeView extends JPanel implements Observable {
      * 
      * @param manager Le SceneManager qui gère les différentes vues
      */
-    public MultiplayerModeView(SceneManager manager) {
+    public MultiplayerModeView() {
         setLayout(new BorderLayout());
 
         JLabel title = new JLabel("Multiplayer", JLabel.CENTER);

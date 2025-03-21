@@ -3,7 +3,6 @@ package com.view;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import com.SceneManager;
 import com.util.Observable;
 import com.view.components.CustomButton;
 import com.view.components.ImagePanel;
@@ -24,7 +23,7 @@ public class ChallengeModeView extends JPanel implements Observable {
     private JButton prevButton; // Button to go to the previous page
     private JButton nextButton; // Button to go to the next page
 
-    public ChallengeModeView(SceneManager manager) {
+    public ChallengeModeView() {
         setLayout(new BorderLayout());
 
         // Create the center panel with level buttons

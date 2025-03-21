@@ -5,35 +5,64 @@ import javax.swing.SwingUtilities;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
+import com.model.ChapterManager;
 import com.model.GameModel;
+import com.view.ChallengeModeView;
+import com.view.MainMenuView;
+import com.view.MultiplayerModeView;
+import com.view.NavigationView;
+import com.view.StoryModeView;
+import com.view.SurvivalModeView;
 
 public class GameEngine {
     private boolean isGameRunning = true;
     private final float fps = 60f;
 
-    private GameModel model;
-
-    private GameController controller;
-
-    @SuppressWarnings("unused")
-    private MenuController menuController;
-    @SuppressWarnings("unused")
-    private ChapterController chapterController;
-
+    private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
+    private GameModel model;
+
+    private MainMenuView mainMenuView;
+    private StoryModeView storyModeView;
+    private ChallengeModeView challengeModeView;
+    private SurvivalModeView survivalModeView;
+    private MultiplayerModeView multiplayerModeView;
+    private NavigationView navigationView;
+
+    private MenuController menuController;
+    private ChapterController chapterController;
+    private GameController controller;
+
     public GameEngine() {
+
+        // * UTIL
+        this.sceneManager = new SceneManager();
+        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
+        // * MODEL
         this.model = new GameModel();
+
+        // * VIEW
+
+        this.mainMenuView = new MainMenuView();
+        this.storyModeView = new StoryModeView();
+        this.challengeModeView = new ChallengeModeView();
+        this.survivalModeView = new SurvivalModeView();
+        this.multiplayerModeView = new MultiplayerModeView();
+        this.navigationView = new NavigationView();
+        // * CONTROLLER
+        this.menuController = new MenuController(sceneManager);
+        this.chapterController = new ChapterController(sceneManager);
         this.controller = new GameController(this.model);
 
     }
 
     public void start() {
         SwingUtilities.invokeLater(() -> {
-            this.sceneManager = new SceneManager();
-            this.menuController = new MenuController(sceneManager);
-            this.chapterController = new ChapterController(sceneManager);
+
         });
+
+        addAllPanels();
 
         this.controller.setState("Running");
         this.controller.startTestLevel();
@@ -63,5 +92,15 @@ public class GameEngine {
                 Thread.currentThread().interrupt();
             }
         }
+    }
+
+    private void addAllPanels() {
+        this.sceneManager.addToMainPanel(this.mainMenuView, "MainMenu");
+        this.sceneManager.addToMainPanel(this.storyModeView, "StoryMode");
+        this.sceneManager.addToMainPanel(this.challengeModeView, "ChallengeMode");
+        this.sceneManager.addToMainPanel(this.survivalModeView, "SurvivalMode");
+        this.sceneManager.addToMainPanel(this.multiplayerModeView, "MultiplayerMode");
+
+        this.sceneManager.addToSouthPanel(this.navigationView);
     }
 }
