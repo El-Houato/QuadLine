@@ -1,7 +1,11 @@
 {
-  "tile1": {
+    "Segment": {
+      "x": 7,
+      "y": 4
+  	},
+    "tile1": {
       "i": 1,
-      "j": 1,
+      "j": 2,
       "tiletype": "inert",
       "direction": 0,
       "sides": [
@@ -29,7 +33,7 @@
   },
   "tile2": {
       "i": 2,
-      "j": 1,
+      "j": 2,
       "tiletype": "inert",
       "direction": 0,
       "sides": [
@@ -57,7 +61,7 @@
   },
   "tile3": {
       "i": 3,
-      "j": 1,
+      "j": 2,
       "tiletype": "translation",
       "direction": 3,
       "sides": [

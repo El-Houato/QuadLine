@@ -6,10 +6,14 @@ import com.core.graph.GraphLabel;
 public class LinkedRotationTile extends Tile {
     private Tile linkedTile;
 
-	public LinkedRotationTile(int i, int j, int sides, Tile t) {
+    public LinkedRotationTile(int i, int j, int sides, Tile t) {
 		super(i, j, sides);
 		this.linkedTile = t;
 	}
+    
+    public void setLinkedTile(Tile linkedTile) {
+        this.linkedTile = linkedTile;
+    }
 
 	@Override
 	public String getType(){
