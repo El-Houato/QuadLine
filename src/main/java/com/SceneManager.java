@@ -70,4 +70,8 @@ public class SceneManager extends JFrame implements Observable {
         }
     }
 
+    public Component getNavigationView() {
+        return this.southPanel;
+    }
+
 }

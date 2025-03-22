@@ -2,6 +2,7 @@ package com.controller;
 
 import javax.swing.JButton;
 
+import com.GameEngine;
 import com.SceneManager;
 import com.GameEngine.GameState;
 import com.core.Level;
@@ -44,6 +45,7 @@ import com.view.ui.LevelView;
  */
 public class MenuController implements Observer {
 
+    private GameEngine gameEngine;
     private SceneManager manager;
 
     /**
@@ -62,8 +64,9 @@ public class MenuController implements Observer {
      * @param manager The {@link SceneManager} instance that manages game modes and
      *                scene transitions.
      */
-    public MenuController(SceneManager manager) {
-        this.manager = manager;
+    public MenuController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.manager = this.gameEngine.getSceneManager();
         this.manager.addObserver(this);
     }
 
@@ -124,11 +127,11 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("SHOW_NEXT_PAGE")) {
-                    // this.manager.getChallengeModeView().showNextPage();
+                    this.gameEngine.getChallengeModeView().showNextPage();
                 }
 
                 if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
-                    // this.manager.getChallengeModeView().showPreviousPage();
+                    this.gameEngine.getChallengeModeView().showPreviousPage();
                 }
 
             }
@@ -141,7 +144,7 @@ public class MenuController implements Observer {
                 LevelView levelView = new LevelView(level);
                 this.manager.addToMainPanel(levelView, GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
-                // this.manager.setComponentVisible(this.manager.getNavigationView(),false);
+                this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
             }
         }

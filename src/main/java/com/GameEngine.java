@@ -56,8 +56,8 @@ public class GameEngine {
         instanciateAllViews();
 
         // * CONTROLLER
-        this.menuController = new MenuController(this.sceneManager);
-        this.chapterController = new ChapterController(this.chapterManager, this.storyModeView.getChapterView());
+        this.menuController = new MenuController(this);
+        this.chapterController = new ChapterController(this);
         this.controller = new GameController(this.model);
 
         // * OBSERVERS
@@ -120,4 +120,29 @@ public class GameEngine {
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
     }
+
+    public ChapterManager getChapterManager() {
+        return chapterManager;
+    }
+
+    public SceneManager getSceneManager() {
+        return sceneManager;
+    }
+
+    public StoryModeView getStoryModeView() {
+        return storyModeView;
+    }
+
+    public ChallengeModeView getChallengeModeView() {
+        return challengeModeView;
+    }
+
+    public SurvivalModeView getSurvivalModeView() {
+        return survivalModeView;
+    }
+
+    public MultiplayerModeView getMultiplayerModeView() {
+        return multiplayerModeView;
+    }
+
 }
