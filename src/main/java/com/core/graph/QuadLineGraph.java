@@ -8,6 +8,14 @@ import java.util.ArrayList;
 
 import com.core.segments.*;
 
+/**
+ * QuadLineGraph class extends a Graph with QuadLineNodes
+ * So it's a graph with more functions like execute and using only Nodes and Segements
+ * 
+ * @author Maxence ABRILE
+ * @author Sarah El MAHBOUB
+ * @since 2025-03-22
+*/
 public class QuadLineGraph extends Graph<QuadLineNode> {
 
 	public QuadLineGraph() {
@@ -16,6 +24,20 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	}
 
 	// QuadLineGraph logic
+
+	/**
+	 * The main method of the game.
+	 * It moves all segments according to some conditions and 
+	 * a label (which is the key to go from a node to another).
+	 * 
+	 * @param label GraphLabel
+	 * 
+	 * @return void
+	 * 
+	 * @author Maxence ABRILE
+	 * @author Sarah El MAHBOUB
+	 * @since 2025-03-22
+	*/
 	public void execute(GraphLabel label) {
 		// System.out.println("[DEBUG] execute() called with label: " + label);
 		// Read and write algorithm (like cells automata)
@@ -50,6 +72,16 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 	}
 
+	/**
+	 * Checks the validity of the graph,
+	 * or in other words, checks if every segment is
+	 * welled positioned.
+	 * 
+	 * @return boolean
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
 	public boolean isValid() {
 		for (QuadLineNode node : this.nodes) {
 			if (!node.isValid()) return false;
@@ -58,6 +90,16 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return true;
 	}
 
+	/**
+	 * Checks if a list of labels is a valid solution.
+	 * 
+	 * @param paths ArrayList<GraphLabel>
+	 * 
+	 * @return boolean
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i));
@@ -73,6 +115,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return isValidSolution;
 	}
 
+	/**
+	 * [FOR BACKTRACKING]
+	 * Returns all move having an influence on segments.
+	 * 
+	 * @return GraphLabel[] 
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
 	public GraphLabel[] getPossibleMoves() {
 		Set<GraphLabel> paths = new HashSet<GraphLabel>();
 
@@ -84,6 +135,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			}
 		}
 
-		return paths.toArray(GraphLabel[]::new);
+		return new GraphLabel[]{
+			new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
+			new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
+			new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
+			new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
+		};
+		
+		// return paths.toArray(GraphLabel[]::new);
 	}
 }

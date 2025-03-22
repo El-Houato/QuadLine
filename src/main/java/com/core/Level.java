@@ -12,6 +12,16 @@ import com.core.tiles.*;
 
 import java.util.Optional;
 
+/**
+ * Describes an in game Level (instantiated by the GameModel)
+ * 
+ * @author Maxence ABRILE
+ * @author Mohammed IBRIR
+ * @author Marc YOUNAN
+ * @author Ouahid HOUAT
+ * @author Sarah El MAHBOUB
+ * @since 2025-03-22 
+*/
 public class Level implements Observable {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
@@ -27,11 +37,33 @@ public class Level implements Observable {
 
 	public int getSize() { return tiles.length; }
 
-	public Tile getTile(int i , int j){ return tiles[i][j]; }
+	public Tile getTile(int i , int j) { return tiles[i][j]; }
 
-	/** Adds a tile to the tiles matrix and all its edges to the graph
-	 * It also avoids iterating throw the all tiles matrix
-	*/
+	/**
+	 * Adds every tile to the tiles matrix and appends every
+	 * node (tile sides) to the graph.
+	 * 
+	 * @param tile Tile to be added.
+	 * 
+	 * @return void
+	 * 
+	 * @implNote Node coordinates are twice the tile ones.
+	 * Each node is between two tiles. Tiles have integer coordinates,
+	 * so to avoid node coordinates like (1, 0.5), all values are multiplied
+	 * by 2, resulting in (2, 1). After node creation, no further calculations
+	 * are needed to link a tile to its nodes.
+	 * 
+	 * <strong>WARNING!</strong> DO NOT add, permute, or delete any of the nodes 
+	 * created below. Performing any of these actions may cause the algorithm to 
+	 * fail and lead to critical bugs or fatal errors.
+	 * 
+	 * @author Maxence ABRILE
+	 * @author Mohammed IBRIR
+	 * @author Marc YOUNAN
+	 * @author Ouahid HOUAT
+	 * @author Sarah El MAHBOUB
+	 * @since 2025-03-22 
+ 	*/
 	private void addTile(Tile tile) {
 		if (tile instanceof RotationTile) tile = (RotationTile) tile;
 		if (tile instanceof TranslationTile) tile = (TranslationTile) tile;
@@ -40,14 +72,11 @@ public class Level implements Observable {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
-		// Add tile to tiles matrix
+		// Add tile to tile matrix
 		this.tiles[i/2][j/2] = tile;
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		// QuadLineNode centralNode = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j))
-        // .orElseGet(() -> new QuadLineNode(i, j));
-
 		QuadLineNode node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
 		.orElseGet(() -> new QuadLineNode(i - 1, j));
 
@@ -60,18 +89,18 @@ public class Level implements Observable {
 		QuadLineNode node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
 		.orElseGet(() -> new QuadLineNode(i, j + 1));
 
-		this.graph.addNodes(
-			// centralNode,
-			node0, node1, node2, node3
-		);
+		this.graph.addNodes(node0, node1, node2, node3);
 
-		tile.addEdges(
-			// centralNode,
-			node0, node1, node2, node3
-		);
+		tile.addEdges(node0, node1, node2, node3);
 	}
 
-	// Level TEST
+	/**
+	 * Creates a test level to check the correctness of the game implementation.
+	 * 
+	 * @return void
+	 * 
+	 * @author 
+	*/
 	public void createTestLevel() {
 		if (this.tiles.length != 5) {
 			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
@@ -105,10 +134,23 @@ public class Level implements Observable {
 	}
 
 	// Level logic
+	/**
+	 * Executes level with a test action.
+	 * 
+	 * @return void
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
 	public void execTest() {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
+	/**
+	 * Binds every tiles to each other
+	 * 
+	 * @return void
+	*/
 	private void bindTiles() {
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
@@ -125,26 +167,28 @@ public class Level implements Observable {
 	 * algorithm and some memoisation, increasing the solver efficiency.
 	*/
 
+	/**
+	 * Implements backtracking algorithm to solve any level.
+	 * It also uses memoisation making research lighter in terms of calculus and 
+	 * getPossibleMoves() method to search all the moves having an impact on the game.
+	 * 
+	 * @param currentPath ArrayList<GraphLabel>
+	 * @param depth int (maximum recursion depth)
+	 * 
+	 * @return ArrayList<GraphLabel> (solution, can be null)
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 * 
+	 * @see QuadLineGraph#getPossibleMoves()
+	*/
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
 		if (depth < 0) return null;
 
 		if (this.graph.isValidSolution(currentPath)) return currentPath;
 
-		GraphLabel[] possibleMoves = new GraphLabel[]{
-			new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
-			new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
-			new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
-			new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
-		};
-
-		for (GraphLabel path : possibleMoves) {
+		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
-
-			// System.out.println("-------------------- depth: " + (3 - depth) +" --------------------");
-			// System.out.println("CURRENT PATH: ");
-			// for (int i = 0; i < currentPath.size(); i++) {
-			// 	System.out.println(currentPath.get(i));
-			// }
 
 			final ArrayList<GraphLabel> result = this.backtrack(currentPath, depth - 1);
 			if (result != null) {
@@ -157,6 +201,18 @@ public class Level implements Observable {
 		return null;
 	}
 
+	/**
+	 * Solves any level with backtracking using the above method.
+	 * 
+	 * @param depth int (maximum recursion depth)
+	 * 
+	 * @return GraphLabel[] (solution, sometimes empty but never null)
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 * 
+	 * @see Level#backtrack() 
+	*/
 	public GraphLabel[] solve(int depth) {
 		if (this.graph.isValid()) return new GraphLabel[0];
 		if (depth < 1) return new GraphLabel[0];

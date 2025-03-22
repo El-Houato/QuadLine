@@ -8,6 +8,12 @@ import com.core.segments.SegmentType;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * A node representing the garage (where segments have to go)
+ * 
+ * @author Maxence ABRILE
+ * @since 2025-03-22
+*/
 public class QuadLineGarageNode extends QuadLineNode {
 	private SegmentType segmentTypeAccepted;
 
@@ -36,16 +42,14 @@ public class QuadLineGarageNode extends QuadLineNode {
 	public String toString() {
 		final String firstLine = "Garage Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has segment" : "");
 
-		// String links = "";
+		String links = "";
 
-		// for (GraphLabel key : this.paths.keySet()) {
-		// 	final Node linkedNode = this.paths.get(key);
+		for (GraphLabel key : this.paths.keySet()) {
+			final Node linkedNode = this.paths.get(key);
 
-		// 	links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
-		// }
+			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
+		}
 
-		return firstLine;
-
-		// + "\n" + links;
+		return firstLine + "\n" + links;
 	}
 }

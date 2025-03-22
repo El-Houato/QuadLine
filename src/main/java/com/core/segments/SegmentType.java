@@ -1,5 +1,12 @@
 package com.core.segments;
 
+/**
+ * Enum of all segment types.
+ * 
+ * @author Maxence ABRILE
+ * @author Sarah El MAHBOUB
+ * @since 2025-03-22 
+*/
 public enum SegmentType {
 
 	ZERO(0),

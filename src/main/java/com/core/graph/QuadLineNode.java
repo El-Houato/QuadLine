@@ -8,6 +8,13 @@ import com.core.segments.SegmentType;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Main node type of the game.
+ * It's a node extending Segment.
+ * 
+ * @author Maxence ABRILE
+ * @since 2025-03-22 
+*/
 public class QuadLineNode extends Node<Segment> {
 
 	public QuadLineNode(int i, int j) {
