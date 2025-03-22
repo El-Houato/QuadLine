@@ -8,9 +8,7 @@ import com.controller.MenuController;
 import com.model.ChapterManager;
 import com.model.GameStatel;
 import com.view.ChallengeModeView;
-import com.view.MainMenuView;
 import com.view.MultiplayerModeView;
-import com.view.NavigationView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 
@@ -38,12 +36,10 @@ public class GameEngine {
 
     private GameStatel model;
 
-    private MainMenuView mainMenuView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
-    private NavigationView navigationView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -65,17 +61,21 @@ public class GameEngine {
         this.chapterController = new ChapterController(sceneManager);
         this.controller = new GameController(this.model);
 
+        // * OBSERVERS
+        this.sceneManager.addObserver(this.menuController);
+        this.sceneManager.addObserver(this.chapterController);
+        this.sceneManager.addObserver(this.controller);
+
     }
 
     public void start() {
+        // ? A quoi cela sert-t-il?
         SwingUtilities.invokeLater(() -> {
+            addAllPanels();
+            this.controller.setState("Running");
+            this.controller.startTestLevel();
 
         });
-
-        addAllPanels();
-
-        this.controller.setState("Running");
-        this.controller.startTestLevel();
 
         this.gameLoop();
     }
@@ -105,21 +105,20 @@ public class GameEngine {
     }
 
     private void instanciateAllViews() {
-        this.mainMenuView = new MainMenuView();
         this.storyModeView = new StoryModeView();
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
-        this.navigationView = new NavigationView();
     }
 
     private void addAllPanels() {
-        this.sceneManager.addToMainPanel(this.mainMenuView, "MainMenu");
-        this.sceneManager.addToMainPanel(this.storyModeView, "StoryMode");
-        this.sceneManager.addToMainPanel(this.challengeModeView, "ChallengeMode");
-        this.sceneManager.addToMainPanel(this.survivalModeView, "SurvivalMode");
-        this.sceneManager.addToMainPanel(this.multiplayerModeView, "MultiplayerMode");
+        this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
+        this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
+        this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
+        this.sceneManager.addToMainPanel(this.multiplayerModeView, GameState.MULTIPLAYER_MODE.toString());
 
-        this.sceneManager.addToSouthPanel(this.navigationView);
+        // Forcer la mise à jour des composants
+        this.sceneManager.revalidate();
+        this.sceneManager.repaint();
     }
 }

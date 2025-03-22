@@ -5,6 +5,9 @@ import javax.swing.*;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.sound.SoundManager;
+import com.view.MainMenuView;
+import com.view.NavigationView;
+
 import java.awt.*;
 
 public class SceneManager extends JFrame implements Observable {
@@ -37,8 +40,10 @@ public class SceneManager extends JFrame implements Observable {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-        southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
+        mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
 
+        southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
+        southPanel.add(new NavigationView());
         this.gameState = GameState.TITLE_SCREEN;
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
@@ -49,38 +54,14 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void showScene(GameState mode) {
-        cardLayout.show(mainPanel, getSceneName(mode));
+        cardLayout.show(mainPanel, mode.toString());
         mainPanel.revalidate();
         mainPanel.repaint();
         SoundManager.playMusic(mode); // Jouer la musique pour le mode de jeu
     }
 
-    private String getSceneName(GameState mode) {
-        switch (mode) {
-            case TITLE_SCREEN:
-                return "MainMenu";
-            case STORY_MODE:
-                return "StoryMode";
-            case CHALLENGE_MODE:
-                return "ChallengeMode";
-            case SURVIVAL_MODE:
-                return "SurvivalMode";
-            case MULTIPLAYER_MODE:
-                return "MultiplayerMode";
-            case IN_GAME:
-                return "Ingame";
-            default:
-                throw new IllegalArgumentException("Unknown mode: " + mode);
-        }
-    }
-
     public void addToMainPanel(Component comp, String constraints) {
         this.mainPanel.add(comp, constraints);
-    }
-
-    public void addToSouthPanel(Component comp) {
-        this.southPanel.add(comp); // Ajout de navigationView au centre de southPanel
-
     }
 
     public void setComponentVisible(Component component, boolean visible) {

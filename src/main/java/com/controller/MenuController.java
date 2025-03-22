@@ -139,7 +139,7 @@ public class MenuController implements Observer {
                 int levelNumber = (int) button.getClientProperty("action");
                 Level level = LevelManager.loadLevel(levelNumber);
                 LevelView levelView = new LevelView(level);
-                this.manager.addToMainPanel(levelView, "Ingame");
+                this.manager.addToMainPanel(levelView, GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
                 // this.manager.setComponentVisible(this.manager.getNavigationView(),false);
                 // TODO: Revoir le getter
