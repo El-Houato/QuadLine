@@ -5,7 +5,6 @@ import javax.swing.SwingUtilities;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
-import com.model.ChapterManager;
 import com.model.GameStatel;
 import com.view.ChallengeModeView;
 import com.view.MultiplayerModeView;
@@ -57,8 +56,8 @@ public class GameEngine {
         instanciateAllViews();
 
         // * CONTROLLER
-        this.menuController = new MenuController(sceneManager);
-        this.chapterController = new ChapterController(sceneManager);
+        this.menuController = new MenuController(this.sceneManager);
+        this.chapterController = new ChapterController(this.chapterManager, this.storyModeView.getChapterView());
         this.controller = new GameController(this.model);
 
         // * OBSERVERS
@@ -105,7 +104,7 @@ public class GameEngine {
     }
 
     private void instanciateAllViews() {
-        this.storyModeView = new StoryModeView();
+        this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();

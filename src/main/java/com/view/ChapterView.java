@@ -26,7 +26,6 @@ public class ChapterView extends JPanel implements Observable {
 
         setLayout(new BorderLayout());
 
-        this.chapterId = 0; // TODO: Change Current chapter
         // Définir le titre dynamique
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
@@ -156,7 +155,7 @@ public class ChapterView extends JPanel implements Observable {
         updateNavigationButtons();
     }
 
-    public void updateNavigationButtons() {
+    private void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
         rightButton.setVisible(chapterId < 5); // TODO: Généraliser cette partie du code
     }

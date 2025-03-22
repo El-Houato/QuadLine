@@ -9,9 +9,8 @@ public class StoryModeView extends JPanel implements Observable {
     private ChapterView chapterView;
     private int chapterId;
 
-    public StoryModeView() {
-        this.chapterId = 0;
-        // this.chapterId = this.manager.getChapterManager().getCurrentChapter().getId(); //TODO: Stocke l’ID du chapitre
+    public StoryModeView(int id) {
+        this.chapterId = id;
 
         setLayout(new BorderLayout());
 
