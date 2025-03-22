@@ -162,12 +162,6 @@ public class Level implements Observable {
 	}
 
 	/**
-	 * Level solver method:
-	 * This method is implemented following the back-traching 
-	 * algorithm and some memoisation, increasing the solver efficiency.
-	*/
-
-	/**
 	 * Implements backtracking algorithm to solve any level.
 	 * It also uses memoisation making research lighter in terms of calculus and 
 	 * getPossibleMoves() method to search all the moves having an impact on the game.
