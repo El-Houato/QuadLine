@@ -1,11 +1,13 @@
 package com.view;
 
+import com.util.Verbose;
+
 import com.util.Observable;
 import com.util.Observer;
 
 import com.model.GameModel;
 
-public class GameView implements Observer, Observable {
+public class GameView implements Observer, Observable, Verbose {
     private GameModel model;
 
     public GameView(GameModel model) {
@@ -20,7 +22,7 @@ public class GameView implements Observer, Observable {
             if (arg instanceof String) {
                 arg = (String) arg;
 
-                System.out.println("GameView updated: " + action + " - " + arg);
+                this.log("GameView updated: " + action + " - " + arg);
             }
         }
     }

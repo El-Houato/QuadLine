@@ -2,7 +2,9 @@ package com;
 
 import javax.swing.SwingUtilities;
 
+import com.controller.ChapterController;
 import com.controller.GameController;
+import com.controller.MenuController;
 import com.model.GameModel;
 import com.model.SceneManager;
 import com.view.GameView;
@@ -13,7 +15,13 @@ public class GameEngine {
 
     private GameModel model;
     private GameView view;
+
     private GameController controller;
+
+    @SuppressWarnings("unused")
+    private MenuController menuController;
+    @SuppressWarnings("unused")
+    private ChapterController chapterController;
 
     private SceneManager sceneManager;
 
@@ -21,19 +29,21 @@ public class GameEngine {
         this.model = new GameModel();
         this.view = new GameView(this.model);
         this.controller = new GameController(this.model, this.view);
+
     }
 
     public void start() {
         SwingUtilities.invokeLater(() -> {
-            sceneManager = new SceneManager(); 
+            this.sceneManager = new SceneManager();
+            this.menuController = new MenuController(sceneManager);
+            this.chapterController = new ChapterController(sceneManager);
         });
-    
+
         this.controller.setState("Running");
         this.controller.startTestLevel();
 
         this.gameLoop();
     }
-    
 
     public void gameLoop() {
         long lastTime = System.nanoTime();

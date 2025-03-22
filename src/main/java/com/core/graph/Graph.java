@@ -1,10 +1,14 @@
 package com.core.graph;
 
+import com.util.Verbose;
+
 import java.util.ArrayList;
 
 import com.view.ui.UndoRedoUI;
 
-public class Graph {
+import com.core.segments.*;
+
+public class Graph implements Verbose {
 	private ArrayList<Node> nodes;
 
 	public Graph() {
@@ -94,19 +98,16 @@ public class Graph {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
 
-			if (currentNode != null && !currentNode.getCurrentSegment().getIsHeavy()) {
-				currentNode.moveSeg(label);
-			} 
-			else {
-				GraphLabel reverse = label.getReversedAction();
-				Node previousNode = currentNode.getPaths().get(reverse); 
-
-				if (previousNode != null && previousNode.getNexSegment() == currentNode.getCurrentSegment()) {
+			if (currentNode != null) {
+				Segment currentSegment = currentNode.getCurrentSegment();
+				
+				if (currentSegment != null && !currentSegment.getIsHeavy() && currentNode.getPaths().containsKey(label)) {
+					System.out.println("[DEBUG] Avant moveSeg: " + currentNode + " contient un segment.");
 					currentNode.moveSeg(label);
-				}
+				} 
 			}
-		}
 
+		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
@@ -121,9 +122,9 @@ public class Graph {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("---------- Graph nodes ----------");
+		this.log("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
-			System.out.println(this.nodes.get(i).toString());
+			this.log(this.nodes.get(i).toString());
 		}
 	}
 }

@@ -2,18 +2,29 @@ package com.core;
 
 import com.util.Observable;
 import com.view.ui.UndoRedoUI;
+import com.util.json.JSONFileManager;
+import com.util.Verbose;
+
 import com.core.graph.*;
 import com.core.tiles.*;
+import com.core.tiles.Tile.Direction;
 
 import java.util.Optional;
 
-public class Level implements Observable {
+public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private Graph graph;
+	private UndoRedoUI undoRedo;
 
+	public UndoRedoUI getUndoRedoUI() {
+		return this.undoRedo;
+	}
+	
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new Graph();
+		this.undoRedo = new UndoRedoUI(graph);
+		this.log("New level created.");
 	}
 
 	public Graph getGraph(){
@@ -34,6 +45,7 @@ public class Level implements Observable {
 	private void addTile(Tile tile) {
 		if (tile instanceof RotationTile) tile = (RotationTile) tile;
 		if (tile instanceof TranslationTile) tile = (TranslationTile) tile;
+		if (tile instanceof LinkedRotationTile) tile = (LinkedRotationTile) tile;
 
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
@@ -44,8 +56,6 @@ public class Level implements Observable {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		Node centralNode = Optional.ofNullable(this.graph.getNodeByCoords(i, j))
-        .orElseGet(() -> new Node(i, j)); //added
 		Node node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
 			.orElseGet(() -> new Node(i - 1, j));
 
@@ -58,39 +68,89 @@ public class Level implements Observable {
 		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
 			.orElseGet(() -> new Node(i, j + 1));
 
-		this.graph.addNodes(centralNode, node0, node1, node2, node3);
-		tile.addEdges(centralNode, node0, node1, node2, node3);
+		this.graph.addNodes(node0, node1, node2, node3);
+		tile.addEdges(node0, node1, node2, node3);
 	}
 
-	// Level TEST
-	public void createTestLevel() {
-		if (this.tiles.length != 5) {
-			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
+
+	public void createTestLevel(int levelNumber) {
+		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+		
+		int index = 1;
+		while (true) {
+
+			String baseKey = "tile" + index;
+			System.out.println(index);
+			if(reader.read(baseKey + ".i") == null) {
+				break;
+			}
+
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
+			String tileType = (String) reader.read(baseKey + ".tiletype");
+			Integer direction = (Integer) reader.read(baseKey + ".direction");
+
+			if (tileType == null || direction == null || i == 0 || j == 0) {
+				throw new RuntimeException("Invalid tile data in level file.");
+			}
+
+			if ("translation".equals(tileType)) {
+				this.addTile(new TranslationTile(i, j, 4, Direction.fromInt(direction)));
+			} 
+			else if ("rotation".equals(tileType)) {
+				this.addTile(new RotationTile(i, j, 4));
+			}
+			index++;
 		}
+		this.bindTiles();
 
 		/* Level created:
 		 *   ⋁
 		 * > ◯ <
 		 *   ⋀
 		*/
-		this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
+	}
 
-		this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		this.addTile(new RotationTile(2, 2, 4));
-		this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
+	
+	public void createLinkedTestLevel(){
+		if (this.tiles.length != 4){
+			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
+		}
+		System.out.println("Creating test level with Linked Tiles...");
 		
-		this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
+		Tile t1 = new Tile(1, 2, 4);
+		TranslationTile t2 = new TranslationTile(2,2,4, Tile.Direction.RIGHT);
+		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
+
+		this.addTile(t1);
+		this.addTile(t2);
+		this.addTile(t3);
 
 		this.bindTiles();
 	}
 
-	// Level logic
+	public void execLinkedTest(UndoRedoUI undoRedo) {
+		System.out.println("Executing test on LinkedRotationTile...");
+		this.getTile(3, 2 ).execute(graph, undoRedo);
+	}
+
 	public void execTest(UndoRedoUI undoRedo) {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
 
 	}
 
+	public void execute(int i, int j, UndoRedoUI undoRedo) {
+		if (this.tiles[i][j] == null) {
+			System.out.println("No tile");
+			return;
+		}
+
+		this.tiles[i][j].execute(this.graph, undoRedo);
+	}
+
 	private void bindTiles() {
+		this.log("Binding tiles.");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;
@@ -102,7 +162,8 @@ public class Level implements Observable {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("Displaying current level in console:");
+		this.log("Displaying current level in console :");
+
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null) continue;

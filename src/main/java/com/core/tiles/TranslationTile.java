@@ -1,5 +1,7 @@
 package com.core.tiles;
 
+import com.util.Verbose;
+
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
@@ -8,7 +10,7 @@ import com.view.ui.UndoRedoUI;
 
 import java.util.ArrayList;
 
-public class TranslationTile extends Tile {
+public class TranslationTile extends Tile implements Verbose {
 	private final Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 

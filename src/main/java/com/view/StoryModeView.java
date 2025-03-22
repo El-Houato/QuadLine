@@ -2,24 +2,26 @@ package com.view;
 
 import javax.swing.*;
 import com.model.SceneManager;
-import com.view.components.CustomButton;
+import com.util.Observable;
 import java.awt.*;
 
-public class StoryModeView extends JPanel {
+public class StoryModeView extends JPanel implements Observable {
+    private ChapterView chapterView;
+    private SceneManager manager;
+    private int chapterId;
+
     public StoryModeView(SceneManager manager) {
+        this.manager = manager;
+        this.chapterId = this.manager.getChapterManager().getCurrentChapter().getId(); // Stocke l’ID du chapitre
+
         setLayout(new BorderLayout());
 
-        JLabel title = new JLabel("Story Mode", JLabel.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 32));
+        // Création du panneau des niveaux pour ce chapitre
+        this.chapterView = new ChapterView(this.manager, this.chapterId);
+        add(this.chapterView, BorderLayout.CENTER);
+    }
 
-        CustomButton backButton = new CustomButton("Back to Menu");
-        backButton.setPreferredSize(new Dimension(200, 50));
-        backButton.addActionListener(e -> manager.showScene("MainMenu"));
-
-        JPanel centerPanel = new JPanel(new GridBagLayout());
-        centerPanel.add(backButton);
-
-        add(title, BorderLayout.NORTH);
-        add(centerPanel, BorderLayout.CENTER);
+    public ChapterView getChapterView() {
+        return this.chapterView;
     }
 }

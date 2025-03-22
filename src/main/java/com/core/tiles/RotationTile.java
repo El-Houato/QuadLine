@@ -1,9 +1,11 @@
 package com.core.tiles;
 
+import com.util.Verbose;
+
 import com.core.graph.*;
 import com.view.ui.UndoRedoUI;
 
-public class RotationTile extends Tile {
+public class RotationTile extends Tile implements Verbose {
 	private Tile.DirectionType directionType = null;
 
 	public RotationTile(int i, int j, int sides) {
@@ -12,9 +14,7 @@ public class RotationTile extends Tile {
 
 	//Getters:
 	@Override
-	public String getType() { 
-		return "ROTATION";
-	}
+	public String getType() { return "ROTATION"; }
 
 
 	// TransitionTile logic

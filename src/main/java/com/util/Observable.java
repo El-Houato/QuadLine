@@ -11,7 +11,7 @@ public interface Observable {
 	}
 
 	default void removeObserver(Observer observer) {
-		this.observers.remove(observer);
+		observers.remove(observer);
 	}
 
 	default void notifyObservers(Observable clazz, Object arg, String action) {

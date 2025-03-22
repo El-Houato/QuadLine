@@ -1,25 +1,62 @@
 package com.core.tiles;
 
-import com.util.Observer;
 import com.util.Observable;
+import com.util.Verbose;
 
 import com.core.graph.*;
-import com.core.segments.Segment;
 import com.view.ui.ImageLoader;
 import com.view.ui.UndoRedoUI;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-
 import javax.swing.ImageIcon;
 
-public class Tile implements Observable {
+public class Tile implements Observable, Verbose {
 	public enum Direction {
-		UP, DOWN, LEFT, RIGHT
+		UP(3), DOWN(4), LEFT(5), RIGHT(6);
+		
+		private int value;
+
+		Direction(int value) {
+			this.value = value;
+		}
+
+		public int getValue() {
+			return value;
+		}
+
+		public static Direction fromInt(int value) {
+			for (Direction dir : Direction.values()) {
+				if (dir.getValue() == value) {
+					return dir;
+				}
+			}
+			throw new IllegalArgumentException("Valeur de direction inconnue : " + value);
+		}
+
 	}
 
 	public enum DirectionType {
-		DIRECT, INDIRECT
+		DIRECT(1), INDIRECT(2);
+		
+		public int value;
+
+		DirectionType(int value) {
+			this.value = value;
+		}
+
+		public int getValue() {
+			return value;
+		}
+
+		public static DirectionType fromInt(int value) {
+			for (DirectionType dir : DirectionType.values()) {
+				if (dir.getValue() == value) {
+					return dir;
+				}
+			}
+			throw new IllegalArgumentException("Valeur de DirectionType inconnue : " + value);
+		}
+
 	}
 
 	protected final int[] pos;
@@ -91,9 +128,10 @@ public class Tile implements Observable {
 
 	// Displaying methods
 	public void display() {
-		System.out.println("---------- Tile nodes ----------");
+		this.log("---------- Tile nodes ----------");
+		
 		for (int i = 0; i < this.nodes.size(); i++) {
-			System.out.println(this.nodes.get(i).toString());
+			this.log(this.nodes.get(i).toString());
 		}
 	}
 }

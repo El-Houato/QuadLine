@@ -7,6 +7,11 @@ stages:
 
 variables:
   BIN_PATH: "bin"
+  JUNIT_JAR: "lib/junit-platform-console-standalone-1.12.0.jar"
+  SVG_JAR: "lib/svgSalamander-1.1.4.jar"
+  JACKSON_DATABIND_JAR: "lib/jackson-databind-2.15.0.jar"
+  JACKSON_CORE_JAR: "lib/jackson-core-2.15.0.jar"
+  JACKSON_ANNOTATIONS_JAR: "lib/jackson-annotations-2.15.0.jar"
 
 before_script:
   - echo "Setting up environment..."
@@ -18,8 +23,7 @@ build:
   script:
     - echo "Compiling Java source files..."
     - mkdir -p $BIN_PATH
-    - echo $(find src -name "*.java")
-    - javac -d $BIN_PATH $(find src -name "*.java")
+    - javac -d $BIN_PATH -sourcepath src/main/java -cp "$JUNIT_JAR:$SVG_JAR:$JACKSON_DATABIND_JAR:$JACKSON_CORE_JAR:$JACKSON_ANNOTATIONS_JAR" $(find src/main/java -name "*.java")
   artifacts:
     paths:
       - $BIN_PATH
@@ -28,8 +32,7 @@ test:
   stage: test
   script:
     - echo "Running tests..."
-    # Exécute la classe de test principale (adapte le nom du package et de la classe si nécessaire)
-    - java -cp $BIN_PATH com.TestMain
+    - java -jar $JUNIT_JAR --class-path "$BIN_PATH:$SVG_JAR:$JACKSON_DATABIND_JAR:$JACKSON_CORE_JAR:$JACKSON_ANNOTATIONS_JAR" --scan-class-path
   dependencies:
     - build
 
@@ -37,7 +40,6 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying project..."
-    # Ajoute ici les commandes réelles de déploiement, par exemple un transfert vers un serveur ou autre.
   environment:
     name: production
   when: manual
