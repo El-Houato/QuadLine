@@ -3,8 +3,6 @@ package com.view;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Image;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -12,9 +10,10 @@ import javax.swing.JPanel;
 
 import com.SceneManager;
 import com.core.Level;
+import com.util.Observable;
 import com.view.ui.LevelView;
 
-public class LevelDisplay extends JPanel{
+public class LevelDisplay extends JPanel implements Observable{
 	private LevelView levelView;
 	private MenuBarView menuBar;
 
@@ -36,22 +35,12 @@ public class LevelDisplay extends JPanel{
 		JButton undo = new JButton(resizedIcon(iconUndo));
 		ImageIcon iconRedo = new ImageIcon("assets/image/in-game-buttons/redo.png");
 		JButton redo = new JButton(resizedIcon(iconRedo));
-			
-		undo.addActionListener(new ActionListener() {
-		    @Override
-		    public void actionPerformed(ActionEvent e) {
-		        level.getUndoRedoModel().undoAction();
-				System.out.println("Action undone!");
-		    }
-		});
 		
-		redo.addActionListener(new ActionListener() {
-		    @Override
-		    public void actionPerformed(ActionEvent e) {
-		        level.getUndoRedoModel().redoAction();
-				System.out.println("Action redone!");
-		    }
-		});
+		undo.putClientProperty("action", "UNDO");
+        undo.addActionListener(e -> notifyObservers(this, undo, "UPDATE_MOVE"));
+		
+		redo.putClientProperty("action", "REDO");
+        redo.addActionListener(e -> notifyObservers(this, redo, "UPDATE_MOVE"));
 		
 		buttonPanel.add(undo);
 		buttonPanel.add(redo);

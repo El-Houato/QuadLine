@@ -1,10 +1,7 @@
 package com.controller;
 
-import java.awt.BorderLayout;
-import java.awt.MenuBar;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import com.GameEngine;
 import com.SceneManager;
@@ -15,8 +12,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.view.LevelDisplay;
-import com.view.MenuBarView;
-import com.view.ui.LevelView;
 
 /**
  * <h1>MenuController</h1>
@@ -73,7 +68,6 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
-        this.manager.addObserver(this);
     }
 
     /**
@@ -146,11 +140,14 @@ public class MenuController implements Observer {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-                Level level = LevelManager.loadLevel(levelNumber);
+                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
                 
-                LevelDisplay levelDisplay = new LevelDisplay(level, manager);
+                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), manager));
+                if (!this.gameEngine.getLevelDisplay().getObservers().contains(this.gameEngine.getLevelDisplayController())) {
+                    this.gameEngine.getLevelDisplay().add(obj);
+                }
 
-                this.manager.addToMainPanel(levelDisplay, GameState.IN_GAME.toString());
+                this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
@@ -158,4 +155,5 @@ public class MenuController implements Observer {
         }
 
     }
+
 }

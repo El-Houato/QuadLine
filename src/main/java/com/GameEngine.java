@@ -4,9 +4,12 @@ import javax.swing.SwingUtilities;
 
 import com.controller.ChapterController;
 import com.controller.GameController;
+import com.controller.LevelDisplayController;
 import com.controller.MenuController;
+import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
@@ -39,10 +42,14 @@ public class GameEngine {
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
+    private LevelDisplay levelDisplay;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController controller;
+    private LevelDisplayController levelDisplayController;
+
+    private Level level;
 
     public GameEngine() {
 
@@ -59,11 +66,16 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.controller = new GameController(this.model);
+        this.levelDisplayController = new LevelDisplayController(this);
+        
+        // * CORE
+        this.level = null;
 
         // * OBSERVERS
         this.sceneManager.addObserver(this.menuController);
         this.sceneManager.addObserver(this.chapterController);
         this.sceneManager.addObserver(this.controller);
+        //this.levelDisplay.addObserver(this.levelDisplayController);
 
     }
 
@@ -108,6 +120,7 @@ public class GameEngine {
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
+        this.levelDisplay = null;
     }
 
     private void addAllPanels() {
@@ -144,5 +157,31 @@ public class GameEngine {
     public MultiplayerModeView getMultiplayerModeView() {
         return multiplayerModeView;
     }
+
+    public LevelDisplay getLevelDisplay() {
+        return levelDisplay;
+    }
+
+    public void setLevelDisplay(LevelDisplay levelDisplay) {
+        this.levelDisplay = levelDisplay;
+    }
+
+    public MenuController getMenuController() {
+        return menuController;
+    }
+
+    public LevelDisplayController getLevelDisplayController() {
+        return levelDisplayController;
+    }
+
+    public Level getLevel() {
+        return level;
+    }
+
+    public void setLevel(Level level) {
+        this.level = level;
+    }
+    
+    
 
 }
