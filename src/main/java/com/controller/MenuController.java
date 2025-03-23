@@ -143,9 +143,9 @@ public class MenuController implements Observer {
                 this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
                 
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), manager));
-                if (!this.gameEngine.getLevelDisplay().getObservers().contains(this.gameEngine.getLevelDisplayController())) {
-                    this.gameEngine.getLevelDisplay().add(obj);
-                }
+                // if (!this.gameEngine.getLevelDisplay().getObservers().contains(this.gameEngine.getLevelDisplayController())) {
+                //     this.gameEngine.getLevelDisplay().add(obj);
+                // }
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
