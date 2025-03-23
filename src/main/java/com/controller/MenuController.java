@@ -14,6 +14,7 @@ import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.LevelDisplay;
 import com.view.MenuBarView;
 import com.view.ui.LevelView;
 
@@ -146,15 +147,10 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
                 Level level = LevelManager.loadLevel(levelNumber);
-                LevelView levelView = new LevelView(level);
-                MenuBarView menuBar = new MenuBarView(level);
+                
+                LevelDisplay levelDisplay = new LevelDisplay(level, manager);
 
-                JPanel levelPanel = new JPanel();
-                levelPanel.setLayout(new BorderLayout());
-                levelPanel.add(menuBar, BorderLayout.NORTH);
-                levelPanel.add(levelView, BorderLayout.CENTER);
-
-                this.manager.addToMainPanel(levelPanel, GameState.IN_GAME.toString());
+                this.manager.addToMainPanel(levelDisplay, GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
