@@ -7,8 +7,8 @@ import com.core.graph.GraphLabel;
 
 public class UndoRedoModel {
 	private Graph graph;
-	private ArrayList<GraphLabel> undo;
-	private ArrayList<GraphLabel> redo;
+	private ArrayList<GraphLabel> undo = new ArrayList<>();
+	private ArrayList<GraphLabel> redo = new ArrayList<>();
 
 	public UndoRedoModel(Graph g) {
 		this.graph = g;
@@ -31,7 +31,13 @@ public class UndoRedoModel {
 	public ArrayList<GraphLabel> getUndo() {
 		return this.undo;
 	}
+	public void setUndo(ArrayList<GraphLabel> undo) {
+        this.undo = undo;
+    }
 	public ArrayList<GraphLabel> getRedo() {
 		return this.redo;
 	}
+	public void setRedo(ArrayList<GraphLabel> redo) {
+        this.redo = redo;
+    }
 }
