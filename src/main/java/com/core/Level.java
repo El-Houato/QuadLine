@@ -1,6 +1,7 @@
 package com.core;
 
 import com.util.Observable;
+import com.util.Observer;
 import com.util.json.JSONFileManager;
 import com.util.Verbose;
 
@@ -10,6 +11,9 @@ import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
+import java.awt.Component;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class Level implements Observable, Verbose {
@@ -21,6 +25,8 @@ public class Level implements Observable, Verbose {
 		return this.undoRedo;
 	}
 	
+	private final List<Observer> observers = new ArrayList<>();
+
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new Graph();
@@ -28,7 +34,7 @@ public class Level implements Observable, Verbose {
 		this.log("New level created.");
 	}
 
-	public Graph getGraph(){
+	public Graph getGraph() {
 		return this.graph;
 	}
 
@@ -36,66 +42,70 @@ public class Level implements Observable, Verbose {
 		return tiles.length;
 	}
 
-	public Tile getTile(int i , int j){
+	public Tile getTile(int i, int j) {
 		return tiles[i][j];
 	}
 
-	/** Adds a tile to the tiles matrix and all its edges to the graph
+	/**
+	 * Adds a tile to the tiles matrix and all its edges to the graph
 	 * It also avoids iterating throw the all tiles matrix
-	*/
+	 */
 	private void addTile(Tile tile) {
-		if (tile instanceof RotationTile) tile = (RotationTile) tile;
-		if (tile instanceof TranslationTile) tile = (TranslationTile) tile;
-		if (tile instanceof LinkedRotationTile) tile = (LinkedRotationTile) tile;
+		if (tile instanceof RotationTile)
+			tile = (RotationTile) tile;
+		if (tile instanceof TranslationTile)
+			tile = (TranslationTile) tile;
+		if (tile instanceof LinkedRotationTile)
+			tile = (LinkedRotationTile) tile;
 
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
 		// Add tile to tiles matrix
-		this.tiles[i/2][j/2] = tile;
+		this.tiles[i / 2][j / 2] = tile;
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
 		Node node0 = Optional.ofNullable(this.graph.getNodeByCoords(i - 1, j))
-			.orElseGet(() -> new Node(i - 1, j));
+				.orElseGet(() -> new Node(i - 1, j));
 
 		Node node1 = Optional.ofNullable(this.graph.getNodeByCoords(i, j - 1))
-			.orElseGet(() -> new Node(i, j - 1));
+				.orElseGet(() -> new Node(i, j - 1));
 
 		Node node2 = Optional.ofNullable(this.graph.getNodeByCoords(i + 1, j))
-			.orElseGet(() -> new Node(i + 1, j));
+				.orElseGet(() -> new Node(i + 1, j));
 
 		Node node3 = Optional.ofNullable(this.graph.getNodeByCoords(i, j + 1))
-			.orElseGet(() -> new Node(i, j + 1));
+				.orElseGet(() -> new Node(i, j + 1));
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
 
-	//TODO : Optimisez pour pas faire deux fois la boucle
+	// TODO : Optimisez pour pas faire deux fois la boucle
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-	
+
 		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
 			if (reader.read(baseKey + ".i") == null) {
 				break;
 			}
-	
+
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
 			Integer direction = (Integer) reader.read(baseKey + ".direction");
-	
+
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-	
+
 			Tile newTile = null;
-	
+
 			if ("translation".equals(tileType)) {
 				newTile = new TranslationTile(i, j, 4, Direction.fromInt(direction));
 			} else if ("rotation".equals(tileType)) {
@@ -105,14 +115,14 @@ public class Level implements Observable, Verbose {
 			} else if ("linked_rotation".equals(tileType)) {
 				newTile = new LinkedRotationTile(i, j, 4, null); // On met `null` temporairement
 			}
-	
+
 			if (newTile != null) {
 				this.addTile(newTile);
 			}
-	
+
 			index++;
 		}
-	
+
 		// **Deuxième boucle pour relier les LinkedTiles**
 		index = 1;
 		while (true) {
@@ -120,52 +130,49 @@ public class Level implements Observable, Verbose {
 			if (reader.read(baseKey + ".i") == null) {
 				break;
 			}
-	
+
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
-	
+
 			Integer linkedTo = (Integer) reader.read(baseKey + ".linkedTo");
 			if (linkedTo != null && this.tiles[i][j] instanceof LinkedRotationTile) {
 				int linkedI = (int) reader.read("tile" + linkedTo + ".i");
 				int linkedJ = (int) reader.read("tile" + linkedTo + ".j");
-	
+
 				Tile linkedTile = this.tiles[linkedI][linkedJ];
 				if (linkedTile != null) {
 					((LinkedRotationTile) this.tiles[i][j]).setLinkedTile(linkedTile);
 				}
 			}
-	
+
 			index++;
 		}
-	
+
 		int segmentX = (int) reader.read("Segment.x");
 		int segmentY = (int) reader.read("Segment.y");
-	
+
 		this.placeSegment(segmentX, segmentY);
 		this.bindTiles();
 	}
-	
 
 	private void placeSegment(int x, int y) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
-	
+
 		if (targetNode != null) {
 			targetNode.setSegment(new Segment(1, false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
 	}
-	
 
-	
-	public void createLinkedTestLevel(){
-		if (this.tiles.length != 4){
+	public void createLinkedTestLevel() {
+		if (this.tiles.length != 4) {
 			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
 		}
 		System.out.println("Creating test level with Linked Tiles...");
-		
+
 		Tile t1 = new Tile(1, 2, 4);
-		TranslationTile t2 = new TranslationTile(2,2,4, Tile.Direction.RIGHT);
+		TranslationTile t2 = new TranslationTile(2, 2, 4, Tile.Direction.RIGHT);
 		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
 
 		this.addTile(t1);
@@ -199,7 +206,8 @@ public class Level implements Observable, Verbose {
 
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
-				if (this.tiles[i][j] == null) continue;
+				if (this.tiles[i][j] == null)
+					continue;
 
 				this.tiles[i][j].bind(this.graph);
 			}
@@ -212,11 +220,18 @@ public class Level implements Observable, Verbose {
 
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
-				if (this.tiles[i][j] == null) continue;
+				if (this.tiles[i][j] == null)
+					continue;
 
 				this.tiles[i][j].display();
 			}
 		}
 	}
+
+	@Override
+	public List<Observer> getObservers() {
+		return observers;
+	}
+
 }
 

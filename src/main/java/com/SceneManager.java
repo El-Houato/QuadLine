@@ -4,17 +4,22 @@ import javax.swing.*;
 
 import com.GameEngine.GameState;
 import com.util.Observable;
+import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.view.MainMenuView;
 import com.view.NavigationView;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SceneManager extends JFrame implements Observable {
+    private final List<Observer> observers = new ArrayList<>();
 
     private CardLayout cardLayout;
     private JPanel mainPanel;
     private JPanel southPanel;
+    private NavigationView navigationView;
 
     public GameState gameState;
 
@@ -42,8 +47,9 @@ public class SceneManager extends JFrame implements Observable {
         mainPanel = new JPanel(cardLayout);
         mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
 
+        navigationView = new NavigationView();
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
-        southPanel.add(new NavigationView());
+        southPanel.add(navigationView);
         this.gameState = GameState.TITLE_SCREEN;
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
@@ -70,8 +76,13 @@ public class SceneManager extends JFrame implements Observable {
         }
     }
 
-    public Component getNavigationView() {
-        return this.southPanel;
+    public NavigationView getNavigationView() {
+        return this.navigationView;
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 
 }

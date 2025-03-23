@@ -1,6 +1,5 @@
 package com.controller;
 
-
 import javax.swing.JButton;
 
 import com.GameEngine;
@@ -68,6 +67,7 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
+        this.manager.addObserver(this);
     }
 
     /**
@@ -141,11 +141,12 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
                 this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
-                
+
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), manager));
-                // if (!this.gameEngine.getLevelDisplay().getObservers().contains(this.gameEngine.getLevelDisplayController())) {
-                //     this.gameEngine.getLevelDisplay().add(obj);
-                // }
+                if (!this.gameEngine.getLevelDisplay().getObservers()
+                        .contains(this.gameEngine.getLevelDisplayController())) {
+                    this.gameEngine.getLevelDisplay().addObserver(this.gameEngine.getLevelDisplayController());
+                }
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);

@@ -5,11 +5,14 @@ import javax.swing.*;
 
 import com.core.LevelManager;
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ChapterView extends JPanel implements Observable {
     private JLabel title;
@@ -19,6 +22,8 @@ public class ChapterView extends JPanel implements Observable {
     private JButton leftButton;
 
     LevelManager levelManager = new LevelManager();
+
+    private final List<Observer> observers = new ArrayList<>();
 
     public ChapterView(int chapterId) {
 
@@ -158,5 +163,10 @@ public class ChapterView extends JPanel implements Observable {
     private void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
         rightButton.setVisible(chapterId < 5); // TODO: Généraliser cette partie du code
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

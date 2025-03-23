@@ -27,7 +27,7 @@ public class LevelDisplayController implements Observer{
                 if (buttonAction.equals("REDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().redoAction();
                 }
-
+				this.gameEngine.getLevelDisplay().repaint();
             }
 		}
 	}

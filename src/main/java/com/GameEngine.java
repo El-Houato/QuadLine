@@ -58,6 +58,7 @@ public class GameEngine {
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
         this.model = new GameModel();
+        this.model = new GameModel();
 
         // * VIEW
         instanciateAllViews();
@@ -72,10 +73,7 @@ public class GameEngine {
         this.level = null;
 
         // * OBSERVERS
-        this.sceneManager.addObserver(this.menuController);
-        this.sceneManager.addObserver(this.chapterController);
-        this.sceneManager.addObserver(this.controller);
-        //this.levelDisplay.addObserver(this.levelDisplayController);
+        addAllObservers();
 
     }
 
@@ -132,6 +130,19 @@ public class GameEngine {
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
+    }
+
+    private void addAllObservers() {
+        this.sceneManager.addObserver(this.menuController);
+        this.sceneManager.addObserver(this.chapterController);
+        this.sceneManager.addObserver(this.controller);
+
+        this.storyModeView.addObserver(this.menuController);
+        this.challengeModeView.addObserver(this.menuController);
+        this.survivalModeView.addObserver(this.menuController);
+        this.sceneManager.getNavigationView().addObserver(this.menuController);
+        this.storyModeView.getChapterView().addObserver(this.chapterController);
+        this.storyModeView.getChapterView().addObserver(this.menuController);
     }
 
     public ChapterManager getChapterManager() {

@@ -4,6 +4,7 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.ImagePanel;
 
@@ -12,6 +13,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ChallengeModeView extends JPanel implements Observable {
 
@@ -22,6 +25,8 @@ public class ChallengeModeView extends JPanel implements Observable {
     private JPanel centerPanel; // Panel to hold level buttons
     private JButton prevButton; // Button to go to the previous page
     private JButton nextButton; // Button to go to the next page
+
+    private final List<Observer> observers = new ArrayList<>();
 
     public ChallengeModeView() {
         setLayout(new BorderLayout());
@@ -186,5 +191,10 @@ public class ChallengeModeView extends JPanel implements Observable {
         int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
         prevButton.setVisible(currentPage > 0);
         nextButton.setVisible(currentPage < totalPages - 1);
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }
