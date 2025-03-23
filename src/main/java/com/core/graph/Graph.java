@@ -123,7 +123,7 @@ public class Graph implements Verbose {
 			}
 		}
 	}
-
+	
 	// Displaying methods
 	public void display() {
 		this.log("---------- Graph nodes ----------");
