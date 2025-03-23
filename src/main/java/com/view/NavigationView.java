@@ -7,6 +7,9 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
@@ -14,10 +17,12 @@ import java.awt.event.MouseEvent;
 
 import com.GameEngine.GameState;
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.ImagePanel;
 import com.view.components.SVGButton;
 
 public class NavigationView extends JPanel implements Observable {
+    private final List<Observer> observers = new ArrayList<>();
 
     public NavigationView() {
         setLayout(new BorderLayout());
@@ -102,5 +107,10 @@ public class NavigationView extends JPanel implements Observable {
 
         // Ajout de ImagePanel à NavigationView
         this.add(imagePanel, BorderLayout.CENTER);
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

@@ -3,9 +3,14 @@ package com.view;
 import javax.swing.*;
 
 import com.util.Observable;
+import com.util.Observer;
+
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StoryModeView extends JPanel implements Observable {
+    private final List<Observer> observers = new ArrayList<>();
     private ChapterView chapterView;
     private int chapterId;
 
@@ -21,5 +26,10 @@ public class StoryModeView extends JPanel implements Observable {
 
     public ChapterView getChapterView() {
         return this.chapterView;
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

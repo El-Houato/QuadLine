@@ -6,14 +6,19 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.CustomButton;
 
 public class SurvivalModeView extends JPanel implements Observable {
+
+    private final List<Observer> observers = new ArrayList<>();
 
     public SurvivalModeView() {
         this.setLayout(new BorderLayout());
@@ -49,6 +54,11 @@ public class SurvivalModeView extends JPanel implements Observable {
         this.add(title, BorderLayout.NORTH);
         this.add(centerPanel, BorderLayout.CENTER);
 
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 
 }

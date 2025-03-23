@@ -67,7 +67,7 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
-        this.manager.addObserver(this);
+        
     }
 
     /**
