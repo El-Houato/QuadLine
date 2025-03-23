@@ -5,7 +5,7 @@ import javax.swing.SwingUtilities;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
-import com.model.GameStatel;
+import com.model.GameModel;
 import com.view.ChallengeModeView;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
@@ -33,7 +33,7 @@ public class GameEngine {
     private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
-    private GameStatel model;
+    private GameModel model;
 
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
@@ -50,7 +50,7 @@ public class GameEngine {
         this.sceneManager = new SceneManager();
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
-        this.model = new GameStatel();
+        this.model = new GameModel();
 
         // * VIEW
         instanciateAllViews();
