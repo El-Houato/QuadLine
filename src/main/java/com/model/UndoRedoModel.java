@@ -1,16 +1,16 @@
-package com.view.ui;
+package com.model;
 
 import java.util.ArrayList;
 
 import com.core.graph.Graph;
 import com.core.graph.GraphLabel;
 
-public class UndoRedoUI {
+public class UndoRedoModel {
 	private Graph graph;
 	private ArrayList<GraphLabel> undo;
 	private ArrayList<GraphLabel> redo;
 
-	public UndoRedoUI(Graph g) {
+	public UndoRedoModel(Graph g) {
 		this.graph = g;
 	}
 

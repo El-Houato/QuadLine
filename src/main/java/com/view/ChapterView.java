@@ -4,9 +4,7 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import com.core.LevelManager;
-import com.model.SceneManager;
 import com.util.Observable;
-import com.util.json.JSONFileManager;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 import java.awt.*;
@@ -19,17 +17,15 @@ public class ChapterView extends JPanel implements Observable {
     private int chapterId;
     private JButton rightButton;
     private JButton leftButton;
-    private SceneManager manager;
 
     LevelManager levelManager = new LevelManager();
 
-    public ChapterView(SceneManager manager, int chapterId) {
-        this.manager = manager;
+    public ChapterView(int chapterId) {
+
         this.chapterId = chapterId;
 
         setLayout(new BorderLayout());
 
-        this.chapterId = this.manager.getCurrentChapter();
         // Définir le titre dynamique
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
@@ -131,12 +127,12 @@ public class ChapterView extends JPanel implements Observable {
         gbc.gridx = 0;
 
         for (int i = 1; i <= 5; i++) {
-            int levelNumber = i;    
+            int levelNumber = i;
             CustomButton levelButton = new CustomButton("Level " + i);
             levelButton.setPreferredSize(new Dimension(200, 50));
             levelButton.putClientProperty("action", levelNumber);
 
-            levelButton.addActionListener(e ->notifyObservers(this, levelButton, "LOAD_LEVEL"));
+            levelButton.addActionListener(e -> notifyObservers(this, levelButton, "LOAD_LEVEL"));
 
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);
@@ -159,8 +155,8 @@ public class ChapterView extends JPanel implements Observable {
         updateNavigationButtons();
     }
 
-    public void updateNavigationButtons() {
+    private void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < this.manager.getChapterManager().getNumberOfChapters()-1);
+        rightButton.setVisible(chapterId < 5); // TODO: Généraliser cette partie du code
     }
 }

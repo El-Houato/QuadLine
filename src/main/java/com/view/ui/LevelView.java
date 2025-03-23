@@ -4,28 +4,24 @@ import com.util.Verbose;
 
 import com.core.Level;
 import com.core.graph.Node;
-import com.core.segments.Segment;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 
 import java.awt.*;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
-public class LevelPanel extends JPanel implements Verbose {
+public class LevelView extends JPanel implements Verbose {
 	private Level level;
 	private TileModel[][] tiles;
 	private JPanel[][] cells;
 
-	public LevelPanel(Level level) {
+	public LevelView(Level level) {
+		this.level = level;
 		int size = level.getSize();
 		this.tiles = new TileModel[size][size];
 		this.cells = new JPanel[size][size];
@@ -155,8 +151,6 @@ public class LevelPanel extends JPanel implements Verbose {
         		}
 			}
 		}
-
-		System.out.println("ALL DISPLAYED");
 	}
 
 	private void paintSegment(Graphics g, int x, int y, int width, int height) {
@@ -191,11 +185,10 @@ public class LevelPanel extends JPanel implements Verbose {
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap - segHeight)/(tileSize + segHeight);
 				final int y = (int) (clickCoords.getY() - verticalLevelGap - segHeight)/(tileSize + segHeight);
 
-				System.out.println(new Point(x, y));
-				LevelPanel.this.level.execute(y, x, level.getUndoRedoUI());
+				LevelView.this.level.execute(y, x, level.getUndoRedoModel());
 
-				LevelPanel.this.revalidate();
-				LevelPanel.this.repaint();
+				LevelView.this.revalidate();
+				LevelView.this.repaint();
 			}
 		});
 	}

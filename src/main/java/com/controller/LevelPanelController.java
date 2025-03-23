@@ -1,19 +1,13 @@
 package com.controller;
 
-import com.view.ui.LevelPanel;
-import com.view.ui.TileModel;
-import com.core.graph.Node;
-import com.core.segments.Segment;
-import com.core.tiles.RotationTile;
-import com.core.tiles.TranslationTile;
-import javax.swing.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseAdapter;
+import com.view.ui.LevelView;
 
+
+//TODO : Voir avec Sarah sur l'avenir de cette classe
 public class LevelPanelController {
-	private LevelPanel panel;
+	private LevelView panel;
 
-	public LevelPanelController(LevelPanel panel) {
+	public LevelPanelController(LevelView panel) {
 		this.panel = panel;
 		addClickListeners();
 	}

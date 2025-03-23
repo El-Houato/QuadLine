@@ -4,8 +4,8 @@ import com.util.Observable;
 import com.util.Verbose;
 
 import com.core.graph.*;
+import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
-import com.view.ui.UndoRedoUI;
 
 import java.util.ArrayList;
 import javax.swing.ImageIcon;
@@ -119,7 +119,7 @@ public class Tile implements Observable, Verbose {
 		*/
 	}
 
-	public void execute(Graph g, UndoRedoUI undoRedo) {
+	public void execute(Graph g, UndoRedoModel undoRedo) {
 		/* Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite

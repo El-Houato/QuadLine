@@ -5,42 +5,76 @@ import javax.swing.SwingUtilities;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
-import com.model.GameModel;
-import com.model.SceneManager;
-import com.view.GameView;
+import com.model.GameStatel;
+import com.view.ChallengeModeView;
+import com.view.MultiplayerModeView;
+import com.view.StoryModeView;
+import com.view.SurvivalModeView;
 
 public class GameEngine {
+
+    public enum GameState {
+        TITLE_SCREEN,
+        STORY_MODE,
+        CHALLENGE_MODE,
+        SURVIVAL_MODE,
+        MULTIPLAYER_MODE,
+        IN_GAME,
+        CHAPTER_1,
+        CHAPTER_2,
+        CHAPTER_3,
+        CHAPTER_4,
+        CHAPTER_5;
+    }
+
     private boolean isGameRunning = true;
     private final float fps = 60f;
 
-    private GameModel model;
-    private GameView view;
-
-    private GameController controller;
-
-    @SuppressWarnings("unused")
-    private MenuController menuController;
-    @SuppressWarnings("unused")
-    private ChapterController chapterController;
-
+    private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
+    private GameStatel model;
+
+    private StoryModeView storyModeView;
+    private ChallengeModeView challengeModeView;
+    private SurvivalModeView survivalModeView;
+    private MultiplayerModeView multiplayerModeView;
+
+    private MenuController menuController;
+    private ChapterController chapterController;
+    private GameController controller;
+
     public GameEngine() {
-        this.model = new GameModel();
-        this.view = new GameView(this.model);
-        this.controller = new GameController(this.model, this.view);
+
+        // * UTIL
+        this.sceneManager = new SceneManager();
+        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
+        // * MODEL
+        this.model = new GameStatel();
+
+        // * VIEW
+        instanciateAllViews();
+
+        // * CONTROLLER
+        this.menuController = new MenuController(this);
+        this.chapterController = new ChapterController(this);
+        this.controller = new GameController(this.model);
+
+        // * OBSERVERS
+        this.sceneManager.addObserver(this.menuController);
+        this.sceneManager.addObserver(this.chapterController);
+        this.sceneManager.addObserver(this.controller);
 
     }
 
     public void start() {
+        // ? A quoi cela sert-t-il?
         SwingUtilities.invokeLater(() -> {
-            this.sceneManager = new SceneManager();
-            this.menuController = new MenuController(sceneManager);
-            this.chapterController = new ChapterController(sceneManager);
-        });
+            addAllPanels();
+            this.controller.setState("Running");
+            this.controller.startTestLevel();
 
-        this.controller.setState("Running");
-        this.controller.startTestLevel();
+        });
 
         this.gameLoop();
     }
@@ -68,4 +102,47 @@ public class GameEngine {
             }
         }
     }
+
+    private void instanciateAllViews() {
+        this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
+        this.challengeModeView = new ChallengeModeView();
+        this.survivalModeView = new SurvivalModeView();
+        this.multiplayerModeView = new MultiplayerModeView();
+    }
+
+    private void addAllPanels() {
+        this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
+        this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
+        this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
+        this.sceneManager.addToMainPanel(this.multiplayerModeView, GameState.MULTIPLAYER_MODE.toString());
+
+        // Forcer la mise à jour des composants
+        this.sceneManager.revalidate();
+        this.sceneManager.repaint();
+    }
+
+    public ChapterManager getChapterManager() {
+        return chapterManager;
+    }
+
+    public SceneManager getSceneManager() {
+        return sceneManager;
+    }
+
+    public StoryModeView getStoryModeView() {
+        return storyModeView;
+    }
+
+    public ChallengeModeView getChallengeModeView() {
+        return challengeModeView;
+    }
+
+    public SurvivalModeView getSurvivalModeView() {
+        return survivalModeView;
+    }
+
+    public MultiplayerModeView getMultiplayerModeView() {
+        return multiplayerModeView;
+    }
+
 }

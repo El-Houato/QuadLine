@@ -7,11 +7,11 @@ import com.util.Verbose;
 
 import com.core.Level;
 
-public class GameModel implements Observer, Observable, Verbose {
+public class GameStatel implements Observer, Observable, Verbose {
 	private String state;
 	private Level currentLevel = null;
 
-	public GameModel() {
+	public GameStatel() {
 		
 	}
 
@@ -30,7 +30,7 @@ public class GameModel implements Observer, Observable, Verbose {
 
 	public void startTestLevel() {
 		this.currentLevel = new Level(5);
-		this.currentLevel.createTestLevel(2);
+		this.currentLevel.createLevel(2);
 
 		// Test and analyse functions
 		this.currentLevel.display();

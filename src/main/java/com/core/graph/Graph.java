@@ -4,9 +4,8 @@ import com.util.Verbose;
 
 import java.util.ArrayList;
 
-import com.view.ui.UndoRedoUI;
-
 import com.core.segments.*;
+import com.model.UndoRedoModel;
 
 public class Graph implements Verbose {
 	private ArrayList<Node> nodes;
@@ -93,7 +92,7 @@ public class Graph implements Verbose {
 		return false;
 	}
 
-	public void execute(GraphLabel label, UndoRedoUI undoRedo) {
+	public void execute(GraphLabel label, UndoRedoModel undoRedo) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);

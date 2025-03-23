@@ -6,7 +6,7 @@ public class TestLevel {
         level.createLinkedTestLevel();  // Création du niveau de test
         level.display();  // Affichage des liaisons
 
-        level.execLinkedTest(level.getUndoRedoUI());  // Exécution du test
+        level.execLinkedTest(level.getUndoRedoModel());  // Exécution du test
         level.display();
     }
 }
