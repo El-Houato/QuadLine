@@ -3,17 +3,18 @@ package com.core;
 import com.util.json.JSONFileManager;
 
 public class LevelManager {
-    private Level currentLevel;
+    private static Level currentLevel;
 
-    public void loadLevel(int levelNumber) {
+    public static Level loadLevel(int levelNumber) {
         JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-        int levelSize = (int) reader.read("nmb");
+        int levelSize = (5);
         currentLevel = new Level(levelSize);
-        currentLevel.createTestLevel(levelNumber);
+        currentLevel.createLevel(levelNumber);
         System.out.println("Level " + levelNumber + " chargé !");
+        return currentLevel;
     }
 
-    public Level getCurrentLevel() {
+    public static Level getCurrentLevel() {
         return currentLevel;
     }
 }

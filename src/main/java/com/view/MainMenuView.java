@@ -2,13 +2,18 @@ package com.view;
 
 import javax.swing.*;
 
-import com.model.SceneManager;
 import com.util.Observable;
+import com.util.Observer;
+
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainMenuView extends JPanel implements Observable {
 
-    public MainMenuView(SceneManager manager) {
+    private final List<Observer> observers = new ArrayList<>();
+
+    public MainMenuView() {
         setLayout(new BorderLayout());
 
         // Titre du jeu
@@ -17,9 +22,13 @@ public class MainMenuView extends JPanel implements Observable {
 
         // Panneau central ajouter du contenu pour décorer le jeu
         JPanel centerPanel = new JPanel(new GridBagLayout());
-        
 
         add(title, BorderLayout.NORTH);
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 
 }

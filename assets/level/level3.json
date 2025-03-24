@@ -1,6 +1,9 @@
 {
-  "nmb" : 5,
-  "tile1": {
+  "Segment": {
+      "x": 1,
+      "y": 2
+  	},
+      "tile1": {
       "i": 1,
       "j": 1,
       "tiletype": "translation",

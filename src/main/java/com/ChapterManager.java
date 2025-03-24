@@ -1,15 +1,19 @@
-package com.model;
+package com;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import com.model.ChapterModel;
 import com.util.Observable;
+import com.util.Observer;
 
 public class ChapterManager implements Observable {
     private List<ChapterModel> chapters;
 
+    private final List<Observer> observers = new ArrayList<>();
+
     // TODO: Stocker le dernier chapitre complété pour l'attribut
-    private int currentChapterIndex; // Indice du chapitre par défaut
+    private int currentChapterIndex = 0; // Indice du chapitre par défaut
 
     public ChapterManager() {
         chapters = new ArrayList<>();
@@ -23,6 +27,10 @@ public class ChapterManager implements Observable {
         chapters.add(new ChapterModel("Le Piège", "Un traître se révèle."));
         chapters.add(new ChapterModel("La Vérité", "Le dénouement final approche."));
 
+    }
+
+    public int getCurrentChapterIndex() {
+        return currentChapterIndex;
     }
 
     // Obtenir un chapitre par ID
@@ -58,5 +66,10 @@ public class ChapterManager implements Observable {
 
     public int getNumberOfChapters() {
         return chapters.size();
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

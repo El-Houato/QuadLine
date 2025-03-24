@@ -5,6 +5,7 @@ import com.util.Verbose;
 import java.util.ArrayList;
 
 import com.core.segments.*;
+import com.model.UndoRedoModel;
 
 public class Graph implements Verbose {
 	private ArrayList<Node> nodes;
@@ -91,7 +92,7 @@ public class Graph implements Verbose {
 		return false;
 	}
 
-	public void execute(GraphLabel label) {
+	public void execute(GraphLabel label, UndoRedoModel undoRedo) {
 		// Read and write algorithm (like cells automata)
 		for (int k = 0; k < this.nodes.size(); k++) {
 			Node currentNode = this.nodes.get(k);
@@ -104,13 +105,25 @@ public class Graph implements Verbose {
 					currentNode.moveSeg(label);
 				} 
 			}
+
 		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
 		}
-	} 
+		//Undo Redo logic:
+		undoRedo.getUndo().add(label);
+		
+		if (!undoRedo.getUndo().isEmpty()) {
+			GraphLabel lastUndo = undoRedo.getUndo().get(undoRedo.getUndo().size() - 1);
+			if (!undoRedo.getRedo().isEmpty()) {
+				GraphLabel lastRedo = undoRedo.getRedo().get(undoRedo.getRedo().size() - 1);
+				if (lastUndo.getReversedAction().getPos() == lastRedo.getReversedAction().getPos()) {
+					undoRedo.getRedo().remove(lastRedo);
+				}
+			}
+		}
+	}
 	
-
 	// Displaying methods
 	public void display() {
 		this.log("---------- Graph nodes ----------");

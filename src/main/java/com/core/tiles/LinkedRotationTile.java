@@ -2,14 +2,19 @@ package com.core.tiles;
 
 import com.core.graph.Graph;
 import com.core.graph.GraphLabel;
+import com.model.UndoRedoModel;
 
 public class LinkedRotationTile extends Tile {
     private Tile linkedTile;
 
-	public LinkedRotationTile(int i, int j, int sides, Tile t) {
+    public LinkedRotationTile(int i, int j, int sides, Tile t) {
 		super(i, j, sides);
 		this.linkedTile = t;
 	}
+    
+    public void setLinkedTile(Tile linkedTile) {
+        this.linkedTile = linkedTile;
+    }
 
 	@Override
 	public String getType(){
@@ -62,14 +67,14 @@ public class LinkedRotationTile extends Tile {
 
 
     @Override
-    public void execute(Graph g) {
+    public void execute(Graph g, UndoRedoModel undoRedo) {
         GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
         System.out.println("[EXECUTE] LinkedRotationTile at (" + getIPos() + ", " + getJPos() + ") executing " + actionLabel);
-        g.execute(actionLabel);
+        g.execute(actionLabel, undoRedo);
 
         if (linkedTile != null) {
             System.out.println("[EXECUTE] Propagating rotation to linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
-            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
             
         }
     }

@@ -2,11 +2,14 @@ package com.controller;
 
 import javax.swing.JButton;
 
-import com.model.SceneManager;
-import com.model.SceneManager.GameMode;
+import com.GameEngine;
+import com.SceneManager;
+import com.GameEngine.GameState;
+import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.LevelDisplay;
 
 /**
  * <h1>MenuController</h1>
@@ -41,6 +44,7 @@ import com.util.sound.SoundManager;
  */
 public class MenuController implements Observer {
 
+    private GameEngine gameEngine;
     private SceneManager manager;
 
     /**
@@ -59,9 +63,9 @@ public class MenuController implements Observer {
      * @param manager The {@link SceneManager} instance that manages game modes and
      *                scene transitions.
      */
-    public MenuController(SceneManager manager) {
-        this.manager = manager;
-        this.manager.addObserver(this);
+    public MenuController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.manager = this.gameEngine.getSceneManager();
     }
 
     /**
@@ -80,20 +84,23 @@ public class MenuController implements Observer {
      * @param o      The {@link Observable} object (in this case,
      *               {@link SceneManager}) notifying the change.
      * @param arg    The argument associated with the event (in this case, the
-     *               {@link GameMode} to apply).
+     *               {@link GameState} to apply).
      * @param action The action that triggered the update, such as
      *               {@code "CHANGE_SCENE"}.
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        if (action.equals("CHANGE_GAMEMODE")) {
-            if (arg instanceof GameMode) {
-                GameMode mode = (GameMode) arg;
-                if (this.manager.gameMode != mode) {
+        if (action.equals("CHANGE_GAMESTATE")) {
+            if (arg instanceof GameState) {
+                GameState mode = (GameState) arg;
+                if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
-                    this.manager.gameMode = mode;
+                    this.manager.gameState = mode;
                 }
-                SoundManager.playMusicForGameMode(mode);
+                if (!this.manager.getNavigationView().isVisible()) {
+                    this.manager.getNavigationView().setVisible(true);
+                }
+                SoundManager.playMusic(mode);
 
             }
         }
@@ -106,28 +113,59 @@ public class MenuController implements Observer {
                     String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
                     if (parts.length == 2) {
                         // int levelId = Integer.parseInt(parts[1]);
-                        // this.manager.showScene(GameMode.CHALLENGE_MODE, levelId); //TODO: Créer la
+                        // this.manager.showScene(GameState.CHALLENGE_MODE, levelId); //TODO: Créer la
                         // méthode nécessaire
-                        // this.manager.gameMode = GameMode.CHALLENGE_MODE;
+                        // this.manager.gameState = GameState.CHALLENGE_MODE;
                     }
                 }
 
             }
         }
 
+        // TODO: Gérer le changement de page correctement
         if (action.equals("UPDATE_PAGE")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("SHOW_NEXT_PAGE")) {
-                    this.manager.getChallengeModeView().showNextPage();
+                    this.gameEngine.getChallengeModeView().showNextPage();
                 }
 
                 if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
-                    this.manager.getChallengeModeView().showPreviousPage();
+                    this.gameEngine.getChallengeModeView().showPreviousPage();
                 }
 
             }
         }
+        if (action.equals("LOAD_LEVEL")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                int levelNumber = (int) button.getClientProperty("action");
+                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
+
+                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
+
+                this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
+                this.manager.showScene(GameState.IN_GAME);
+                this.manager.setComponentVisible(this.manager.getNavigationView(), false);
+                // TODO: Revoir le getter
+            }
+        }
+
+        if (action.equals("UPDATE_MOVE")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String buttonAction = (String) button.getClientProperty("action");
+                if (buttonAction.equals("UNDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                }
+
+                if (buttonAction.equals("REDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                }
+                this.gameEngine.getLevelDisplay().repaint();
+            }
+        }
     }
+
 }

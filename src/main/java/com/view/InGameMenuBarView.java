@@ -1,0 +1,61 @@
+package com.view;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Image;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import com.GameEngine.GameState;
+import com.SceneManager;
+import com.util.Observable;
+import com.util.Observer;
+
+public class InGameMenuBarView extends JPanel implements Observable {
+	private SceneManager sceneManager;
+	private JButton home;
+	private JButton settings;
+	private final List<Observer> observers = new ArrayList<>();
+
+	public InGameMenuBarView() {
+		this.setLayout(new BorderLayout());
+		this.setPreferredSize(new Dimension(400, 70));
+		this.setBackground(Color.WHITE);
+
+		ImageIcon homeIcon = new ImageIcon("assets/image/in-game-buttons/home.png");
+		ImageIcon settings = new ImageIcon("assets/image/in-game-buttons/settings.png");
+
+		this.home = new JButton(resizedIcon(homeIcon));
+		this.home.setPreferredSize(new Dimension(60, 60));
+		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
+
+		this.settings = new JButton(resizedIcon(settings));
+
+		this.add(this.home, BorderLayout.WEST);
+		this.add(this.settings, BorderLayout.EAST);
+	}
+
+	public JButton getHome() {
+		return this.home;
+	}
+
+	public JButton getSettings() {
+		return this.settings;
+	}
+
+	public ImageIcon resizedIcon(ImageIcon icon) {
+		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+		ImageIcon newIcon = new ImageIcon(imageRedim);
+		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
+		return new ImageIcon(imageRedim);
+	}
+
+	@Override
+	public List<Observer> getObservers() {
+		return observers;
+	}
+}

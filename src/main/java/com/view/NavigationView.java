@@ -7,20 +7,24 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.model.SceneManager;
-import com.model.SceneManager.GameMode;
+import com.GameEngine.GameState;
 import com.util.Observable;
+import com.util.Observer;
 import com.view.components.ImagePanel;
 import com.view.components.SVGButton;
 
 public class NavigationView extends JPanel implements Observable {
+    private final List<Observer> observers = new ArrayList<>();
 
-    public NavigationView(SceneManager manager) {
+    public NavigationView() {
         setLayout(new BorderLayout());
 
         // Méthode pour changer le curseur
@@ -38,27 +42,28 @@ public class NavigationView extends JPanel implements Observable {
 
         // Bouton Home
         SVGButton homeButton = new SVGButton("assets/image/buttons/HomeButton.svg");
-        homeButton.addActionListener(e -> notifyObservers(this, GameMode.MAIN_SCREEN, "CHANGE_GAMEMODE"));
+        homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
         homeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Story Mode
         SVGButton storyModeButton = new SVGButton("assets/image/buttons/StoryButton.svg");
-        storyModeButton.addActionListener(e -> notifyObservers(this, GameMode.STORY_MODE, "CHANGE_GAMEMODE"));
+        storyModeButton.addActionListener(e -> notifyObservers(this, GameState.STORY_MODE, "CHANGE_GAMESTATE"));
         storyModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Challenge Mode
         SVGButton challengeModeButton = new SVGButton("assets/image/buttons/TrialButton.svg");
-        challengeModeButton.addActionListener(e -> notifyObservers(this, GameMode.CHALLENGE_MODE, "CHANGE_GAMEMODE"));
+        challengeModeButton.addActionListener(e -> notifyObservers(this, GameState.CHALLENGE_MODE, "CHANGE_GAMESTATE"));
         challengeModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Survival Mode
         SVGButton survivalModeButton = new SVGButton("assets/image/buttons/RushButton.svg");
-        survivalModeButton.addActionListener(e -> notifyObservers(this, GameMode.SURVIVAL_MODE, "CHANGE_GAMEMODE"));
+        survivalModeButton.addActionListener(e -> notifyObservers(this, GameState.SURVIVAL_MODE, "CHANGE_GAMESTATE"));
         survivalModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Multiplayer Mode
         SVGButton multiplayerModeButton = new SVGButton("assets/image/buttons/MultiButton.svg");
-        multiplayerModeButton.addActionListener(e -> notifyObservers(this, GameMode.MULTIPLAYER_MODE, "CHANGE_GAMEMODE"));
+        multiplayerModeButton
+                .addActionListener(e -> notifyObservers(this, GameState.MULTIPLAYER_MODE, "CHANGE_GAMESTATE"));
         multiplayerModeButton.addMouseListener(handCursorAdapter);
 
         // Chargement de l'image de fond
@@ -102,5 +107,10 @@ public class NavigationView extends JPanel implements Observable {
 
         // Ajout de ImagePanel à NavigationView
         this.add(imagePanel, BorderLayout.CENTER);
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

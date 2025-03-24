@@ -1,27 +1,35 @@
 package com.view;
 
 import javax.swing.*;
-import com.model.SceneManager;
+
 import com.util.Observable;
+import com.util.Observer;
+
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StoryModeView extends JPanel implements Observable {
+    private final List<Observer> observers = new ArrayList<>();
     private ChapterView chapterView;
-    private SceneManager manager;
     private int chapterId;
 
-    public StoryModeView(SceneManager manager) {
-        this.manager = manager;
-        this.chapterId = this.manager.getChapterManager().getCurrentChapter().getId(); // Stocke l’ID du chapitre
+    public StoryModeView(int id) {
+        this.chapterId = id;
 
         setLayout(new BorderLayout());
 
         // Création du panneau des niveaux pour ce chapitre
-        this.chapterView = new ChapterView(this.manager, this.chapterId);
+        this.chapterView = new ChapterView(this.chapterId);
         add(this.chapterView, BorderLayout.CENTER);
     }
 
     public ChapterView getChapterView() {
         return this.chapterView;
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return observers;
     }
 }

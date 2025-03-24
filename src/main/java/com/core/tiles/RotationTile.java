@@ -1,10 +1,9 @@
 package com.core.tiles;
 
-import com.util.Verbose;
-
 import com.core.graph.*;
+import com.model.UndoRedoModel;
 
-public class RotationTile extends Tile implements Verbose {
+public class RotationTile extends Tile {
 	private Tile.DirectionType directionType = null;
 
 	public RotationTile(int i, int j, int sides) {
@@ -42,7 +41,7 @@ public class RotationTile extends Tile implements Verbose {
 	}
 
 	@Override
-	public void execute(Graph g) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+	public void execute(Graph g, UndoRedoModel undoRedo) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
 	}
 }

@@ -5,14 +5,19 @@ import com.util.Observable;
 
 import com.util.Verbose;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.core.Level;
 
 public class GameModel implements Observer, Observable, Verbose {
 	private String state;
 	private Level currentLevel = null;
 
+	private final List<Observer> observers = new ArrayList<>();
+
 	public GameModel() {
-		
+
 	}
 
 	public void setState(String newState) {
@@ -30,7 +35,7 @@ public class GameModel implements Observer, Observable, Verbose {
 
 	public void startTestLevel() {
 		this.currentLevel = new Level(5);
-		this.currentLevel.createTestLevel(2);
+		this.currentLevel.createLevel(2);
 
 		// Test and analyse functions
 		this.currentLevel.display();
@@ -55,5 +60,10 @@ public class GameModel implements Observer, Observable, Verbose {
 
 			this.log("Update from {Level}");
 		}
+	}
+
+	@Override
+	public List<Observer> getObservers() {
+		return observers;
 	}
 }

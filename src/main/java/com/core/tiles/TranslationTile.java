@@ -1,15 +1,14 @@
 package com.core.tiles;
 
-import com.util.Verbose;
-
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
+import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 
-public class TranslationTile extends Tile implements Verbose {
+public class TranslationTile extends Tile {
 	private final Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 
@@ -166,7 +165,7 @@ public class TranslationTile extends Tile implements Verbose {
 	}
 
 	@Override
-	public void execute(Graph g) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
+	public void execute(Graph g, UndoRedoModel undoRedo) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
 	}
 }
