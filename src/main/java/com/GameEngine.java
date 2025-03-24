@@ -198,6 +198,12 @@ public class GameEngine {
         this.level = level;
     }
     
-    
+    public InGameMenuBarView getMenuBarView() {
+        return menuBarView;
+    }
+
+    public void setMenuBarView(InGameMenuBarView menuBarView) {
+        this.menuBarView = menuBarView;
+    }
 
 }
