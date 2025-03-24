@@ -49,7 +49,6 @@ public class GameEngine {
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController controller;
-    private LevelDisplayController levelDisplayController;
 
     private Level level;
 
@@ -69,7 +68,6 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.controller = new GameController(this.model);
-        this.levelDisplayController = new LevelDisplayController(this);
         
         // * CORE
         this.level = null;
@@ -184,10 +182,6 @@ public class GameEngine {
 
     public MenuController getMenuController() {
         return menuController;
-    }
-
-    public LevelDisplayController getLevelDisplayController() {
-        return levelDisplayController;
     }
 
     public Level getLevel() {

@@ -18,12 +18,12 @@ import com.view.ui.LevelView;
 
 public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
-	private MenuBarView menuBar;
+	private InGameMenuBarView menuBar;
 	private final List<Observer> observers = new ArrayList<>();
 
 	public LevelDisplay(Level level, SceneManager manager) {
 		this.levelView = new LevelView(level);
-		this.menuBar = new MenuBarView(manager);
+		this.menuBar = new InGameMenuBarView(manager);
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
