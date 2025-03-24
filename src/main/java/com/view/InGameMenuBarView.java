@@ -4,16 +4,12 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
 import com.GameEngine.GameState;
 import com.SceneManager;
 import com.util.Observable;
@@ -25,8 +21,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public InGameMenuBarView(SceneManager sceneManager) {
-		this.sceneManager = sceneManager;
+	public InGameMenuBarView() {
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(new Dimension(400, 70));
 		this.setBackground(Color.WHITE);
@@ -39,7 +34,6 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
-		this.home.setPreferredSize(new Dimension(60, 60));
 
 		this.add(this.home, BorderLayout.WEST);
 		this.add(this.settings, BorderLayout.EAST);

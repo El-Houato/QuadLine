@@ -5,12 +5,10 @@ import javax.swing.JButton;
 import com.GameEngine;
 import com.SceneManager;
 import com.GameEngine.GameState;
-import com.core.Level;
 import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
-import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
 
 /**
@@ -68,7 +66,6 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
-        this.manager.addObserver(this);
     }
 
     /**
@@ -96,7 +93,6 @@ public class MenuController implements Observer {
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
-                System.out.println("yolo");
                 if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameState = mode;
@@ -147,7 +143,7 @@ public class MenuController implements Observer {
                 int levelNumber = (int) button.getClientProperty("action");
                 this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
 
-                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), manager));
+                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
@@ -157,7 +153,7 @@ public class MenuController implements Observer {
         }
 
         if (action.equals("UPDATE_MOVE")) {
-			if (arg instanceof JButton) {
+            if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("UNDO")) {
@@ -167,9 +163,9 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("REDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().redoAction();
                 }
-				this.gameEngine.getLevelDisplay().repaint();
+                this.gameEngine.getLevelDisplay().repaint();
             }
-		}
+        }
     }
 
 }
