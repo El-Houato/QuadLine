@@ -22,7 +22,6 @@ import com.util.Observer;
 public class InGameMenuBarView extends JPanel implements Observable {
 	private SceneManager sceneManager;
 	private JButton home;
-	private JButton textItem;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -37,13 +36,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 
 		this.home = new JButton(resizedIcon(homeIcon));
 		this.home.setPreferredSize(new Dimension(60, 60));
-		this.home.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				sceneManager.showScene(GameState.TITLE_SCREEN);
-				sceneManager.getNavigationView().setVisible(true);
-			}
-		});
+		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
 		this.home.setPreferredSize(new Dimension(60, 60));

@@ -96,9 +96,13 @@ public class MenuController implements Observer {
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
+                System.out.println("yolo");
                 if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameState = mode;
+                }
+                if (!this.manager.getNavigationView().isVisible()) {
+                    this.manager.getNavigationView().setVisible(true);
                 }
                 SoundManager.playMusic(mode);
 
