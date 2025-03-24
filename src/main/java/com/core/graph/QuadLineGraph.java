@@ -54,7 +54,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				// System.out.println("Not heavy");
 				currentNode.moveSeg(label);
 				continue;
-			} 
+			}
+			
+			//Teleportation logic
+			if (currentNode instanceof QuadLineTeleportationNode) {
+                QuadLineTeleportationNode teleportNode = (QuadLineTeleportationNode) currentNode;
+                teleportNode.checkForTeleportation();
+            }
 
 			// System.out.println("Heavy");
 
