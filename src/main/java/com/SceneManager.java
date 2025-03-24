@@ -46,7 +46,7 @@ public class SceneManager extends JFrame implements Observable {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-        mainPanel.add(new HomeView(), GameState.HOME_PAGE.toString());
+        mainPanel.add(new MainMenuView(), GameState.HOME_PAGE.toString());
 
         navigationView = new NavigationView();
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel

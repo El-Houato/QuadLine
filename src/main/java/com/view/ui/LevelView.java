@@ -34,8 +34,6 @@ public class LevelView extends JPanel implements Verbose {
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
 
 		this.clickListeners();
-
-		System.out.println("created viewwwwwwwww");
 	}
 
 	//Getters:

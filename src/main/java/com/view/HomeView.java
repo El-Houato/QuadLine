@@ -23,21 +23,20 @@ public class HomeView extends JPanel implements Observable {
     public HomeView() {
         setLayout(new BorderLayout());
 
-        // Définir le titre du jeu
         JLabel title = new JLabel("QUADLINE", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 48));
         title.setForeground(Color.WHITE);
 
-        // Ajouter le GIF en arrière-plan
         String backgroundPath = "assets/image/HomeBackground.gif";
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
-        // Ajouter la RotationTile au centre
         Level level0 = LevelManager.loadLevel(0);
 
         levelView = new LevelView(level0);
-        levelView.setPreferredSize(new Dimension(400, 400));
+        levelView.setOpaque(false);
+        levelView.setBackground(new Color(0, 0, 0, 0)); // Couleur complètement transparente
+
 
         // Ajouter un bouton "Jouer"
         playButton = new CustomButton("Jouer");
