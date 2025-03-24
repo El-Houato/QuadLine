@@ -45,15 +45,10 @@ public class InGameMenuBarView extends JPanel implements Observable {
 			}
 		});
 
-		this.textItem = new JButton(this.informations());
-		this.textItem.setBorder(new EmptyBorder(10, 10, 10, 10));
-		this.textItem.setEnabled(false);
-
 		this.settings = new JButton(resizedIcon(settings));
 		this.home.setPreferredSize(new Dimension(60, 60));
 
 		this.add(this.home, BorderLayout.WEST);
-		this.add(this.textItem, BorderLayout.CENTER);
 		this.add(this.settings, BorderLayout.EAST);
 	}
 
@@ -63,11 +58,6 @@ public class InGameMenuBarView extends JPanel implements Observable {
 
 	public JButton getSettings() {
 		return this.settings;
-	}
-
-	public String informations() {
-		String res = "GameState";
-		return res;
 	}
 
 	public ImageIcon resizedIcon(ImageIcon icon) {

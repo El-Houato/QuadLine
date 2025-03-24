@@ -59,7 +59,6 @@ public class GameEngine {
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
         this.model = new GameModel();
-        this.model = new GameModel();
 
         // * VIEW
         instanciateAllViews();
@@ -119,7 +118,7 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
         this.levelDisplay = null;
-        this.menuBarView = null;
+        this.menuBarView = new InGameMenuBarView(this.sceneManager);
     }
 
     private void addAllPanels() {
@@ -144,8 +143,6 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
-        this.levelDisplay.addObserver(this.menuController);
-        this.menuBarView.addObserver(this.menuController);
     }
 
     public ChapterManager getChapterManager() {
@@ -190,6 +187,14 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
+    }
+
+    public InGameMenuBarView getMenuBarView() {
+        return menuBarView;
+    }
+
+    public void setMenuBarView(InGameMenuBarView menuBarView) {
+        this.menuBarView = menuBarView;
     }
     
     
