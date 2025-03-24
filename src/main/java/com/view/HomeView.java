@@ -8,7 +8,6 @@ import java.util.List;
 
 import com.view.ui.LevelView;
 import com.LevelManager;
-import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -23,10 +22,6 @@ public class HomeView extends JPanel implements Observable {
 
     public HomeView() {
         setLayout(new BorderLayout());
-
-        JLabel title = new JLabel("QUADLINE", JLabel.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 48));
-        title.setForeground(Color.WHITE);
 
         String backgroundPath = "assets/image/HomeBackground.gif";
         gifPanel = new GifPanel(backgroundPath);
@@ -65,8 +60,6 @@ public class HomeView extends JPanel implements Observable {
         gbc.fill = GridBagConstraints.BOTH;
         centerPanel.add(levelView, gbc);
 
-        // Ajouter les composants au panneau principal
-        gifPanel.add(title, BorderLayout.NORTH);
         gifPanel.add(centerPanel, BorderLayout.CENTER);
         gifPanel.add(buttonPanel, BorderLayout.SOUTH);
 
