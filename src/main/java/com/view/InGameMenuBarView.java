@@ -19,14 +19,14 @@ import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
 
-public class MenuBarView extends JPanel implements Observable {
+public class InGameMenuBarView extends JPanel implements Observable {
 	private SceneManager sceneManager;
 	private JButton home;
 	private JButton textItem;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public MenuBarView(SceneManager sceneManager) {
+	public InGameMenuBarView(SceneManager sceneManager) {
 		this.sceneManager = sceneManager;
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(new Dimension(400, 70));
@@ -41,6 +41,7 @@ public class MenuBarView extends JPanel implements Observable {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				sceneManager.showScene(GameState.TITLE_SCREEN);
+				sceneManager.getNavigationView().setVisible(true);
 			}
 		});
 
@@ -66,11 +67,6 @@ public class MenuBarView extends JPanel implements Observable {
 
 	public String informations() {
 		String res = "GameState";
-		// //on récupère le gameState
-		// switch(GameState){
-		// case CHAPTER_1: res = "CHAPTER 1";
-		// //etc
-		// }
 		return res;
 	}
 

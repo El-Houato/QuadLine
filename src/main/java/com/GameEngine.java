@@ -9,6 +9,7 @@ import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
@@ -43,6 +44,7 @@ public class GameEngine {
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
     private LevelDisplay levelDisplay;
+    private InGameMenuBarView menuBarView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -119,6 +121,7 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
         this.levelDisplay = null;
+        this.menuBarView = null;
     }
 
     private void addAllPanels() {
@@ -143,6 +146,8 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
+        this.levelDisplay.addObserver(this.menuController);
+        this.menuBarView.addObserver(this.menuController);
     }
 
     public ChapterManager getChapterManager() {

@@ -2,15 +2,15 @@ package com.controller;
 
 import com.core.Level;
 import com.model.UndoRedoModel;
-import com.view.MenuBarView;
+import com.view.InGameMenuBarView;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 public class MenuBarController {
-	private MenuBarView menu;
+	private InGameMenuBarView menu;
 
-	public MenuBarController(MenuBarView menu) {
+	public MenuBarController(InGameMenuBarView menu) {
 		this.menu = menu;
 		this.menu.getHome().addActionListener(new ActionListener() {
 			@Override
