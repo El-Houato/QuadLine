@@ -4,7 +4,6 @@ import javax.swing.SwingUtilities;
 
 import com.controller.ChapterController;
 import com.controller.GameController;
-import com.controller.LevelDisplayController;
 import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
