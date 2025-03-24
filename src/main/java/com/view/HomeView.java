@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.view.ui.LevelView;
 import com.LevelManager;
+import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -42,7 +43,13 @@ public class HomeView extends JPanel implements Observable {
         playButton = new CustomButton("Jouer");
         playButton.setPreferredSize(new Dimension(200, 60));
         playButton.putClientProperty("action", "START_GAME");
-        playButton.addActionListener(e -> notifyObservers(this, playButton, "START_GAME"));
+        
+        System.out.println("Nombre d'observateurs : " + observers.size());
+
+        playButton.addActionListener(e -> {
+            System.out.println("Bouton Jouer cliqué !"); // DEBUG
+            notifyObservers(this, playButton, "START_GAME");
+        });
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setOpaque(false);

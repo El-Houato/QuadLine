@@ -46,12 +46,14 @@ public class SceneManager extends JFrame implements Observable {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-        mainPanel.add(new MainMenuView(), GameState.HOME_PAGE.toString());
+        mainPanel.add(new HomeView(), GameState.HOME_PAGE.toString());
 
         navigationView = new NavigationView();
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
         southPanel.add(navigationView);
         this.gameState = GameState.HOME_PAGE;
+
+        mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);
@@ -61,6 +63,7 @@ public class SceneManager extends JFrame implements Observable {
     }
 
     public void showScene(GameState mode) {
+        System.out.println("Changement de scène vers: " + mode);
         cardLayout.show(mainPanel, mode.toString());
         mainPanel.revalidate();
         mainPanel.repaint();

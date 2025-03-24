@@ -105,7 +105,6 @@ public class LevelView extends JPanel implements Verbose {
         			if (visitedNodes.contains(edges[k])) continue;
         			visitedNodes.add(edges[k]);
 
-        			System.out.println(edges[k].getCurrentSegment());
         			if (edges[k].getCurrentSegment() != null) {
         				int segXCoords = 0;
         				int segYCoords = 0;

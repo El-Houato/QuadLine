@@ -6,7 +6,6 @@ import com.GameEngine;
 import com.LevelManager;
 import com.SceneManager;
 import com.GameEngine.GameState;
-import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
@@ -92,6 +91,9 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
+
+        System.out.println("Update reçu avec action: " + action); 
+
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
@@ -153,7 +155,13 @@ public class MenuController implements Observer {
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
             }
+        } 
+        if (action.equals("START_GAME")) {
+            System.out.println("Passage au MainMenu !");
+            this.manager.showScene(GameState.TITLE_SCREEN);
+            this.manager.setComponentVisible(this.manager.getNavigationView(), true);
         }
+        
 
     }
 
