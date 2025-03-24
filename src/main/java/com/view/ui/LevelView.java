@@ -193,46 +193,6 @@ public class LevelView extends JPanel implements Verbose {
 		});
 	}
 
-	/*
-	public void refresh() {
-		for (int i = 0; i < tiles.length; i++) {
-			for (int j = 0; j < tiles[i].length; j++) {
-				Tile tile = level.getTile(i, j);
-				Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
-	
-				if (node == null) {
-					this.log("{ERROR} No Node at (" + (i * 2) + ", " + (j * 2) + ")");
-					continue;
-				}
-	
-				Segment segment = node.getCurrentSegment();
-				if (segment == null) {
-					this.log("{INFO} No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
-				} else {
-					this.log("{OK} Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " + getSegmentSymbol(segment));
-				}
-	
-				if (tile != null && segment != null) {
-					tiles[i][j].setText(getSegmentSymbol(segment));
-				} else {
-					tiles[i][j].setText("");
-				}
-			}
-		}
-		this.revalidate();
-    	this.repaint();
-	}
-	
-
-	private String getSegmentSymbol(Segment segment) {
-		switch (segment.getType()) {
-			case ONE: return "●";
-			case TWO: return "◆";
-			case THREE: return "■";
-			default: return "○";
-		}
-	}
-	*/
 	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
         if (icon == null) return null;
 
@@ -257,45 +217,5 @@ public class LevelView extends JPanel implements Verbose {
     	Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
     	return new ImageIcon(resizedImage);
     }
-    /*
-	public void rotateTile(TileModel rotationTile, JPanel cell) {
-		Icon icon = rotationTile.getIcon();
-		if (icon instanceof ImageIcon) {
-			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-        	rotationTile.setIcon(rotatedIcon);
-			
-        	Component[] components = cell.getComponents();
-        	for (Component component : components) {
-        	    if (component instanceof JLabel) {
-        	        ((JLabel) component).setIcon(rotatedIcon);
-        	        break;
-        	    }
-        	}
-
-        	cell.revalidate();
-        	cell.repaint();
-		}
-	}
-	
-	private ImageIcon rotateImageIcon(ImageIcon icon) {
-		int w = icon.getIconWidth();
-		int h = icon.getIconHeight();
-	
-		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-		Graphics2D g2d = img.createGraphics();
-		g2d.drawImage(icon.getImage(), 0, 0, null);
-		g2d.dispose();
-	
-		BufferedImage rotatedImg = new BufferedImage(h, w, BufferedImage.TYPE_INT_ARGB);
-		AffineTransform transform = new AffineTransform();
-		transform.translate(h / 2.0, w / 2.0);
-		transform.rotate(Math.toRadians(90));
-		transform.translate(-w / 2.0, -h / 2.0);
-	
-		AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
-		op.filter(img, rotatedImg);
-	
-		return new ImageIcon(rotatedImg);
-	}
-	*/	
+    
 }

@@ -9,6 +9,7 @@ import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.HomeView;
 import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
@@ -17,6 +18,7 @@ import com.view.SurvivalModeView;
 public class GameEngine {
 
     public enum GameState {
+        HOME_PAGE,
         TITLE_SCREEN,
         STORY_MODE,
         CHALLENGE_MODE,
@@ -42,6 +44,8 @@ public class GameEngine {
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
+    private HomeView homeView;
+
     private LevelDisplay levelDisplay;
 
     private MenuController menuController;
@@ -83,11 +87,11 @@ public class GameEngine {
             addAllPanels();
             this.controller.setState("Running");
             this.controller.startTestLevel();
-
         });
 
         this.gameLoop();
     }
+    
 
     public void gameLoop() {
         long lastTime = System.nanoTime();
@@ -118,10 +122,12 @@ public class GameEngine {
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
+        this.homeView = new HomeView();
         this.levelDisplay = null;
     }
 
     private void addAllPanels() {
+        this.sceneManager.addToMainPanel(homeView, GameState.HOME_PAGE.toString());
         this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
@@ -137,6 +143,8 @@ public class GameEngine {
         this.sceneManager.addObserver(this.chapterController);
         this.sceneManager.addObserver(this.controller);
 
+        
+        this.homeView.addObserver(this.menuController);
         this.storyModeView.addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
@@ -192,7 +200,5 @@ public class GameEngine {
     public void setLevel(Level level) {
         this.level = level;
     }
-    
-    
 
 }
