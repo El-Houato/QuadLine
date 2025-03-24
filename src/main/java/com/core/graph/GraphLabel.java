@@ -1,5 +1,6 @@
 package com.core.graph;
 
+import java.awt.Point;
 import java.util.Objects;
 
 public class GraphLabel {
@@ -16,6 +17,11 @@ public class GraphLabel {
 	private final int i;
 	private final int j;
 	private final Action action;
+
+	//Getters:
+	public Point getPos() {
+		return new Point(this.i, this.j);
+	}
 
 	public GraphLabel(int i, int j, Action action) {
 		this.i = i;

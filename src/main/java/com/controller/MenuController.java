@@ -5,12 +5,11 @@ import javax.swing.JButton;
 import com.GameEngine;
 import com.SceneManager;
 import com.GameEngine.GameState;
-import com.core.Level;
 import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
-import com.view.ui.LevelView;
+import com.view.LevelDisplay;
 
 /**
  * <h1>MenuController</h1>
@@ -67,7 +66,6 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
-        
     }
 
     /**
@@ -98,6 +96,9 @@ public class MenuController implements Observer {
                 if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameState = mode;
+                }
+                if (!this.manager.getNavigationView().isVisible()) {
+                    this.manager.getNavigationView().setVisible(true);
                 }
                 SoundManager.playMusic(mode);
 
@@ -140,14 +141,31 @@ public class MenuController implements Observer {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-                Level level = LevelManager.loadLevel(levelNumber);
-                LevelView levelView = new LevelView(level);
-                this.manager.addToMainPanel(levelView, GameState.IN_GAME.toString());
+                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
+
+                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
+
+                this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
             }
         }
 
+        if (action.equals("UPDATE_MOVE")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String buttonAction = (String) button.getClientProperty("action");
+                if (buttonAction.equals("UNDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                }
+
+                if (buttonAction.equals("REDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                }
+                this.gameEngine.getLevelDisplay().repaint();
+            }
+        }
     }
+
 }

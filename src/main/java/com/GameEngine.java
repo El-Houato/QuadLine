@@ -5,8 +5,11 @@ import javax.swing.SwingUtilities;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
+import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.InGameMenuBarView;
+import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
@@ -39,10 +42,14 @@ public class GameEngine {
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private MultiplayerModeView multiplayerModeView;
+    private LevelDisplay levelDisplay;
+    private InGameMenuBarView menuBarView;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController controller;
+
+    private Level level;
 
     public GameEngine() {
 
@@ -59,6 +66,9 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.controller = new GameController(this.model);
+
+        // * CORE
+        this.level = null;
 
         // * OBSERVERS
         addAllObservers();
@@ -106,7 +116,8 @@ public class GameEngine {
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
-
+        this.levelDisplay = null;
+        this.menuBarView = new InGameMenuBarView();
     }
 
     private void addAllPanels() {
@@ -131,6 +142,8 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
+        this.menuBarView.addObserver(this.menuController);
+        
     }
 
     public ChapterManager getChapterManager() {
@@ -155,6 +168,34 @@ public class GameEngine {
 
     public MultiplayerModeView getMultiplayerModeView() {
         return multiplayerModeView;
+    }
+
+    public LevelDisplay getLevelDisplay() {
+        return levelDisplay;
+    }
+
+    public void setLevelDisplay(LevelDisplay levelDisplay) {
+        this.levelDisplay = levelDisplay;
+    }
+
+    public MenuController getMenuController() {
+        return menuController;
+    }
+
+    public Level getLevel() {
+        return level;
+    }
+
+    public void setLevel(Level level) {
+        this.level = level;
+    }
+
+    public InGameMenuBarView getMenuBarView() {
+        return menuBarView;
+    }
+
+    public void setMenuBarView(InGameMenuBarView menuBarView) {
+        this.menuBarView = menuBarView;
     }
 
 }

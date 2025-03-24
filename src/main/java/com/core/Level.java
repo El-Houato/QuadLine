@@ -9,7 +9,9 @@ import com.core.graph.*;
 import com.core.segments.Segment;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
+import com.model.UndoRedoModel;
 
+import java.awt.Component;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -17,13 +19,18 @@ import java.util.Optional;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private Graph graph;
+	private UndoRedoModel undoRedo;
 
+	public UndoRedoModel getUndoRedoModel() {
+		return this.undoRedo;
+	}
+	
 	private final List<Observer> observers = new ArrayList<>();
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new Graph();
-
+		this.undoRedo = new UndoRedoModel(this.graph);
 		this.log("New level created.");
 	}
 
@@ -75,6 +82,7 @@ public class Level implements Observable, Verbose {
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
+
 
 	// TODO : Optimisez pour pas faire deux fois la boucle
 	public void createLevel(int levelNumber) {
@@ -174,22 +182,23 @@ public class Level implements Observable, Verbose {
 		this.bindTiles();
 	}
 
-	public void execLinkedTest() {
+	public void execLinkedTest(UndoRedoModel undoRedo) {
 		System.out.println("Executing test on LinkedRotationTile...");
-		this.getTile(3, 2).execute(graph);
+		this.getTile(3, 2 ).execute(graph, undoRedo);
 	}
 
-	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+	public void execTest(UndoRedoModel undoRedo) {
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
+
 	}
 
-	public void execute(int i, int j) {
+	public void execute(int i, int j, UndoRedoModel undoRedo) {
 		if (this.tiles[i][j] == null) {
 			System.out.println("No tile");
 			return;
 		}
 
-		this.tiles[i][j].execute(this.graph);
+		this.tiles[i][j].execute(this.graph, undoRedo);
 	}
 
 	private void bindTiles() {
@@ -223,4 +232,6 @@ public class Level implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
 }
+
