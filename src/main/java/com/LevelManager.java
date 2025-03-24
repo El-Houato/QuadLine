@@ -1,5 +1,6 @@
-package com.core;
+package com;
 
+import com.core.Level;
 import com.util.json.JSONFileManager;
 
 public class LevelManager {

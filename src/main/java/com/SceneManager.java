@@ -6,6 +6,7 @@ import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.HomeView;
 import com.view.MainMenuView;
 import com.view.NavigationView;
 
@@ -45,12 +46,12 @@ public class SceneManager extends JFrame implements Observable {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-        mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
+        mainPanel.add(new HomeView(), GameState.HOME_PAGE.toString());
 
         navigationView = new NavigationView();
         southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
         southPanel.add(navigationView);
-        this.gameState = GameState.TITLE_SCREEN;
+        this.gameState = GameState.HOME_PAGE;
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
         getContentPane().add(southPanel, BorderLayout.SOUTH);

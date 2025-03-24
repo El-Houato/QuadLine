@@ -3,7 +3,7 @@ package com.view;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import com.core.LevelManager;
+import com.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.view.components.CustomButton;

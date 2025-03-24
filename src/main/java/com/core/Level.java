@@ -11,7 +11,6 @@ import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
-import java.awt.Component;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

@@ -3,10 +3,10 @@ package com.controller;
 import javax.swing.JButton;
 
 import com.GameEngine;
+import com.LevelManager;
 import com.SceneManager;
 import com.GameEngine.GameState;
 import com.core.Level;
-import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
