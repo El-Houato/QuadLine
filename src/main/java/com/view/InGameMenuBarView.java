@@ -4,30 +4,24 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
 import com.GameEngine.GameState;
 import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
 
-public class MenuBarView extends JPanel implements Observable {
+public class InGameMenuBarView extends JPanel implements Observable {
 	private SceneManager sceneManager;
 	private JButton home;
-	private JButton textItem;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public MenuBarView(SceneManager sceneManager) {
-		this.sceneManager = sceneManager;
+	public InGameMenuBarView() {
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(new Dimension(400, 70));
 		this.setBackground(Color.WHITE);
@@ -37,22 +31,11 @@ public class MenuBarView extends JPanel implements Observable {
 
 		this.home = new JButton(resizedIcon(homeIcon));
 		this.home.setPreferredSize(new Dimension(60, 60));
-		this.home.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				sceneManager.showScene(GameState.TITLE_SCREEN);
-			}
-		});
-
-		this.textItem = new JButton(this.informations());
-		this.textItem.setBorder(new EmptyBorder(10, 10, 10, 10));
-		this.textItem.setEnabled(false);
+		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
-		this.home.setPreferredSize(new Dimension(60, 60));
 
 		this.add(this.home, BorderLayout.WEST);
-		this.add(this.textItem, BorderLayout.CENTER);
 		this.add(this.settings, BorderLayout.EAST);
 	}
 
@@ -62,16 +45,6 @@ public class MenuBarView extends JPanel implements Observable {
 
 	public JButton getSettings() {
 		return this.settings;
-	}
-
-	public String informations() {
-		String res = "GameState";
-		// //on récupère le gameState
-		// switch(GameState){
-		// case CHAPTER_1: res = "CHAPTER 1";
-		// //etc
-		// }
-		return res;
 	}
 
 	public ImageIcon resizedIcon(ImageIcon icon) {

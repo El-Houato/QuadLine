@@ -6,6 +6,7 @@ import com.GameEngine;
 import com.LevelManager;
 import com.SceneManager;
 import com.GameEngine.GameState;
+import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
@@ -66,7 +67,6 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
-        this.manager.addObserver(this);
     }
 
     /**
@@ -100,6 +100,9 @@ public class MenuController implements Observer {
                 if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
                     this.manager.gameState = mode;
+                }
+                if (!this.manager.getNavigationView().isVisible()) {
+                    this.manager.getNavigationView().setVisible(true);
                 }
                 SoundManager.playMusic(mode);
 
@@ -144,11 +147,7 @@ public class MenuController implements Observer {
                 int levelNumber = (int) button.getClientProperty("action");
                 this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
 
-                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), manager));
-                if (!this.gameEngine.getLevelDisplay().getObservers()
-                        .contains(this.gameEngine.getLevelDisplayController())) {
-                    this.gameEngine.getLevelDisplay().addObserver(this.gameEngine.getLevelDisplayController());
-                }
+                this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
@@ -163,6 +162,20 @@ public class MenuController implements Observer {
         }
         
 
+        if (action.equals("UPDATE_MOVE")) {
+            if (arg instanceof JButton) {
+                JButton button = (JButton) arg;
+                String buttonAction = (String) button.getClientProperty("action");
+                if (buttonAction.equals("UNDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                }
+
+                if (buttonAction.equals("REDO")) {
+                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                }
+                this.gameEngine.getLevelDisplay().repaint();
+            }
+        }
     }
 
 }

@@ -4,11 +4,11 @@ import javax.swing.SwingUtilities;
 
 import com.controller.ChapterController;
 import com.controller.GameController;
-import com.controller.LevelDisplayController;
 import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.InGameMenuBarView;
 import com.view.HomeView;
 import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
@@ -47,11 +47,11 @@ public class GameEngine {
     private HomeView homeView;
 
     private LevelDisplay levelDisplay;
+    private InGameMenuBarView menuBarView;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController controller;
-    private LevelDisplayController levelDisplayController;
 
     private Level level;
 
@@ -62,7 +62,6 @@ public class GameEngine {
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
         this.model = new GameModel();
-        this.model = new GameModel();
 
         // * VIEW
         instanciateAllViews();
@@ -71,8 +70,7 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.controller = new GameController(this.model);
-        this.levelDisplayController = new LevelDisplayController(this);
-        
+
         // * CORE
         this.level = null;
 
@@ -124,6 +122,7 @@ public class GameEngine {
         this.multiplayerModeView = new MultiplayerModeView();
         this.homeView = new HomeView();
         this.levelDisplay = null;
+        this.menuBarView = new InGameMenuBarView();
     }
 
     private void addAllPanels() {
@@ -151,6 +150,8 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
+        this.menuBarView.addObserver(this.menuController);
+        
     }
 
     public ChapterManager getChapterManager() {
@@ -189,10 +190,6 @@ public class GameEngine {
         return menuController;
     }
 
-    public LevelDisplayController getLevelDisplayController() {
-        return levelDisplayController;
-    }
-
     public Level getLevel() {
         return level;
     }
@@ -200,5 +197,7 @@ public class GameEngine {
     public void setLevel(Level level) {
         this.level = level;
     }
+    
+    
 
 }
