@@ -54,8 +54,8 @@ public class LevelView extends JPanel implements Verbose {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
         final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-        final int segHeight = 5;
-        final int tileSize = 75;
+		final int tileSize = (levelNumber == 0) ? 150 : 75; 
+		final int segHeight = (levelNumber == 0) ? 10 : 5;  
 
 		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight)/2;
 		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight)/2;
@@ -70,9 +70,14 @@ public class LevelView extends JPanel implements Verbose {
 					continue;
 				}
 
-				final int coordX = horizontalLevelGap + i * (tileSize + segHeight);
-				final int coordY = verticalLevelGap + j * (tileSize + segHeight);
+				int coordX = horizontalLevelGap + i * (tileSize + segHeight);
+				int coordY = verticalLevelGap + j * (tileSize + segHeight);
 
+				/*if (levelNumber == 0 && i == 1 && j == 2) {
+					coordX = WINDOW_WIDTH / 2 - tileSize / 2;
+					coordY = WINDOW_HEIGHT / 2 - tileSize / 2;
+				}*/
+				
 				g2d.setColor(new Color(217, 217, 217));
 				if (tile == null) g2d.setColor(new Color(230, 230, 230));
 
@@ -141,6 +146,10 @@ public class LevelView extends JPanel implements Verbose {
         						break;
         					}
         				}
+						/*if (levelNumber == 0 && i == 1 && j == 2) {
+							segXCoords += (WINDOW_WIDTH / 2 - tileSize / 2) - coordX;
+							segYCoords += (WINDOW_HEIGHT / 2 - tileSize / 2) - coordY;
+						}*/
 
         				this.paintSegment(g, segXCoords, segYCoords, width, height);
         			}
@@ -213,45 +222,4 @@ public class LevelView extends JPanel implements Verbose {
     	Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
     	return new ImageIcon(resizedImage);
     }
-    /*
-	public void rotateTile(TileUI rotationTile, JPanel cell) {
-		Icon icon = rotationTile.getIcon();
-		if (icon instanceof ImageIcon) {
-			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-        	rotationTile.setIcon(rotatedIcon);
-			
-        	Component[] components = cell.getComponents();
-        	for (Component component : components) {
-        	    if (component instanceof JLabel) {
-        	        ((JLabel) component).setIcon(rotatedIcon);
-        	        break;
-        	    }
-        	}
-
-        	cell.revalidate();
-        	cell.repaint();
-		}
-	}
-	
-	private ImageIcon rotateImageIcon(ImageIcon icon) {
-		int w = icon.getIconWidth();
-		int h = icon.getIconHeight();
-	
-		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-		Graphics2D g2d = img.createGraphics();
-		g2d.drawImage(icon.getImage(), 0, 0, null);
-		g2d.dispose();
-	
-		BufferedImage rotatedImg = new BufferedImage(h, w, BufferedImage.TYPE_INT_ARGB);
-		AffineTransform transform = new AffineTransform();
-		transform.translate(h / 2.0, w / 2.0);
-		transform.rotate(Math.toRadians(90));
-		transform.translate(-w / 2.0, -h / 2.0);
-	
-		AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
-		op.filter(img, rotatedImg);
-	
-		return new ImageIcon(rotatedImg);
-	}
-	*/	
 }

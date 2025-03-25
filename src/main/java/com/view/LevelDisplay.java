@@ -11,7 +11,6 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.GameEngine;
-import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
