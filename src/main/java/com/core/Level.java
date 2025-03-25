@@ -18,6 +18,7 @@ import java.util.Optional;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private Graph graph;
+	private int levelNumber;
 	private UndoRedoModel undoRedo;
 
 	public UndoRedoModel getUndoRedoModel() {
@@ -44,6 +45,11 @@ public class Level implements Observable, Verbose {
 	public Tile getTile(int i, int j) {
 		return tiles[i][j];
 	}
+
+	public int getLevelNumber() {
+		return this.levelNumber;
+	}
+
 
 	/**
 	 * Adds a tile to the tiles matrix and all its edges to the graph
@@ -86,6 +92,7 @@ public class Level implements Observable, Verbose {
 	// TODO : Optimisez pour pas faire deux fois la boucle
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+		this.levelNumber = levelNumber;
 
 		int index = 1;
 		while (true) {
@@ -162,28 +169,6 @@ public class Level implements Observable, Verbose {
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	public void createLinkedTestLevel() {
-		if (this.tiles.length != 4) {
-			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
-		}
-		System.out.println("Creating test level with Linked Tiles...");
-
-		Tile t1 = new Tile(1, 2, 4);
-		TranslationTile t2 = new TranslationTile(2, 2, 4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
-
-		this.addTile(t1);
-		this.addTile(t2);
-		this.addTile(t3);
-
-		this.bindTiles();
-	}
-
-	public void execLinkedTest(UndoRedoModel undoRedo) {
-		System.out.println("Executing test on LinkedRotationTile...");
-		this.getTile(3, 2 ).execute(graph, undoRedo);
 	}
 
 	public void execTest(UndoRedoModel undoRedo) {

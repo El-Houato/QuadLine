@@ -58,6 +58,7 @@ public class LevelView extends JPanel implements Verbose {
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
+		final int levelNumber = this.level.getLevelNumber();
 
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
         final int WINDOW_HEIGHT = (int) (1080 * 0.6);
@@ -73,6 +74,10 @@ public class LevelView extends JPanel implements Verbose {
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
+
+				if (levelNumber == 0 && tile == null) {
+					continue;
+				}
 
 				final int coordX = horizontalLevelGap + i * (tileSize + segHeight);
 				final int coordY = verticalLevelGap + j * (tileSize + segHeight);
