@@ -1,5 +1,6 @@
 package com.core.tiles;
 
+import com.util.graph.GraphLabel;
 import com.core.graph.*;
 import com.model.UndoRedoModel;
 
@@ -17,7 +18,7 @@ public class RotationTile extends Tile {
 
 	// TransitionTile logic
 	@Override
-	public void bind(Graph g) {
+	public void bind(QuadLineGraph g) {
 		// Get all adjascent edges (nodes)
 		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
@@ -41,7 +42,7 @@ public class RotationTile extends Tile {
 	}
 
 	@Override
-	public void execute(Graph g, UndoRedoModel undoRedo) {
+	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
 	}
 }
