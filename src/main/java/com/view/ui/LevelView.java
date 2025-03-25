@@ -3,7 +3,8 @@ package com.view.ui;
 import com.util.Verbose;
 
 import com.core.Level;
-import com.core.graph.Node;
+import com.core.graph.QuadLineNode;
+
 import com.core.tiles.Tile;
 
 import javax.swing.*;
@@ -17,14 +18,10 @@ import java.util.ArrayList;
 
 public class LevelView extends JPanel implements Verbose {
 	private Level level;
-	private TileModel[][] tiles;
-	private JPanel[][] cells;
 
 	public LevelView(Level level) {
 		this.level = level;
 		int size = level.getSize();
-		this.tiles = new TileModel[size][size];
-		this.cells = new JPanel[size][size];
 
 		this.setLayout(new GridLayout(size, size));
 
@@ -36,13 +33,7 @@ public class LevelView extends JPanel implements Verbose {
 		this.clickListeners();
 	}
 
-	//Getters:
-	public JPanel[][] getCells() {
-		return this.cells;
-	}
-	public TileModel[][] getTiles() {
-		return this.tiles;
-	}
+	// Getters
 	public Level getLevel() {
 		return this.level;
 	}
@@ -68,7 +59,7 @@ public class LevelView extends JPanel implements Verbose {
 		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight)/2;
 		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight)/2;
 
-		ArrayList<Node> visitedNodes = new ArrayList<Node>();
+		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
@@ -99,14 +90,14 @@ public class LevelView extends JPanel implements Verbose {
         		);
 
         		// Calculate segment coords
-        		Node[] edges = tile.getEdges();
+        		QuadLineNode[] edges = tile.getEdges();
 
         		for (int k = 0; k < edges.length; k++) {
         			if (visitedNodes.contains(edges[k])) continue;
         			visitedNodes.add(edges[k]);
 
-        			System.out.println(edges[k].getCurrentSegment());
-        			if (edges[k].getCurrentSegment() != null) {
+        			System.out.println(edges[k].getCurrentContent());
+        			if (edges[k].getCurrentContent() != null) {
         				int segXCoords = 0;
         				int segYCoords = 0;
         				int width = 0;
@@ -258,7 +249,7 @@ public class LevelView extends JPanel implements Verbose {
     	return new ImageIcon(resizedImage);
     }
     /*
-	public void rotateTile(TileModel rotationTile, JPanel cell) {
+	public void rotateTile(TileUI rotationTile, JPanel cell) {
 		Icon icon = rotationTile.getIcon();
 		if (icon instanceof ImageIcon) {
 			ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);

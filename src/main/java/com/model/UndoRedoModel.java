@@ -2,15 +2,15 @@ package com.model;
 
 import java.util.ArrayList;
 
-import com.core.graph.Graph;
-import com.core.graph.GraphLabel;
+import com.core.graph.QuadLineGraph;
+import com.util.graph.GraphLabel;
 
 public class UndoRedoModel {
-	private Graph graph;
+	private QuadLineGraph graph;
 	private ArrayList<GraphLabel> undo = new ArrayList<>();
 	private ArrayList<GraphLabel> redo = new ArrayList<>();
 
-	public UndoRedoModel(Graph g) {
+	public UndoRedoModel(QuadLineGraph g) {
 		this.graph = g;
 	}
 

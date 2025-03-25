@@ -1,5 +1,12 @@
 package com.core.segments;
 
+/**
+ * Enum of all segment types.
+ * 
+ * @author Maxence ABRILE
+ * @author Sarah El MAHBOUB
+ * @since 2025-03-22 
+*/
 public enum SegmentType {
 
 	ZERO(0),
@@ -9,9 +16,18 @@ public enum SegmentType {
 
 	private final int value;
 
-	private SegmentType(int value) {
+	SegmentType(int value) {
 		this.value = value;
 	}
 
 	public int getType() { return this.value; }
+
+	public static SegmentType fromValue (int value) {
+		for (SegmentType type : values()) {
+			if (type.value == value){
+				return type;
+			}
+		}
+		return ZERO ;
+	}
 }

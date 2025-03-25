@@ -1,0 +1,150 @@
+package com.util.graph;
+
+import java.util.Objects;
+
+/**
+ * Represents a labeled connection in a graph, with coordinates and an action type.
+ * 
+ * @author Maxence ABRILE
+ * @since 2025-03-22
+*/
+public class GraphLabel {
+	/**
+	 * Defines the possible actions associated with a graph label.
+	 */
+	public enum Action {
+		// DIRECT ACTIONS
+		DIRECT_ROTATION,
+		DIRECT_TRANSLATION,
+
+		// INDIRECT ACTIONS
+		INDIRECT_ROTATION,
+		INDIRECT_TRANSLATION
+	}
+
+	private final int i;
+	private final int j;
+	private final Action action;
+
+	/**
+	 * Constructs a GraphLabel with the specified coordinates and action.
+	 * 
+	 * @param i The x-coordinate
+	 * @param j The y-coordinate
+	 * @param action The associated action
+	 * 
+	 * @author Maxence ABRILE
+ 	 * @since 2025-03-22
+	 */
+	public GraphLabel(int i, int j, Action action) {
+		this.i = i;
+		this.j = j;
+		this.action = action;
+	}
+
+	/**
+	 * Checks if this GraphLabel is equal to another object.
+	 * 
+	 * @param obj The object to compare with
+	 * @return True if both objects are equal, otherwise false
+	 * 
+	 * @author Maxence ABRILE
+ 	 * @since 2025-03-22
+	 */
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) return true;
+		if (obj == null || this.getClass() != obj.getClass()) return false;
+		GraphLabel other = (GraphLabel) obj;
+
+		return (
+			this.i == other.i
+			&& j == other.j
+			&& this.action == other.action
+		);
+	}
+
+	/**
+	 * Generates a hash code for this GraphLabel.
+	 * 
+	 * @return The hash code
+	 * 
+	 * @author Maxence ABRILE
+ 	 * @since 2025-03-22
+	 */
+	@Override
+	public int hashCode() {
+		return Objects.hash(this.i, this.j, this.action);
+	}
+
+	/**
+	 * Returns a string representation of the GraphLabel.
+	 * 
+	 * @return The string representation
+	 * 
+	 * @author Maxence ABRILE
+ 	 * @since 2025-03-22
+	 */
+	@Override
+	public String toString() {
+		return "[(" + this.i + ", " + this.j + "): " + this.action + "]";
+	}
+
+	/**
+	 * Creates a copy of this GraphLabel.
+	 * 
+	 * @return A new GraphLabel instance with the same properties
+	 * 
+	 * @author Sarah El MAHBOUB
+ 	 * @since 2025-03-22
+	 */
+	public GraphLabel copy() {
+		return new GraphLabel(this.i, this.j, this.action);
+	}
+
+	/**
+	 * Returns a new GraphLabel with the reversed action.
+	 * 
+	 * @return A GraphLabel with the opposite action type
+	 * 
+	 * @author Sarah El MAHBOUB
+ 	 * @since 2025-03-22
+	 */
+	public GraphLabel getReversedAction() {
+		Action resAction = this.action;
+		switch (this.action) {
+			case DIRECT_ROTATION: 
+				resAction = Action.INDIRECT_ROTATION; 
+				break;
+
+			case DIRECT_TRANSLATION:
+				resAction = Action.INDIRECT_TRANSLATION;
+				break;
+
+			case INDIRECT_ROTATION: 
+				resAction = Action.DIRECT_ROTATION; 
+				break;
+
+			case INDIRECT_TRANSLATION:
+				resAction = Action.DIRECT_TRANSLATION;
+				break;
+		}
+		return new GraphLabel(this.i, this.j, resAction);
+	}
+
+	/**
+	 * Determines if the action of this GraphLabel is a direct action.
+	 * 
+	 * @return True if the action is direct, otherwise false
+	 * 
+	 * @author Sarah EL MAHBOUB
+ 	 * @since 2025-03-22
+	 */
+	public boolean isDirectAction() {
+		switch (this.action) {
+			case DIRECT_ROTATION: 
+			case DIRECT_TRANSLATION: return true;
+			default: return false;
+		}
+	}
+}
