@@ -128,10 +128,13 @@ public class Level implements Observable, Verbose {
 				break;
 			}
 
+			System.out.println("Niveau chargé : " + baseKey);
+
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
-			Integer direction = (Integer) reader.read(baseKey + ".direction");
+
+			String direction = (String) reader.read(baseKey + ".direction");
 
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
