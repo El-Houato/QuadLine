@@ -19,21 +19,21 @@ import javax.swing.ImageIcon;
 
 public class Tile implements Observable, Verbose {
 	public enum Direction {
-		UP(3), DOWN(4), LEFT(5), RIGHT(6);
+		UP("UP"), DOWN("DOWN"), LEFT("LEFT"), RIGHT("RIGHT");
+		// 3   4   5   6
+		private String value;
 
-		private int value;
-
-		Direction(int value) {
+		Direction(String value) {
 			this.value = value;
 		}
 
-		public int getValue() {
+		public String getValue() {
 			return value;
 		}
 
-		public static Direction fromInt(int value) {
+		public static Direction fromInt(String value) {
 			for (Direction dir : Direction.values()) {
-				if (dir.getValue() == value) {
+				if (dir.getValue().equals(value)) {
 					return dir;
 				}
 			}
@@ -43,21 +43,21 @@ public class Tile implements Observable, Verbose {
 	}
 
 	public enum DirectionType {
-		DIRECT(1), INDIRECT(2);
+		DIRECT("DIRECT"), INDIRECT("INDIRECT");
+		// 0   1
+		public String value;
 
-		public int value;
-
-		DirectionType(int value) {
+		DirectionType(String value) {
 			this.value = value;
 		}
 
-		public int getValue() {
+		public String getValue() {
 			return value;
 		}
 
-		public static DirectionType fromInt(int value) {
+		public static DirectionType fromInt(String value) {
 			for (DirectionType dir : DirectionType.values()) {
-				if (dir.getValue() == value) {
+				if (dir.getValue().equals(value)) {
 					return dir;
 				}
 			}
