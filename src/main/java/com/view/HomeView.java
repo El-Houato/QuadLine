@@ -33,18 +33,11 @@ public class HomeView extends JPanel implements Observable {
         levelView.setOpaque(false);
         levelView.setBackground(new Color(0, 0, 0, 0)); // Couleur complètement transparente
 
-
         // Ajouter un bouton "Jouer"
         playButton = new CustomButton("Jouer");
         playButton.setPreferredSize(new Dimension(200, 60));
-        playButton.putClientProperty("action", "START_GAME");
-        
-        System.out.println("Nombre d'observateurs : " + observers.size());
 
-        playButton.addActionListener(e -> {
-            System.out.println("Bouton Jouer cliqué !"); // DEBUG
-            notifyObservers(this, playButton, "START_GAME");
-        });
+        playButton.addActionListener(e -> notifyObservers(this, playButton, "START_GAME"));
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setOpaque(false);
@@ -69,6 +62,5 @@ public class HomeView extends JPanel implements Observable {
     @Override
     public List<Observer> getObservers() {
         return observers;
-    }    
+    }
 }
-

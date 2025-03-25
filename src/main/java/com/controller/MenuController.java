@@ -40,7 +40,7 @@ import com.view.LevelDisplay;
  * can react to scene changes.
  * </p>
  * 
- * @version 2.0
+ * @version 3.0
  */
 public class MenuController implements Observer {
 
@@ -91,8 +91,6 @@ public class MenuController implements Observer {
     @Override
     public void update(Observable o, Object arg, String action) {
 
-        System.out.println("Update reçu avec action: " + action); 
-
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
@@ -100,8 +98,8 @@ public class MenuController implements Observer {
                     this.manager.showScene(mode);
                     this.manager.gameState = mode;
                 }
-                if (!this.manager.getNavigationView().isVisible()) {
-                    this.manager.getNavigationView().setVisible(true);
+                if (!this.gameEngine.getNavigationView().isVisible()) {
+                    this.gameEngine.getNavigationView().setVisible(true);
                 }
                 SoundManager.playMusic(mode);
 
@@ -150,16 +148,14 @@ public class MenuController implements Observer {
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
-                this.manager.setComponentVisible(this.manager.getNavigationView(), false);
+                this.gameEngine.getNavigationView().setVisible(false);
                 // TODO: Revoir le getter
             }
-        } 
-        if (action.equals("START_GAME")) {
-            System.out.println("Passage au MainMenu !");
-            this.manager.showScene(GameState.TITLE_SCREEN);
-            this.manager.setComponentVisible(this.manager.getNavigationView(), true);
         }
-        
+        if (action.equals("START_GAME")) {
+            this.manager.showScene(GameState.TITLE_SCREEN);
+            this.gameEngine.getNavigationView().setVisible(true);
+        }
 
         if (action.equals("UPDATE_MOVE")) {
             if (arg instanceof JButton) {
