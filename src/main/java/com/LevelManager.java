@@ -8,7 +8,7 @@ public class LevelManager {
 
     public static Level loadLevel(int levelNumber) {
         JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-        int levelSize = (5);
+        int levelSize = (levelNumber==0) ? 3 : 5 ;
         currentLevel = new Level(levelSize);
         currentLevel.createLevel(levelNumber);
         System.out.println("Level " + levelNumber + " chargé !");

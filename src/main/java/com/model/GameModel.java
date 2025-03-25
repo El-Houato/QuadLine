@@ -39,18 +39,6 @@ public class GameModel implements Observer, Observable, Verbose {
 
 		// Test and analyse functions
 		this.currentLevel.display();
-		// this.currentLevel.execTest();
-
-		// this.currentLevel.display();
-		// this.currentLevel.execTest();
-
-		// this.currentLevel.display();
-		// this.currentLevel.execTest();
-
-		// this.currentLevel.display();
-		// this.currentLevel.execTest();
-
-		// this.currentLevel.display();
 	}
 
 	// Observer interface
