@@ -111,17 +111,18 @@ public class Graph implements Verbose {
 			this.nodes.get(k).update();
 		}
 		//Undo Redo logic:
-		undoRedo.getUndo().add(label);
+		undoRedo.getUndo().push(label);
 		
-		if (!undoRedo.getUndo().isEmpty()) {
-			GraphLabel lastUndo = undoRedo.getUndo().get(undoRedo.getUndo().size() - 1);
-			if (!undoRedo.getRedo().isEmpty()) {
-				GraphLabel lastRedo = undoRedo.getRedo().get(undoRedo.getRedo().size() - 1);
+		if (!undoRedo.getUndo().empty()) {
+			GraphLabel lastUndo = undoRedo.getUndo().peek();
+			if (!undoRedo.getRedo().empty()) {
+				GraphLabel lastRedo = undoRedo.getRedo().peek();
 				if (lastUndo.getReversedAction().getPos() == lastRedo.getReversedAction().getPos()) {
-					undoRedo.getRedo().remove(lastRedo);
+					undoRedo.getRedo().pop();
 				}
 			}
 		}
+
 	}
 	
 	// Displaying methods
