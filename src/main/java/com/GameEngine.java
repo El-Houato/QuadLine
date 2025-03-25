@@ -144,6 +144,8 @@ public class GameEngine {
         this.storyModeView.getChapterView().addObserver(this.menuController);
         this.menuBarView.addObserver(this.menuController);
         
+        
+        
     }
 
     public ChapterManager getChapterManager() {
