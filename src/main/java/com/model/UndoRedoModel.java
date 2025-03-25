@@ -15,17 +15,26 @@ public class UndoRedoModel {
 	}
 
 	public void undoAction() {
-		GraphLabel lastAction = undo.pop();
+		GraphLabel lastAction = this.undo.pop();
+		this.redo.push(lastAction);
 		this.graph.execute(lastAction.getReversedAction(), this);
-		redo.push(lastAction);
+		this.undo.pop();
 		System.out.println("Action undone!");
+		System.out.println("Contenu de la pile undo:");
+		for (GraphLabel element : this.undo) {
+			System.out.println(element);
+		}
 	}
 	
 	public void redoAction() {
-		GraphLabel lastAction = redo.pop();
+		GraphLabel lastAction = this.redo.pop();
 		this.graph.execute(lastAction, this);
-		undo.push(lastAction);
+		this.undo.push(lastAction);
 		System.out.println("Action redone!");
+		System.out.println("Contenu de la pile redo:");
+		for (GraphLabel element : this.redo) {
+			System.out.println(element);
+		}
 	}
 
 	public Stack<GraphLabel> getUndo() {
