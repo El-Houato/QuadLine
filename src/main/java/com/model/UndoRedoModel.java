@@ -18,12 +18,14 @@ public class UndoRedoModel {
 		GraphLabel lastAction = undo.pop();
 		this.graph.execute(lastAction.getReversedAction(), this);
 		redo.push(lastAction);
+		System.out.println("Action undone!");
 	}
 	
 	public void redoAction() {
 		GraphLabel lastAction = redo.pop();
 		this.graph.execute(lastAction, this);
 		undo.push(lastAction);
+		System.out.println("Action redone!");
 	}
 
 	public Stack<GraphLabel> getUndo() {
