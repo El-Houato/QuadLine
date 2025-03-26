@@ -90,8 +90,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			this.nodes.get(k).update();
 		}
 		if (isLevelSolved()) {
-			notifyGameEnd();
 			System.out.println("Level Solved");
+			notifyObservers(null, "GAME_FINISHED");
 			return; 
 		}
 	}

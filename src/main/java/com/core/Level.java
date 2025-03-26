@@ -216,23 +216,6 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	public void createLinkedTestLevel() {
-		if (this.tiles.length != 4) {
-			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
-		}
-		System.out.println("Creating test level with Linked Tiles...");
-
-		Tile t1 = new Tile(1, 2, 4);
-		TranslationTile t2 = new TranslationTile(2, 2, 4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
-
-		this.addTile(t1);
-		this.addTile(t2);
-		this.addTile(t3);
-
-		this.bindTiles();
-	}
-
 	/**
 	 * Executes level with a test action.
 	 * 
@@ -255,7 +238,10 @@ public class Level implements Observable, Verbose {
 	*/
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
-		// this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+		if (graph.isLevelSolved()) {
+            setChanged();
+            notifyObservers(this, ,"GAME_FINISHED"); // Notifie les observateurs
+        }
 	}
 
 	/**
