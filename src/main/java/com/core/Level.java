@@ -186,7 +186,6 @@ public class Level implements Observable, Verbose {
 		index = 1;
 		while(true){
 			String baseKey = "Segment" + index;
-			System.out.println("Reading segment " + index);
 			if (reader.read(baseKey + ".x") == null) {
 				break;
 			}
@@ -199,13 +198,10 @@ public class Level implements Observable, Verbose {
 			index++;
 		}
 
-		// if (reader.read("garage.x") != null && reader.read("garage.y") != null) {
-        //     int garageX = (int) reader.read("garage.x");
-        //     int garageY = (int) reader.read("garage.y");
+		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
+		this.graph.replaceNode(garage);
 
-        //     QuadLineGarageNode garage = new QuadLineGarageNode(garageX, garageY);
-        //     this.graph.replaceNode(garage);
-		// }
+		System.out.println(this.graph.getNodeByCoords(6, 3) instanceof QuadLineGarageNode);
 
 		this.bindTiles();
 	}
