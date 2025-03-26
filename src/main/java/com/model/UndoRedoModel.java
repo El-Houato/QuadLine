@@ -24,17 +24,26 @@ public class UndoRedoModel {
 			for (GraphLabel element : this.undo) {
 				System.out.println(element);
 			}
+			System.out.println("Contenu de la pile redo:");
+			for (GraphLabel element : this.redo) {
+				System.out.println(element);
+			}
 		}
 	}
 	
 	public void redoAction() {
 		if (!redo.isEmpty()) {
 			GraphLabel lastAction = this.redo.pop();
+			lastAction.setIsRedoneAction(true);
 			this.graph.execute(lastAction, this);
 			this.undo.push(lastAction);
 			System.out.println("Action redone!");
 			System.out.println("Contenu de la pile redo:");
 			for (GraphLabel element : this.redo) {
+				System.out.println(element);
+			}
+			System.out.println("Contenu de la pile undo:");
+			for (GraphLabel element : this.undo) {
 				System.out.println(element);
 			}
 		}

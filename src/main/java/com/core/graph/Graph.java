@@ -111,7 +111,11 @@ public class Graph implements Verbose {
 			this.nodes.get(k).update();
 		}
 		//Undo Redo logic:
-		undoRedo.registerAction(label);
+		if (!label.getIsReversedAction()) {
+			if (!label.getIsRedoneAction()) {
+				undoRedo.registerAction(label);
+			}
+		}
 
 	}
 	

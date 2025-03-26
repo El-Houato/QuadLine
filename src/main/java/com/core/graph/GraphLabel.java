@@ -18,14 +18,24 @@ public class GraphLabel {
 	private final int j;
 	private final Action action;
 	private boolean isReversedAction = false;
+	private boolean isRedoneAction = false;
 
 	//Getters:
 	public Point getPos() {
 		return new Point(this.i, this.j);
 	}
+	public boolean getIsRedoneAction() {
+		return this.isRedoneAction;
+	}
+	public boolean getIsReversedAction() {
+		return this.isReversedAction;
+	}
 	//Setters:
 	public void setReversedAction(boolean isReversed) {
 		this.isReversedAction = isReversed;
+	}
+	public void setIsRedoneAction(boolean isRedone) {
+		this.isRedoneAction = isRedone;
 	}
 
 	public GraphLabel(int i, int j, Action action) {
