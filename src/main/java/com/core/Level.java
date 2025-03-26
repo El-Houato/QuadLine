@@ -363,4 +363,3 @@ public class Level implements Observable, Verbose {
 	}
 
 }
-

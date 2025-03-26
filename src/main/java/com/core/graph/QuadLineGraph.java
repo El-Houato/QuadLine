@@ -41,9 +41,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	*/
 	public void execute(GraphLabel label, UndoRedoModel u) {
-		// System.out.println("[DEBUG] execute() called with label: " + label);
-		// Read and write algorithm (like cells automata)
-
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
@@ -53,7 +50,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			// System.out.println("[DEBUG] un segment a ete trouve (" + currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
 
 			if (!segment.isHeavy()) {
-				// System.out.println("Not heavy");
 				currentNode.moveSeg(label);
 				continue;
 			}
@@ -63,8 +59,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
                 QuadLineTeleportationNode teleportNode = (QuadLineTeleportationNode) currentNode;
                 teleportNode.checkForTeleportation();
             }
-
-			// System.out.println("Heavy");
 
 			GraphLabel reverse = label.getReversedAction();
 			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
@@ -77,6 +71,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
+		}
+		if (isLevelSolved()) {
+			//TODO : provoquer l'affichage
+			System.out.println("Level Solved");
 		}
 	}
 
@@ -165,4 +163,19 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			System.out.println(node.toString());
 		}
 	}
+
+	public boolean isLevelSolved() {
+		System.out.println("appeler");
+		for (QuadLineNode node : this.nodes) {
+			if (node instanceof QuadLineGarageNode) {
+				System.out.println("checked");
+				QuadLineGarageNode garage = (QuadLineGarageNode) node;
+				if (!garage.isValid()) {
+					return false;  // Un garage n'est pas rempli correctement
+				}
+			}
+		}
+		return true;  // Tous les garages sont bien remplis
+	}
+	
 }
