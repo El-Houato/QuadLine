@@ -17,10 +17,15 @@ public class GraphLabel {
 	private final int i;
 	private final int j;
 	private final Action action;
+	private boolean isReversedAction = false;
 
 	//Getters:
 	public Point getPos() {
 		return new Point(this.i, this.j);
+	}
+	//Setters:
+	public void setReversedAction(boolean isReversed) {
+		this.isReversedAction = isReversed;
 	}
 
 	public GraphLabel(int i, int j, Action action) {
@@ -71,6 +76,10 @@ public class GraphLabel {
 				resAction = Action.DIRECT_TRANSLATION;
 				break;
 		}
-		return new GraphLabel(this.i, this.j, resAction);
+		GraphLabel reversedLabel = new GraphLabel(this.i, this.j, resAction);
+		reversedLabel.setReversedAction(true);
+		return reversedLabel;
 	}
+
+
 }
