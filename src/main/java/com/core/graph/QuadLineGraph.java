@@ -152,4 +152,17 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		
 		// return paths.toArray(GraphLabel[]::new);
 	}
+
+	public void display() {
+		System.out.println("---------- Graph nodes ----------");
+		for (int i = 0; i < this.nodes.size(); i++) {
+			Node node = this.nodes.get(i);
+
+			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
+				node = (QuadLineGarageNode) node;
+			}
+
+			System.out.println(node.toString());
+		}
+	}
 }

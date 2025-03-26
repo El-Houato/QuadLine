@@ -124,7 +124,8 @@ public class Level implements Observable, Verbose {
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
-			Integer direction = (Integer) reader.read(baseKey + ".direction");
+
+			String direction = (String) reader.read(baseKey + ".direction");
 
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
@@ -174,50 +175,28 @@ public class Level implements Observable, Verbose {
 			index++;
 		}
 
-		int segmentX = (int) reader.read("Segment.x");
-		int segmentY = (int) reader.read("Segment.y");
 
-		this.placeSegment(segmentX, segmentY);
-		this.bindTiles();
-	}
+		index = 1;
+		while(true){
+			String baseKey = "Segment" + index;
+			if (reader.read(baseKey + ".x") == null) {
+				break;
+			}
 
-	/**
-	 * Creates a test level to check the correctness of the game implementation.
-	 * 
-	 * @return void
-	 * 
-	 * @author 
-	*/
-	public void createTestLevel() {
-		if (this.tiles.length != 5) {
-			throw new RuntimeException("Cannot create test level with more or less than 5 tiles.");
+			int segmentX = (int) reader.read(baseKey + ".x");
+			int segmentY = (int) reader.read(baseKey + ".y");
+
+			this.placeSegment(segmentX, segmentY);
+
+			index++;
 		}
 
-		/* Level created:
-		 *   ⋁
-		 * > ◯ <
-		 *   ⋀
-		*/
-		// this.addTile(new TranslationTile(1, 2, 4, Tile.Direction.DOWN));
-
-		// this.addTile(new TranslationTile(2, 1, 4, Tile.Direction.RIGHT));
-		this.addTile(new RotationTile(2, 2, 4));
-
-		RotationTile rotationTile = new RotationTile(3, 2, 4);
-		this.addTile(rotationTile);
-
 		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
-
 		this.graph.replaceNode(garage);
-		rotationTile.setEdge(1, garage);
 
-		// this.addTile(new TranslationTile(2, 3, 4, Tile.Direction.LEFT));
-		
-		// this.addTile(new TranslationTile(3, 2, 4, Tile.Direction.UP));
+		System.out.println(this.graph.getNodeByCoords(6, 3) instanceof QuadLineGarageNode);
 
 		this.bindTiles();
-
-		this.displaySolution(this.solve(3));
 	}
 
 	private void placeSegment(int x, int y) {

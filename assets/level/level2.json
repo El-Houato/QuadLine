@@ -1,13 +1,17 @@
 {
-	"Segment": {
+	"Segment1": {
       "x": 1,
       "y": 4
+  	},
+	"Segment2": {
+      "x": 3,
+      "y": 2
   	},
 	"tile1": {
 		"i": 1,
 		"j": 2,
 		"tiletype": "translation",
-		"direction": 4,
+		"direction": "DOWN",
 		"sides": [
 			{
 				"type": 0,
@@ -35,7 +39,7 @@
 		"i": 2,
 		"j": 1,
 		"tiletype": "translation",
-		"direction": 6,
+		"direction": "RIGHT",
 		"sides": [
 			{
 				"type": 0,
@@ -63,7 +67,7 @@
 		"i": 2,
 		"j": 2,
 		"tiletype": "rotation",
-		"direction": 0,
+		"direction": "DIRECT",
 		"sides": [
 			{
 				"type": 0,
@@ -91,7 +95,7 @@
 		"i": 2,
 		"j": 3,
 		"tiletype": "translation",
-		"direction": 5,
+		"direction": "LEFT",
 		"sides": [
 			{
 				"type": 0,
@@ -119,7 +123,7 @@
 		"i": 3,
 		"j": 2,
 		"tiletype": "translation",
-		"direction": 3,
+		"direction": "UP",
 		"sides": [
 			{
 				"type": 0,
