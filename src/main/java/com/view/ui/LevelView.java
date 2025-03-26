@@ -10,6 +10,8 @@ import com.core.tiles.Tile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 
+import com.core.segments.Segment;
+
 import javax.swing.*;
 
 import java.awt.*;
@@ -74,6 +76,17 @@ public class LevelView extends JPanel implements Verbose {
 				if (tile == null) continue;
 
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
+			}
+		}
+
+		for (int i = 0; i < size; i++) {
+			for (int j = 0; j < size; j++) {
+				final Tile tile = this.level.getTile(j, i);
+
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
+
+				if (tile == null) continue;
 
 				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
@@ -83,12 +96,28 @@ public class LevelView extends JPanel implements Verbose {
 					visitedNodes.add(edges[k]);
 
 					if(edges[k] instanceof QuadLineGarageNode){
-						g2d.setColor(Color.BLUE);
-						SegmentComponent.paintComponent(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize);
+						// Change color
+						SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent().getType()
+						);
 					}
 					
-					if (edges[k].getCurrentContent() != null) {
-						SegmentComponent.paintComponent(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize);
+					if (edges[k].getCurrentContent() instanceof Segment) {
+						SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent().getType()
+						);
 					}
 				}
 			}

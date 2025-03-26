@@ -203,7 +203,7 @@ public class Level implements Observable, Verbose {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
 
 		if (targetNode != null) {
-			targetNode.setContent(new Segment(SegmentType.ONE, false)); // On place le segment
+			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
