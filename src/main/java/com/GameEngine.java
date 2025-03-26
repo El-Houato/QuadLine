@@ -80,8 +80,6 @@ public class GameEngine {
         SwingUtilities.invokeLater(() -> {
             addAllPanels();
             this.controller.setState("Running");
-            this.controller.startTestLevel();
-
         });
 
         this.gameLoop();
