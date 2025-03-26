@@ -1,17 +1,17 @@
 {
-    "Segment": {
-      "x": 7,
+    "Segment1": {
+      "x": 1,
       "y": 4
   	},
     "tile1": {
       "i": 1,
       "j": 2,
       "tiletype": "inert",
-      "direction": 0,
+      "direction": "DIRECT",
       "sides": [
           {
               "type": 0,
-              "isGarage": false,
+              "isGarage": true,
               "isHeavy": false
           },
           {
@@ -35,7 +35,7 @@
       "i": 2,
       "j": 2,
       "tiletype": "inert",
-      "direction": 0,
+      "direction": "DIRECT",
       "sides": [
           {
               "type": 0,
@@ -63,7 +63,7 @@
       "i": 3,
       "j": 2,
       "tiletype": "translation",
-      "direction": 3,
+      "direction": "UP",
       "sides": [
           {
               "type": 0,

@@ -16,8 +16,9 @@ public class GameController implements Observer {
 
     public void setState(String newState) {
         this.model.setState(newState);
+
         if (newState.equals("Running")) {
-            
+        
         }
     }
 
@@ -32,7 +33,7 @@ public class GameController implements Observer {
 
     public void update(Observable o, Object arg, String action) {
         if (o instanceof GameModel) {
-            
+
         }
     }
 }

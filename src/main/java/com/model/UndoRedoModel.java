@@ -2,15 +2,16 @@ package com.model;
 
 import java.util.Stack;
 
-import com.core.graph.Graph;
-import com.core.graph.GraphLabel;
+import com.core.graph.QuadLineGraph;
+import com.util.graph.GraphLabel;
 
 public class UndoRedoModel {
-	private Graph graph;
+
+	private QuadlineGraph graph;
 	private Stack<GraphLabel> undo = new Stack<>();
 	private Stack<GraphLabel> redo = new Stack<>();
 
-	public UndoRedoModel(Graph g) {
+	public UndoRedoModel(QuadLineGraph g) {
 		this.graph = g;
 	}
 
