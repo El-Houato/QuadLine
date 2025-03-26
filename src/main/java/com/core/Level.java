@@ -247,6 +247,9 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	*/
 	public void execute(int y, int x, UndoRedoModel u) {
+		if (u == null) {
+			System.err.println("UndoRedo Model is null");
+		}
 		this.tiles[y][x].execute(this.graph, u);
 		// this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}

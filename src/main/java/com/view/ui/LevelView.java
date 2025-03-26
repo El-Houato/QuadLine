@@ -7,6 +7,8 @@ import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
 
 import com.core.tiles.Tile;
+import com.view.components.TileComponent;
+import com.view.components.SegmentComponent;
 
 import javax.swing.*;
 
@@ -55,11 +57,10 @@ public class LevelView extends JPanel implements Verbose {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
 		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int segHeight = 5;
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight) / 2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 
@@ -67,100 +68,31 @@ public class LevelView extends JPanel implements Verbose {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				final int coordX = horizontalLevelGap + i * (tileSize + segHeight);
-				final int coordY = verticalLevelGap + j * (tileSize + segHeight);
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
 
-				g2d.setColor(new Color(217, 217, 217));
-				if (tile == null)
-					g2d.setColor(new Color(230, 230, 230));
+				if (tile == null) continue;
 
-				g2d.fillRect(
-						coordX,
-						coordY,
-						tileSize,
-						tileSize);
-
-				// Get tile type to display correct icon
-				if (tile == null)
-					continue;
-
-				ImageIcon tileIcon = resizeImageIcon(tile.getIcon(), tileSize, tileSize);
-				g2d.drawImage(
-						tileIcon.getImage(),
-						coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,
-						tileIcon.getIconWidth(), tileIcon.getIconHeight(),
-						tileIcon.getImageObserver());
+				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 
 				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
-					if (visitedNodes.contains(edges[k]))
-						continue;
+					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
 					if(edges[k] instanceof QuadLineGarageNode){
 						g2d.setColor(Color.BLUE);
-						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
+						SegmentComponent.paintComponent(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize);
 					}
 					
 					if (edges[k].getCurrentContent() != null) {
-						g2d.setColor(Color.RED);
-						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
+						SegmentComponent.paintComponent(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize);
 					}
 				}
 			}
 		}
-	}
-
-	private void paint(Graphics2D g2d, int k,int horizontalLevelGap, int verticalLevelGap, QuadLineNode edge, int tileSize, int segHeight) {
-		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * (tileSize + segHeight);
-		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * (tileSize + segHeight);
-
-		int xcoord = 0;
-		int ycoord = 0;
-		int width = 0;
-		int height = 0;
-
-		switch (k) {
-			case 0: {
-				xcoord = x;
-				ycoord = y;
-				width = tileSize;
-				height = segHeight;
-				break;
-			}
-			case 1: {
-				xcoord = x;
-				ycoord = y;
-				width = segHeight;
-				height = tileSize;
-				break;
-			}
-			case 2: {
-				xcoord = x;
-				ycoord = y - segHeight;
-				width = tileSize;
-				height = segHeight;
-				break;
-			}
-			case 3: {
-				xcoord = x - segHeight;
-				ycoord = y;
-				width = segHeight;
-				height = tileSize;
-				break;
-			}
-		}
-		painter(g2d, xcoord, ycoord, width, height);
-	}
-
-	private void painter(Graphics2D g2d, int x, int y, int width, int height) {
-		g2d.fillRect(
-				x,
-				y,
-				width,
-				height);
 	}
 
 	private void clickListeners() {
@@ -169,93 +101,25 @@ public class LevelView extends JPanel implements Verbose {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
 		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int segHeight = 5;
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight) / 2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				Point clickCoords = e.getPoint();
 
-				final int x = (int) (clickCoords.getX() - horizontalLevelGap - segHeight) / (tileSize + segHeight);
-				final int y = (int) (clickCoords.getY() - verticalLevelGap - segHeight) / (tileSize + segHeight);
+				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
+				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				LevelView.this.level.execute(y, x, level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x, LevelView.this.level.getUndoRedoModel());
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();
 			}
 		});
-	}
-
-	/*
-	 * public void refresh() {
-	 * for (int i = 0; i < tiles.length; i++) {
-	 * for (int j = 0; j < tiles[i].length; j++) {
-	 * Tile tile = level.getTile(i, j);
-	 * Node node = level.getGraph().getNodeByCoords(i * 2, j * 2);
-	 * 
-	 * if (node == null) {
-	 * this.log("{ERROR} No Node at (" + (i * 2) + ", " + (j * 2) + ")");
-	 * continue;
-	 * }
-	 * 
-	 * Segment segment = node.getCurrentSegment();
-	 * if (segment == null) {
-	 * this.log("{INFO} No Segment at Node (" + (i * 2) + ", " + (j * 2) + ")");
-	 * } else {
-	 * this.log("{OK} Segment found at Node (" + (i * 2) + ", " + (j * 2) + "): " +
-	 * getSegmentSymbol(segment));
-	 * }
-	 * 
-	 * if (tile != null && segment != null) {
-	 * tiles[i][j].setText(getSegmentSymbol(segment));
-	 * } else {
-	 * tiles[i][j].setText("");
-	 * }
-	 * }
-	 * }
-	 * this.revalidate();
-	 * this.repaint();
-	 * }
-	 * 
-	 * 
-	 * private String getSegmentSymbol(Segment segment) {
-	 * switch (segment.getType()) {
-	 * case ONE: return "●";
-	 * case TWO: return "◆";
-	 * case THREE: return "■";
-	 * default: return "○";
-	 * }
-	 * }
-	 */
-	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
-		if (icon == null)
-			return null;
-
-		int imgWidth = icon.getIconWidth();
-		int imgHeight = icon.getIconHeight();
-
-		int maxWidth = (int) (cellWidth * 0.3);
-		int maxHeight = (int) (cellHeight * 0.3);
-
-		double widthRatio = (double) maxWidth / imgWidth;
-		double heightRatio = (double) maxHeight / imgHeight;
-		double scaleFactor = Math.min(widthRatio, heightRatio);
-
-		int newWidth = (int) (imgWidth * scaleFactor);
-		int newHeight = (int) (imgHeight * scaleFactor);
-
-		if (newWidth <= 0 || newHeight <= 0) {
-			return icon;
-		}
-
-		Image image = icon.getImage();
-		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-		return new ImageIcon(resizedImage);
 	}
 
 	/*
