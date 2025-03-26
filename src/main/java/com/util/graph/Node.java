@@ -97,7 +97,8 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void setContent(T content) {
-		this.nextContent = content;
+		//! Changement effectué ici
+		this.currentContent = content;
 	}
 
 	/**
