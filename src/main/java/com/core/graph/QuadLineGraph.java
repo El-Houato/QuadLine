@@ -1,9 +1,15 @@
 package com.core.graph;
 
+import com.util.GameEndListener;
 import com.util.graph.*;
+import com.view.ui.VictoryPopup;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
 import java.util.ArrayList;
 
 import com.core.segments.*;
@@ -19,10 +25,21 @@ import com.model.UndoRedoModel;
  * @since 2025-03-22
 */
 public class QuadLineGraph extends Graph<QuadLineNode> {
+	private GameEndListener gameEndListener;
 
 	public QuadLineGraph() {
 		super();
 		this.nodes = new ArrayList<QuadLineNode>();
+	}
+
+	public void setGameEndListener(GameEndListener listener) {
+		this.gameEndListener = listener;
+	}
+
+	private void notifyGameEnd() {
+		if (gameEndListener != null) {
+			gameEndListener.onGameFinished();
+		}
 	}
 
 	// QuadLineGraph logic
@@ -41,10 +58,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	*/
 	public void execute(GraphLabel label, UndoRedoModel u) {
-		if (isLevelSolved()) {
-			System.out.println("Le jeu est terminé, aucune action possible !");
-			return; 
-		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
@@ -77,8 +90,9 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			this.nodes.get(k).update();
 		}
 		if (isLevelSolved()) {
-			//TODO : provoquer l'affichage
+			notifyGameEnd();
 			System.out.println("Level Solved");
+			return; 
 		}
 	}
 
