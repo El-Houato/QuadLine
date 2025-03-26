@@ -15,27 +15,35 @@ public class UndoRedoModel {
 	}
 
 	public void undoAction() {
-		GraphLabel lastAction = this.undo.pop();
-		this.redo.push(lastAction);
-		this.graph.execute(lastAction.getReversedAction(), this);
-		this.undo.pop();
-		System.out.println("Action undone!");
-		System.out.println("Contenu de la pile undo:");
-		for (GraphLabel element : this.undo) {
-			System.out.println(element);
+		if (!undo.isEmpty()) {
+			GraphLabel lastAction = this.undo.pop();
+			this.graph.execute(lastAction.getReversedAction(), this);
+			this.redo.push(lastAction);
+			System.out.println("Action undone!");
+			System.out.println("Contenu de la pile undo:");
+			for (GraphLabel element : this.undo) {
+				System.out.println(element);
+			}
 		}
 	}
 	
 	public void redoAction() {
-		GraphLabel lastAction = this.redo.pop();
-		this.graph.execute(lastAction, this);
-		this.undo.push(lastAction);
-		System.out.println("Action redone!");
-		System.out.println("Contenu de la pile redo:");
-		for (GraphLabel element : this.redo) {
-			System.out.println(element);
+		if (!redo.isEmpty()) {
+			GraphLabel lastAction = this.redo.pop();
+			this.graph.execute(lastAction, this);
+			this.undo.push(lastAction);
+			System.out.println("Action redone!");
+			System.out.println("Contenu de la pile redo:");
+			for (GraphLabel element : this.redo) {
+				System.out.println(element);
+			}
 		}
 	}
+
+	public void registerAction(GraphLabel label) {
+        undo.push(label);
+        redo.clear();
+    }
 
 	public Stack<GraphLabel> getUndo() {
 		return this.undo;

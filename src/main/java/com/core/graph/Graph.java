@@ -123,6 +123,15 @@ public class Graph implements Verbose {
 			}
 		}
 
+		if (!undoRedo.getRedo().empty()){
+			while(!undoRedo.getRedo().empty()) {
+				undoRedo.getRedo().pop();
+			}
+		}
+		else {
+			undoRedo.getUndo().push(label);
+		}
+
 	}
 	
 	// Displaying methods
