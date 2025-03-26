@@ -7,7 +7,7 @@ import com.util.graph.GraphLabel;
 
 public class UndoRedoModel {
 
-	private QuadlineGraph graph;
+	private QuadLineGraph graph;
 	private Stack<GraphLabel> undo = new Stack<>();
 	private Stack<GraphLabel> redo = new Stack<>();
 
