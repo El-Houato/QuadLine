@@ -41,6 +41,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	*/
 	public void execute(GraphLabel label, UndoRedoModel u) {
+		if (isLevelSolved()) {
+			System.out.println("Le jeu est terminé, aucune action possible !");
+			return; 
+		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
@@ -175,6 +179,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				}
 			}
 		}
+		System.out.println("tuttti");
 		return true;  // Tous les garages sont bien remplis
 	}
 	
