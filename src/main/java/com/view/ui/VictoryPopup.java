@@ -10,12 +10,12 @@ public class VictoryPopup extends JDialog {
         super(parent, "Victoire !", true); // true = bloque les actions en arrière-plan
 
         setLayout(new BorderLayout());
-        JLabel message = new JLabel("🎉 Bravo ! Niveau terminé ! 🎉", SwingConstants.CENTER);
+        JLabel message = new JLabel(" Bravo ! Niveau terminé ! ", SwingConstants.CENTER);
         message.setFont(new Font("Arial", Font.BOLD, 16));
 
         // Boutons
-        JButton retryButton = new JButton("🔄 Recommencer");
-        JButton quitButton = new JButton("🚪 Quitter");
+        JButton retryButton = new JButton("Recommencer");
+        JButton quitButton = new JButton("Quitter");
 
         retryButton.addActionListener(new ActionListener() {
             @Override

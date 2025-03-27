@@ -217,12 +217,10 @@ public class LevelView extends JPanel implements Verbose {
 		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
 		return new ImageIcon(resizedImage);
 	}
-
-	public void showVictoryPopup() {
-		SwingUtilities.invokeLater(() -> {
-			JOptionPane.showMessageDialog(this, "Bravo, vous avez gagné ! 🎉", "Victoire", JOptionPane.INFORMATION_MESSAGE);
-		});
-	}
 	
+	public void reloadLevel() { 
+		new LevelView(this.level); 
+		//TODO : rajouter la fonction de fermeture de l'ecran
+	}
 
 }
