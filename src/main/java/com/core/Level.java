@@ -87,13 +87,6 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22 
  	*/
 	private void addTile(Tile tile) {
-		if (tile instanceof RotationTile)
-			tile = (RotationTile) tile;
-		if (tile instanceof TranslationTile)
-			tile = (TranslationTile) tile;
-		if (tile instanceof LinkedRotationTile)
-			tile = (LinkedRotationTile) tile;
-
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
