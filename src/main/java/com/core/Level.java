@@ -15,9 +15,8 @@ import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
-import java.awt.Component;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -110,93 +109,137 @@ public class Level implements Observable, Verbose {
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
-		
+
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+	
+		loadTiles(reader);
+		linkRotationTiles(reader);
+		handleGarages(reader);
+		loadSegments(reader);
+	
+		this.bindTiles();
+	}
 
+	private void loadTiles(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null) {
-				break;
-			}
-
+			if (reader.read(baseKey + ".i") == null) break;
+	
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
-
 			String direction = (String) reader.read(baseKey + ".direction");
-
+	
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-
-			Tile newTile = null;
-
-			if ("translation".equals(tileType)) {
-				newTile = new TranslationTile(i, j, 4, Direction.fromInt(direction));
-			} else if ("rotation".equals(tileType)) {
-				newTile = new RotationTile(i, j, 4);
-			} else if ("inert".equals(tileType)) {
-				newTile = new Tile(i, j, 4);
-			} else if ("linked_rotation".equals(tileType)) {
-				newTile = new LinkedRotationTile(i, j, 4, null); // On met `null` temporairement
-			}
-
-			if (newTile != null) {
-				this.addTile(newTile);
-			}
-
+	
+			Tile newTile = createTile(tileType, i, j, direction);
+			if (newTile != null) this.addTile(newTile);
+	
 			index++;
 		}
+	}
 
-		// **Deuxième boucle pour relier les LinkedTiles**
-		index = 1;
+	private Tile createTile(String tileType, int i, int j, String direction) {
+		switch (tileType) {
+			case "translation":
+				return new TranslationTile(i, j, 4, Direction.fromInt(direction));
+			case "rotation":
+				return new RotationTile(i, j, 4);
+			case "inert":
+				return new Tile(i, j, 4);
+			case "linked_rotation":
+				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
+			default:
+				return null;
+		}
+	}
+
+	private void linkRotationTiles(JSONFileManager reader) {
+		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null) {
-				break;
-			}
-
+			if (reader.read(baseKey + ".i") == null) break;
+	
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
-
+	
 			Integer linkedTo = (Integer) reader.read(baseKey + ".linkedTo");
 			if (linkedTo != null && this.tiles[i][j] instanceof LinkedRotationTile) {
 				int linkedI = (int) reader.read("tile" + linkedTo + ".i");
 				int linkedJ = (int) reader.read("tile" + linkedTo + ".j");
-
+	
 				Tile linkedTile = this.tiles[linkedI][linkedJ];
 				if (linkedTile != null) {
 					((LinkedRotationTile) this.tiles[i][j]).setLinkedTile(linkedTile);
 				}
 			}
+	
+			index++;
+		}
+	}
+
+	private void handleGarages(JSONFileManager reader) {
+		int index = 1;
+		while (true) {
+			String baseKey = "tile" + index;
+			if (reader.read(baseKey + ".i") == null) break;
+
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
+
+			List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+			if (sides != null) {
+				for (int sideIndex = 0; sideIndex < sides.size(); sideIndex++) {
+					if ((boolean) sides.get(sideIndex).getOrDefault("isGarage", false)) {
+						createGarageNode(i, j, sideIndex);
+					}
+				}
+			}
 
 			index++;
 		}
+	}
 
+	private void createGarageNode(int i, int j, int sideIndex) {
+		int nodeX = i * 2;
+		int nodeY = j * 2;
 
-		index = 1;
-		while(true){
+		switch (sideIndex) {
+			case 0: nodeX -= 1; break; // Gauche
+			case 1: nodeX += 1; break; // Droite
+			case 2: nodeY -= 1; break; // Haut
+			case 3: nodeY += 1; break; // Bas
+			default:
+				System.out.println("Erreur : index de côté inconnu pour la tuile (" + i + ", " + j + ")");
+				return;
+		}	
+		QuadLineGarageNode garage = new QuadLineGarageNode(nodeX, nodeY);
+		this.graph.replaceNode(garage);
+
+		System.out.println("GarageNode créé à (" + nodeX + ", " + nodeY + ")");
+		if (this.graph.getNodeByCoords(nodeX, nodeY) instanceof QuadLineGarageNode) {
+			System.out.println("GarageNode correctement enregistré !");
+		} else {
+			System.out.println("Erreur : GarageNode non trouvé après remplacement !");
+		}
+	}
+
+	private void loadSegments(JSONFileManager reader) {
+		int index = 1;
+		while (true) {
 			String baseKey = "Segment" + index;
-			if (reader.read(baseKey + ".x") == null) {
-				break;
-			}
+			if (reader.read(baseKey + ".x") == null) break;
 
 			int segmentX = (int) reader.read(baseKey + ".x");
 			int segmentY = (int) reader.read(baseKey + ".y");
 
 			this.placeSegment(segmentX, segmentY);
-
 			index++;
 		}
-
-		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
-		this.graph.replaceNode(garage);
-
-		System.out.println(this.graph.getNodeByCoords(6, 3) instanceof QuadLineGarageNode);
-
-		this.bindTiles();
 	}
 
 	private void placeSegment(int x, int y) {
@@ -207,23 +250,6 @@ public class Level implements Observable, Verbose {
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	public void createLinkedTestLevel() {
-		if (this.tiles.length != 4) {
-			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
-		}
-		System.out.println("Creating test level with Linked Tiles...");
-
-		Tile t1 = new Tile(1, 2, 4);
-		TranslationTile t2 = new TranslationTile(2, 2, 4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
-
-		this.addTile(t1);
-		this.addTile(t2);
-		this.addTile(t3);
-
-		this.bindTiles();
 	}
 
 	/**
