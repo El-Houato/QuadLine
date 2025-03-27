@@ -1,6 +1,8 @@
 package com.controller;
 
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 import com.GameEngine;
 import com.SceneManager;
@@ -10,6 +12,7 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.view.LevelDisplay;
+import com.view.ui.VictoryPopup;
 
 /**
  * <h1>MenuController</h1>
@@ -165,6 +168,10 @@ public class MenuController implements Observer {
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }
+        }
+        if (action.equals("GAME_FINISHED")) {
+            System.out.println("appeler");
+            SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
         }
     }
 

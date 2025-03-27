@@ -10,6 +10,7 @@ import com.core.segments.*;
 import java.util.ArrayList;
 
 import com.util.graph.*;
+import com.controller.MenuController;
 import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
@@ -274,7 +275,9 @@ public class Level implements Observable, Verbose {
 	*/
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
-		// this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+		if (graph.isLevelSolved()) {
+            notifyObservers(this, null, "GAME_FINISHED"); 
+        }
 	}
 
 	/**
@@ -382,4 +385,3 @@ public class Level implements Observable, Verbose {
 	}
 
 }
-

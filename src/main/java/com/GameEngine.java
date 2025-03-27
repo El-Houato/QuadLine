@@ -80,8 +80,6 @@ public class GameEngine {
         SwingUtilities.invokeLater(() -> {
             addAllPanels();
             this.controller.setState("Running");
-            this.controller.startTestLevel();
-
         });
 
         this.gameLoop();
@@ -98,7 +96,7 @@ public class GameEngine {
             lastTime = now;
 
             while (delta >= 1) {
-                this.controller.update(1f / this.fps);
+                this.controller.updateGame(1f / this.fps);
                 delta -= 1;
             }
 
@@ -188,6 +186,7 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
+        this.level.addObserver(this.menuController);
     }
 
     public InGameMenuBarView getMenuBarView() {
