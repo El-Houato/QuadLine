@@ -10,7 +10,6 @@ import com.core.segments.*;
 import java.util.ArrayList;
 
 import com.util.graph.*;
-import com.controller.MenuController;
 import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
@@ -248,6 +247,7 @@ public class Level implements Observable, Verbose {
 
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.ONE, false)); // On place le segment
+			System.out.println("Segment placed: " + targetNode.getCurrentContent());
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}

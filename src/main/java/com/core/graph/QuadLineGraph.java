@@ -87,7 +87,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	/**
 	 * Checks the validity of the graph,
 	 * or in other words, checks if every segment is
-	 * welled positioned.
+	 * well positioned.
 	 * 
 	 * @return boolean
 	 * 
@@ -174,12 +174,16 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
+				System.out.println("Garage trouvé : " + garage);
+        		System.out.println("Son contenu : " + garage.getCurrentContent());
+        		System.out.println("isValid() renvoie : " + garage.isValid());
 				if (!garage.isValid()) {
+					System.out.println("je rentre dans La condition");
 					return false;  // Un garage n'est pas rempli correctement
 				}
 			}
 		}
+		System.out.println("Tout est OKAYYYY");
 		return true;  // Tous les garages sont bien remplis
 	}
-	
 }

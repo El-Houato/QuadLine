@@ -29,12 +29,9 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public boolean isValid() {
-		// Warning:
-		// this.currentContent is a Segment because this class
-		// extends QuadLineNode which only uses Segments
-
-		if (this.currentContent == null) return false;
-		return this.currentContent.getType() == this.segmentTypeAccepted;
+		System.out.println("Vérification du garage : " + this);
+		System.out.println("Contenu actuel : " + this.currentContent);
+		return this.currentContent != null;
 	}
 
 	// Displaying methods

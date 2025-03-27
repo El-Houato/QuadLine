@@ -1,8 +1,5 @@
 package com.util.graph;
 
-import com.core.segments.Segment;
-import com.core.segments.SegmentType;
-
 import java.util.Set;
 import java.util.HashMap;
 
@@ -110,7 +107,9 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void setNext(T next) {
+		System.out.println("Ajout du segment au garage avant " + this + " : " + nextContent);
 		this.nextContent = next;
+		System.out.println("Ajout du segment au garage apres " + this + " : " + nextContent);
 		this.hasContentChanged = true;
 	}
 
