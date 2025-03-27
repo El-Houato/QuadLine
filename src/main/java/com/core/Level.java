@@ -233,7 +233,6 @@ public class Level implements Observable, Verbose {
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
 		if (graph.isLevelSolved()) {
-			System.out.println("FINIIIII");
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
 	}

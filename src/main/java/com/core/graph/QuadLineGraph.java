@@ -171,17 +171,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	}
 
 	public boolean isLevelSolved() {
-		System.out.println("appeler");
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
-				System.out.println("checked");
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
 				if (!garage.isValid()) {
 					return false;  // Un garage n'est pas rempli correctement
 				}
 			}
 		}
-		System.out.println("tuttti");
 		return true;  // Tous les garages sont bien remplis
 	}
 	

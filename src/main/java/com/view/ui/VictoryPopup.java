@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 
 public class VictoryPopup extends JDialog {
     public VictoryPopup(JFrame parent) {
-        super(parent, "Victoire !", true); // true = bloque les actions en arrière-plan
+        super(parent, "Victoire !", true);
 
         setLayout(new BorderLayout());
         JLabel message = new JLabel(" Bravo ! Niveau terminé ! ", SwingConstants.CENTER);
@@ -20,8 +20,8 @@ public class VictoryPopup extends JDialog {
         retryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                dispose(); // Ferme la fenêtre
-                parent.dispose(); // Ferme aussi la fenêtre du jeu
+                dispose();
+                parent.dispose(); 
                 // TODO : Ajouter la logique pour relancer un niveau
             }
         });
@@ -29,7 +29,7 @@ public class VictoryPopup extends JDialog {
         quitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.exit(0); // Ferme totalement le jeu
+                System.exit(0); // TODO : temporary
             }
         });
 
@@ -42,6 +42,6 @@ public class VictoryPopup extends JDialog {
         add(buttonPanel, BorderLayout.SOUTH);
 
         setSize(300, 150);
-        setLocationRelativeTo(parent); // Centre le pop-up
+        setLocationRelativeTo(parent); 
     }
 }
