@@ -162,16 +162,11 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("UNDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().undoAction();
                 }
-
                 if (buttonAction.equals("REDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().redoAction();
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }
-        }
-        if (action.equals("GAME_FINISHED")) {
-            System.out.println("appeler");
-            SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
         }
     }
 

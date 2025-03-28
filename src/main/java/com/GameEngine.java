@@ -65,7 +65,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.controller = new GameController(this.model);
+        this.controller = new GameController(this.model, this);
 
         // * CORE
         this.level = null;
@@ -186,7 +186,7 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
-        this.level.addObserver(this.menuController);
+        this.level.addObserver(this.controller);
     }
 
     public InGameMenuBarView getMenuBarView() {

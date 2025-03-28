@@ -3,20 +3,26 @@ package com.controller;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.view.ui.LevelView;
+import com.view.ui.VictoryPopup;
 import com.util.Observable;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 import com.GameEngine.GameState;
+import com.GameEngine;
 import com.SceneManager;
 import com.model.GameModel;
 
 public class GameController implements Observer {
+    private GameEngine gameEngine;
     private GameModel model;
+    private SceneManager manager;
 
-    public GameController(GameModel model) {
+    public GameController(GameModel model, GameEngine gameEngine) {
         this.model = model;
+        this.gameEngine = gameEngine;
+        this.manager = gameEngine.getSceneManager();
         this.model.addObserver(this);
     }
 
@@ -28,54 +34,15 @@ public class GameController implements Observer {
         }
     }
 
-    @Override
-    public void update(Observable o, Object arg, String action){
-
-    }
-
     public void updateGame(float deltaTime) {
         // Logique de mise à jour du jeu (mouvements, animations, etc.)
     }
 
-    /*//TODO : temporary
-    private void showEndGamePopup() {
-        SwingUtilities.invokeLater(() -> {
-            Object[] options = {"Rejouer", "Retour au menu"};
-            int choice = JOptionPane.showOptionDialog(
-                view,
-                "Bravo, vous avez gagné ! 🎉\nQue voulez-vous faire ?",
-                "Victoire",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.INFORMATION_MESSAGE,
-                null,
-                options,
-                options[0]
-            );
-
-            if (choice == JOptionPane.YES_OPTION) {
-                restartGame();
-            } else {
-                goToMenu();
-            }
-        });
-    }
-
-    private void restartGame() {
-        System.out.println("Rechargement du niveau...");
-        view.reloadLevel(); // Méthode à ajouter dans LevelView
-        
-    }
-
-    private void goToMenu() {
-        System.out.println("Retour au menu...");
-        GameState mode = GameState.TITLE_SCREEN;
-        if (this.manager.gameState != mode) {
-            this.manager.showScene(mode);
-            this.manager.gameState = mode;
+    @Override
+    public void update(Observable o, Object arg, String action){
+        if (action.equals("GAME_FINISHED")) {
+            System.out.println("appeler");
+            SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
         }
-        if (!this.manager.getNavigationView().isVisible()) {
-            this.manager.getNavigationView().setVisible(true);
-        }
-        SoundManager.playMusic(mode);
-    } */
+    }
 }
