@@ -60,8 +60,8 @@ public class NavigationView extends JPanel implements Observable {
         survivalModeButton.addActionListener(e -> notifyObservers(this, GameState.SURVIVAL_MODE, "CHANGE_GAMESTATE"));
         survivalModeButton.addMouseListener(handCursorAdapter);
 
-        // Bouton Multiplayer Mode
-        SVGButton settingsButton = new SVGButton("assets/image/buttons/MultiButton.svg");
+        // Bouton Settings
+        SVGButton settingsButton = new SVGButton("assets/image/buttons/SettingsButton.svg");
         settingsButton
                 .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
         settingsButton.addMouseListener(handCursorAdapter);
