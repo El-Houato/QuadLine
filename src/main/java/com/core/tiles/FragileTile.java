@@ -16,10 +16,13 @@ public class FragileTile extends TileDecorator {
 
 	@Override
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        if (usesLeft > 0) {
-            usesLeft--;
+        if (this.usesLeft > 0) {
+            this.usesLeft--;
             super.execute(g, undoRedo);
         }
+		else if (this.usesLeft == 0){
+			this.setIcon("INERT");
+		}
     }
     
     @Override

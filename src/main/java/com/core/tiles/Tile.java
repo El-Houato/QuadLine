@@ -91,6 +91,10 @@ public class Tile implements Observable, Verbose {
 	public ImageIcon getIcon() {
 		return ImageLoader.getImage(getType());
 	}
+	
+	public void setIcon(String type) {
+		ImageLoader.getImage(type);
+	}
 
 	/**
 	 * Creates a new instance of a Segment array to avoid modyfing the
