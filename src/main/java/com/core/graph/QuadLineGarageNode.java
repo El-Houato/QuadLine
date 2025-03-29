@@ -2,11 +2,7 @@ package com.core.graph;
 
 import com.util.graph.*;
 
-import com.core.segments.Segment;
 import com.core.segments.SegmentType;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * A node representing the garage (where segments have to go)

@@ -1,14 +1,8 @@
 package com.core.graph;
 
-import com.util.GameEndListener;
 import com.util.graph.*;
-import com.view.ui.VictoryPopup;
-
 import java.util.HashSet;
 import java.util.Set;
-
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
 
 import java.util.ArrayList;
 
