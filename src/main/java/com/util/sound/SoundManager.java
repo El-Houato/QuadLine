@@ -64,13 +64,15 @@ import java.util.Map;
  * </ul>
  * 
  * @author Ouahid HOUAT
- * @version 2.3
+ * @version 5.0
  */
 public class SoundManager {
 
     // Map to store sound clips by scene music type.
     private static final Map<GameState, Clip> soundClips = new HashMap<>();
     private static Clip currentMusic;
+    private static float musicVolume = 1.0f;
+    private static float soundEffectVolume = 1.0f;
 
     // Static block to load sounds at initialization.
     static {
@@ -139,7 +141,6 @@ public class SoundManager {
             case CHAPTER_4:
                 play(GameState.CHAPTER_4, true);
                 break;
-
             default:
                 play(GameState.TITLE_SCREEN, true);
                 break;
@@ -165,6 +166,9 @@ public class SoundManager {
             if (loop) {
                 currentMusic.loop(Clip.LOOP_CONTINUOUSLY);
             }
+            // Réappliquer le volume à la nouvelle musique
+            setMusicVolume(musicVolume);
+
             currentMusic.start();
         } else {
             System.err.println("No music found for the key: " + name);
@@ -195,16 +199,16 @@ public class SoundManager {
      * @param name The key for the sound effect to play.
      */
     public static void playSoundEffect(GameState name) {
-        try (Clip clip = soundClips.get(name)) {
-            if (clip != null) {
-                if (clip.isRunning()) {
-                    clip.stop();
-                }
-                clip.setFramePosition(0);
-                clip.start();
-            } else {
-                System.err.println("No sound found for the key: " + name);
+        Clip clip = soundClips.get(name);
+        if (clip != null) {
+            applyVolume(clip, soundEffectVolume);
+            if (clip.isRunning()) {
+                clip.stop();
             }
+            clip.setFramePosition(0);
+            clip.start();
+        } else {
+            System.err.println("No sound found for the key: " + name);
         }
     }
 
@@ -215,16 +219,45 @@ public class SoundManager {
      *               maximum).
      */
     public static void setMusicVolume(float volume) {
+        musicVolume = volume;
         if (currentMusic != null) {
-            try {
-                FloatControl gainControl = (FloatControl) currentMusic.getControl(FloatControl.Type.MASTER_GAIN);
-                float min = gainControl.getMinimum();
-                float max = gainControl.getMaximum();
-                float gain = min + (max - min) * volume;
-                gainControl.setValue(gain);
-            } catch (IllegalArgumentException e) {
-                System.err.println("Le contrôle du volume n'est pas disponible : " + e.getMessage());
+            FloatControl gainControl = (FloatControl) currentMusic.getControl(FloatControl.Type.MASTER_GAIN);
+            float min = gainControl.getMinimum(); // Par exemple, -80 dB
+            float max = gainControl.getMaximum(); // Généralement 0 dB ou plus
+
+            float dB = (volume == 0f) ? min : (float) (20 * Math.log10(volume));
+            // Clamp dB dans [min, max]
+            dB = Math.max(min, Math.min(max, dB));
+            gainControl.setValue(dB);
+        }
+    }
+
+    /**
+     * Définit le volume des effets sonores.
+     * 
+     * @param volume Le niveau de volume, entre 0.0 et 1.0.
+     */
+    public static void setSoundEffectVolume(float volume) {
+        soundEffectVolume = volume;
+        // Appliquer le volume à tous les clips d'effets (sauf la musique de fond)
+        for (Clip clip : soundClips.values()) {
+            if (clip != currentMusic) {
+                applyVolume(clip, volume);
             }
+        }
+    }
+
+    private static void applyVolume(Clip clip, float volume) {
+        try {
+            FloatControl gainControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            float min = gainControl.getMinimum();
+            float max = gainControl.getMaximum();
+
+            float dB = (volume == 0f) ? min : (float) (20 * Math.log10(volume));
+            dB = Math.max(min, Math.min(max, dB));
+            gainControl.setValue(dB);
+        } catch (IllegalArgumentException e) {
+            System.err.println("Le contrôle du volume n'est pas disponible : " + e.getMessage());
         }
     }
 
@@ -245,5 +278,13 @@ public class SoundManager {
      */
     public static int getSoundCount() {
         return soundClips.size();
+    }
+
+    public static float getMusicVolume() {
+        return musicVolume;
+    }
+
+    public static float getSoundEffectVolume() {
+        return soundEffectVolume;
     }
 }

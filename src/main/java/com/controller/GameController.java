@@ -1,15 +1,8 @@
 package com.controller;
 
 import com.util.Observer;
-import com.util.sound.SoundManager;
-import com.view.ui.LevelView;
 import com.util.Observable;
 
-import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
-
-import com.GameEngine.GameState;
-import com.SceneManager;
 import com.model.GameModel;
 
 public class GameController implements Observer {

@@ -11,6 +11,7 @@ import com.view.ChallengeModeView;
 import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
 import com.view.MultiplayerModeView;
+import com.view.SettingsView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 
@@ -27,7 +28,8 @@ public class GameEngine {
         CHAPTER_2,
         CHAPTER_3,
         CHAPTER_4,
-        CHAPTER_5;
+        CHAPTER_5,
+        SETTINGS_STATE;
     }
 
     private boolean isGameRunning = true;
@@ -41,9 +43,9 @@ public class GameEngine {
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
-    private MultiplayerModeView multiplayerModeView;
     private LevelDisplay levelDisplay;
     private InGameMenuBarView menuBarView;
+    private SettingsView settingsView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -113,7 +115,7 @@ public class GameEngine {
         this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
-        this.multiplayerModeView = new MultiplayerModeView();
+        this.settingsView = new SettingsView(this.sceneManager);
         this.levelDisplay = null;
         this.menuBarView = new InGameMenuBarView();
     }
@@ -122,8 +124,7 @@ public class GameEngine {
         this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
-        this.sceneManager.addToMainPanel(this.multiplayerModeView, GameState.MULTIPLAYER_MODE.toString());
-
+        this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
@@ -137,11 +138,15 @@ public class GameEngine {
         this.storyModeView.addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
+        this.settingsView.addObserver(this.menuController);
+
         this.sceneManager.getNavigationView().addObserver(this.menuController);
+
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
+
         this.menuBarView.addObserver(this.menuController);
-        
+
     }
 
     public ChapterManager getChapterManager() {
@@ -162,10 +167,6 @@ public class GameEngine {
 
     public SurvivalModeView getSurvivalModeView() {
         return survivalModeView;
-    }
-
-    public MultiplayerModeView getMultiplayerModeView() {
-        return multiplayerModeView;
     }
 
     public LevelDisplay getLevelDisplay() {

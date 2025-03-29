@@ -11,12 +11,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import com.GameEngine.GameState;
-import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
 
 public class InGameMenuBarView extends JPanel implements Observable {
-	private SceneManager sceneManager;
 	private JButton home;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
@@ -34,6 +32,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
+		this.settings.addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
 
 		this.add(this.home, BorderLayout.WEST);
 		this.add(this.settings, BorderLayout.EAST);
