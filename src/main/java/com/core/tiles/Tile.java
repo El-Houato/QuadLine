@@ -94,6 +94,7 @@ public class Tile implements Observable, Verbose {
 	
 	public void setIcon(String type) {
 		ImageLoader.getImage(type);
+		System.out.println("Type de l'image: " + this.getIcon());
 	}
 
 	/**

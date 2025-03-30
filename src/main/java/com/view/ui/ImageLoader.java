@@ -8,7 +8,7 @@ public class ImageLoader {
     private static final Map<String, ImageIcon> images = new HashMap<>();
 
     static {
-        images.put("INERT", new ImageIcon("assets/tiles/inert.png"));
+        images.put("INERT", new ImageIcon("assets/image/tiles/INERT.png"));
         images.put("ROTATION", new ImageIcon("assets/image/tiles/ROTATION.png"));
         images.put("TRANSLATION-UP", new ImageIcon("assets/image/tiles/UP.png"));
         images.put("TRANSLATION-DOWN", new ImageIcon("assets/image/tiles/DOWN.png"));

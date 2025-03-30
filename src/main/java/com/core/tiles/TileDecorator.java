@@ -15,21 +15,29 @@ public abstract class TileDecorator extends Tile {
     
     @Override
     public String getType() {
-        return decoratedTile.getType();
+        return this.decoratedTile.getType();
     }
     
     @Override
     public ImageIcon getIcon() {
-        return decoratedTile.getIcon();
+        ImageIcon icon = decoratedTile.getIcon();
+        System.out.println("Icône renvoyée par le décorateur : " + icon.toString());
+        return icon;
+    }
+
+    @Override
+    public void setIcon(String type) {
+        this.decoratedTile.setIcon(type);
+        System.out.println("Icône dans le décorateur mise à jour avec le type : " + this.decoratedTile.getIcon());
     }
     
     @Override
     public void bind(QuadLineGraph g) {
-        decoratedTile.bind(g);
+        this.decoratedTile.bind(g);
     }
     
     @Override
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        decoratedTile.execute(g, undoRedo);
+        this.decoratedTile.execute(g, undoRedo);
     }
 }
