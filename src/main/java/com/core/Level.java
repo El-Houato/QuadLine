@@ -138,6 +138,12 @@ public class Level implements Observable, Verbose {
 			}
 	
 			Tile newTile = createTile(tileType, i, j, direction);
+
+			if (reader.read(baseKey + ".fragile") != null) {
+				int usesLeft = (int) reader.read(baseKey + ".fragile.usesLeft");
+				newTile = new FragileTile(newTile, usesLeft);
+			}
+
 			if (newTile != null) this.addTile(newTile);
 	
 			index++;
