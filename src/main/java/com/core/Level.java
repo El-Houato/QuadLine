@@ -19,6 +19,7 @@ import com.model.UndoRedoModel;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Timer;
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -34,6 +35,10 @@ public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
 	private UndoRedoModel undoRedo;
+
+	// Timer properties
+    private long startTime;
+	private boolean timerRunning;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -41,6 +46,8 @@ public class Level implements Observable, Verbose {
 		this.tiles = new Tile[n][n];
 		this.graph = new QuadLineGraph();
 		this.undoRedo = new UndoRedoModel(this.graph);
+		this.timerRunning = false;
+		this.startTimer();
 		this.log("New level created.");
 	}
 
@@ -276,6 +283,7 @@ public class Level implements Observable, Verbose {
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
 		if (graph.isLevelSolved()) {
+			this.stopTimer();
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
 	}
@@ -376,6 +384,17 @@ public class Level implements Observable, Verbose {
 
 				this.tiles[i][j].display();
 			}
+		}
+	}
+
+	public void startTimer() {
+		this.startTime = System.currentTimeMillis();
+		this.timerRunning = true;
+	}
+
+	public void stopTimer() {
+		if (this.timerRunning) {
+			this.timerRunning = false;
 		}
 	}
 
