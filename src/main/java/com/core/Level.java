@@ -39,6 +39,7 @@ public class Level implements Observable, Verbose {
 	// Timer properties
     private long startTime;
 	private boolean timerRunning;
+	private long elapsedTime;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -394,8 +395,17 @@ public class Level implements Observable, Verbose {
 
 	public void stopTimer() {
 		if (this.timerRunning) {
+			long endTime = System.currentTimeMillis();
+        	this.elapsedTime = endTime - this.startTime;
 			this.timerRunning = false;
 		}
+	}
+
+	public String getFormattedElapsedTime() {
+		long seconds = elapsedTime / 1000;
+		long minutes = seconds / 60;
+		seconds = seconds % 60;
+		return minutes + " : " + seconds;
 	}
 
 	@Override
