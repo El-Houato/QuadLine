@@ -11,17 +11,18 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import com.GameEngine.GameState;
-import com.SceneManager;
+import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
 public class InGameMenuBarView extends JPanel implements Observable {
-	private SceneManager sceneManager;
+	private Level level;
 	private JButton home;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public InGameMenuBarView() {
+	public InGameMenuBarView(Level level) {
+		this.level = level;
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(new Dimension(400, 70));
 		this.setBackground(Color.WHITE);
