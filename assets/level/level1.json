@@ -49,12 +49,12 @@
           },
           {
               "type": 0,
-              "isGarage": true,
+              "isGarage": false,
               "isHeavy": false
           },
           {
               "type": 0,
-              "isGarage": true,
+              "isGarage": false,
               "isHeavy": false
           }
       ]

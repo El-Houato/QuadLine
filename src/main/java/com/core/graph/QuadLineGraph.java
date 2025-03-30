@@ -76,10 +76,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			if (
 				previousNode != null &&
 				previousNode.getNextContent() == currentNode.getCurrentContent()
-			) currentNode.moveSeg(label);
+			) {
+				System.out.println("[DEBUG] Double mouvement détecté sur " + currentNode);
+				currentNode.moveSeg(label);
+			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
+			System.out.println("appel sur node " + k);
 			this.nodes.get(k).update();
 		}
 	}
