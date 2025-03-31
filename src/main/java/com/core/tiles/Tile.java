@@ -4,9 +4,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.Verbose;
 
-import com.core.segments.Segment;
-
-import com.util.graph.GraphLabel;
 import com.core.graph.*;
 
 import com.model.UndoRedoModel;

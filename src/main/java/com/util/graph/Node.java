@@ -80,11 +80,14 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void moveSeg(GraphLabel path) {
-    if (!this.paths.containsKey(path)) return;
-    System.out.println("Contenu actuel avant déplacement : " + this.currentContent);
-    this.paths.get(path).setNext(this.currentContent);
-    this.hasContentChanged = true;
-}
+		if (!this.paths.containsKey(path)) {
+			return;
+		}
+		Node<T> destinationNode = this.paths.get(path);
+		destinationNode.setNext(this.currentContent);
+		this.hasContentChanged = true;
+	}
+	
 
 
 	/**
@@ -119,19 +122,13 @@ public class Node<T> {
 	 * @author Maxence ABRILE
  	 * @since 2025-03-22
 	 */
-	public void update() {		
-		System.out.println(this.hasContentChanged);
+	public void update() {
 		if (!this.hasContentChanged) {
-			System.out.println("le res est null" + hasContentChanged);
 			return;
 		}
-		System.out.println("rentre dans update : ");
-		System.out.println("avant " + this.currentContent);
 		this.currentContent = this.nextContent;
-		System.out.println("apres " + this.currentContent);
 		this.nextContent = null;
 		this.hasContentChanged = false;
-		System.out.println("Sors de update");
 	}
 
 	/**

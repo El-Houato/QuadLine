@@ -1,14 +1,10 @@
 package com.core.graph;
 
-import com.util.GameEndListener;
 import com.util.graph.*;
-import com.view.ui.VictoryPopup;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
 
 import java.util.ArrayList;
 
@@ -55,10 +51,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
+			if (segment != null) {
+				System.out.println("[DEBUG] Segment trouvé à la position : " + currentNode.getCoords()[0] + ", " + currentNode.getCoords()[1]);
+			}
+
 			if (segment == null) continue;
-
-			// System.out.println("[DEBUG] un segment a ete trouve (" + currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
-
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
@@ -188,6 +185,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			}
 		}
 		System.out.println("Tout est OKAYYYY");
-		return true;  // Tous les garages sont bien remplis
+		return true;  
 	}
 }

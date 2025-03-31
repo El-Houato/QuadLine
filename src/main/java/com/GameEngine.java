@@ -2,7 +2,6 @@ package com;
 
 import javax.swing.SwingUtilities;
 
-import com.GameEngine.GameState;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
