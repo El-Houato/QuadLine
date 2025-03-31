@@ -321,10 +321,14 @@ public class SoundManager {
      * Resumes the currently paused music if available.
      */
     public static void resume() {
-        if (currentMusic != null && !currentMusic.isRunning()) {
-            currentMusic.start();
-        } else if (currentMusic == null) {
+        if (currentMusic == null) {
             System.err.println("No music to resume.");
+            return;
+        }
+
+        if (!currentMusic.isRunning()) {
+            currentMusic.loop(Clip.LOOP_CONTINUOUSLY); // Toujours en boucle
+            currentMusic.start();
         }
     }
 
