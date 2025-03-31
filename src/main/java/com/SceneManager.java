@@ -66,7 +66,6 @@ public class SceneManager extends JFrame implements Observable {
         cardLayout.show(mainPanel, mode.toString());
         mainPanel.revalidate();
         mainPanel.repaint();
-        SoundManager.playMusic(mode); // Jouer la musique pour le mode de jeu
     }
 
     public void addToMainPanel(Component comp, String constraints) {

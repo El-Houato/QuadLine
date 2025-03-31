@@ -50,14 +50,15 @@ import java.util.Map;
  * 
  * <h2>Music and Sound Effect Management:</h2>
  * <ul>
- * <li><code>playMusicForScene(GameState mode, boolean loop)</code>: Plays music
+ * <li><code>playMusicForScene(MusicScene mode, boolean loop)</code>: Plays
+ * music
  * for a specific game mode and supports looping.</li>
- * <li><code>playSoundEffect(GameState name)</code>: Plays a sound effect
+ * <li><code>playSoundEffect(MusicScene name)</code>: Plays a sound effect
  * without interrupting the current music.</li>
- * <li><code>play(GameState name, boolean loop)</code>: Plays the currently
+ * <li><code>play(MusicScene name, boolean loop)</code>: Plays the currently
  * playing music.</li>
  * <li><code>stop()</code>: Stops the currently playing music.</li>
- * <li><code>hasSound(GameState name)</code>: Checks if a specific sound is
+ * <li><code>hasSound(MusicScene name)</code>: Checks if a specific sound is
  * available.</li>
  * <li><code>getSoundCount()</code>: Returns the total number of sounds loaded
  * into the manager.</li>
@@ -69,11 +70,30 @@ import java.util.Map;
 public class SoundManager {
 
     // Map to store sound clips by scene music type.
-    private static final Map<GameState, Clip> soundClips = new HashMap<>();
+    private static final Map<MusicScene, Clip> soundClips = new HashMap<>();
     private static final Map<SoundEffect, Clip> soundEffects = new HashMap<>();
     private static Clip currentMusic;
     private static float musicVolume = 1.0f;
     private static float soundEffectVolume = 1.0f;
+
+    public enum MusicScene {
+        // Define music scene keys here.
+        TITLE_SCREEN,
+        STORY_MODE,
+        CHAPTER_1,
+        CHAPTER_2,
+        CHAPTER_3,
+        CHAPTER_4,
+        EXAMINATION_MODERATO,
+        EXAMINATION_ALLEGRO,
+        DEEP_EXAMINATION_MODERATO,
+        DEEP_EXAMINATION_ALLEGRO,
+        PRELUDE_TO_REFLEXION,
+        A_NEW_ERA_OF_EXAMINATION_BEGINS,
+        THE_FRAGRANCE_OF_DARK_COFFEE,
+        A_NEW_ERA_OF_RESEARCH,
+
+    }
 
     public enum SoundEffect {
         // Define sound effect keys here.
@@ -92,22 +112,23 @@ public class SoundManager {
 
     // Static block to load sounds at initialization.
     static {
-        addSound(GameState.TITLE_SCREEN, "assets/audio/ost/1-01. Comfy Night.wav");
-        addSound(GameState.STORY_MODE, "assets/audio/ost/1-02. Searching The Truth.wav");
-        addSound(GameState.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
-        addSound(GameState.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
-        addSound(GameState.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
-        addSound(GameState.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4 - Final Chapter.wav");
+        addSound(MusicScene.TITLE_SCREEN, "assets/audio/ost/1-01. Comfy Night.wav");
+        addSound(MusicScene.STORY_MODE, "assets/audio/ost/1-02. Searching The Truth.wav");
+        addSound(MusicScene.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
+        addSound(MusicScene.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
+        addSound(MusicScene.CHAPTER_3, "assets/audio/ost/1-05. Chapter 3 - The game is afoot!.wav");
+        addSound(MusicScene.CHAPTER_4, "assets/audio/ost/1-06. Chapter 4 - Final Chapter.wav");
 
-        // addSound(null, "assets/audio/ost/2-01. Examination - Moderato.wav");
-        // addSound(null, "assets/audio/ost/2-02. Examination - Allegro.wav");
-        // addSound(null, "assets/audio/ost/2-03. Deep Examination - Moderato.wav");
-        // addSound(null, "assets/audio/ost/2-04. Deep Examination - Allegro.wav");
-        // addSound(null, "assets/audio/ost/2-05. Prelude to Reflexion.wav");
-        // addSound(null, "assets/audio/ost/2-06. A New Era of Examination Begins.wav");
+        addSound(MusicScene.EXAMINATION_MODERATO, "assets/audio/ost/2-01. Examination - Moderato.wav");
+        addSound(MusicScene.EXAMINATION_ALLEGRO, "assets/audio/ost/2-02. Examination - Allegro.wav");
+        addSound(MusicScene.DEEP_EXAMINATION_MODERATO, "assets/audio/ost/2-03. Deep Examination - Moderato.wav");
+        addSound(MusicScene.DEEP_EXAMINATION_ALLEGRO, "assets/audio/ost/2-04. Deep Examination - Allegro.wav");
+        addSound(MusicScene.PRELUDE_TO_REFLEXION, "assets/audio/ost/2-05. Prelude to Reflexion.wav");
+        addSound(MusicScene.A_NEW_ERA_OF_EXAMINATION_BEGINS,
+                "assets/audio/ost/2-06. A New Era of Examination Begins.wav");
 
-        // addSound(null, "assets/audio/ost/3-01. The Fragrance Of Dark Coffee.wav");
-        // addSound(null, "assets/audio/ost/3-02. A New Era of Reasearch.wav");
+        addSound(MusicScene.THE_FRAGRANCE_OF_DARK_COFFEE, "assets/audio/ost/3-01. The Fragrance Of Dark Coffee.wav");
+        addSound(MusicScene.A_NEW_ERA_OF_RESEARCH, "assets/audio/ost/3-02. A New Era of Reasearch.wav");
 
         // addSound(null, "assets/audio/ost/5-01. Theme (Unused).wav");
         // addSound(null, "assets/audio/ost/5-02. Unused Theme.wav");
@@ -131,7 +152,7 @@ public class SoundManager {
      * @param name     The unique key for the sound.
      * @param filePath The path to the sound file.
      */
-    private static void addSound(GameState name, String filePath) {
+    private static void addSound(MusicScene name, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -165,29 +186,54 @@ public class SoundManager {
         }
     }
 
-    public static void playMusic(GameState scene) {
+    public static void playMusic(MusicScene scene) {
         switch (scene) {
             case TITLE_SCREEN:
-                play(GameState.TITLE_SCREEN, true);
+                play(MusicScene.TITLE_SCREEN, true);
                 break;
             case STORY_MODE:
-                play(GameState.STORY_MODE, true);
+                play(MusicScene.STORY_MODE, true);
                 break;
             case CHAPTER_1:
-                play(GameState.CHAPTER_1, true);
+                play(MusicScene.CHAPTER_1, true);
                 break;
             case CHAPTER_2:
-                play(GameState.CHAPTER_2, true);
+                play(MusicScene.CHAPTER_2, true);
                 break;
             case CHAPTER_3:
-                play(GameState.CHAPTER_3, true);
+                play(MusicScene.CHAPTER_3, true);
                 break;
             case CHAPTER_4:
-                play(GameState.CHAPTER_4, true);
+                play(MusicScene.CHAPTER_4, true);
                 break;
             default:
-                play(GameState.TITLE_SCREEN, true);
+                play(MusicScene.TITLE_SCREEN, true);
                 break;
+        }
+    }
+
+    /**
+     * Converts a GameState to the corresponding MusicScene.
+     * 
+     * @param gameState The current game state.
+     * @return The corresponding MusicScene, or null if no mapping exists.
+     */
+    public static MusicScene GameStateToMusicScene(GameState gameState) {
+        switch (gameState) {
+            case TITLE_SCREEN:
+                return MusicScene.TITLE_SCREEN;
+            case STORY_MODE:
+                return MusicScene.STORY_MODE;
+            case CHAPTER_1:
+                return MusicScene.CHAPTER_1;
+            case CHAPTER_2:
+                return MusicScene.CHAPTER_2;
+            case CHAPTER_3:
+                return MusicScene.CHAPTER_3;
+            case CHAPTER_4:
+                return MusicScene.CHAPTER_4;
+            default:
+                return MusicScene.TITLE_SCREEN;
         }
     }
 
@@ -197,7 +243,7 @@ public class SoundManager {
      * @param name The music scene to play.
      * @param loop If true, the music will loop continuously.
      */
-    public static void play(GameState name, boolean loop) {
+    public static void play(MusicScene name, boolean loop) {
         if (currentMusic != null && currentMusic.isRunning() && currentMusic == soundClips.get(name)) {
             return;
         }
@@ -229,6 +275,17 @@ public class SoundManager {
     }
 
     /**
+     * Resumes the currently paused music if available.
+     */
+    public static void resume() {
+        if (currentMusic != null && !currentMusic.isRunning()) {
+            currentMusic.start();
+        } else if (currentMusic == null) {
+            System.err.println("No music to resume.");
+        }
+    }
+
+    /**
      * Vérifie si une musique est actuellement en cours de lecture.
      * 
      * @return true si une musique est en train de jouer, sinon false.
@@ -246,6 +303,9 @@ public class SoundManager {
         Clip clip = soundEffects.get(name);
         if (clip != null) {
             applyVolume(clip, soundEffectVolume);
+            if (clip.isRunning()) {
+                clip.stop();
+            }
             clip.setFramePosition(0);
             clip.start();
         } else {
@@ -308,7 +368,7 @@ public class SoundManager {
      * @param name The key for the sound to check.
      * @return True if the sound exists, false otherwise.
      */
-    public static boolean hasSound(GameState name) {
+    public static boolean hasSound(MusicScene name) {
         return soundClips.containsKey(name);
     }
 
@@ -327,5 +387,26 @@ public class SoundManager {
 
     public static float getSoundEffectVolume() {
         return soundEffectVolume;
+    }
+
+    public static void playMusic() {
+        if (soundClips.isEmpty()) {
+            System.err.println("No music available to play.");
+            return;
+        }
+
+        // Limiter la plage des indices aléatoires entre 2 (3ème élément) et la taille
+        // de la liste - 1
+        int startIndex = 2; // Index de la 3ème musique
+        int endIndex = soundClips.size() - 1; // Index de la dernière musique
+
+        if (startIndex > endIndex) {
+            System.err.println("Not enough music available to select from index 2 to the end.");
+            return;
+        }
+
+        int randomIndex = startIndex + (int) (Math.random() * (endIndex - startIndex + 1));
+        MusicScene randomScene = (MusicScene) soundClips.keySet().toArray()[randomIndex];
+        play(randomScene, true);
     }
 }

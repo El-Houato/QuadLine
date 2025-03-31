@@ -99,21 +99,24 @@ public class MenuController implements Observer {
                 if (this.manager.gameState != mode) {
                     if (this.manager.gameState == GameState.SETTINGS_STATE) {
                         SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
+                        SoundManager.resume();
                     }
-                    
+
                     this.manager.showScene(mode);
                     this.manager.prevGameState = this.manager.gameState;
                     this.manager.gameState = mode;
                     SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
+                    SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
+                                                                                      // de jeu
                 }
                 if (!this.manager.getNavigationView().isVisible()) {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
+                    SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
                     this.manager.getNavigationView().setVisible(false);
                 }
-                SoundManager.playMusic(mode);
             }
         }
 
@@ -150,6 +153,8 @@ public class MenuController implements Observer {
             }
         }
         if (action.equals("LOAD_LEVEL")) {
+            SoundManager.stop();
+            SoundManager.playSoundEffect(SoundEffect.GAME_START_SOUND_EFFECT);
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
@@ -164,7 +169,10 @@ public class MenuController implements Observer {
 
                 this.manager.prevGameState = this.manager.gameState;
                 this.manager.gameState = GameState.IN_GAME;
+
             }
+
+            SoundManager.playMusic();
         }
 
         if (action.equals("UPDATE_MOVE")) {
