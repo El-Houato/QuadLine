@@ -217,7 +217,7 @@
             },
             {
                 "type": 0,
-                "isGarage": false,
+                "isGarage": true,
                 "isHeavy": false
             },
             {

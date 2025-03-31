@@ -52,6 +52,7 @@ public class GameEngine {
     private GameController controller;
 
     private Level level;
+    private int currentLevelNumber;
 
     public GameEngine() {
 
@@ -67,7 +68,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.controller = new GameController(this.model);
+        this.controller = new GameController(this.model, this);
 
         // * CORE
         this.level = null;
@@ -187,7 +188,15 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
-        this.level.addObserver(this.menuController);
+        this.level.addObserver(this.controller);
+    }
+
+    public void setCurrentLevelNumber(int levelNumber) {
+        this.currentLevelNumber = levelNumber;
+    }
+
+    public int getCurrentLevelNumber() {
+        return currentLevelNumber;
     }
 
     public InGameMenuBarView getMenuBarView() {

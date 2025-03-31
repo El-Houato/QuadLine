@@ -1,7 +1,6 @@
 package com.controller;
 
 import javax.swing.JButton;
-import javax.swing.SwingUtilities;
 
 import com.GameEngine;
 import com.SceneManager;
@@ -11,7 +10,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.view.LevelDisplay;
-import com.view.ui.VictoryPopup;
 
 /**
  * <h1>MenuController</h1>
@@ -148,8 +146,9 @@ public class MenuController implements Observer {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
 
+                this.gameEngine.setCurrentLevelNumber(levelNumber);
+                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
@@ -169,16 +168,11 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("UNDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().undoAction();
                 }
-
                 if (buttonAction.equals("REDO")) {
                     this.gameEngine.getLevel().getUndoRedoModel().redoAction();
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }
-        }
-        if (action.equals("GAME_FINISHED")) {
-            System.out.println("appeler");
-            SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
         }
     }
 

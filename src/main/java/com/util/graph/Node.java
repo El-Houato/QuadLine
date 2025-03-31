@@ -80,10 +80,15 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void moveSeg(GraphLabel path) {
-		if (!this.paths.containsKey(path)) return;
-		this.paths.get(path).setNext(this.currentContent);
+		if (!this.paths.containsKey(path)) {
+			return;
+		}
+		Node<T> destinationNode = this.paths.get(path);
+		destinationNode.setNext(this.currentContent);
 		this.hasContentChanged = true;
 	}
+	
+
 
 	/**
 	 * Sets current content of this node.
@@ -118,7 +123,9 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void update() {
-		if (!this.hasContentChanged) return;
+		if (!this.hasContentChanged) {
+			return;
+		}
 		this.currentContent = this.nextContent;
 		this.nextContent = null;
 		this.hasContentChanged = false;
