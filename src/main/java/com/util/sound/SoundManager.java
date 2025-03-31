@@ -70,13 +70,29 @@ public class SoundManager {
 
     // Map to store sound clips by scene music type.
     private static final Map<GameState, Clip> soundClips = new HashMap<>();
+    private static final Map<SoundEffect, Clip> soundEffects = new HashMap<>();
     private static Clip currentMusic;
     private static float musicVolume = 1.0f;
     private static float soundEffectVolume = 1.0f;
 
+    public enum SoundEffect {
+        // Define sound effect keys here.
+        GAME_START_SOUND_EFFECT,
+        ITEM_STORED_SOUND_EFFECT,
+        ROTATION_SOUND_EFFECT,
+        TRANSLATION_SOUND_EFFECT,
+        OPEN_SETTINGS_SOUND_EFFECT,
+        CLOSE_SETTINGS_SOUND_EFFECT,
+        WIN_SOUND_EFFECT,
+        LOSE_SOUND_EFFECT,
+        CLICK_SOUND_EFFECT,
+
+        // Add more sound effects as needed.
+    }
+
     // Static block to load sounds at initialization.
     static {
-        addSound(GameState.TITLE_SCREEN, "assets/audio/ost/1-01. Main Menu Theme.wav");
+        addSound(GameState.TITLE_SCREEN, "assets/audio/ost/1-01. Comfy Night.wav");
         addSound(GameState.STORY_MODE, "assets/audio/ost/1-02. Searching The Truth.wav");
         addSound(GameState.CHAPTER_1, "assets/audio/ost/1-03. Chapter 1 - A New Chapter Begins!.wav");
         addSound(GameState.CHAPTER_2, "assets/audio/ost/1-04. Chapter 2 - Overture to Adventures.wav");
@@ -91,9 +107,20 @@ public class SoundManager {
         // addSound(null, "assets/audio/ost/2-06. A New Era of Examination Begins.wav");
 
         // addSound(null, "assets/audio/ost/3-01. The Fragrance Of Dark Coffee.wav");
+        // addSound(null, "assets/audio/ost/3-02. A New Era of Reasearch.wav");
 
         // addSound(null, "assets/audio/ost/5-01. Theme (Unused).wav");
         // addSound(null, "assets/audio/ost/5-02. Unused Theme.wav");
+
+        addSound(SoundEffect.CLICK_SOUND_EFFECT, "assets/audio/sfx/Click.wav");
+        addSound(SoundEffect.GAME_START_SOUND_EFFECT, "assets/audio/sfx/GameStart.wav");
+        addSound(SoundEffect.ITEM_STORED_SOUND_EFFECT, "assets/audio/sfx/ItemStoredInGarage.wav");
+        addSound(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT, "assets/audio/sfx/Settings.wav");
+        addSound(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT, "assets/audio/sfx/ExitSettings.wav");
+        addSound(SoundEffect.ROTATION_SOUND_EFFECT, "assets/audio/sfx/RotationTile.wav");
+        addSound(SoundEffect.TRANSLATION_SOUND_EFFECT, "assets/audio/sfx/TranslationTile.wav");
+        addSound(SoundEffect.WIN_SOUND_EFFECT, "assets/audio/sfx/Win.wav");
+        // addSound(SoundEffect.LOSE_SOUND_EFFECT, "assets/audio/ost/Lose.wav");
 
         // Add more sounds as needed.
     }
@@ -116,6 +143,23 @@ public class SoundManager {
             Clip clip = AudioSystem.getClip();
             clip.open(audioInputStream);
             soundClips.put(name, clip);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            System.err.println("Error loading sound '" + name + "': " + e.getMessage());
+        }
+    }
+
+    private static void addSound(SoundEffect name, String filePath) {
+        try {
+            File file = new File(filePath);
+            if (!file.exists()) {
+                System.err.println("File not found: " + file.getAbsolutePath());
+                return;
+            }
+
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file);
+            Clip clip = AudioSystem.getClip();
+            clip.open(audioInputStream);
+            soundEffects.put(name, clip);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             System.err.println("Error loading sound '" + name + "': " + e.getMessage());
         }
@@ -198,13 +242,10 @@ public class SoundManager {
      * 
      * @param name The key for the sound effect to play.
      */
-    public static void playSoundEffect(GameState name) {
-        Clip clip = soundClips.get(name);
+    public static void playSoundEffect(SoundEffect name) {
+        Clip clip = soundEffects.get(name);
         if (clip != null) {
             applyVolume(clip, soundEffectVolume);
-            if (clip.isRunning()) {
-                clip.stop();
-            }
             clip.setFramePosition(0);
             clip.start();
         } else {

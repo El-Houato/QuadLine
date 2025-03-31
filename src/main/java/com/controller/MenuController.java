@@ -10,6 +10,7 @@ import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.view.LevelDisplay;
 import com.view.ui.VictoryPopup;
 
@@ -96,16 +97,20 @@ public class MenuController implements Observer {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
                 if (this.manager.gameState != mode) {
+                    if (this.manager.gameState == GameState.SETTINGS_STATE) {
+                        SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
+                    }
+                    
                     this.manager.showScene(mode);
                     this.manager.prevGameState = this.manager.gameState;
                     this.manager.gameState = mode;
+                    SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
                 }
                 if (!this.manager.getNavigationView().isVisible()) {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
-                    System.out.println(this.manager.gameState);
-                    System.out.println(this.manager.prevGameState.toString());
+                    SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
                     this.manager.getNavigationView().setVisible(false);
                 }
                 SoundManager.playMusic(mode);
