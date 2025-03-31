@@ -2,11 +2,11 @@ package com.controller;
 
 import com.util.Observer;
 import com.util.sound.SoundManager;
-import com.view.ui.LevelView;
+import com.core.LevelManager;
 import com.view.ui.VictoryPopup;
 import com.util.Observable;
+import com.view.LevelDisplay;
 
-import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 import com.GameEngine.GameState;
@@ -42,7 +42,34 @@ public class GameController implements Observer {
     public void update(Observable o, Object arg, String action){
         if (action.equals("GAME_FINISHED")) {
             System.out.println("appeler");
-            SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
+            SwingUtilities.invokeLater(() -> {
+                VictoryPopup popup = new VictoryPopup(manager);
+                popup.setRetryAction(e -> {
+                    reloadCurrentLevel(); 
+                    popup.dispose();
+                });
+                popup.setMenuAction(e -> {
+                    manager.showScene(GameState.TITLE_SCREEN); // On demande au SceneManager de gérer le retour
+                    manager.gameState = GameState.TITLE_SCREEN;
+                    if (!manager.getNavigationView().isVisible()) {
+                        manager.getNavigationView().setVisible(true);
+                    }
+                    SoundManager.playMusic(GameState.TITLE_SCREEN);
+                    popup.dispose();
+                });
+                popup.setVisible(true);
+            });
         }
+    }
+
+    public void reloadCurrentLevel() {
+        int currentLevelNumber = gameEngine.getCurrentLevelNumber(); 
+
+        gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
+        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel(), gameEngine));
+
+        manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
+        manager.showScene(GameState.IN_GAME);
+        manager.setComponentVisible(manager.getNavigationView(), false);
     }
 }

@@ -2,6 +2,7 @@ package com;
 
 import javax.swing.SwingUtilities;
 
+import com.GameEngine.GameState;
 import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
@@ -50,6 +51,7 @@ public class GameEngine {
     private GameController controller;
 
     private Level level;
+    private int currentLevelNumber;
 
     public GameEngine() {
 
@@ -187,6 +189,14 @@ public class GameEngine {
     public void setLevel(Level level) {
         this.level = level;
         this.level.addObserver(this.controller);
+    }
+
+    public void setCurrentLevelNumber(int levelNumber) {
+        this.currentLevelNumber = levelNumber;
+    }
+
+    public int getCurrentLevelNumber() {
+        return currentLevelNumber;
     }
 
     public InGameMenuBarView getMenuBarView() {

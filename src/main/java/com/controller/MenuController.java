@@ -144,8 +144,9 @@ public class MenuController implements Observer {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
 
+                this.gameEngine.setCurrentLevelNumber(levelNumber);
+                this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());

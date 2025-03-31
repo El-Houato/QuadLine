@@ -1,11 +1,14 @@
 package com.view.ui;
 
 import javax.swing.*;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class VictoryPopup extends JDialog {
+    private JButton retryButton ;  
+    private JButton quitButton ;
     public VictoryPopup(JFrame parent) {
         super(parent, "Victoire !", true);
 
@@ -14,24 +17,8 @@ public class VictoryPopup extends JDialog {
         message.setFont(new Font("Arial", Font.BOLD, 16));
 
         // Boutons
-        JButton retryButton = new JButton("Recommencer");
-        JButton quitButton = new JButton("Quitter");
-
-        retryButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                dispose();
-                parent.dispose(); 
-                // TODO : Ajouter la logique pour relancer un niveau
-            }
-        });
-
-        quitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.exit(0); // TODO : temporary
-            }
-        });
+        this.retryButton = new JButton("Recommencer");
+        this.quitButton = new JButton("Quitter");
 
         // Panel boutons
         JPanel buttonPanel = new JPanel();
@@ -43,5 +30,13 @@ public class VictoryPopup extends JDialog {
 
         setSize(300, 150);
         setLocationRelativeTo(parent); 
+    }
+
+    public void setRetryAction(ActionListener action) {
+        this.retryButton.addActionListener(action);
+    }
+
+    public void setMenuAction(ActionListener action) {
+        this.quitButton.addActionListener(action);
     }
 }
