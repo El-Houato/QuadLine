@@ -23,62 +23,29 @@ public class SegmentComponent {
 		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
 		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;
 
-		int xcoord = 0;
-		int ycoord = 0;
-		int width = 0;
-		int height = 0;
-
 		switch (k) {
 			case 0: {
 				// TOP
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, tileSize + segHeight, segHeight);
-
-				SegmentComponent.paintDots(
-					g2d,
-					x + tileSize/2,
-					y - segHeight/4 + 1,
-					false,
-					type
-				);
+				SegmentComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
 				return;
 			}
 			case 1: {
 				// LEFT
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
-
-				SegmentComponent.paintDots(
-					g2d,
-					x + segHeight/4 - 3,
-					y + tileSize/2,
-					true,
-					type
-				);
+				SegmentComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
 				return;
 			}
 			case 2: {
 				// BOTTOM
 				g2d.fillRect(x - segHeight/2, y - segHeight + segHeight/2, tileSize + segHeight, segHeight);
-
-				SegmentComponent.paintDots(
-					g2d,
-					x + tileSize/2,
-					y - segHeight/4 + 1,
-					false,
-					type
-				);
+				SegmentComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
 				return;
 			}
 			case 3: {
 				// RIGHT
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
-
-				SegmentComponent.paintDots(
-					g2d,
-					x + segHeight/4 - 3,
-					y + tileSize/2,
-					true,
-					type
-				);
+				SegmentComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
 				return;
 			}
 		}

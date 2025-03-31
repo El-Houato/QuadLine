@@ -159,10 +159,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			Node node = this.nodes.get(i);
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
-				node = (QuadLineGarageNode) node;
+				System.out.println(
+					((QuadLineGarageNode) node).toString()
+				);
 			}
-
-			System.out.println(node.toString());
+			if (this.nodes.get(i) instanceof QuadLineNode) {
+				System.out.println(
+					((QuadLineNode) node).toString()
+				);
+			}			
 		}
 	}
 }

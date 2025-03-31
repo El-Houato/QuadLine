@@ -9,6 +9,7 @@ import com.core.graph.QuadLineNode;
 import com.core.tiles.Tile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
+import com.view.components.GarageComponent;
 
 import com.core.segments.Segment;
 
@@ -95,9 +96,11 @@ public class LevelView extends JPanel implements Verbose {
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
+					// System.out.println("DISPLAYED NODE: " + (edges[k] instanceof QuadLineGarageNode));
+
 					if(edges[k] instanceof QuadLineGarageNode){
 						// Change color
-						SegmentComponent.paintComponent(
+						GarageComponent.paintComponent(
 							g2d,
 							k,
 							horizontalLevelGap,

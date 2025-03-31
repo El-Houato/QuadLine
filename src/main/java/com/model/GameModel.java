@@ -34,11 +34,11 @@ public class GameModel implements Observer, Observable, Verbose {
 	}
 
 	public void startTestLevel() {
-		this.currentLevel = new Level(5);
-		this.currentLevel.createLevel(2);
+		// this.currentLevel = new Level(5);
+		// this.currentLevel.createLevel(2);
 
-		// Test and analyse functions
-		this.currentLevel.display();
+		// // Test and analyse functions
+		// this.currentLevel.display();
 		// this.currentLevel.execTest();
 
 		// this.currentLevel.display();

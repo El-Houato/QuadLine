@@ -5,6 +5,9 @@ import com.core.segments.Segment;
 import java.util.Set;
 import java.util.HashMap;
 
+// import com.core.graph.QuadLineGarageNode;
+// import com.core.graph.QuadLineNode;
+
 /**
  * Implements a graph using nodes.
  *
@@ -90,26 +93,36 @@ public class Graph<T extends Node> {
 	*/
 	public void replaceNode(T newNode) {
 		for (int k = 0; k < this.nodes.size(); k++) {
-			final Node oldNode = this.nodes.get(k);
+			final T oldNode = this.nodes.get(k);
 
 			if (oldNode.equals(newNode)) {
-				System.out.println("NODE FOUND");
+				System.out.println("REPLACEMENT 0");
 
 				HashMap<GraphLabel, T> paths = oldNode.getPaths();
+				System.out.println("Path size: " + paths.size());
 
 				// Set old bindings to new node
 				newNode.setPaths(paths);
 
 				// Replace old node by the new one
+				// if (newNode instanceof QuadLineGarageNode) this.nodes.set(k, (QuadLineGarageNode) newNode);
+				// if (newNode instanceof QuadLineNode)
 				this.nodes.set(k, newNode);
+
+				// this.nodes.set(k, newNode);
+
+				System.out.println("REPLACEMENT 1");
 
 				// Update references in connected nodes
 				for (GraphLabel path : paths.keySet()) {
 					System.out.println(path.toString());
 					
 					if (!path.isDirectAction()) {
+						System.out.println("REPLACEMENT 2");
 						T back_cell = paths.get(path);
 						if (back_cell == null) continue;
+
+						System.out.println("REPLACEMENT 3");
 
 						back_cell.getPaths().put(path.getReversedAction(), newNode);
 					}

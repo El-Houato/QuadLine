@@ -175,7 +175,6 @@ public class Level implements Observable, Verbose {
 			index++;
 		}
 
-
 		index = 1;
 		while(true){
 			String baseKey = "Segment" + index;
@@ -191,19 +190,21 @@ public class Level implements Observable, Verbose {
 			index++;
 		}
 
-		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
+		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
 		this.graph.replaceNode(garage);
 
-		System.out.println(this.graph.getNodeByCoords(6, 3) instanceof QuadLineGarageNode);
+		System.out.println("SUPPOSED GARAGE NODE: " + this.graph.getNodeByCoords(3, 6));
 
 		this.bindTiles();
+
+		this.display();
 	}
 
 	private void placeSegment(int x, int y) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
 
 		if (targetNode != null) {
-			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
+			targetNode.setContent(new Segment(SegmentType.THREE, false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
@@ -252,6 +253,9 @@ public class Level implements Observable, Verbose {
 		}
 		this.tiles[y][x].execute(this.graph, u);
 		// this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+
+		System.out.println("\n\n\n\n");
+		this.display();
 	}
 
 	/**
