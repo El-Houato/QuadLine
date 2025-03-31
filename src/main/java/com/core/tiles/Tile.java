@@ -96,7 +96,6 @@ public class Tile implements Observable, Verbose {
 	 * @return Segment[this.nodes]
 	*/
 	public QuadLineNode[] getEdges() {
-		@SuppressWarnings("unchecked") // Unchecked type casting
 		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
 		for (int i = 0; i < this.sides; i++) {

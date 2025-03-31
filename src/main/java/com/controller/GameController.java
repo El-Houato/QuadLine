@@ -2,16 +2,16 @@ package com.controller;
 
 import com.util.Observer;
 import com.util.sound.SoundManager;
-import com.core.LevelManager;
-import com.view.ui.VictoryPopup;
 import com.util.Observable;
 import com.view.LevelDisplay;
+import com.view.ui.VictoryPopup;
 
 import javax.swing.SwingUtilities;
 
 import com.GameEngine.GameState;
 import com.GameEngine;
 import com.SceneManager;
+import com.core.LevelManager;
 import com.model.GameModel;
 
 public class GameController implements Observer {

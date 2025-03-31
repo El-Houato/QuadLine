@@ -95,13 +95,18 @@ public class MenuController implements Observer {
                 GameState mode = (GameState) arg;
                 if (this.manager.gameState != mode) {
                     this.manager.showScene(mode);
+                    this.manager.prevGameState = this.manager.gameState;
                     this.manager.gameState = mode;
                 }
                 if (!this.manager.getNavigationView().isVisible()) {
                     this.manager.getNavigationView().setVisible(true);
                 }
+                if (mode == GameState.SETTINGS_STATE) {
+                    System.out.println(this.manager.gameState);
+                    System.out.println(this.manager.prevGameState.toString());
+                    this.manager.getNavigationView().setVisible(false);
+                }
                 SoundManager.playMusic(mode);
-
             }
         }
 
@@ -150,6 +155,9 @@ public class MenuController implements Observer {
                 this.manager.showScene(GameState.IN_GAME);
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
                 // TODO: Revoir le getter
+
+                this.manager.prevGameState = this.manager.gameState;
+                this.manager.gameState = GameState.IN_GAME;
             }
         }
 

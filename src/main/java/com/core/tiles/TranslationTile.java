@@ -5,7 +5,6 @@ import javax.swing.ImageIcon;
 import com.util.graph.GraphLabel;
 
 import com.core.graph.*;
-
 import com.model.UndoRedoModel;
 
 import com.view.ui.ImageLoader;

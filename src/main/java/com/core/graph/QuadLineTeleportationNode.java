@@ -1,4 +1,5 @@
 package com.core.graph;
+
 public class QuadLineTeleportationNode extends QuadLineNode {
 	private QuadLineTeleportationNode pairedNode;
 	private boolean isAnimating = false;
