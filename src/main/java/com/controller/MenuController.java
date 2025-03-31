@@ -109,7 +109,8 @@ public class MenuController implements Observer {
                     SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
                                                                                       // de jeu
                 }
-                if (!this.manager.getNavigationView().isVisible()) {
+                if (!this.manager.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
+                        && this.manager.gameState != GameState.SETTINGS_STATE) {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {

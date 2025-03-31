@@ -80,6 +80,8 @@ public class SoundManager {
         // Define music scene keys here.
         TITLE_SCREEN,
         STORY_MODE,
+        SURVIVAL_MODE,
+        CHALLENGE_MODE,
         CHAPTER_1,
         CHAPTER_2,
         CHAPTER_3,
@@ -187,12 +189,23 @@ public class SoundManager {
     }
 
     public static void playMusic(MusicScene scene) {
+
+        if (scene == null) {
+            return;
+        }
+
         switch (scene) {
             case TITLE_SCREEN:
                 play(MusicScene.TITLE_SCREEN, true);
                 break;
             case STORY_MODE:
                 play(MusicScene.STORY_MODE, true);
+                break;
+            case SURVIVAL_MODE:
+                play(MusicScene.TITLE_SCREEN, true);
+                break;
+            case CHALLENGE_MODE:
+                play(MusicScene.TITLE_SCREEN, true);
                 break;
             case CHAPTER_1:
                 play(MusicScene.CHAPTER_1, true);
@@ -206,8 +219,34 @@ public class SoundManager {
             case CHAPTER_4:
                 play(MusicScene.CHAPTER_4, true);
                 break;
+
+            case EXAMINATION_MODERATO:
+                play(MusicScene.EXAMINATION_MODERATO, true);
+                break;
+            case EXAMINATION_ALLEGRO:
+                play(MusicScene.EXAMINATION_ALLEGRO, true);
+                break;
+            case DEEP_EXAMINATION_MODERATO:
+                play(MusicScene.DEEP_EXAMINATION_MODERATO, true);
+                break;
+            case DEEP_EXAMINATION_ALLEGRO:
+                play(MusicScene.DEEP_EXAMINATION_ALLEGRO, true);
+                break;
+            case PRELUDE_TO_REFLEXION:
+                play(MusicScene.PRELUDE_TO_REFLEXION, true);
+                break;
+            case A_NEW_ERA_OF_EXAMINATION_BEGINS:
+                play(MusicScene.A_NEW_ERA_OF_EXAMINATION_BEGINS, true);
+                break;
+            case A_NEW_ERA_OF_RESEARCH:
+                play(MusicScene.A_NEW_ERA_OF_RESEARCH, true);
+                break;
+            case THE_FRAGRANCE_OF_DARK_COFFEE:
+                play(MusicScene.THE_FRAGRANCE_OF_DARK_COFFEE, true);
+                break;
+
             default:
-                play(MusicScene.TITLE_SCREEN, true);
+                System.out.println("Il manque un cas pour gérer la musique : " + scene);
                 break;
         }
     }
@@ -222,6 +261,10 @@ public class SoundManager {
         switch (gameState) {
             case TITLE_SCREEN:
                 return MusicScene.TITLE_SCREEN;
+            case SURVIVAL_MODE:
+                return MusicScene.SURVIVAL_MODE;
+            case CHALLENGE_MODE:
+                return MusicScene.CHALLENGE_MODE;
             case STORY_MODE:
                 return MusicScene.STORY_MODE;
             case CHAPTER_1:
@@ -233,7 +276,7 @@ public class SoundManager {
             case CHAPTER_4:
                 return MusicScene.CHAPTER_4;
             default:
-                return MusicScene.TITLE_SCREEN;
+                return null;
         }
     }
 
@@ -397,7 +440,7 @@ public class SoundManager {
 
         // Limiter la plage des indices aléatoires entre 2 (3ème élément) et la taille
         // de la liste - 1
-        int startIndex = 2; // Index de la 3ème musique
+        int startIndex = 4; // Index de la 5ème musique
         int endIndex = soundClips.size() - 1; // Index de la dernière musique
 
         if (startIndex > endIndex) {
@@ -407,6 +450,6 @@ public class SoundManager {
 
         int randomIndex = startIndex + (int) (Math.random() * (endIndex - startIndex + 1));
         MusicScene randomScene = (MusicScene) soundClips.keySet().toArray()[randomIndex];
-        play(randomScene, true);
+        playMusic(randomScene);
     }
 }
