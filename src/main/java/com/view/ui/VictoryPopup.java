@@ -3,10 +3,15 @@ package com.view.ui;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
 
 public class VictoryPopup extends JDialog {
     private JButton retryButton;
     private JButton quitButton;
+    private List<Confetti> confettis;
+    private Timer animationTimer;
 
     public VictoryPopup(JFrame parent) {
         super(parent, "Victoire !", true);
@@ -14,6 +19,9 @@ public class VictoryPopup extends JDialog {
         setUndecorated(true);
         setBackground(new Color(0, 0, 0, 0)); 
         setLayout(new BorderLayout());
+
+        confettis = new ArrayList<>();
+        generateConfettis(100);
         
         JPanel mainPanel = new JPanel() {
             @Override
@@ -25,9 +33,13 @@ public class VictoryPopup extends JDialog {
                 g2.setColor(new Color(0, 0, 0,100));
                 g2.fillRoundRect(5, 5, getWidth()-10, getHeight()-10, 30, 30);
 
-                GradientPaint gradient = new GradientPaint(0, 0, new Color(80, 160, 220), getWidth(), getHeight(), new Color(30, 80, 130));
+                GradientPaint gradient = new GradientPaint(0, 0, new Color(241, 196, 15), getWidth(), getHeight(), new Color(255, 223, 51));
                 g2.setPaint(gradient);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
+                
+                for (Confetti c : confettis) {
+                    c.draw(g2);
+                }
             }
         };
         mainPanel.setOpaque(false);
@@ -57,6 +69,14 @@ public class VictoryPopup extends JDialog {
         // Configuration de la fenêtre
         setSize(400, 200);
         setLocationRelativeTo(parent);
+
+        animationTimer = new Timer(30, e -> {
+            for (Confetti c : confettis) {
+                c.update();
+            }
+            repaint();
+        });
+        animationTimer.start();
     }
 
     // Création d'un bouton stylisé
@@ -65,7 +85,7 @@ public class VictoryPopup extends JDialog {
         button.setFocusPainted(false);
         button.setContentAreaFilled(false);
         button.setOpaque(true);
-        button.setBackground(new Color(60, 130, 200));
+        button.setBackground(new Color(241, 196, 15));
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Segoe UI", Font.BOLD, 16));
         button.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
@@ -74,19 +94,19 @@ public class VictoryPopup extends JDialog {
         // Effets au survol
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(80, 160, 220));
+                button.setBackground(new Color(255, 223, 51));
             }
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(60, 130, 200));
+                button.setBackground(new Color(241, 196, 15));
             }
 
             public void mousePressed(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(30, 80, 130));
+                button.setBackground(new Color(204, 154, 3));
             }
 
             public void mouseReleased(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(80, 160, 220));
+                button.setBackground(new Color(255, 223, 51));
             }
         });
 
@@ -108,11 +128,46 @@ public class VictoryPopup extends JDialog {
         timer.start();
     }
 
+    private void generateConfettis(int count) {
+        Random random = new Random();
+        for (int i = 0; i < count; i++) {
+            int x = random.nextInt(400);
+            int y = random.nextInt(300);
+            confettis.add(new Confetti(x, y));
+        }
+    }
+
     public void setRetryAction(ActionListener action) {
         retryButton.addActionListener(action);
     }
 
     public void setMenuAction(ActionListener action) {
         quitButton.addActionListener(action);
+    }
+
+    private static class Confetti {
+        int x, y;
+        int size;
+        int speedY;
+        Color color;
+
+        public Confetti(int x, int y) {
+            Random random = new Random();
+            this.x = x;
+            this.y = y;
+            this.size = 5 + random.nextInt(10);
+            this.speedY = 1 + random.nextInt(3);
+            this.color = new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255));
+        }
+
+        public void update() {
+            y += speedY;
+            if (y > 300) y = 0;
+        }
+
+        public void draw(Graphics2D g2) {
+            g2.setColor(color);
+            g2.fillOval(x, y, size, size);
+        }
     }
 }
