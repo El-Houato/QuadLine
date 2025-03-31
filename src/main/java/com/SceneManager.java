@@ -22,6 +22,7 @@ public class SceneManager extends JFrame implements Observable {
     private NavigationView navigationView;
 
     public GameState gameState;
+    public GameState prevGameState;
 
     public SceneManager() {
         super("Quadline");
@@ -35,6 +36,7 @@ public class SceneManager extends JFrame implements Observable {
         int minWidth = (int) (1920 * 0.4);
         int minHeight = (int) (1080 * 0.4);
         setMinimumSize(new Dimension(minWidth, minHeight));
+        setResizable(false);
 
         ImageIcon logo = new ImageIcon("assets/image/quadline.png");
         Image image = logo.getImage().getScaledInstance(256, 256, Image.SCALE_SMOOTH);
@@ -57,6 +59,7 @@ public class SceneManager extends JFrame implements Observable {
         showScene(gameState);
 
         setVisible(true);
+        setLocationRelativeTo(null);
     }
 
     public void showScene(GameState mode) {
@@ -83,6 +86,10 @@ public class SceneManager extends JFrame implements Observable {
     @Override
     public List<Observer> getObservers() {
         return observers;
+    }
+
+    public GameState getPreviousState() {
+        return this.prevGameState;
     }
 
 }

@@ -1,8 +1,5 @@
 package com.util.graph;
 
-import com.core.segments.Segment;
-import com.core.segments.SegmentType;
-
 import java.util.Set;
 import java.util.HashMap;
 
