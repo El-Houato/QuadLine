@@ -84,60 +84,34 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	 private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
-		// On multiplie par 2 pour avoir des coordonnées d'entiers pour manipuler les nœuds dans le graphe
+	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
-	
-		// Ajouter le tile à la matrice de tiles
+
 		this.tiles[i / 2][j / 2] = tile;
-	
-		// Ajouter des arêtes au graphe
-		// Pour éviter des erreurs, on ne doit pas inverser les coordonnées (i, j) -> (j, i)
-	
-		QuadLineNode node0;
-		QuadLineNode node1;
-		QuadLineNode node2;
-		QuadLineNode node3;
 
-		if (side1) {
-			node0 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i - 1, j))
-				.orElseGet(() -> new QuadLineGarageNode(i - 1, j));
-		} else {
-			node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
-				.orElseGet(() -> new QuadLineNode(i - 1, j));
-		}
-
-		if (side2) {
-			node1 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j - 1))
-				.orElseGet(() -> new QuadLineGarageNode(i, j - 1));
-		} else {
-			node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
-				.orElseGet(() -> new QuadLineNode(i, j - 1));
-		}
-
-		if (side3) {
-			node2 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i + 1, j))
-				.orElseGet(() -> new QuadLineGarageNode(i + 1, j));
-		} else {
-			node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
-				.orElseGet(() -> new QuadLineNode(i + 1, j));
-		}
-
-		if (side4) {
-			node3 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j + 1))
-				.orElseGet(() -> new QuadLineGarageNode(i, j + 1));
-		} else {
-			node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
-				.orElseGet(() -> new QuadLineNode(i, j + 1));
-		}
+		QuadLineNode node0 = getOrCreateNode(i - 1, j, side1);
+		QuadLineNode node1 = getOrCreateNode(i, j - 1, side2);
+		QuadLineNode node2 = getOrCreateNode(i + 1, j, side3);
+		QuadLineNode node3 = getOrCreateNode(i, j + 1, side4);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
-	
-	
 
+	/* Made by ChatGPT */
+	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
+		QuadLineNode node = this.graph.getNodeByCoords(i, j);
+		
+		if (isGarage && node instanceof QuadLineGarageNode) {
+			return node;
+		} else if (!isGarage && node != null) {
+			return node;
+		}
+
+		return isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j);
+	}
+	
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 	

@@ -85,6 +85,28 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	}
 
 	/**
+	 * Retrieves a node by its coordinates.
+	 *
+	 * @param i X-coordinate
+	 * @param j Y-coordinate
+	 * @return The node at the specified coordinates, or null if not found
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
+	@Override
+	public QuadLineNode getNodeByCoords(int i, int j) {
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final QuadLineNode node = this.nodes.get(k);
+			
+			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
+				return node;
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Checks the validity of the graph,
 	 * or in other words, checks if every segment is
 	 * well positioned.
