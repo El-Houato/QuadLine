@@ -16,7 +16,6 @@ import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -84,7 +83,7 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile) {
+	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
@@ -94,17 +93,44 @@ public class Level implements Observable, Verbose {
 
 		// Add edges to graph
 		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		QuadLineNode node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
+
+		QuadLineNode node0;
+		QuadLineNode node1;
+		QuadLineNode node2;
+		QuadLineNode node3;
+
+
+		if(side1){
+			node0 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i - 1, j))
+				.orElseGet(() -> new QuadLineGarageNode(i - 1, j));
+		}else{
+			node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
 				.orElseGet(() -> new QuadLineNode(i - 1, j));
+		}
 
-		QuadLineNode node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
+		if(side2){
+		    node1 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j - 1))
+				.orElseGet(() -> new QuadLineGarageNode(i, j - 1));
+		}else{
+		    node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
 				.orElseGet(() -> new QuadLineNode(i, j - 1));
+		}
 
-		QuadLineNode node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
+		if(side3){
+			node2 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i + 1, j))
+				.orElseGet(() -> new QuadLineGarageNode(i + 1, j));
+		}else{
+			node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
 				.orElseGet(() -> new QuadLineNode(i + 1, j));
+		}
 
-		QuadLineNode node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
+		if(side4){
+			node3 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j + 1))
+				.orElseGet(() -> new QuadLineGarageNode(i, j + 1));
+		}else{
+			node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
 				.orElseGet(() -> new QuadLineNode(i, j + 1));
+		}
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
@@ -115,7 +141,6 @@ public class Level implements Observable, Verbose {
 	
 		loadTiles(reader);
 		linkRotationTiles(reader);
-		handleGarages(reader);
 		loadSegments(reader);
 	
 		this.bindTiles();
@@ -135,12 +160,23 @@ public class Level implements Observable, Verbose {
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
+			
+			boolean side1 = loadNode(reader, baseKey, 0);
+			boolean side2 = loadNode(reader, baseKey, 1);
+			boolean side3 = loadNode(reader, baseKey, 2);
+			boolean side4 = loadNode(reader, baseKey, 3);
 	
 			Tile newTile = createTile(tileType, i, j, direction);
-			if (newTile != null) this.addTile(newTile);
+			if (newTile != null) this.addTile(newTile, side1, side2, side3, side4);
 	
 			index++;
 		}
+	}
+
+	private boolean loadNode(JSONFileManager reader, String baseKey, int index) {
+		boolean side = (boolean) reader.read(baseKey+ ".sides[" + index + "]"); 
+		System.out.println(side);
+		return side;
 	}
 
 	private Tile createTile(String tileType, int i, int j, String direction) {
@@ -182,52 +218,6 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	private void handleGarages(JSONFileManager reader) {
-		int index = 1;
-		while (true) {
-			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null) break;
-
-			int i = (int) reader.read(baseKey + ".i");
-			int j = (int) reader.read(baseKey + ".j");
-
-			List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-			if (sides != null) {
-				for (int sideIndex = 0; sideIndex < sides.size(); sideIndex++) {
-					if ((boolean) sides.get(sideIndex).getOrDefault("isGarage", false)) {
-						createGarageNode(i, j, sideIndex);
-					}
-				}
-			}
-
-			index++;
-		}
-	}
-
-	private void createGarageNode(int i, int j, int sideIndex) {
-		int nodeX = i * 2;
-		int nodeY = j * 2;
-
-		switch (sideIndex) {
-			case 0: nodeX -= 1; break; // Gauche
-			case 1: nodeX += 1; break; // Droite
-			case 2: nodeY -= 1; break; // Haut
-			case 3: nodeY += 1; break; // Bas
-			default:
-				System.out.println("Erreur : index de côté inconnu pour la tuile (" + i + ", " + j + ")");
-				return;
-		}	
-		QuadLineGarageNode garage = new QuadLineGarageNode(nodeX, nodeY);
-		this.graph.replaceNode(garage);
-
-		System.out.println("GarageNode créé à (" + nodeX + ", " + nodeY + ")");
-		if (this.graph.getNodeByCoords(nodeX, nodeY) instanceof QuadLineGarageNode) {
-			System.out.println("GarageNode correctement enregistré !");
-		} else {
-			System.out.println("Erreur : GarageNode non trouvé après remplacement !");
-		}
-	}
-
 	private void loadSegments(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
@@ -247,7 +237,6 @@ public class Level implements Observable, Verbose {
 
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.ONE, false)); // On place le segment
-			System.out.println("Segment placed: " + targetNode.getCurrentContent());
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
