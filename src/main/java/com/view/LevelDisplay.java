@@ -11,7 +11,6 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.GameEngine;
-import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -32,6 +31,10 @@ public class LevelDisplay extends JPanel implements Observable {
 		this.add(this.menuBar, BorderLayout.NORTH);
 		this.add(this.levelView, BorderLayout.CENTER);
 		this.add(undoRedoPanel(level), BorderLayout.SOUTH);
+	}
+
+	public LevelView getLevelView(){
+		return this.levelView;
 	}
 
 	private JPanel undoRedoPanel(Level level) {

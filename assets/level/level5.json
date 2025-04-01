@@ -1,7 +1,8 @@
 {
     "Segment1": {
       "x": 3,
-      "y": 2
+      "y": 2,
+      "isHeavy": false 
   	},
     "tile1": {
         "i": 2,
@@ -11,23 +12,19 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             }
         ]
     },
@@ -39,23 +36,19 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             }
         ]
     },
@@ -68,23 +61,19 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": true
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             },
             {
                 "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isGarage": false
             }
         ]
     }

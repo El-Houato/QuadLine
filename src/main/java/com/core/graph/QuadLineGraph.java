@@ -4,6 +4,7 @@ import com.util.graph.*;
 
 import java.util.HashSet;
 import java.util.Set;
+
 import java.util.ArrayList;
 
 import com.core.segments.*;
@@ -41,19 +42,20 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	*/
 	public void execute(GraphLabel label, UndoRedoModel u) {
-		// System.out.println("[DEBUG] execute() called with label: " + label);
-		// Read and write algorithm (like cells automata)
-
+		if (isLevelSolved()) {
+			System.out.println("Level Solved");
+			return; 
+		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
+			if (segment != null) {
+				System.out.println("[DEBUG] Segment trouvé à la position : " + currentNode.getCoords()[0] + ", " + currentNode.getCoords()[1]);
+			}
+
 			if (segment == null) continue;
-
-			// System.out.println("[DEBUG] un segment a ete trouve (" + currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
-
 			if (!segment.isHeavy()) {
-				// System.out.println("Not heavy");
 				currentNode.moveSeg(label);
 				continue;
 			}
@@ -64,18 +66,20 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
                 teleportNode.checkForTeleportation();
             }
 
-			// System.out.println("Heavy");
-
 			GraphLabel reverse = label.getReversedAction();
 			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
 
 			if (
 				previousNode != null &&
 				previousNode.getNextContent() == currentNode.getCurrentContent()
-			) currentNode.moveSeg(label);
+			) {
+				System.out.println("[DEBUG] Double mouvement détecté sur " + currentNode);
+				currentNode.moveSeg(label);
+			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
+			System.out.println("appel sur node " + k);
 			this.nodes.get(k).update();
 		}
 	}
@@ -83,7 +87,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	/**
 	 * Checks the validity of the graph,
 	 * or in other words, checks if every segment is
-	 * welled positioned.
+	 * well positioned.
 	 * 
 	 * @return boolean
 	 * 
@@ -169,5 +173,22 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				);
 			}			
 		}
+	}
+
+	public boolean isLevelSolved() {
+		for (QuadLineNode node : this.nodes) {
+			if (node instanceof QuadLineGarageNode) {
+				QuadLineGarageNode garage = (QuadLineGarageNode) node;
+				System.out.println("Garage trouvé : " + garage);
+        		System.out.println("Son contenu : " + garage.getCurrentContent());
+        		System.out.println("isValid() renvoie : " + garage.isValid());
+				if (!garage.isValid()) {
+					System.out.println("je rentre dans La condition");
+					return false;  // Un garage n'est pas rempli correctement
+				}
+			}
+		}
+		System.out.println("Tout est OKAYYYY");
+		return true;  
 	}
 }

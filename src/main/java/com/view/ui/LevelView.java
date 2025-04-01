@@ -154,47 +154,36 @@ public class LevelView extends JPanel implements Verbose {
 		});
 	}
 
-	/*
-	 * public void rotateTile(TileUI rotationTile, JPanel cell) {
-	 * Icon icon = rotationTile.getIcon();
-	 * if (icon instanceof ImageIcon) {
-	 * ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-	 * rotationTile.setIcon(rotatedIcon);
-	 * 
-	 * Component[] components = cell.getComponents();
-	 * for (Component component : components) {
-	 * if (component instanceof JLabel) {
-	 * ((JLabel) component).setIcon(rotatedIcon);
-	 * break;
-	 * }
-	 * }
-	 * 
-	 * cell.revalidate();
-	 * cell.repaint();
-	 * }
-	 * }
-	 * 
-	 * private ImageIcon rotateImageIcon(ImageIcon icon) {
-	 * int w = icon.getIconWidth();
-	 * int h = icon.getIconHeight();
-	 * 
-	 * BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-	 * Graphics2D g2d = img.createGraphics();
-	 * g2d.drawImage(icon.getImage(), 0, 0, null);
-	 * g2d.dispose();
-	 * 
-	 * BufferedImage rotatedImg = new BufferedImage(h, w,
-	 * BufferedImage.TYPE_INT_ARGB);
-	 * AffineTransform transform = new AffineTransform();
-	 * transform.translate(h / 2.0, w / 2.0);
-	 * transform.rotate(Math.toRadians(90));
-	 * transform.translate(-w / 2.0, -h / 2.0);
-	 * 
-	 * AffineTransformOp op = new AffineTransformOp(transform,
-	 * AffineTransformOp.TYPE_BILINEAR);
-	 * op.filter(img, rotatedImg);
-	 * 
-	 * return new ImageIcon(rotatedImg);
-	 * }
-	 */
+	
+	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
+		if (icon == null)
+			return null;
+
+		int imgWidth = icon.getIconWidth();
+		int imgHeight = icon.getIconHeight();
+
+		int maxWidth = (int) (cellWidth * 0.3);
+		int maxHeight = (int) (cellHeight * 0.3);
+
+		double widthRatio = (double) maxWidth / imgWidth;
+		double heightRatio = (double) maxHeight / imgHeight;
+		double scaleFactor = Math.min(widthRatio, heightRatio);
+
+		int newWidth = (int) (imgWidth * scaleFactor);
+		int newHeight = (int) (imgHeight * scaleFactor);
+
+		if (newWidth <= 0 || newHeight <= 0) {
+			return icon;
+		}
+
+		Image image = icon.getImage();
+		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+		return new ImageIcon(resizedImage);
+	}
+	
+	public void reloadLevel() { 
+		new LevelView(this.level); 
+		//TODO : rajouter la fonction de fermeture de l'ecran
+	}
+
 }
