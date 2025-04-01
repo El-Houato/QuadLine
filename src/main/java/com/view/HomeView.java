@@ -14,11 +14,23 @@ import com.util.Observer;
 import com.view.components.GifPanel;
 import com.view.components.CustomButton;
 
+import com.view.components.*;
+
+import com.core.segments.*;
+import com.core.graph.*;
+
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseAdapter;
+
 public class HomeView extends JPanel implements Observable {
     private GifPanel gifPanel;
     private JButton playButton;
     private LevelView levelView;
     private final List<Observer> observers = new ArrayList<>();
+
+    private Level level;
+
+    private int currentSide = 0;
 
     public HomeView() {
         setLayout(new BorderLayout());
@@ -27,12 +39,11 @@ public class HomeView extends JPanel implements Observable {
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
-        Level level0 = LevelManager.loadLevel(0);
+        this.level = LevelManager.loadLevel(0);
 
-        levelView = new LevelView(level0);
+        levelView = new LevelView(this.level);
         levelView.setOpaque(false);
         levelView.setBackground(new Color(0, 0, 0, 0)); // Couleur complètement transparente
-
 
         // Ajouter un bouton "Jouer"
         playButton = new CustomButton("Jouer");
@@ -47,20 +58,68 @@ public class HomeView extends JPanel implements Observable {
         buttonPanel.setOpaque(false);
         buttonPanel.add(playButton);
 
-        JPanel centerPanel = new JPanel(new GridBagLayout());
+        JPanel centerPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+
+                final Graphics2D g2d = (Graphics2D) g;
+
+                TileComponent.paintComponent(
+                    g2d,
+                    gifPanel.getWidth()/2 - 75,
+                    gifPanel.getHeight()/2 - 75,
+                    150,
+                    HomeView.this.level.getTile(0, 0)
+                );
+
+                SegmentComponent.paintComponent(
+                    g2d,
+                    currentSide,
+                    gifPanel.getWidth()/2 - 75,
+                    gifPanel.getHeight()/2 - 75,
+                    new QuadLineNode(
+                        (HomeView.this.currentSide - 1) % 2 == 1 ? HomeView.this.currentSide - 1 : 0,
+                        (HomeView.this.currentSide - 1) % 2 == 0 ? HomeView.this.currentSide - 1 : 0
+                    ),
+                    150,
+                    SegmentType.ZERO
+                );
+
+            }
+        };
+
+        centerPanel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                Point clickCoords = e.getPoint();
+
+                final int x = (int) (clickCoords.getX() - gifPanel.getWidth()/2 - 75) / 75;
+                final int y = (int) (clickCoords.getY() - gifPanel.getHeight()/2 - 75) / 75;
+
+                System.out.println("(" + x + ", " + y + ")");
+
+                if (x < -1 || x > 0 || y < -1 || y > 1) return;
+
+                HomeView.this.currentSide = (HomeView.this.currentSide + 1) % 4;
+
+                HomeView.this.revalidate();
+                HomeView.this.repaint();
+            }
+        });
+
+        centerPanel.setPreferredSize(new Dimension(
+            gifPanel.getWidth(),
+            gifPanel.getHeight()
+        ));
+
         centerPanel.setOpaque(false);
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 1;
-        gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
-        centerPanel.add(levelView, gbc);
 
         gifPanel.add(centerPanel, BorderLayout.CENTER);
         gifPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         add(gifPanel);
+
     }
 
     @Override

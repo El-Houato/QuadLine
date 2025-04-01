@@ -1,13 +1,13 @@
 {
     "Segment": {
-      "x": 2,
-      "y": 3
+      "x": 0,
+      "y": 1
   	},
     "tile1": {
-      "i": 1,
-      "j": 2,
+      "i": 0,
+      "j": 0,
       "tiletype": "rotation",
-      "direction": 4,
+      "direction": "DIRECT",
       "sides": [
           {
               "type": 0,

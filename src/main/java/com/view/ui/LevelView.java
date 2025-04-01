@@ -3,9 +3,15 @@ package com.view.ui;
 import com.util.Verbose;
 
 import com.core.Level;
+import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
 
 import com.core.tiles.Tile;
+import com.view.components.TileComponent;
+import com.view.components.SegmentComponent;
+import com.view.components.GarageComponent;
+
+import com.core.segments.Segment;
 
 import javax.swing.*;
 
@@ -25,8 +31,8 @@ public class LevelView extends JPanel implements Verbose {
 
 		this.setLayout(new GridLayout(size, size));
 
-		((GridLayout) getLayout()).setHgap(10); 
-        ((GridLayout) getLayout()).setVgap(10);
+		((GridLayout) getLayout()).setHgap(10);
+		((GridLayout) getLayout()).setVgap(10);
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
 
@@ -37,6 +43,7 @@ public class LevelView extends JPanel implements Verbose {
 	public Level getLevel() {
 		return this.level;
 	}
+
 	public int getCellSize() {
 		return 100;
 	}
@@ -49,16 +56,14 @@ public class LevelView extends JPanel implements Verbose {
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
-		final int levelNumber = this.level.getLevelNumber();
 
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-        final int WINDOW_HEIGHT = (int) (1080 * 0.6);
+		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int tileSize = (levelNumber == 0) ? 150 : 75; 
-		final int segHeight = (levelNumber == 0) ? 10 : 5;  
+		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight)/2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight)/2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 
@@ -66,131 +71,82 @@ public class LevelView extends JPanel implements Verbose {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				if (levelNumber == 0 && tile == null) {
-					continue;
-				}
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
 
-				int coordX = horizontalLevelGap + i * (tileSize + segHeight);
-				int coordY = verticalLevelGap + j * (tileSize + segHeight);
+				if (tile == null) continue;
 
-				/*if (levelNumber == 0 && i == 1 && j == 2) {
-					coordX = WINDOW_WIDTH / 2 - tileSize / 2;
-					coordY = WINDOW_HEIGHT / 2 - tileSize / 2;
-				}*/
-				
-				g2d.setColor(new Color(217, 217, 217));
-				if (tile == null) g2d.setColor(new Color(230, 230, 230));
-
-        		g2d.fillRect(
-        			coordX,
-        			coordY,
-        			tileSize,
-        			tileSize
-        		);
-
-        		// Get tile type to display correct icon
-        		if (tile == null) continue;
-
-        		ImageIcon tileIcon = resizeImageIcon(tile.getIcon(), tileSize, tileSize);
-        		g2d.drawImage(
-        			tileIcon.getImage(),
-        			coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,
-        			tileIcon.getIconWidth(), tileIcon.getIconHeight(),
-        			tileIcon.getImageObserver()
-        		);
-
-        		// Calculate segment coords
-        		QuadLineNode[] edges = tile.getEdges();
-
-        		for (int k = 0; k < edges.length; k++) {
-        			if (visitedNodes.contains(edges[k])) continue;
-        			visitedNodes.add(edges[k]);
-
-        			System.out.println(edges[k].getCurrentContent());
-        			if (edges[k].getCurrentContent() != null) {
-        				int segXCoords = 0;
-        				int segYCoords = 0;
-        				int width = 0;
-        				int height = 0;
-
-	        			final int x = horizontalLevelGap + ((edges[k].getJPos() + 1)/2) * (tileSize + segHeight);
-	        			final int y = verticalLevelGap + ((edges[k].getIPos() + 1)/2) * (tileSize + segHeight);
-
-        				switch (k) {
-        					case 0: {
-        						segXCoords = x;
-        						segYCoords = y;
-        						width = tileSize;
-        						height = segHeight;
-        						break;
-        					}
-        					case 1: {
-        						segXCoords = x;
-        						segYCoords = y;
-        						width = segHeight;
-        						height = tileSize;
-        						break;
-        					}
-        					case 2: {
-        						segXCoords = x;
-        						segYCoords = y - segHeight;
-        						width = tileSize;
-        						height = segHeight;
-        						break;
-        					}
-        					case 3: {
-        						segXCoords = x - segHeight;
-        						segYCoords = y;
-        						width = segHeight;
-        						height = tileSize;
-        						break;
-        					}
-        				}
-						/*if (levelNumber == 0 && i == 1 && j == 2) {
-							segXCoords += (WINDOW_WIDTH / 2 - tileSize / 2) - coordX;
-							segYCoords += (WINDOW_HEIGHT / 2 - tileSize / 2) - coordY;
-						}*/
-
-        				this.paintSegment(g, segXCoords, segYCoords, width, height);
-        			}
-        		}
+				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 			}
 		}
-	}
 
-	private void paintSegment(Graphics g, int x, int y, int width, int height) {
-		final Graphics2D g2d = (Graphics2D) g;
+		for (int i = 0; i < size; i++) {
+			for (int j = 0; j < size; j++) {
+				final Tile tile = this.level.getTile(j, i);
 
-        g2d.setColor(Color.RED);
-        g2d.fillRect(
-			x,
-			y,
-			width,
-			height
-		);
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
+
+				if (tile == null) continue;
+
+				// Calculate segment coords
+				QuadLineNode[] edges = tile.getEdges();
+
+				for (int k = 0; k < edges.length; k++) {
+					if (visitedNodes.contains(edges[k])) continue;
+					visitedNodes.add(edges[k]);
+
+					// System.out.println("DISPLAYED NODE: " + (edges[k] instanceof QuadLineGarageNode));
+
+					if(edges[k] instanceof QuadLineGarageNode){
+						// Change color
+						GarageComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent().getType()
+						);
+					}
+					
+					if (edges[k].getCurrentContent() instanceof Segment) {
+						SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent().getType()
+						);
+					}
+				}
+			}
+		}
 	}
 
 	private void clickListeners() {
 		final int size = this.level.getSize();
 
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-        final int WINDOW_HEIGHT = (int) (1080 * 0.6);
+		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-        final int segHeight = 5;
-        final int tileSize = 75;
+		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight)/2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight)/2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				Point clickCoords = e.getPoint();
 
-				final int x = (int) (clickCoords.getX() - horizontalLevelGap - segHeight)/(tileSize + segHeight);
-				final int y = (int) (clickCoords.getY() - verticalLevelGap - segHeight)/(tileSize + segHeight);
+				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
+				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				LevelView.this.level.execute(y, x, level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x, LevelView.this.level.getUndoRedoModel());
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();
@@ -198,28 +154,47 @@ public class LevelView extends JPanel implements Verbose {
 		});
 	}
 
-	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
-        if (icon == null) return null;
-
-    	int imgWidth = icon.getIconWidth();
-    	int imgHeight = icon.getIconHeight();
-		
-    	int maxWidth = (int) (cellWidth * 0.3);
-    	int maxHeight = (int) (cellHeight * 0.3);
-
-    	double widthRatio = (double) maxWidth / imgWidth;
-    	double heightRatio = (double) maxHeight / imgHeight;
-    	double scaleFactor = Math.min(widthRatio, heightRatio); 
-
-    	int newWidth = (int) (imgWidth * scaleFactor);
-    	int newHeight = (int) (imgHeight * scaleFactor);
-
-    	if (newWidth <= 0 || newHeight <= 0) {
-    	    return icon; 
-    	}
-
-    	Image image = icon.getImage();
-    	Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-    	return new ImageIcon(resizedImage);
-    }
+	/*
+	 * public void rotateTile(TileUI rotationTile, JPanel cell) {
+	 * Icon icon = rotationTile.getIcon();
+	 * if (icon instanceof ImageIcon) {
+	 * ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
+	 * rotationTile.setIcon(rotatedIcon);
+	 * 
+	 * Component[] components = cell.getComponents();
+	 * for (Component component : components) {
+	 * if (component instanceof JLabel) {
+	 * ((JLabel) component).setIcon(rotatedIcon);
+	 * break;
+	 * }
+	 * }
+	 * 
+	 * cell.revalidate();
+	 * cell.repaint();
+	 * }
+	 * }
+	 * 
+	 * private ImageIcon rotateImageIcon(ImageIcon icon) {
+	 * int w = icon.getIconWidth();
+	 * int h = icon.getIconHeight();
+	 * 
+	 * BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+	 * Graphics2D g2d = img.createGraphics();
+	 * g2d.drawImage(icon.getImage(), 0, 0, null);
+	 * g2d.dispose();
+	 * 
+	 * BufferedImage rotatedImg = new BufferedImage(h, w,
+	 * BufferedImage.TYPE_INT_ARGB);
+	 * AffineTransform transform = new AffineTransform();
+	 * transform.translate(h / 2.0, w / 2.0);
+	 * transform.rotate(Math.toRadians(90));
+	 * transform.translate(-w / 2.0, -h / 2.0);
+	 * 
+	 * AffineTransformOp op = new AffineTransformOp(transform,
+	 * AffineTransformOp.TYPE_BILINEAR);
+	 * op.filter(img, rotatedImg);
+	 * 
+	 * return new ImageIcon(rotatedImg);
+	 * }
+	 */
 }

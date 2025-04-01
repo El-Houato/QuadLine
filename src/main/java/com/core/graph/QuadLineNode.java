@@ -19,11 +19,6 @@ public class QuadLineNode extends Node<Segment> {
 
 	public QuadLineNode(int i, int j) {
 		super(i, j);
-
-		// To test
-		if (i == 3 && j == 4) {
-			this.currentContent = new Segment(SegmentType.ZERO, false);
-		}
 	}
 
 	// TODO: Maybe false, depends of if the level can have more segments than garage or not

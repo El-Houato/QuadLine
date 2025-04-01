@@ -1,127 +1,93 @@
 package com.view.components;
 
-import com.core.segments.Segment;
 import com.core.segments.SegmentType;
+import com.core.graph.QuadLineNode;
 
 import javax.swing.*;
-
 import java.awt.*;
 
-/**
- * Classe représentant l'affichage graphique d'un segment sur une tuile.
- * Chaque segment peut être positionné sur un des bords de la tuile (UP, DOWN, LEFT, RIGHT).
- * 
- * Cette classe hérite de {@link JPanel} et utilise {@link Graphics2D} pour dessiner le segment.
- */
-public class SegmentComponent extends JPanel{
-    private Segment segment;
-    private SegmentPosition position;
-    private int cellSize;
+public class SegmentComponent {
+	private static int segHeight = 10;
 
-    public enum SegmentPosition {
-        UP, DOWN, LEFT, RIGHT
-    }
+	public static void paintComponent(
+		Graphics2D g2d, 
+		int k, 
+		int horizontalLevelGap, 
+		int verticalLevelGap,
+		QuadLineNode edge,
+		int tileSize,
+		SegmentType type
+	) {
+		g2d.setColor(Color.BLACK);
 
-    /**
-     * Constructeur de la vue d'un segment.
-     *
-     * @param segment  Le segment à afficher.
-     * @param position La position du segment sur la tuile.
-     * @param cellSize La taille de la cellule dans la grille.
-     */
-    public SegmentComponent(Segment segment, SegmentPosition position, int cellSize){
-        this.segment = segment;
-        this.position = position; 
-        this.cellSize=cellSize;
-        this.setOpaque(false) ;
-        setContentBounds(cellSize);
-    }
+		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
+		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;
 
-    /**
-     * Méthode de rendu du segment. Dessine une ligne selon sa position et son type.
-     *
-     * @param g L'objet {@link Graphics} utilisé pour le dessin.
-     */
-    @Override
-    protected void paintComponent(Graphics g){
-        super.paintComponent(g);
-        if (segment == null) {
-            System.out.println("[DEBUG] : This segment is null");
-            return;
-        }
-        System.out.println("[DEBUG] : This segment is not null, drawing segment ...");
-        Graphics2D g2d = (Graphics2D) g; 
-        g2d.setStroke(new BasicStroke(segment.isHeavy() ? 6 : 3));
-        g2d.setColor(getColorForType(segment.getType()));
+		switch (k) {
+			case 0: {
+				// TOP
+				g2d.fillRect(x - segHeight/2, y - segHeight/2, tileSize + segHeight, segHeight);
+				SegmentComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
+				return;
+			}
+			case 1: {
+				// LEFT
+				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
+				SegmentComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
+				return;
+			}
+			case 2: {
+				// BOTTOM
+				g2d.fillRect(x - segHeight/2, y - segHeight + segHeight/2, tileSize + segHeight, segHeight);
+				SegmentComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
+				return;
+			}
+			case 3: {
+				// RIGHT
+				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
+				SegmentComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
+				return;
+			}
+		}
+	}
 
-        int w = getWidth();
-        int h = getHeight();
+	private static void paintSquare(Graphics2D g2d, int x, int y) {
+		g2d.setColor(Color.WHITE);
+		g2d.fillRect(x - segHeight/4, y - segHeight/4, segHeight/2, segHeight/2);
+	}
 
-        int padding = 20;
+	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
+		g2d.setColor(Color.WHITE);
 
-        switch (position) {
-            case RIGHT:
-                g2d.drawLine(w / 2, h-padding, w / 2, padding);
-                this.setBounds(cellSize - 5, 0, 5, cellSize);
-                break;
-            case LEFT:
-                g2d.drawLine(w / 2, padding, w / 2, h-padding);
-                this.setBounds(0, 0, 5, cellSize); 
-                break;
-            case UP:
-                g2d.drawLine(padding, h / 2, w-padding, h / 2);
-                this.setBounds(0, 0, cellSize, 5); 
-                break;
-            case DOWN:
-                g2d.drawLine(padding, h / 2, w-padding, h / 2);
-                this.setBounds(0, cellSize - 5, cellSize, 5); 
-                break;
-        }
-    }
+		switch (type) {
+			case ONE: {
+				SegmentComponent.paintSquare(g2d, x, y);
+				return;
+			}
+			case TWO: {
+				if (!isVertical) {
+					SegmentComponent.paintSquare(g2d, x - segHeight/2, y);
+					SegmentComponent.paintSquare(g2d, x + segHeight/2, y);
+				} else {
+					SegmentComponent.paintSquare(g2d, x, y - segHeight/2);
+					SegmentComponent.paintSquare(g2d, x, y + segHeight/2);
+				}
+				return;
+			}
+			case THREE: {
+				if (!isVertical) {
+					SegmentComponent.paintSquare(g2d, x - segHeight, y);
+					SegmentComponent.paintSquare(g2d, x, y);
+					SegmentComponent.paintSquare(g2d, x + segHeight, y);
+				} else {
+					SegmentComponent.paintSquare(g2d, x, y - segHeight);
+					SegmentComponent.paintSquare(g2d, x, y);
+					SegmentComponent.paintSquare(g2d, x, y + segHeight);
+				}
+				return;
+			}
 
-    /**
-     * Retourne la couleur associée au type de segment.
-     *
-     * @param type Le type de segment ({@link SegmentType}).
-     * @return La couleur correspondant au type du segment.
-     */
-    private Color getColorForType(SegmentType type) {
-        switch (type) {
-            case ONE: return Color.RED;
-            case TWO: return Color.BLUE;
-            case THREE: return Color.GREEN;
-            default: return Color.BLACK;
-        }
-    }
-
-    public void setContent(Segment segment){
-        this.segment = segment;
-        repaint();
-    }
-
-    /**
-     * Définit la position et la taille de la vue du segment dans la cellule.
-     *
-     * @param cellSize La taille de la cellule contenant le segment.
-     */
-    public void setContentBounds(int cellSize) {
-        int segmentSize = cellSize / 2;
-        int offset = (cellSize - segmentSize) / 2;
-    
-        switch (position) {
-            case UP:
-                this.setBounds(offset, 0, segmentSize, segmentSize);
-                break;
-            case DOWN:
-                this.setBounds(offset, cellSize - segmentSize, segmentSize, segmentSize);
-                break;
-            case LEFT:
-                this.setBounds(0, offset, segmentSize, segmentSize);
-                break;
-            case RIGHT:
-                this.setBounds(cellSize - segmentSize, offset, segmentSize, segmentSize);
-                break;
-        }
-    }    
-    
+			default: return;
+		}
+	}
 }

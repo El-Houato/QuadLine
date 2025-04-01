@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ChallengeModeView extends JPanel implements Observable {
-
     private final int NUMBER_OF_LEVELS = 100; // Total number of levels
     private final int LEVELS_PER_PAGE = 20; // Levels per page
     private final int LEVELS_PER_ROW = 5; // Levels per row

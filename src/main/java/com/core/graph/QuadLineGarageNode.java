@@ -24,7 +24,7 @@ public class QuadLineGarageNode extends QuadLineNode {
 	}
 
 	public QuadLineGarageNode(int i, int j) {
-		this(i, j, SegmentType.ZERO);
+		this(i, j, SegmentType.ONE);
 	}
 
 	@Override
