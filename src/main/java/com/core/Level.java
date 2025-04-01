@@ -16,6 +16,7 @@ import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -83,51 +84,50 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
-		// We multiply by 2 to have integers manipulation in graph nodes coordinates
+	 private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
+		// On multiplie par 2 pour avoir des coordonnées d'entiers pour manipuler les nœuds dans le graphe
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
-
-		// Add tile to tiles matrix
+	
+		// Ajouter le tile à la matrice de tiles
 		this.tiles[i / 2][j / 2] = tile;
-
-		// Add edges to graph
-		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-
+	
+		// Ajouter des arêtes au graphe
+		// Pour éviter des erreurs, on ne doit pas inverser les coordonnées (i, j) -> (j, i)
+	
 		QuadLineNode node0;
 		QuadLineNode node1;
 		QuadLineNode node2;
 		QuadLineNode node3;
 
-
-		if(side1){
+		if (side1) {
 			node0 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i - 1, j))
 				.orElseGet(() -> new QuadLineGarageNode(i - 1, j));
-		}else{
+		} else {
 			node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
 				.orElseGet(() -> new QuadLineNode(i - 1, j));
 		}
 
-		if(side2){
-		    node1 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j - 1))
+		if (side2) {
+			node1 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j - 1))
 				.orElseGet(() -> new QuadLineGarageNode(i, j - 1));
-		}else{
-		    node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
+		} else {
+			node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
 				.orElseGet(() -> new QuadLineNode(i, j - 1));
 		}
 
-		if(side3){
+		if (side3) {
 			node2 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i + 1, j))
 				.orElseGet(() -> new QuadLineGarageNode(i + 1, j));
-		}else{
+		} else {
 			node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
 				.orElseGet(() -> new QuadLineNode(i + 1, j));
 		}
 
-		if(side4){
+		if (side4) {
 			node3 = Optional.ofNullable((QuadLineGarageNode) this.graph.getNodeByCoords(i, j + 1))
 				.orElseGet(() -> new QuadLineGarageNode(i, j + 1));
-		}else{
+		} else {
 			node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
 				.orElseGet(() -> new QuadLineNode(i, j + 1));
 		}
@@ -135,6 +135,8 @@ public class Level implements Observable, Verbose {
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
+	
+	
 
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
@@ -161,6 +163,7 @@ public class Level implements Observable, Verbose {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
 			
+			System.out.println("Tiles" + index);
 			boolean side1 = loadNode(reader, baseKey, 0);
 			boolean side2 = loadNode(reader, baseKey, 1);
 			boolean side3 = loadNode(reader, baseKey, 2);
@@ -174,9 +177,23 @@ public class Level implements Observable, Verbose {
 	}
 
 	private boolean loadNode(JSONFileManager reader, String baseKey, int index) {
-		boolean side = (boolean) reader.read(baseKey+ ".sides[" + index + "]"); 
-		System.out.println(side);
-		return side;
+		// Lire directement le tableau complet 'sides' du JSON
+		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		
+		// Vérifier que la liste 'sides' est valide et que l'index est dans les limites
+		if (sides != null && index >= 0 && index < sides.size()) {
+			// Récupérer l'objet à l'index spécifique
+			Map<String, Object> side = sides.get(index);
+			
+			if (side != null && side.containsKey("isGarage")) {
+				// Accéder à la valeur 'isGarage'
+				boolean isGarage = (boolean) side.get("isGarage");
+				System.out.println("Side " + index + " isGarage: " + isGarage);
+				return isGarage;
+			}
+		}
+		System.out.println("False");
+		return false;
 	}
 
 	private Tile createTile(String tileType, int i, int j, String direction) {
