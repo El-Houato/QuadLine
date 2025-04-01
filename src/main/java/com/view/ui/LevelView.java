@@ -11,7 +11,7 @@ import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
 
-import com.core.segments.Segment;
+import com.core.segments.*;
 
 import javax.swing.*;
 
@@ -93,14 +93,13 @@ public class LevelView extends JPanel implements Verbose {
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
+					System.out.println(edges[k]);
+
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
-					// System.out.println("DISPLAYED NODE: " + (edges[k] instanceof QuadLineGarageNode));
-
-					if (edges[k].getCurrentContent() == null) continue;
-					
 					if(edges[k] instanceof QuadLineGarageNode){
+						System.out.println("GARAGE");
 						// Change color
 						GarageComponent.paintComponent(
 							g2d,
@@ -109,11 +108,12 @@ public class LevelView extends JPanel implements Verbose {
 							verticalLevelGap,
 							edges[k],
 							tileSize,
-							edges[k].getCurrentContent().getType()
+							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 						);
 					}
-					
+				
 					if (edges[k].getCurrentContent() instanceof Segment) {
+						if (edges[k].getCurrentContent() == null) continue;
 						SegmentComponent.paintComponent(
 							g2d,
 							k,

@@ -90,10 +90,10 @@ public class Level implements Observable, Verbose {
 
 		this.tiles[i / 2][j / 2] = tile;
 
-		QuadLineNode node0 = getOrCreateNode(i - 1, j, side1);
-		QuadLineNode node1 = getOrCreateNode(i, j - 1, side2);
-		QuadLineNode node2 = getOrCreateNode(i + 1, j, side3);
-		QuadLineNode node3 = getOrCreateNode(i, j + 1, side4);
+		QuadLineNode node0 = this.getOrCreateNode(i - 1, j, side1);
+		QuadLineNode node1 = this.getOrCreateNode(i, j - 1, side2);
+		QuadLineNode node2 = this.getOrCreateNode(i + 1, j, side3);
+		QuadLineNode node3 = this.getOrCreateNode(i, j + 1, side4);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
@@ -102,7 +102,7 @@ public class Level implements Observable, Verbose {
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
-		
+
 		if (isGarage && node instanceof QuadLineGarageNode) {
 			return node;
 		} else if (!isGarage && node != null) {

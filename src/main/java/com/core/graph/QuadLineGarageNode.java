@@ -23,6 +23,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 		this(i, j, SegmentType.ONE);
 	}
 
+	public SegmentType getSegmentTypeAccepted() { return this.segmentTypeAccepted; }
+
 	@Override
 	public boolean isValid() {
 		System.out.println("Vérification du garage : " + this);
