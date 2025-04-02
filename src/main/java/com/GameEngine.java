@@ -7,8 +7,6 @@ import com.controller.GameController;
 import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.MusicScene;
 import com.view.ChallengeModeView;
 import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
@@ -76,9 +74,6 @@ public class GameEngine {
 
         // * OBSERVERS
         addAllObservers();
-
-        SoundManager.playMusic(MusicScene.TITLE_SCREEN);
-
     }
 
     public void start() {
@@ -148,7 +143,7 @@ public class GameEngine {
 
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
-        
+
     }
 
     public ChapterManager getChapterManager() {
