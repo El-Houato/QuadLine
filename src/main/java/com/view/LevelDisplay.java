@@ -33,10 +33,6 @@ public class LevelDisplay extends JPanel implements Observable {
 		this.add(undoRedoPanel(level), BorderLayout.SOUTH);
 	}
 
-	public LevelView getLevelView(){
-		return this.levelView;
-	}
-
 	private JPanel undoRedoPanel(Level level) {
 		JPanel buttonPanel = new JPanel();
 		buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -63,6 +59,10 @@ public class LevelDisplay extends JPanel implements Observable {
 		ImageIcon newIcon = new ImageIcon(imageRedim);
 		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
 		return new ImageIcon(imageRedim);
+	}
+
+	public InGameMenuBarView getMenuBar() {
+		return this.menuBar;
 	}
 
 	@Override

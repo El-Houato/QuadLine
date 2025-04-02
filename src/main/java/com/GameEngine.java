@@ -140,7 +140,6 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
-        //this.menuBarView.addObserver(this.menuController);
         
     }
 
