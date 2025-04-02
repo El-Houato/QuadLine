@@ -1,0 +1,27 @@
+package com.core.segments;
+
+/**
+ * Implements a Segment with a type and his heavyness.
+ * (Remember, an heavy segment has different properties)
+ * 
+ * @author Maxence ABRILE
+ * @since 2025-03-22 
+*/
+public class Segment {
+	private final SegmentType type;
+	private final boolean isHeavy;
+
+	public Segment(SegmentType type, boolean isHeavy) {
+		this.type = type;
+		this.isHeavy = isHeavy;
+	}
+
+	public SegmentType getType(){
+		return this.type;
+	}
+
+	// Getters
+	public boolean isHeavy() {
+		return this.isHeavy;
+	}
+}
