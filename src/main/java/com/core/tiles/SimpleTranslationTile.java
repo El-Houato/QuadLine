@@ -3,6 +3,7 @@ package com.core.tiles;
 import java.util.ArrayList;
 
 import com.core.graph.*;
+import com.util.graph.GraphLabel;
 public class SimpleTranslationTile extends Tile{
 
     private final Tile.Direction direction;
@@ -69,7 +70,23 @@ public class SimpleTranslationTile extends Tile{
 				break;
 			}
 		}
-        
+
+        int size = nodes.size();
+
+        for (int k = 0; k < size; k++) {
+			QuadLineNode first = nodes.get(k % size);
+			QuadLineNode second = nodes.get((k + 1) % size);
+
+			g.bindNodes(
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					second);
+
+			g.bindNodes(
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					first);
+		}
     }
 
 }
