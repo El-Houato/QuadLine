@@ -42,19 +42,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	*/
 	public void execute(GraphLabel label, UndoRedoModel u) {
-		if (isLevelSolved()) {
-			System.out.println("Level Solved");
-			return; 
-		}
+		if (isLevelSolved()) return; 
+
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-			if (segment != null) {
-				System.out.println("[DEBUG] Segment trouvé à la position : " + currentNode.getCoords()[0] + ", " + currentNode.getCoords()[1]);
-			}
 
 			if (segment == null) continue;
+
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
@@ -73,14 +69,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				previousNode != null &&
 				previousNode.getNextContent() == currentNode.getCurrentContent()
 			) {
-				System.out.println("[DEBUG] Double mouvement détecté sur " + currentNode);
 				currentNode.moveSeg(label);
 			}
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			System.out.println("appel sur node " + k);
 			this.nodes.get(k).update();
+
+			System.out.println(this.nodes.get(k).getClass());
 		}
 	}
 
@@ -137,7 +133,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i), null);
-			this.display();
 		}
 
 		final boolean isValidSolution = this.isValid();
@@ -201,16 +196,12 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
-				System.out.println("Garage trouvé : " + garage);
-        		System.out.println("Son contenu : " + garage.getCurrentContent());
-        		System.out.println("isValid() renvoie : " + garage.isValid());
 				if (!garage.isValid()) {
-					System.out.println("je rentre dans La condition");
 					return false;  // Un garage n'est pas rempli correctement
 				}
 			}
 		}
-		System.out.println("Tout est OKAYYYY");
+		
 		return true;  
 	}
 }

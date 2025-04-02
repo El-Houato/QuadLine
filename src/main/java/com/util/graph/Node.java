@@ -1,4 +1,5 @@
 package com.util.graph;
+import com.util.Verbose;
 
 import java.util.Set;
 import java.util.HashMap;
@@ -12,7 +13,7 @@ import java.util.HashMap;
  * @author Maxence ABRILE
  * @since 2025-03-22
 */
-public class Node<T> {
+public class Node<T> implements Verbose {
 	private boolean hasContentChanged = false;
 
 	protected int[] coords;
@@ -44,7 +45,7 @@ public class Node<T> {
 
 	public Set<GraphLabel> getPathKeys() { return this.paths.keySet(); }
 
-	public boolean isEmpty() { return this.nextContent != null; }
+	public boolean isEmpty() { return this.nextContent == null; }
 
 	public HashMap<GraphLabel, Node<T>> getPaths() { return this.paths; }
 
@@ -80,11 +81,14 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void moveSeg(GraphLabel path) {
-		if (!this.paths.containsKey(path)) {
-			return;
-		}
+		if (!this.paths.containsKey(path)) return;
+
+		this.log("Moving content to (" + this.paths.get(path).coords[1] + ", " + this.paths.get(path).coords[0] + "): " + this.currentContent);
+
 		Node<T> destinationNode = this.paths.get(path);
 		destinationNode.setNext(this.currentContent);
+
+		this.currentContent = null;
 		this.hasContentChanged = true;
 	}
 	
@@ -99,8 +103,10 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void setContent(T content) {
-		//! Changement effectué ici
+		this.log("Setting content: " + content);
 		this.currentContent = content;
+
+		this.hasContentChanged = true;
 	}
 
 	/**
@@ -112,6 +118,8 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void setNext(T next) {
+		this.log("Setting next content: " + next);
+
 		this.nextContent = next;
 		this.hasContentChanged = true;
 	}
@@ -123,9 +131,10 @@ public class Node<T> {
  	 * @since 2025-03-22
 	 */
 	public void update() {
-		if (!this.hasContentChanged) {
-			return;
-		}
+		if (this.nextContent == null) return;
+
+		this.log("Updating contents (" + this.coords[1] + ", " + this.coords[0] + "): " + this.currentContent + " -> " + this.nextContent);
+
 		this.currentContent = this.nextContent;
 		this.nextContent = null;
 		this.hasContentChanged = false;

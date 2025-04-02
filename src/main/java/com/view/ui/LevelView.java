@@ -93,14 +93,10 @@ public class LevelView extends JPanel implements Verbose {
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
-					System.out.println(edges[k]);
-
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
 					if(edges[k] instanceof QuadLineGarageNode){
-						System.out.println("GARAGE");
-						// Change color
 						GarageComponent.paintComponent(
 							g2d,
 							k,

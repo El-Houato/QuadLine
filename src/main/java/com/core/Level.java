@@ -111,12 +111,28 @@ public class Level implements Observable, Verbose {
 
 		return isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j);
 	}
+
+	private void replaceNode(QuadLineNode newNode) {
+		for (Tile[] tileRow : this.tiles) {
+			for (Tile tile : tileRow) {
+				if (tile == null) continue;
+				
+				tile.replaceNode(newNode);
+			}
+		}
+
+		this.graph.replaceNode(newNode);
+	}
 	
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 	
 		loadTiles(reader);
 		linkRotationTiles(reader);
+
+		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
+		this.replaceNode(garage);
+
 		loadSegments(reader);
 	
 		this.bindTiles();
@@ -137,7 +153,6 @@ public class Level implements Observable, Verbose {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
 			
-			System.out.println("Tiles" + index);
 			boolean side1 = loadNode(reader, baseKey, 0);
 			boolean side2 = loadNode(reader, baseKey, 1);
 			boolean side3 = loadNode(reader, baseKey, 2);
@@ -162,11 +177,10 @@ public class Level implements Observable, Verbose {
 			if (side != null && side.containsKey("isGarage")) {
 				// Accéder à la valeur 'isGarage'
 				boolean isGarage = (boolean) side.get("isGarage");
-				System.out.println("Side " + index + " isGarage: " + isGarage);
 				return isGarage;
 			}
 		}
-		System.out.println("False");
+
 		return false;
 	}
 
@@ -221,15 +235,6 @@ public class Level implements Observable, Verbose {
 			this.placeSegment(segmentX, segmentY);
 			index++;
 		}
-
-		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
-		this.graph.replaceNode(garage);
-
-		System.out.println("SUPPOSED GARAGE NODE: " + this.graph.getNodeByCoords(3, 6));
-
-		this.bindTiles();
-
-		this.display();
 	}
 
 	private void placeSegment(int x, int y) {
@@ -240,18 +245,6 @@ public class Level implements Observable, Verbose {
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	/**
-	 * Executes level with a test action.
-	 * 
-	 * @return void
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	*/
-	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), null);
 	}
 
 	/**
@@ -266,13 +259,15 @@ public class Level implements Observable, Verbose {
 		if (u == null) {
 			System.err.println("UndoRedo Model is null");
 		}
+
 		this.tiles[y][x].execute(this.graph, u);
+		
 		if (graph.isLevelSolved()) {
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
 
-        System.out.println("\n\n\n\n");
-		this.display();
+        this.log("\n");
+		// this.display();
 	}
 
 	/**

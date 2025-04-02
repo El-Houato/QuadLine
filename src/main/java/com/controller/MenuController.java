@@ -102,8 +102,6 @@ public class MenuController implements Observer {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
-                    System.out.println(this.manager.gameState);
-                    System.out.println(this.manager.prevGameState.toString());
                     this.manager.getNavigationView().setVisible(false);
                 }
                 SoundManager.playMusic(mode);
