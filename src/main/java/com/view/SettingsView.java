@@ -110,7 +110,7 @@ public class SettingsView extends JPanel implements Observable {
 
         add(slidersPanel);
 
-        // Bouton EXIT stylé
+        // Bouton EXIT
         JButton exitButton = new JButton("EXIT");
         exitButton.setFont(new Font("Segoe UI", Font.BOLD, 18));
         exitButton.setForeground(Color.WHITE);
@@ -129,15 +129,10 @@ public class SettingsView extends JPanel implements Observable {
                 exitButton.setBackground(new Color(135, 206, 250));
             }
         });
-        // Action du bouton EXIT : revenir à l'état précédent
         exitButton.addActionListener(e -> {
-            // Supposons que SceneManager possède une méthode pour revenir à l'état
-            // précédent.
-            // Remplacez 'setState(getPreviousState())' par votre logique.
             notifyObservers(this, this.sceneManager.prevGameState, "CHANGE_GAMESTATE");
         });
 
-        // Ajout d'un espace vertical et du bouton dans un panneau transparent
         add(Box.createRigidArea(new Dimension(0, 20)));
         JPanel exitPanel = new JPanel();
         exitPanel.setOpaque(false);
@@ -146,12 +141,11 @@ public class SettingsView extends JPanel implements Observable {
 
     }
 
-    // Création d'un slider stylisé
     private JSlider createStyledSlider(int initialValue) {
         JSlider slider = new JSlider(0, 100, initialValue);
         slider.setDoubleBuffered(true);
-        slider.setOpaque(true); // Passe le slider en opaque pour éviter les artefacts
-        slider.setBackground(new Color(20, 20, 40)); // Choisis une couleur qui se fond avec ton fond dégradé
+        slider.setOpaque(true);
+        slider.setBackground(new Color(20, 20, 40));
         slider.setMajorTickSpacing(25);
         slider.setPaintTicks(true);
         slider.setPaintLabels(true);
