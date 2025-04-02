@@ -1,5 +1,3 @@
-package com.controller;
-
 import com.view.ui.LevelView;
 
 //TODO : Voir avec Sarah sur l'avenir de cette classe

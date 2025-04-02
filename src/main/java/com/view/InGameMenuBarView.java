@@ -9,19 +9,23 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+
 import com.GameEngine.GameState;
-import com.SceneManager;
+import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
 public class InGameMenuBarView extends JPanel implements Observable {
-	private SceneManager sceneManager;
+	private Level level;
+	private JLabel timeLabel;
 	private JButton home;
 	private JButton settings;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public InGameMenuBarView() {
+	public InGameMenuBarView(Level level) {
+		this.level = level;
 		this.setLayout(new BorderLayout());
 		this.setPreferredSize(new Dimension(400, 70));
 		this.setBackground(Color.WHITE);
@@ -34,8 +38,10 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
+		this.timeLabel = new JLabel("Temps écoulé : 0:00");
 
 		this.add(this.home, BorderLayout.WEST);
+		this.add(this.timeLabel, BorderLayout.CENTER);
 		this.add(this.settings, BorderLayout.EAST);
 	}
 
@@ -52,6 +58,12 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		ImageIcon newIcon = new ImageIcon(imageRedim);
 		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
 		return new ImageIcon(imageRedim);
+	}
+
+	public void updateTimeLabel() {
+	    this.timeLabel.setText("Temps écoulé : " + this.level.getFormattedElapsedTime());
+		this.timeLabel.revalidate();
+		repaint();
 	}
 
 	@Override

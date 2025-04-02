@@ -10,8 +10,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import com.GameEngine;
-import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -21,12 +19,10 @@ public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
 	private InGameMenuBarView menuBar;
 	private final List<Observer> observers = new ArrayList<>();
-	private GameEngine gameEngine;
 
-	public LevelDisplay(Level level, GameEngine gameEngine) {
+	public LevelDisplay(Level level) {
 		this.levelView = new LevelView(level);
-		this.gameEngine = gameEngine;
-		this.menuBar = this.gameEngine.getMenuBarView();
+		this.menuBar = new InGameMenuBarView(level);
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
@@ -60,6 +56,10 @@ public class LevelDisplay extends JPanel implements Observable {
 		ImageIcon newIcon = new ImageIcon(imageRedim);
 		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
 		return new ImageIcon(imageRedim);
+	}
+
+	public InGameMenuBarView getMenuBar() {
+		return this.menuBar;
 	}
 
 	@Override

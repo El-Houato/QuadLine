@@ -12,8 +12,6 @@ import java.util.List;
 /**
  * La classe MultiplayerModeView est une vue qui affiche le mode multijoueur
  */
-// TODO: Update la vue plus tard lorsque le jeu aura une vraie implémentation du
-// mode multijoueur
 
 public class MultiplayerModeView extends JPanel implements Observable {
 

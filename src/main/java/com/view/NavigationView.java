@@ -60,11 +60,11 @@ public class NavigationView extends JPanel implements Observable {
         survivalModeButton.addActionListener(e -> notifyObservers(this, GameState.SURVIVAL_MODE, "CHANGE_GAMESTATE"));
         survivalModeButton.addMouseListener(handCursorAdapter);
 
-        // Bouton Multiplayer Mode
-        SVGButton multiplayerModeButton = new SVGButton("assets/image/buttons/MultiButton.svg");
-        multiplayerModeButton
-                .addActionListener(e -> notifyObservers(this, GameState.MULTIPLAYER_MODE, "CHANGE_GAMESTATE"));
-        multiplayerModeButton.addMouseListener(handCursorAdapter);
+        // Bouton Settings
+        SVGButton settingsButton = new SVGButton("assets/image/buttons/SettingsButton.svg");
+        settingsButton
+                .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
+        settingsButton.addMouseListener(handCursorAdapter);
 
         // Chargement de l'image de fond
         BufferedImage background = null;
@@ -100,7 +100,7 @@ public class NavigationView extends JPanel implements Observable {
         buttonPanel.add(survivalModeButton, gbc);
 
         gbc.gridx = 4;
-        buttonPanel.add(multiplayerModeButton, gbc);
+        buttonPanel.add(settingsButton, gbc);
 
         // Ajout du panneau des boutons au centre de ImagePanel
         imagePanel.add(buttonPanel, BorderLayout.CENTER);

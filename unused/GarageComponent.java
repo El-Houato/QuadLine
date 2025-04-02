@@ -1,5 +1,3 @@
-package com.view.components;
-
 import com.core.graph.QuadLineGarageNode;
 import com.core.segments.Segment;
 import com.core.segments.SegmentType;

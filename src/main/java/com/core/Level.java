@@ -3,6 +3,8 @@ package com.core;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.json.JSONFileManager;
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.util.Verbose;
 
 import com.core.segments.*;
@@ -15,10 +17,11 @@ import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.model.UndoRedoModel;
 
-import java.awt.Component;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import javax.swing.Timer;
+
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -28,12 +31,16 @@ import java.util.Optional;
  * @author Marc YOUNAN
  * @author Ouahid HOUAT
  * @author Sarah El MAHBOUB
- * @since 2025-03-22 
-*/
+ * @since 2025-03-22
+ */
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
 	private UndoRedoModel undoRedo;
+
+	// Timer properties
+	private long elapsedTime;
+	private Timer timer;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -41,6 +48,9 @@ public class Level implements Observable, Verbose {
 		this.tiles = new Tile[n][n];
 		this.graph = new QuadLineGraph();
 		this.undoRedo = new UndoRedoModel(this.graph);
+		this.elapsedTime = 0;
+		timer = new Timer(1000, e -> updateElapsedTime()); 
+        timer.start();
 		this.log("New level created.");
 	}
 
@@ -69,22 +79,26 @@ public class Level implements Observable, Verbose {
 	 * @return void
 	 * 
 	 * @implNote Node coordinates are twice the tile ones.
-	 * Each node is between two tiles. Tiles have integer coordinates,
-	 * so to avoid node coordinates like (1, 0.5), all values are multiplied
-	 * by 2, resulting in (2, 1). After node creation, no further calculations
-	 * are needed to link a tile to its nodes.
+	 *           Each node is between two tiles. Tiles have integer coordinates,
+	 *           so to avoid node coordinates like (1, 0.5), all values are
+	 *           multiplied
+	 *           by 2, resulting in (2, 1). After node creation, no further
+	 *           calculations
+	 *           are needed to link a tile to its nodes.
 	 * 
-	 * <strong>WARNING!</strong> DO NOT add, permute, or delete any of the nodes 
-	 * created below. Performing any of these actions may cause the algorithm to 
-	 * fail and lead to critical bugs or fatal errors.
+	 *           <strong>WARNING!</strong> DO NOT add, permute, or delete any of the
+	 *           nodes
+	 *           created below. Performing any of these actions may cause the
+	 *           algorithm to
+	 *           fail and lead to critical bugs or fatal errors.
 	 * 
 	 * @author Maxence ABRILE
 	 * @author Mohammed IBRIR
 	 * @author Marc YOUNAN
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
-	 * @since 2025-03-22 
- 	*/
+	 * @since 2025-03-22
+	 */
 	private void addTile(Tile tile) {
 		// We multiply by 2 to have integers manipulation in graph nodes coordinates
 		final int i = tile.getIPos() * 2;
@@ -110,53 +124,63 @@ public class Level implements Observable, Verbose {
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
-		
+
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 
+		loadTiles(reader);
+		linkRotationTiles(reader);
+		handleGarages(reader);
+		loadSegments(reader);
+
+		this.bindTiles();
+	}
+
+	private void loadTiles(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null) {
+			if (reader.read(baseKey + ".i") == null)
 				break;
-			}
 
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
-
 			String direction = (String) reader.read(baseKey + ".direction");
 
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
 
-			Tile newTile = null;
-
-			if ("translation".equals(tileType)) {
-				newTile = new TranslationTile(i, j, 4, Direction.fromInt(direction));
-			} else if ("rotation".equals(tileType)) {
-				newTile = new RotationTile(i, j, 4);
-			} else if ("inert".equals(tileType)) {
-				newTile = new Tile(i, j, 4);
-			} else if ("linked_rotation".equals(tileType)) {
-				newTile = new LinkedRotationTile(i, j, 4, null); // On met `null` temporairement
-			}
-
-			if (newTile != null) {
+			Tile newTile = createTile(tileType, i, j, direction);
+			if (newTile != null)
 				this.addTile(newTile);
-			}
 
 			index++;
 		}
+	}
 
-		// **Deuxième boucle pour relier les LinkedTiles**
-		index = 1;
+	private Tile createTile(String tileType, int i, int j, String direction) {
+		switch (tileType) {
+			case "translation":
+				return new TranslationTile(i, j, 4, Direction.fromInt(direction));
+			case "rotation":
+				return new RotationTile(i, j, 4);
+			case "inert":
+				return new Tile(i, j, 4);
+			case "linked_rotation":
+				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
+			default:
+				return null;
+		}
+	}
+
+	private void linkRotationTiles(JSONFileManager reader) {
+		int index = 1;
 		while (true) {
 			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null) {
+			if (reader.read(baseKey + ".i") == null)
 				break;
-			}
 
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
@@ -174,29 +198,76 @@ public class Level implements Observable, Verbose {
 
 			index++;
 		}
+	}
 
-
-		index = 1;
-		while(true){
-			String baseKey = "Segment" + index;
-			if (reader.read(baseKey + ".x") == null) {
+	private void handleGarages(JSONFileManager reader) {
+		int index = 1;
+		while (true) {
+			String baseKey = "tile" + index;
+			if (reader.read(baseKey + ".i") == null)
 				break;
+
+			int i = (int) reader.read(baseKey + ".i");
+			int j = (int) reader.read(baseKey + ".j");
+
+			List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+			if (sides != null) {
+				for (int sideIndex = 0; sideIndex < sides.size(); sideIndex++) {
+					if ((boolean) sides.get(sideIndex).getOrDefault("isGarage", false)) {
+						createGarageNode(i, j, sideIndex);
+					}
+				}
 			}
+
+			index++;
+		}
+	}
+
+	private void createGarageNode(int i, int j, int sideIndex) {
+		int nodeX = i * 2;
+		int nodeY = j * 2;
+
+		switch (sideIndex) {
+			case 0:
+				nodeX -= 1;
+				break; // Gauche
+			case 1:
+				nodeX += 1;
+				break; // Droite
+			case 2:
+				nodeY -= 1;
+				break; // Haut
+			case 3:
+				nodeY += 1;
+				break; // Bas
+			default:
+				System.out.println("Erreur : index de côté inconnu pour la tuile (" + i + ", " + j + ")");
+				return;
+		}
+		QuadLineGarageNode garage = new QuadLineGarageNode(nodeX, nodeY);
+		this.graph.replaceNode(garage);
+
+		System.out.println("GarageNode créé à (" + nodeX + ", " + nodeY + ")");
+		if (this.graph.getNodeByCoords(nodeX, nodeY) instanceof QuadLineGarageNode) {
+			System.out.println("GarageNode correctement enregistré !");
+		} else {
+			System.out.println("Erreur : GarageNode non trouvé après remplacement !");
+		}
+	}
+
+	private void loadSegments(JSONFileManager reader) {
+		int index = 1;
+		while (true) {
+			String baseKey = "Segment" + index;
+			if (reader.read(baseKey + ".x") == null)
+				break;
 
 			int segmentX = (int) reader.read(baseKey + ".x");
 			int segmentY = (int) reader.read(baseKey + ".y");
 
 			this.placeSegment(segmentX, segmentY);
-
 			index++;
 		}
-
-		QuadLineGarageNode garage = new QuadLineGarageNode(6, 3);
-		this.graph.replaceNode(garage);
-
-		System.out.println(this.graph.getNodeByCoords(6, 3) instanceof QuadLineGarageNode);
-
-		this.bindTiles();
 	}
 
 	private void placeSegment(int x, int y) {
@@ -204,26 +275,10 @@ public class Level implements Observable, Verbose {
 
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.ONE, false)); // On place le segment
+			System.out.println("Segment placed: " + targetNode.getCurrentContent());
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	public void createLinkedTestLevel() {
-		if (this.tiles.length != 4) {
-			throw new RuntimeException("Cannot create test level for rotation with more or less than 3 tiles.");
-		}
-		System.out.println("Creating test level with Linked Tiles...");
-
-		Tile t1 = new Tile(1, 2, 4);
-		TranslationTile t2 = new TranslationTile(2, 2, 4, Tile.Direction.RIGHT);
-		LinkedRotationTile t3 = new LinkedRotationTile(3, 2, 4, t1);
-
-		this.addTile(t1);
-		this.addTile(t2);
-		this.addTile(t3);
-
-		this.bindTiles();
 	}
 
 	/**
@@ -233,7 +288,7 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void execTest() {
 		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), null);
 	}
@@ -245,20 +300,22 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
-		// this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+		if (graph.isLevelSolved()) {
+			this.stopTimer();
+            notifyObservers(this, null, "GAME_FINISHED"); 
+        }
 	}
 
 	/**
 	 * Binds every tiles to each other
 	 * 
 	 * @return void
-	*/
+	 */
 	private void bindTiles() {
 		this.log("Binding tiles.");
-
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null)
@@ -271,11 +328,12 @@ public class Level implements Observable, Verbose {
 
 	/**
 	 * Implements backtracking algorithm to solve any level.
-	 * It also uses memoisation making research lighter in terms of calculus and 
-	 * getPossibleMoves() method to search all the moves having an impact on the game.
+	 * It also uses memoisation making research lighter in terms of calculus and
+	 * getPossibleMoves() method to search all the moves having an impact on the
+	 * game.
 	 * 
 	 * @param currentPath ArrayList<GraphLabel>
-	 * @param depth int (maximum recursion depth)
+	 * @param depth       int (maximum recursion depth)
 	 * 
 	 * @return ArrayList<GraphLabel> (solution, can be null)
 	 * 
@@ -283,11 +341,13 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
-	*/
+	 */
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
-		if (depth < 0) return null;
+		if (depth < 0)
+			return null;
 
-		if (this.graph.isValidSolution(currentPath)) return currentPath;
+		if (this.graph.isValidSolution(currentPath))
+			return currentPath;
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
@@ -313,11 +373,13 @@ public class Level implements Observable, Verbose {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 * 
-	 * @see Level#backtrack() 
-	*/
+	 * @see Level#backtrack()
+	 */
 	public GraphLabel[] solve(int depth) {
-		if (this.graph.isValid()) return new GraphLabel[0];
-		if (depth < 1) return new GraphLabel[0];
+		if (this.graph.isValid())
+			return new GraphLabel[0];
+		if (depth < 1)
+			return new GraphLabel[0];
 
 		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
 		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
@@ -350,10 +412,38 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
+	private void updateElapsedTime() {
+        this.elapsedTime++;
+        notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
+    }
+
+	public void stopTimer() {
+		this.timer.stop();
+	}
+
+	public String getFormattedElapsedTime() {
+    	long minutes = this.elapsedTime / 60;
+    	long seconds = this.elapsedTime % 60;
+		String min = "";
+		String sec = "";
+		if (minutes < 10) {
+			min += "0" + minutes;
+		}
+		else {
+			min += minutes;
+		}
+		if (seconds < 10) {
+			sec += "0" + seconds;
+		}
+		else {
+			sec += seconds;
+		}
+    	return min + " : " + sec;
+	}
+
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
 	}
 
 }
-
