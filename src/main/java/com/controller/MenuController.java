@@ -11,6 +11,7 @@ import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
 import com.view.ui.VictoryPopup;
 
@@ -147,6 +148,7 @@ public class MenuController implements Observer {
                 this.gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
 
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel(), this.gameEngine));
+                //this.gameEngine.setMenuBarView(new InGameMenuBarView(this.gameEngine.getLevel()));
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
@@ -172,6 +174,11 @@ public class MenuController implements Observer {
         if (action.equals("GAME_FINISHED")) {
             System.out.println("appeler");
             SwingUtilities.invokeLater(() -> new VictoryPopup(manager).setVisible(true));
+        }
+        if (action.equals("TIME_UPDATED")) {
+            if (this.gameEngine.getMenuBarView() != null) {
+                this.gameEngine.getMenuBarView().updateTimeLabel();
+            }
         }
     }
 

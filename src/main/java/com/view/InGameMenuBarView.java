@@ -12,6 +12,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
 import com.GameEngine.GameState;
 import com.core.Level;
 import com.util.Observable;
@@ -60,12 +62,10 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		return new ImageIcon(imageRedim);
 	}
 
-	@Override
-	protected void paintComponent(Graphics g) {
-	    super.paintComponent(g);
-	    if (this.level != null) {
-	        this.timeLabel.setText("Temps : " + level.getFormattedElapsedTime());
-	    }
+	public void updateTimeLabel() {
+	    this.timeLabel.setText("Temps écoulé : " + this.level.getFormattedElapsedTime());
+		this.timeLabel.revalidate();
+		repaint();
 	}
 
 	@Override

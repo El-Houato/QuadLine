@@ -115,7 +115,7 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.multiplayerModeView = new MultiplayerModeView();
         this.levelDisplay = null;
-        this.menuBarView = new InGameMenuBarView(this.level);
+        this.menuBarView = null;
     }
 
     private void addAllPanels() {
@@ -140,7 +140,7 @@ public class GameEngine {
         this.sceneManager.getNavigationView().addObserver(this.menuController);
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
-        this.menuBarView.addObserver(this.menuController);
+        //this.menuBarView.addObserver(this.menuController);
         
     }
 

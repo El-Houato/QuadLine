@@ -25,7 +25,7 @@ public class LevelDisplay extends JPanel implements Observable {
 	public LevelDisplay(Level level, GameEngine gameEngine) {
 		this.levelView = new LevelView(level);
 		this.gameEngine = gameEngine;
-		this.menuBar = this.gameEngine.getMenuBarView();
+		this.menuBar = new InGameMenuBarView(level);
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);

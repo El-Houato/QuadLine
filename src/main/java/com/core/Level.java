@@ -19,7 +19,8 @@ import com.model.UndoRedoModel;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Timer;
+import javax.swing.Timer;
+
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -37,10 +38,8 @@ public class Level implements Observable, Verbose {
 	private UndoRedoModel undoRedo;
 
 	// Timer properties
-    private long startTime;
-	private boolean timerRunning;
 	private long elapsedTime;
-	private long lastNotifiedSeconds = -1;
+	private Timer timer;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -48,8 +47,9 @@ public class Level implements Observable, Verbose {
 		this.tiles = new Tile[n][n];
 		this.graph = new QuadLineGraph();
 		this.undoRedo = new UndoRedoModel(this.graph);
-		this.timerRunning = false;
-		this.startTimer();
+		this.elapsedTime = 0;
+		timer = new Timer(1000, e -> updateElapsedTime()); 
+        timer.start();
 		this.log("New level created.");
 	}
 
@@ -389,31 +389,34 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	public void startTimer() {
-		this.startTime = System.currentTimeMillis();
-		this.timerRunning = true;
-	}
+	private void updateElapsedTime() {
+        this.elapsedTime++;
+		System.out.println("Temps écoulé : " + elapsedTime + " secondes");
+        notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
+    }
 
 	public void stopTimer() {
-		if (this.timerRunning) {
-			long endTime = System.currentTimeMillis();
-        	this.elapsedTime = endTime - this.startTime;
-			this.timerRunning = false;
-		}
+		this.timer.stop();
 	}
 
 	public String getFormattedElapsedTime() {
-		long currentTime = this.timerRunning ? System.currentTimeMillis() : this.startTime + this.elapsedTime;
-    	long elapsedSeconds = (currentTime - this.startTime) / 1000;
-
-		if (elapsedSeconds != lastNotifiedSeconds) {
-            lastNotifiedSeconds = elapsedSeconds;
-            notifyObservers(this, null, "TIME_UPDATED");
-        }
-
-    	long minutes = elapsedSeconds / 60;
-    	long seconds = elapsedSeconds % 60;
-    	return minutes + " : " + (seconds < 10 ? "0" + seconds : seconds);
+    	long minutes = this.elapsedTime / 60;
+    	long seconds = this.elapsedTime % 60;
+		String min = "";
+		String sec = "";
+		if (minutes < 10) {
+			min += "0" + minutes;
+		}
+		else {
+			min += minutes;
+		}
+		if (seconds < 10) {
+			sec += "0" + seconds;
+		}
+		else {
+			sec += seconds;
+		}
+    	return min + " : " + sec;
 	}
 
 	@Override
