@@ -391,7 +391,6 @@ public class Level implements Observable, Verbose {
 
 	private void updateElapsedTime() {
         this.elapsedTime++;
-		System.out.println("Temps écoulé : " + elapsedTime + " secondes");
         notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
     }
 
