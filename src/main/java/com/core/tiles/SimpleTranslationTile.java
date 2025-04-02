@@ -1,5 +1,7 @@
 package com.core.tiles;
 
+import java.util.ArrayList;
+
 import com.core.graph.*;
 public class SimpleTranslationTile extends Tile{
 
@@ -22,31 +24,33 @@ public class SimpleTranslationTile extends Tile{
         final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-		int vOffset = 0;
-		int hOffset = 0;
+        ArrayList<QuadLineNode> nodes = null;
 
-		QuadLineNode node = null;
-		
-		if (this.direction == Tile.Direction.UP) {
-			vOffset = 2;
-			node = this.nodes.get(2);
+		switch (this.direction) {
+			case UP: {
+				nodes = g.getNodesByYAxis(j);
+				nodes.sort((a, b) -> -1 * Integer.compare(a.getIPos(), b.getIPos()));
+				break;
+			}
+			case DOWN: {
+				nodes = g.getNodesByYAxis(j);
+				nodes.sort((a, b) -> 1 * Integer.compare(a.getIPos(), b.getIPos()));
+				break;
+			}
+
+			case LEFT: {
+				nodes = g.getNodesByXAxis(i);
+				nodes.sort((a, b) -> -1 * Integer.compare(a.getJPos(), b.getJPos()));
+				break;
+			}
+			case RIGHT: {
+				nodes = g.getNodesByXAxis(i);
+				nodes.sort((a, b) -> 1 * Integer.compare(a.getJPos(), b.getJPos()));
+				break;
+			}
 		}
 
-		if (this.direction == Tile.Direction.DOWN) {
-			vOffset = -2;
-			node = this.nodes.get(0);
-		}
-
-		if (this.direction == Tile.Direction.RIGHT) {
-			hOffset = -2;
-			node = this.nodes.get(1);
-		}
-
-		if (this.direction == Tile.Direction.LEFT) {
-			hOffset = 2;
-			node = this.nodes.get(3);
-		}
 
     }
-    
+
 }
