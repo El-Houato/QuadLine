@@ -206,6 +206,8 @@ public class Level implements Observable, Verbose {
 				return new Tile(i, j, 4);
 			case "linked_rotation":
 				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
+			case "simpletranslation":
+				return new SimpleTranslationTile(i, j, i, Direction.fromInt(direction));
 			default:
 				return null;
 		}
