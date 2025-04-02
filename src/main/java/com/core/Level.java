@@ -20,6 +20,8 @@ import com.model.UndoRedoModel;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import javax.swing.Timer;
+
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -36,12 +38,19 @@ public class Level implements Observable, Verbose {
 	private QuadLineGraph graph;
 	private UndoRedoModel undoRedo;
 
+	// Timer properties
+	private long elapsedTime;
+	private Timer timer;
+	
 	private final List<Observer> observers = new ArrayList<>();
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new QuadLineGraph();
 		this.undoRedo = new UndoRedoModel(this.graph);
+		this.elapsedTime = 0;
+		timer = new Timer(1000, e -> updateElapsedTime()); 
+        timer.start();
 		this.log("New level created.");
 	}
 
@@ -295,8 +304,9 @@ public class Level implements Observable, Verbose {
 	public void execute(int y, int x, UndoRedoModel u) {
 		this.tiles[y][x].execute(this.graph, u);
 		if (graph.isLevelSolved()) {
-			notifyObservers(this, null, "GAME_FINISHED");
-		}
+			this.stopTimer();
+            notifyObservers(this, null, "GAME_FINISHED"); 
+        }
 	}
 
 	/**
@@ -400,6 +410,35 @@ public class Level implements Observable, Verbose {
 				this.tiles[i][j].display();
 			}
 		}
+	}
+
+	private void updateElapsedTime() {
+        this.elapsedTime++;
+        notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
+    }
+
+	public void stopTimer() {
+		this.timer.stop();
+	}
+
+	public String getFormattedElapsedTime() {
+    	long minutes = this.elapsedTime / 60;
+    	long seconds = this.elapsedTime % 60;
+		String min = "";
+		String sec = "";
+		if (minutes < 10) {
+			min += "0" + minutes;
+		}
+		else {
+			min += minutes;
+		}
+		if (seconds < 10) {
+			sec += "0" + seconds;
+		}
+		else {
+			sec += seconds;
+		}
+    	return min + " : " + sec;
 	}
 
 	@Override
