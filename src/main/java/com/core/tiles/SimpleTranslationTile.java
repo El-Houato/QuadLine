@@ -87,6 +87,11 @@ public class SimpleTranslationTile extends Tile{
 			QuadLineNode first = nodes.get(k % size);
 			QuadLineNode second = nodes.get((k + 1) % size);
 
+            System.out.println("----------------------");
+            System.out.println(first);
+            System.out.println(second);
+            System.out.println("----------------------");
+
 			g.bindNodes(
 					first,
 					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
