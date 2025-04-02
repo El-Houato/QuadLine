@@ -65,17 +65,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			// System.out.println("[DEBUG] un segment a ete trouve (" +
 			// currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
 
-			if (!segment.isHeavy()) {
-				currentNode.moveSeg(label);
-				continue;
-			}
-
 			// Teleportation logic
 			if (currentNode instanceof QuadLineTeleportationNode) {
 				QuadLineTeleportationNode teleportNode = (QuadLineTeleportationNode) currentNode;
 				teleportNode.checkForTeleportation();
 			}
-
 			GraphLabel reverse = label.getReversedAction();
 			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
 			//Undo Redo logic:
@@ -83,6 +77,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				if (!label.getIsRedoneAction()) {
 					u.registerAction(label);
 				}
+			}
+
+			if (!segment.isHeavy()) {
+				currentNode.moveSeg(label);
+				continue;
 			}
 
 			if (previousNode != null &&
