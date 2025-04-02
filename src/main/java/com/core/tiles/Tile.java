@@ -125,9 +125,11 @@ public class Tile implements Observable, Verbose {
 	public void replaceNode(QuadLineNode newNode) {
 		if (newNode == null) return;
 
-		for (int i = 0; i < this.sides; i++) {
+		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(newNode)) {
 				this.nodes.set(i, newNode);
+
+				System.out.println("REPLACED");
 			}
 		}
 	}

@@ -75,8 +75,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			this.nodes.get(k).update();
-
-			System.out.println(this.nodes.get(k).getClass());
 		}
 	}
 

@@ -103,13 +103,13 @@ public class Level implements Observable, Verbose {
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
 
-		if (isGarage && node instanceof QuadLineGarageNode) {
-			return node;
-		} else if (!isGarage && node != null) {
-			return node;
-		}
+		if (isGarage && node instanceof QuadLineGarageNode) return node;
+		if (!isGarage && node != null) return node;
 
-		return isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j);
+		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j));
+
+		this.replaceNode(res);
+		return res;
 	}
 
 	private void replaceNode(QuadLineNode newNode) {
