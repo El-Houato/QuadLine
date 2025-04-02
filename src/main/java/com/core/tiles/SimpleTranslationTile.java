@@ -1,9 +1,10 @@
 package com.core.tiles;
 
+import com.util.graph.GraphLabel;
 import java.util.ArrayList;
 
 import com.core.graph.*;
-import com.util.graph.GraphLabel;
+import com.model.UndoRedoModel;
 public class SimpleTranslationTile extends Tile{
 
     private final Tile.Direction direction;
@@ -44,7 +45,7 @@ public class SimpleTranslationTile extends Tile{
 
         final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
-
+        
         ArrayList<QuadLineNode> nodes = null;
 
 		switch (this.direction) {
@@ -87,6 +88,11 @@ public class SimpleTranslationTile extends Tile{
 					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
 					first);
 		}
+    }
+
+    @Override
+    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
     }
 
 }
