@@ -19,6 +19,26 @@ public class SimpleTranslationTile extends Tile{
 	}
 
     @Override
+	public String getType() {
+		String res = "";
+		switch (this.direction) {
+			case UP:
+				res = "TRANSLATION-UP";
+				break;
+			case DOWN:
+				res = "TRANSLATION-DOWN";
+				break;
+			case LEFT:
+				res = "TRANSLATION-LEFT";
+				break;
+			case RIGHT:
+				res = "TRANSLATION-RIGHT";
+				break;
+		}
+		return res;
+	}
+
+    @Override
 	public void bind(QuadLineGraph g) {
 
         final int i = this.pos[0] * 2;
@@ -49,8 +69,7 @@ public class SimpleTranslationTile extends Tile{
 				break;
 			}
 		}
-
-
+        
     }
 
 }
