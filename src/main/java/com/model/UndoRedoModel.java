@@ -1,53 +1,43 @@
 package com.model;
 
-import java.util.Stack;
+import java.util.ArrayList;
 
 import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
 
 public class UndoRedoModel {
-
 	private QuadLineGraph graph;
-	private Stack<GraphLabel> undo = new Stack<>();
-	private Stack<GraphLabel> redo = new Stack<>();
+	private ArrayList<GraphLabel> undo = new ArrayList<>();
+	private ArrayList<GraphLabel> redo = new ArrayList<>();
 
 	public UndoRedoModel(QuadLineGraph g) {
 		this.graph = g;
 	}
 
 	public void undoAction() {
-		if (!undo.isEmpty()) {
-			GraphLabel lastAction = this.undo.pop();
-			this.graph.execute(lastAction.getReversedAction(), this);
-			this.redo.push(lastAction);
-		}
+		GraphLabel lastAction = undo.get(undo.size()-1);
+		this.graph.execute(lastAction.getReversedAction(), this);
+		redo.add(lastAction);
+		undo.remove(undo.size() - 1);
 	}
 	
 	public void redoAction() {
-		if (!redo.isEmpty()) {
-			GraphLabel lastAction = this.redo.pop();
-			lastAction.setIsRedoneAction(true);
-			this.graph.execute(lastAction, this);
-			this.undo.push(lastAction);
-			
-		}
+		GraphLabel lastAction = redo.get(redo.size()-1);
+		this.graph.execute(lastAction, this);
+		undo.add(redo.get(redo.size()-1));
+		redo.remove(redo.size() - 1);
 	}
 
-	public void registerAction(GraphLabel label) {
-        undo.push(label);
-        redo.clear();
-    }
-
-	public Stack<GraphLabel> getUndo() {
+	public ArrayList<GraphLabel> getUndo() {
 		return this.undo;
 	}
-	public void setUndo(Stack<GraphLabel> undo) {
+	public void setUndo(ArrayList<GraphLabel> undo) {
         this.undo = undo;
     }
-	public Stack<GraphLabel> getRedo() {
+	public ArrayList<GraphLabel> getRedo() {
 		return this.redo;
 	}
-	public void setRedo(Stack<GraphLabel> redo) {
+	public void setRedo(ArrayList<GraphLabel> redo) {
         this.redo = redo;
     }
 }
