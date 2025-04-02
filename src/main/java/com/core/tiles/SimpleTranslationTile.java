@@ -1,7 +1,11 @@
 package com.core.tiles;
 
 import com.util.graph.GraphLabel;
+import com.view.ui.ImageLoader;
+
 import java.util.ArrayList;
+
+import javax.swing.ImageIcon;
 
 import com.core.graph.*;
 import com.model.UndoRedoModel;
@@ -41,11 +45,16 @@ public class SimpleTranslationTile extends Tile{
 	}
 
     @Override
+    public ImageIcon getIcon() {
+        return ImageLoader.getImage(getType());
+    }
+
+    @Override
 	public void bind(QuadLineGraph g) {
 
         final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
-        
+
         ArrayList<QuadLineNode> nodes = null;
 
 		switch (this.direction) {
