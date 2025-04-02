@@ -183,10 +183,10 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("UNDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                    this.gameEngine.getLevel().undoAction();
                 }
                 if (buttonAction.equals("REDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                    this.gameEngine.getLevel().redoAction();
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }

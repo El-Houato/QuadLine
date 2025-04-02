@@ -183,7 +183,7 @@ public class LevelView extends JPanel implements Verbose {
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap - segHeight) / (tileSize + segHeight);
 				final int y = (int) (clickCoords.getY() - verticalLevelGap - segHeight) / (tileSize + segHeight);
 
-				LevelView.this.level.execute(y, x, level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x);
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();

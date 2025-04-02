@@ -1,8 +1,8 @@
 package com.core.tiles;
 
+import com.core.Level;
 import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
-import com.model.UndoRedoModel;
 
 public class LinkedRotationTile extends Tile {
     private Tile linkedTile;
@@ -67,14 +67,14 @@ public class LinkedRotationTile extends Tile {
 
 
     @Override
-    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+    public void execute(QuadLineGraph g) {
         GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
         System.out.println("[EXECUTE] LinkedRotationTile at (" + getIPos() + ", " + getJPos() + ") executing " + actionLabel);
-        g.execute(actionLabel, undoRedo);
+        g.execute(actionLabel);
 
         if (linkedTile != null) {
             System.out.println("[EXECUTE] Propagating rotation to linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
-            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
             
         }
     }

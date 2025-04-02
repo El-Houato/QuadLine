@@ -15,11 +15,12 @@ import com.util.graph.*;
 import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
-import com.model.UndoRedoModel;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Stack;
+
 import javax.swing.Timer;
 
 
@@ -36,7 +37,8 @@ import javax.swing.Timer;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
-	private UndoRedoModel undoRedo;
+	private Stack<GraphLabel> undo = new Stack<>();
+	private Stack<GraphLabel> redo = new Stack<>();
 
 	// Timer properties
 	private long elapsedTime;
@@ -46,16 +48,11 @@ public class Level implements Observable, Verbose {
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
-		this.graph = new QuadLineGraph();
-		this.undoRedo = new UndoRedoModel(this.graph);
+		this.graph = new QuadLineGraph(this);
 		this.elapsedTime = 0;
 		timer = new Timer(1000, e -> updateElapsedTime()); 
         timer.start();
 		this.log("New level created.");
-	}
-
-	public UndoRedoModel getUndoRedoModel() {
-		return this.undoRedo;
 	}
 
 	public QuadLineGraph getGraph() {
@@ -69,6 +66,19 @@ public class Level implements Observable, Verbose {
 	public Tile getTile(int i, int j) {
 		return tiles[i][j];
 	}
+
+	public Stack<GraphLabel> getUndo() {
+		return this.undo;
+	}
+	public void setUndo(Stack<GraphLabel> undo) {
+        this.undo = undo;
+    }
+	public Stack<GraphLabel> getRedo() {
+		return this.redo;
+	}
+	public void setRedo(Stack<GraphLabel> redo) {
+        this.redo = redo;
+    }
 
 	/**
 	 * Adds every tile to the tiles matrix and appends every
@@ -290,7 +300,7 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), null);
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
 	/**
@@ -301,8 +311,8 @@ public class Level implements Observable, Verbose {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
-	public void execute(int y, int x, UndoRedoModel u) {
-		this.tiles[y][x].execute(this.graph, u);
+	public void execute(int y, int x) {
+		this.tiles[y][x].execute(this.graph);
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
             notifyObservers(this, null, "GAME_FINISHED"); 
@@ -440,6 +450,29 @@ public class Level implements Observable, Verbose {
 		}
     	return min + " : " + sec;
 	}
+
+	public void undoAction() {
+		if (!undo.isEmpty()) {
+			GraphLabel lastAction = this.undo.pop();
+			this.graph.execute(lastAction.getReversedAction());
+			this.redo.push(lastAction);
+		}
+	}
+	
+	public void redoAction() {
+		if (!redo.isEmpty()) {
+			GraphLabel lastAction = this.redo.pop();
+			lastAction.setIsRedoneAction(true);
+			this.graph.execute(lastAction);
+			this.undo.push(lastAction);
+			
+		}
+	}
+
+	public void registerAction(GraphLabel label) {
+        undo.push(label);
+        redo.clear();
+    }
 
 	@Override
 	public List<Observer> getObservers() {
