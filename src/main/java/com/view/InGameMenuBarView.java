@@ -38,6 +38,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.home.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		this.settings = new JButton(resizedIcon(settings));
+		this.settings.addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
 		this.timeLabel = new JLabel("Temps écoulé : 0:00");
 
 		this.add(this.home, BorderLayout.WEST);
@@ -61,7 +62,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 	}
 
 	public void updateTimeLabel() {
-	    this.timeLabel.setText("Temps écoulé : " + this.level.getFormattedElapsedTime());
+		this.timeLabel.setText("Temps écoulé : " + this.level.getFormattedElapsedTime());
 		this.timeLabel.revalidate();
 		repaint();
 	}
