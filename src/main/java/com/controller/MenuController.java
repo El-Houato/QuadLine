@@ -91,6 +91,7 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
+        System.out.println("MenuController: update() appelé avec action = " + action);
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
@@ -163,8 +164,7 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevel().addObserver(this.gameEngine.getMenuController());
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel()));
                 this.gameEngine.getLevelDisplay().getMenuBar().addObserver(this.gameEngine.getMenuController());
-                this.gameEngine.getLevelDisplay().addObserver(this.gameEngine.getMenuController());
-                
+
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
                 this.manager.setComponentVisible(this.manager.getNavigationView(), false);
