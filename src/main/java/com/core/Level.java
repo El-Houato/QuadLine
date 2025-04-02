@@ -40,6 +40,7 @@ public class Level implements Observable, Verbose {
     private long startTime;
 	private boolean timerRunning;
 	private long elapsedTime;
+	private long lastNotifiedSeconds = -1;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -402,10 +403,17 @@ public class Level implements Observable, Verbose {
 	}
 
 	public String getFormattedElapsedTime() {
-		long seconds = elapsedTime / 1000;
-		long minutes = seconds / 60;
-		seconds = seconds % 60;
-		return minutes + " : " + seconds;
+		long currentTime = this.timerRunning ? System.currentTimeMillis() : this.startTime + this.elapsedTime;
+    	long elapsedSeconds = (currentTime - this.startTime) / 1000;
+
+		if (elapsedSeconds != lastNotifiedSeconds) {
+            lastNotifiedSeconds = elapsedSeconds;
+            notifyObservers(this, null, "TIME_UPDATED");
+        }
+
+    	long minutes = elapsedSeconds / 60;
+    	long seconds = elapsedSeconds % 60;
+    	return minutes + " : " + (seconds < 10 ? "0" + seconds : seconds);
 	}
 
 	@Override

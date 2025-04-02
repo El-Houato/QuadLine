@@ -2,6 +2,7 @@ package com.controller;
 
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.InGameMenuBarView;
 import com.view.ui.LevelView;
 import com.util.Observable;
 
@@ -36,6 +37,7 @@ public class GameController implements Observer {
     public void updateGame(float deltaTime) {
         // Logique de mise à jour du jeu (mouvements, animations, etc.)
     }
+
 
     /*//TODO : temporary
     private void showEndGamePopup() {
@@ -78,4 +80,5 @@ public class GameController implements Observer {
         }
         SoundManager.playMusic(mode);
     } */
+
 }
