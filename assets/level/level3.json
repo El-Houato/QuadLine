@@ -1,6 +1,6 @@
 {
   "Segment1": {
-      "x": 1,
+      "x": 5,
       "y": 2,
       "isHeavy": false
   	},
@@ -113,6 +113,30 @@
           {
               "type": 0,
               "isGarage": true
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          }
+      ]
+  },
+  "tile6": {
+      "i": 3,
+      "j": 1,
+      "tiletype": "strongtranslation",
+      "direction": "UP",
+      "sides": [
+          {
+              "type": 0,
+              "isGarage": false
+          },
+          {
+              "type": 0,
+              "isGarage": false
           },
           {
               "type": 0,
