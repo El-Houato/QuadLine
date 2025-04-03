@@ -122,6 +122,18 @@ public class Tile implements Observable, Verbose {
 		this.nodes.set(i, node);
 	}
 
+	public void replaceNode(QuadLineNode newNode) {
+		if (newNode == null) return;
+
+		for (int i = 0; i < this.nodes.size(); i++) {
+			if (this.nodes.get(i).equals(newNode)) {
+				this.nodes.set(i, newNode);
+
+				System.out.println("REPLACED");
+			}
+		}
+	}
+
 	// Tile logic
 	public void bind(QuadLineGraph g) {
 		/* Tile class does absolutly nothing here

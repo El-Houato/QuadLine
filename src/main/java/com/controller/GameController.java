@@ -41,7 +41,6 @@ public class GameController implements Observer {
     @Override
     public void update(Observable o, Object arg, String action) {
         if (action.equals("GAME_FINISHED")) {
-            System.out.println("appeler");
             SwingUtilities.invokeLater(() -> {
                 VictoryPopup popup = new VictoryPopup(manager);
                 popup.setRetryAction(e -> {

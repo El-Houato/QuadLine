@@ -1,12 +1,21 @@
 package com.view.ui;
 
 import com.util.Verbose;
+import com.util.HitboxDebug;
 
 import com.core.Level;
 import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
 
 import com.core.tiles.Tile;
+import com.view.components.TileComponent;
+import com.view.components.SegmentComponent;
+import com.view.components.GarageComponent;
+
+// Debug
+import com.view.components.NodeComponent;
+
+import com.core.segments.*;
 
 import javax.swing.*;
 
@@ -17,7 +26,7 @@ import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
-public class LevelView extends JPanel implements Verbose {
+public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
 
 	public LevelView(Level level) {
@@ -30,6 +39,8 @@ public class LevelView extends JPanel implements Verbose {
 		((GridLayout) getLayout()).setVgap(10);
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
+
+		this.setBackground(Color.WHITE);
 
 		this.clickListeners();
 	}
@@ -55,11 +66,10 @@ public class LevelView extends JPanel implements Verbose {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
 		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int segHeight = 5;
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight) / 2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 
@@ -67,100 +77,71 @@ public class LevelView extends JPanel implements Verbose {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				final int coordX = horizontalLevelGap + i * (tileSize + segHeight);
-				final int coordY = verticalLevelGap + j * (tileSize + segHeight);
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
 
-				g2d.setColor(new Color(217, 217, 217));
-				if (tile == null)
-					g2d.setColor(new Color(230, 230, 230));
+				if (tile == null) continue;
 
-				g2d.fillRect(
-						coordX,
-						coordY,
-						tileSize,
-						tileSize);
+				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
+			}
+		}
 
-				// Get tile type to display correct icon
-				if (tile == null)
-					continue;
+		for (int i = 0; i < size; i++) {
+			for (int j = 0; j < size; j++) {
+				final Tile tile = this.level.getTile(j, i);
 
-				ImageIcon tileIcon = resizeImageIcon(tile.getIcon(), tileSize, tileSize);
-				g2d.drawImage(
-						tileIcon.getImage(),
-						coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,
-						tileIcon.getIconWidth(), tileIcon.getIconHeight(),
-						tileIcon.getImageObserver());
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
+
+				if (tile == null) continue;
 
 				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
-					if (visitedNodes.contains(edges[k]))
-						continue;
+					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
-					if(edges[k] instanceof QuadLineGarageNode){
-						g2d.setColor(Color.BLUE);
-						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
+					if (HitboxDebug.HITBOX_DEBUG_MODE) {
+						if(edges[k] instanceof QuadLineNode) {
+							NodeComponent.paintComponent(
+								g2d,
+								k,
+								horizontalLevelGap,
+								verticalLevelGap,
+								edges[k],
+								tileSize
+							);
+						}
 					}
-					
-					if (edges[k].getCurrentContent() != null) {
-						g2d.setColor(Color.RED);
-						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
+
+					if (edges[k] instanceof QuadLineGarageNode){
+						GarageComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
+						);
+					}
+				
+					if (edges[k].getCurrentContent() instanceof Segment) {
+						if (edges[k].getCurrentContent() == null) continue;
+						SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent()
+						);
 					}
 				}
 			}
 		}
-	}
-
-	private void paint(Graphics2D g2d, int k,int horizontalLevelGap, int verticalLevelGap, QuadLineNode edge, int tileSize, int segHeight) {
-		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * (tileSize + segHeight);
-		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * (tileSize + segHeight);
-
-		int xcoord = 0;
-		int ycoord = 0;
-		int width = 0;
-		int height = 0;
-
-		switch (k) {
-			case 0: {
-				xcoord = x;
-				ycoord = y;
-				width = tileSize;
-				height = segHeight;
-				break;
-			}
-			case 1: {
-				xcoord = x;
-				ycoord = y;
-				width = segHeight;
-				height = tileSize;
-				break;
-			}
-			case 2: {
-				xcoord = x;
-				ycoord = y - segHeight;
-				width = tileSize;
-				height = segHeight;
-				break;
-			}
-			case 3: {
-				xcoord = x - segHeight;
-				ycoord = y;
-				width = segHeight;
-				height = tileSize;
-				break;
-			}
-		}
-		painter(g2d, xcoord, ycoord, width, height);
-	}
-
-	private void painter(Graphics2D g2d, int x, int y, int width, int height) {
-		g2d.fillRect(
-				x,
-				y,
-				width,
-				height);
 	}
 
 	private void clickListeners() {
@@ -169,21 +150,20 @@ public class LevelView extends JPanel implements Verbose {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
 		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int segHeight = 5;
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1) * segHeight) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1) * segHeight) / 2;
+		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
+		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				Point clickCoords = e.getPoint();
 
-				final int x = (int) (clickCoords.getX() - horizontalLevelGap - segHeight) / (tileSize + segHeight);
-				final int y = (int) (clickCoords.getY() - verticalLevelGap - segHeight) / (tileSize + segHeight);
+				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
+				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				LevelView.this.level.execute(y, x, level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x, LevelView.this.level.getUndoRedoModel());
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();

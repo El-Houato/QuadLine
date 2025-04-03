@@ -97,40 +97,57 @@ public class Level implements Observable, Verbose {
 	 * @author Marc YOUNAN
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
-	 * @since 2025-03-22
-	 */
-	private void addTile(Tile tile) {
-		// We multiply by 2 to have integers manipulation in graph nodes coordinates
+	 * @since 2025-03-22 
+ 	*/
+	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
-		// Add tile to tiles matrix
 		this.tiles[i / 2][j / 2] = tile;
 
-		// Add edges to graph
-		// To avoid any bugs, we do not have to reverse cordinates (i, j) -> (j, i)
-		QuadLineNode node0 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i - 1, j))
-				.orElseGet(() -> new QuadLineNode(i - 1, j));
-
-		QuadLineNode node1 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j - 1))
-				.orElseGet(() -> new QuadLineNode(i, j - 1));
-
-		QuadLineNode node2 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i + 1, j))
-				.orElseGet(() -> new QuadLineNode(i + 1, j));
-
-		QuadLineNode node3 = Optional.ofNullable((QuadLineNode) this.graph.getNodeByCoords(i, j + 1))
-				.orElseGet(() -> new QuadLineNode(i, j + 1));
+		QuadLineNode node0 = this.getOrCreateNode(i - 1, j, side1);
+		QuadLineNode node1 = this.getOrCreateNode(i, j - 1, side2);
+		QuadLineNode node2 = this.getOrCreateNode(i + 1, j, side3);
+		QuadLineNode node3 = this.getOrCreateNode(i, j + 1, side4);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
+	/* Made by ChatGPT */
+	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
+		QuadLineNode node = this.graph.getNodeByCoords(i, j);
+
+		if (isGarage && node instanceof QuadLineGarageNode) return node;
+		if (!isGarage && node != null) return node;
+
+		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j));
+
+		this.replaceNode(res);
+		return res;
+	}
+
+	private void replaceNode(QuadLineNode newNode) {
+		for (Tile[] tileRow : this.tiles) {
+			for (Tile tile : tileRow) {
+				if (tile == null) continue;
+				
+				tile.replaceNode(newNode);
+			}
+		}
+
+		this.graph.replaceNode(newNode);
+	}
+	
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
-		handleGarages(reader);
+
+		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
+		this.replaceNode(garage);
+
 		loadSegments(reader);
 
 		this.bindTiles();
@@ -151,25 +168,50 @@ public class Level implements Observable, Verbose {
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-
+			
+			boolean side1 = loadNode(reader, baseKey, 0);
+			boolean side2 = loadNode(reader, baseKey, 1);
+			boolean side3 = loadNode(reader, baseKey, 2);
+			boolean side4 = loadNode(reader, baseKey, 3);
+	
 			Tile newTile = createTile(tileType, i, j, direction);
-			if (newTile != null)
-				this.addTile(newTile);
-
+			if (newTile != null) this.addTile(newTile, side1, side2, side3, side4);
+	
 			index++;
 		}
 	}
 
+	private boolean loadNode(JSONFileManager reader, String baseKey, int index) {
+		// Lire directement le tableau complet 'sides' du JSON
+		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		
+		// Vérifier que la liste 'sides' est valide et que l'index est dans les limites
+		if (sides != null && index >= 0 && index < sides.size()) {
+			// Récupérer l'objet à l'index spécifique
+			Map<String, Object> side = sides.get(index);
+			
+			if (side != null && side.containsKey("isGarage")) {
+				// Accéder à la valeur 'isGarage'
+				boolean isGarage = (boolean) side.get("isGarage");
+				return isGarage;
+			}
+		}
+
+		return false;
+	}
+
 	private Tile createTile(String tileType, int i, int j, String direction) {
 		switch (tileType) {
-			case "translation":
-				return new TranslationTile(i, j, 4, Direction.fromInt(direction));
+			case "strongtranslation":
+				return new StrongTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "rotation":
 				return new RotationTile(i, j, 4);
 			case "inert":
 				return new Tile(i, j, 4);
 			case "linked_rotation":
 				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
+			case "weaktranslation":
+				return new WeakTranslationTile(i, j, i, Direction.fromInt(direction));
 			default:
 				return null;
 		}
@@ -200,61 +242,6 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	private void handleGarages(JSONFileManager reader) {
-		int index = 1;
-		while (true) {
-			String baseKey = "tile" + index;
-			if (reader.read(baseKey + ".i") == null)
-				break;
-
-			int i = (int) reader.read(baseKey + ".i");
-			int j = (int) reader.read(baseKey + ".j");
-
-			List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-			if (sides != null) {
-				for (int sideIndex = 0; sideIndex < sides.size(); sideIndex++) {
-					if ((boolean) sides.get(sideIndex).getOrDefault("isGarage", false)) {
-						createGarageNode(i, j, sideIndex);
-					}
-				}
-			}
-
-			index++;
-		}
-	}
-
-	private void createGarageNode(int i, int j, int sideIndex) {
-		int nodeX = i * 2;
-		int nodeY = j * 2;
-
-		switch (sideIndex) {
-			case 0:
-				nodeX -= 1;
-				break; // Gauche
-			case 1:
-				nodeX += 1;
-				break; // Droite
-			case 2:
-				nodeY -= 1;
-				break; // Haut
-			case 3:
-				nodeY += 1;
-				break; // Bas
-			default:
-				System.out.println("Erreur : index de côté inconnu pour la tuile (" + i + ", " + j + ")");
-				return;
-		}
-		QuadLineGarageNode garage = new QuadLineGarageNode(nodeX, nodeY);
-		this.graph.replaceNode(garage);
-
-		System.out.println("GarageNode créé à (" + nodeX + ", " + nodeY + ")");
-		if (this.graph.getNodeByCoords(nodeX, nodeY) instanceof QuadLineGarageNode) {
-			System.out.println("GarageNode correctement enregistré !");
-		} else {
-			System.out.println("Erreur : GarageNode non trouvé après remplacement !");
-		}
-	}
-
 	private void loadSegments(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
@@ -274,23 +261,10 @@ public class Level implements Observable, Verbose {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
 
 		if (targetNode != null) {
-			targetNode.setContent(new Segment(SegmentType.ONE, false)); // On place le segment
-			System.out.println("Segment placed: " + targetNode.getCurrentContent());
+			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	/**
-	 * Executes level with a test action.
-	 * 
-	 * @return void
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 */
-	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), null);
 	}
 
 	/**
@@ -302,11 +276,19 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execute(int y, int x, UndoRedoModel u) {
+		if (u == null) {
+			System.err.println("UndoRedo Model is null");
+		}
+
 		this.tiles[y][x].execute(this.graph, u);
+		
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
+
+        this.log("\n");
+		// this.display();
 	}
 
 	/**

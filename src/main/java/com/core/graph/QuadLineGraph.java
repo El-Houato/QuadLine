@@ -55,15 +55,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-			if (segment != null) {
-				System.out.println("[DEBUG] Segment trouvé à la position : " + currentNode.getCoords()[0] + ", " + currentNode.getCoords()[1]);
-			}
 
-			if (segment == null)
-				continue;
-
-			// System.out.println("[DEBUG] un segment a ete trouve (" +
-			// currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
+			if (segment == null) continue;
 
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
@@ -85,9 +78,30 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			System.out.println("appel sur node " + k);
 			this.nodes.get(k).update();
 		}
+	}
+
+	/**
+	 * Retrieves a node by its coordinates.
+	 *
+	 * @param i X-coordinate
+	 * @param j Y-coordinate
+	 * @return The node at the specified coordinates, or null if not found
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	*/
+	@Override
+	public QuadLineNode getNodeByCoords(int i, int j) {
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final QuadLineNode node = this.nodes.get(k);
+			
+			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
+				return node;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -122,7 +136,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i), null);
-			this.display();
 		}
 
 		final boolean isValidSolution = this.isValid();
@@ -171,10 +184,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			Node node = this.nodes.get(i);
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
-				node = (QuadLineGarageNode) node;
+				System.out.println(
+					((QuadLineGarageNode) node).toString()
+				);
 			}
-
-			System.out.println(node.toString());
+			if (this.nodes.get(i) instanceof QuadLineNode) {
+				System.out.println(
+					((QuadLineNode) node).toString()
+				);
+			}			
 		}
 	}
 
@@ -182,15 +200,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
-				System.out.println("Garage trouvé : " + garage);
-        		System.out.println("Son contenu : " + garage.getCurrentContent());
-        		System.out.println("isValid() renvoie : " + garage.isValid());
 				if (!garage.isValid()) {
-					return false; // Un garage n'est pas rempli correctement
+					return false;  // Un garage n'est pas rempli correctement
 				}
 			}
 		}
-		return true; // Tous les garages sont bien remplis
+		
+		return true;  
 	}
 
 }

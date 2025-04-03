@@ -20,14 +20,15 @@ public class QuadLineGarageNode extends QuadLineNode {
 	}
 
 	public QuadLineGarageNode(int i, int j) {
-		this(i, j, SegmentType.ONE);
+		this(i, j, SegmentType.ZERO);
 	}
+
+	public SegmentType getSegmentTypeAccepted() { return this.segmentTypeAccepted; }
 
 	@Override
 	public boolean isValid() {
-		System.out.println("Vérification du garage : " + this);
-		System.out.println("Contenu actuel : " + this.currentContent);
-		return this.currentContent != null;
+		if (this.currentContent == null) return false;
+		return this.currentContent.getType() == segmentTypeAccepted;
 	}
 
 	// Displaying methods
