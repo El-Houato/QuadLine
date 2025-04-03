@@ -40,6 +40,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
 
+		this.setBackground(Color.WHITE);
+
 		this.clickListeners();
 	}
 

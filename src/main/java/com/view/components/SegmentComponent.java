@@ -30,7 +30,7 @@ public class SegmentComponent {
 				// TOP
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, tileSize + segHeight, segHeight);
 
-				if (true) {
+				if (segment.isHeavy()) {
 					g2d.setColor(Color.WHITE);
 					g2d.fillRect(x, y - segHeight/8 + 1, tileSize, segHeight/4);
 				}
@@ -43,7 +43,7 @@ public class SegmentComponent {
 				// LEFT
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
 				
-				if (true) {
+				if (segment.isHeavy()) {
 					g2d.setColor(Color.WHITE);
 					g2d.fillRect(x - segHeight/8, y, segHeight/4, tileSize);
 				}
@@ -55,7 +55,7 @@ public class SegmentComponent {
 				// BOTTOM
 				g2d.fillRect(x - segHeight/2, y - segHeight + segHeight/2, tileSize + segHeight, segHeight);
 
-				if (true) {
+				if (segment.isHeavy()) {
 					g2d.setColor(Color.WHITE);
 					g2d.fillRect(x, y - segHeight/8, tileSize, segHeight/4);
 				}
@@ -67,7 +67,7 @@ public class SegmentComponent {
 				// RIGHT
 				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
 
-				if (true) {
+				if (segment.isHeavy()) {
 					g2d.setColor(Color.WHITE);
 					g2d.fillRect(x - segHeight/8, y, segHeight/4, tileSize);
 				}
@@ -79,7 +79,6 @@ public class SegmentComponent {
 	}
 
 	private static void paintSquare(Graphics2D g2d, int x, int y, boolean isVertical) {
-		
 		g2d.setColor(Color.BLACK);
 
 		if (!isVertical) {
@@ -107,7 +106,7 @@ public class SegmentComponent {
 
 			g2d.setColor(Color.WHITE);
 			g2d.fillRect(x - segHeight/4 + 1, y - segHeight/4 + 2, segHeight/2, segHeight/2);
-		}	
+		}
 	}
 
 	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
