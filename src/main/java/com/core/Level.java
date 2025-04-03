@@ -198,16 +198,16 @@ public class Level implements Observable, Verbose {
 
 	private Tile createTile(String tileType, int i, int j, String direction) {
 		switch (tileType) {
-			case "translation":
-				return new TranslationTile(i, j, 4, Direction.fromInt(direction));
+			case "strongtranslation":
+				return new StrongTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "rotation":
 				return new RotationTile(i, j, 4);
 			case "inert":
 				return new Tile(i, j, 4);
 			case "linked_rotation":
 				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
-			case "simpletranslation":
-				return new SimpleTranslationTile(i, j, i, Direction.fromInt(direction));
+			case "weaktranslation":
+				return new WeakTranslationTile(i, j, i, Direction.fromInt(direction));
 			default:
 				return null;
 		}

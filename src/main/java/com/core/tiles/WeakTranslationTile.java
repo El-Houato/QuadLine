@@ -9,12 +9,12 @@ import javax.swing.ImageIcon;
 
 import com.core.graph.*;
 import com.model.UndoRedoModel;
-public class SimpleTranslationTile extends Tile{
+public class WeakTranslationTile extends Tile{
 
     private final Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 
-	public SimpleTranslationTile(int i, int j, int sides, Tile.Direction dir) {
+	public WeakTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
