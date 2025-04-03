@@ -55,7 +55,7 @@
   "tile3": {
       "i": 3,
       "j": 2,
-      "tiletype": "translation",
+      "tiletype": "strongtranslation",
       "direction": "UP",
       "sides": [
           {
