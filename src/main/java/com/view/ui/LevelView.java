@@ -1,6 +1,7 @@
 package com.view.ui;
 
 import com.util.Verbose;
+import com.util.HitboxDebug;
 
 import com.core.Level;
 import com.core.graph.QuadLineGarageNode;
@@ -10,6 +11,9 @@ import com.core.tiles.Tile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
+
+// Debug
+import com.view.components.NodeComponent;
 
 import com.core.segments.*;
 
@@ -22,7 +26,7 @@ import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
-public class LevelView extends JPanel implements Verbose {
+public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
 
 	public LevelView(Level level) {
@@ -95,6 +99,19 @@ public class LevelView extends JPanel implements Verbose {
 				for (int k = 0; k < edges.length; k++) {
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
+
+					if (HitboxDebug.HITBOX_DEBUG_MODE) {
+						if(edges[k] instanceof QuadLineNode) {
+							NodeComponent.paintComponent(
+								g2d,
+								k,
+								horizontalLevelGap,
+								verticalLevelGap,
+								edges[k],
+								tileSize
+							);
+						}
+					}
 
 					if(edges[k] instanceof QuadLineGarageNode){
 						GarageComponent.paintComponent(
