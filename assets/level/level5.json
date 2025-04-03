@@ -31,7 +31,7 @@
     "tile2": {
         "i": 2,
         "j": 2,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "RIGHT",
         "sides": [
             {

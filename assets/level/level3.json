@@ -1,13 +1,13 @@
 {
   "Segment1": {
-      "x": 2,
-      "y": 3,
+      "x": 1,
+      "y": 2,
       "isHeavy": false
   	},
       "tile1": {
       "i": 1,
       "j": 1,
-      "tiletype": "translation",
+      "tiletype": "weaktranslation",
       "direction": "DOWN",
       "sides": [
           {
@@ -55,7 +55,7 @@
   "tile3": {
       "i": 2,
       "j": 2,
-      "tiletype": "translation",
+      "tiletype": "strongtranslation",
       "direction": "RIGHT",
       "sides": [
           {
@@ -103,7 +103,7 @@
   "tile5": {
       "i": 1,
       "j": 3,
-      "tiletype": "translation",
+      "tiletype": "strongtranslation",
       "direction": "UP",
       "sides": [
           {
