@@ -1,7 +1,6 @@
 package com.controller;
 
 import com.util.Observer;
-import com.util.sound.SoundManager;
 import com.util.Observable;
 import com.view.LevelDisplay;
 import com.view.ui.VictoryPopup;
@@ -30,7 +29,7 @@ public class GameController implements Observer {
         this.model.setState(newState);
 
         if (newState.equals("Running")) {
-        
+
         }
     }
 
@@ -38,13 +37,14 @@ public class GameController implements Observer {
         // Logique de mise à jour du jeu (mouvements, animations, etc.)
     }
 
+
     @Override
-    public void update(Observable o, Object arg, String action){
+    public void update(Observable o, Object arg, String action) {
         if (action.equals("GAME_FINISHED")) {
             SwingUtilities.invokeLater(() -> {
                 VictoryPopup popup = new VictoryPopup(manager);
                 popup.setRetryAction(e -> {
-                    reloadCurrentLevel(); 
+                    reloadCurrentLevel();
                     popup.dispose();
                 });
                 popup.setMenuAction(e -> {
@@ -53,7 +53,6 @@ public class GameController implements Observer {
                     if (!manager.getNavigationView().isVisible()) {
                         manager.getNavigationView().setVisible(true);
                     }
-                    SoundManager.playMusic(GameState.TITLE_SCREEN);
                     popup.dispose();
                 });
                 popup.setVisible(true);
@@ -62,10 +61,10 @@ public class GameController implements Observer {
     }
 
     public void reloadCurrentLevel() {
-        int currentLevelNumber = gameEngine.getCurrentLevelNumber(); 
+        int currentLevelNumber = gameEngine.getCurrentLevelNumber();
 
         gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
-        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel(), gameEngine));
+        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
 
         manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
         manager.showScene(GameState.IN_GAME);

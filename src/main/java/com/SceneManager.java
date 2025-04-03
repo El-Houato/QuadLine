@@ -6,6 +6,7 @@ import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.MusicScene;
 import com.view.MainMenuView;
 import com.view.NavigationView;
 
@@ -60,13 +61,13 @@ public class SceneManager extends JFrame implements Observable {
 
         setVisible(true);
         setLocationRelativeTo(null);
+        SoundManager.playMusic(MusicScene.TITLE_SCREEN);
     }
 
     public void showScene(GameState mode) {
         cardLayout.show(mainPanel, mode.toString());
         mainPanel.revalidate();
         mainPanel.repaint();
-        SoundManager.playMusic(mode); // Jouer la musique pour le mode de jeu
     }
 
     public void addToMainPanel(Component comp, String constraints) {

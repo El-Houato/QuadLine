@@ -3,7 +3,8 @@ package com.core.tiles;
 import javax.swing.ImageIcon;
 
 import com.util.graph.GraphLabel;
-
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
 import com.model.UndoRedoModel;
 
@@ -27,9 +28,9 @@ public class StrongTranslationTile extends Tile {
 	}
 
 	@Override
-    public String getType() { 
+	public String getType() {
 		String res = "";
-		switch(this.direction) {
+		switch (this.direction) {
 			case UP:
 				res = "TRANSLATION-UP";
 				break;
@@ -46,10 +47,10 @@ public class StrongTranslationTile extends Tile {
 		return res;
 	}
 
-    @Override
-    public ImageIcon getIcon() {
-        return ImageLoader.getImage(getType());
-    }
+	@Override
+	public ImageIcon getIcon() {
+		return ImageLoader.getImage(getType());
+	}
 
 	@Override
 	public void bind(QuadLineGraph g) {
@@ -59,7 +60,6 @@ public class StrongTranslationTile extends Tile {
 		ArrayList<QuadLineNode> sideNodes0 = null;
 		ArrayList<QuadLineNode> nodes = null;
 		ArrayList<QuadLineNode> sideNodes1 = null;
-
 		switch (this.direction) {
 			case UP: {
 				sideNodes0 = g.getNodesByYAxis(j - 1); // Left
@@ -116,16 +116,14 @@ public class StrongTranslationTile extends Tile {
 			QuadLineNode second = nodes.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					first);
 		}
 
 		// Side 0 (Left or Top)
@@ -135,16 +133,14 @@ public class StrongTranslationTile extends Tile {
 			QuadLineNode second = sideNodes0.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					first);
 		}
 
 		// Side 1 (Right or Bottom)
@@ -154,21 +150,20 @@ public class StrongTranslationTile extends Tile {
 			QuadLineNode second = sideNodes1.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					first);
 		}
 	}
 
 	@Override
 	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }

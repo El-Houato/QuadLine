@@ -10,7 +10,6 @@ import com.model.GameModel;
 import com.view.ChallengeModeView;
 import com.view.InGameMenuBarView;
 import com.view.LevelDisplay;
-import com.view.MultiplayerModeView;
 import com.view.SettingsView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
@@ -75,7 +74,6 @@ public class GameEngine {
 
         // * OBSERVERS
         addAllObservers();
-
     }
 
     public void start() {
@@ -118,7 +116,7 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.settingsView = new SettingsView(this.sceneManager);
         this.levelDisplay = null;
-        this.menuBarView = new InGameMenuBarView();
+        this.menuBarView = null;
     }
 
     private void addAllPanels() {
@@ -145,8 +143,6 @@ public class GameEngine {
 
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
-
-        this.menuBarView.addObserver(this.menuController);
 
     }
 
