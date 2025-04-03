@@ -103,8 +103,20 @@ public class LevelView extends JPanel implements Verbose {
 						g2d.setColor(Color.BLUE);
 						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
 					}
+
+					System.out.println("-------------------------");
+					System.out.println(edges[k]);
+					System.out.println(edges[k] == null);
+					System.out.println(edges[k].getCurrentContent());
+					System.out.println("-----------Sus Node--------------");
+					System.out.println(getLevel().getGraph().getNodeByCoords(2,3) + ":");
+					System.out.println(getLevel().getGraph().getNodeByCoords(2,3) == null);
+					System.out.println(getLevel().getGraph().getNodeByCoords(2,1) + ":");
+					System.out.println(getLevel().getGraph().getNodeByCoords(2,1) == null);
+					System.out.println("-------------------------");
 					
 					if (edges[k].getCurrentContent() != null) {
+						//System.out.println(true);
 						g2d.setColor(Color.RED);
 						this.paint(g2d, k, horizontalLevelGap, verticalLevelGap, edges[k], tileSize, segHeight);
 					}
