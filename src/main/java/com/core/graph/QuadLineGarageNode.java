@@ -20,7 +20,7 @@ public class QuadLineGarageNode extends QuadLineNode {
 	}
 
 	public QuadLineGarageNode(int i, int j) {
-		this(i, j, SegmentType.ONE);
+		this(i, j, SegmentType.TWO);
 	}
 
 	public SegmentType getSegmentTypeAccepted() { return this.segmentTypeAccepted; }
