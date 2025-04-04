@@ -2,20 +2,13 @@ package com;
 
 import javax.swing.SwingUtilities;
 
-import com.controller.ChapterController;
-import com.controller.GameController;
-import com.controller.MenuController;
 import com.core.Level;
-import com.model.GameModel;
-import com.view.ChallengeModeView;
-import com.view.InGameMenuBarView;
-import com.view.LevelDisplay;
-import com.view.SettingsView;
-import com.view.StoryModeView;
-import com.view.SurvivalModeView;
+
+import com.model.*;
+import com.view.*;
+import com.controller.*;
 
 public class GameEngine {
-
     public enum GameState {
         TITLE_SCREEN,
         STORY_MODE,
@@ -38,6 +31,7 @@ public class GameEngine {
     private SceneManager sceneManager;
 
     private GameModel model;
+    private LevelEditorModel levelEditorModel;
 
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
@@ -45,6 +39,7 @@ public class GameEngine {
     private LevelDisplay levelDisplay;
     private InGameMenuBarView menuBarView;
     private SettingsView settingsView;
+    private LevelEditorView levelEditorView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -60,6 +55,7 @@ public class GameEngine {
         this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
         // * MODEL
         this.model = new GameModel();
+        this.levelEditorModel = new LevelEditorModel();
 
         // * VIEW
         instanciateAllViews();
@@ -117,6 +113,8 @@ public class GameEngine {
         this.settingsView = new SettingsView(this.sceneManager);
         this.levelDisplay = null;
         this.menuBarView = null;
+
+        this.levelEditorView = new LevelEditorView(this.levelEditorModel);
     }
 
     private void addAllPanels() {
