@@ -38,7 +38,6 @@ public class GameEngine {
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private LevelDisplay levelDisplay;
-    private InGameMenuBarView menuBarView;
     private SettingsView settingsView;
     private LevelEditorView levelEditorView;
 
@@ -113,7 +112,6 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.settingsView = new SettingsView(this.sceneManager);
         this.levelDisplay = null;
-        this.menuBarView = null;
 
         this.levelEditorView = new LevelEditorView(this.levelEditorModel);
     }
@@ -195,14 +193,6 @@ public class GameEngine {
 
     public int getCurrentLevelNumber() {
         return currentLevelNumber;
-    }
-
-    public InGameMenuBarView getMenuBarView() {
-        return menuBarView;
-    }
-
-    public void setMenuBarView(InGameMenuBarView menuBarView) {
-        this.menuBarView = menuBarView;
     }
 
 }

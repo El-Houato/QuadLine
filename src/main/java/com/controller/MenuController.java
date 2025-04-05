@@ -101,15 +101,18 @@ public class MenuController implements Observer {
                         SoundManager.resume();
                     }
 
-                    this.manager.showScene(mode);
                     this.manager.prevGameState = this.manager.gameState;
                     this.manager.gameState = mode;
+                    this.manager.showScene(mode);
                     SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
                     SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
                                                                                       // de jeu
                 }
-                if (!this.manager.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
-                        && this.manager.gameState != GameState.SETTINGS_STATE) {
+                if (this.manager.gameState == GameState.IN_GAME
+                        || this.manager.gameState == GameState.SETTINGS_STATE
+                        || this.manager.gameState == GameState.LEVEL_EDITOR_MODE) {
+                    this.manager.getNavigationView().setVisible(false);
+                } else if (!this.manager.getNavigationView().isVisible()) {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
@@ -120,7 +123,9 @@ public class MenuController implements Observer {
             }
         }
 
-        if (action.equals("CHANGE_LEVEL")) {
+        if (action.equals("CHANGE_LEVEL"))
+
+        {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String level = (String) button.getClientProperty("action");

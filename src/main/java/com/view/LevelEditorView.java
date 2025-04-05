@@ -1,5 +1,6 @@
 package com.view;
 
+import com.GameEngine.GameState;
 import com.model.LevelEditorModel;
 
 // Own package utils
@@ -22,6 +23,10 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 		JLabel titleLabel = new JLabel("Level Editor");
 		add(titleLabel);
+
+		JButton homeButton = new JButton("HOME");
+		homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
+		add(homeButton);
 
 		JButton saveButton = new JButton("Save Level");
 		saveButton.addActionListener(e -> notifyObservers(this, null, "SAVE_LEVEL"));

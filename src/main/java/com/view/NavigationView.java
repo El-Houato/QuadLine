@@ -66,7 +66,7 @@ public class NavigationView extends JPanel implements Observable {
                 .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
         settingsButton.addMouseListener(handCursorAdapter);
 
-        SVGButton levelEditorButton = new SVGButton("assets/image/buttons/TrialButton.svg");
+        SVGButton levelEditorButton = new SVGButton("assets/image/buttons/CreativeButton.svg");
         levelEditorButton
                 .addActionListener(e -> notifyObservers(this, GameState.LEVEL_EDITOR_MODE, "CHANGE_GAMESTATE"));
         levelEditorButton.addMouseListener(handCursorAdapter);
