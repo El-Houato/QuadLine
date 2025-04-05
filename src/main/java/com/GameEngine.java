@@ -124,7 +124,7 @@ public class GameEngine {
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.levelEditorView, GameState.LEVEL_EDITOR_MODE.toString());
-        
+
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
@@ -144,6 +144,7 @@ public class GameEngine {
 
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
+        this.levelEditorView.addObserver(this.menuController);
 
     }
 
