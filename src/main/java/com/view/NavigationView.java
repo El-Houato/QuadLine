@@ -66,6 +66,11 @@ public class NavigationView extends JPanel implements Observable {
                 .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
         settingsButton.addMouseListener(handCursorAdapter);
 
+        SVGButton levelEditorButton = new SVGButton("assets/image/buttons/TrialButton.svg");
+        levelEditorButton
+                .addActionListener(e -> notifyObservers(this, GameState.LEVEL_EDITOR_MODE, "CHANGE_GAMESTATE"));
+        levelEditorButton.addMouseListener(handCursorAdapter);
+
         // Chargement de l'image de fond
         BufferedImage background = null;
         try {
@@ -101,6 +106,9 @@ public class NavigationView extends JPanel implements Observable {
 
         gbc.gridx = 4;
         buttonPanel.add(settingsButton, gbc);
+
+        gbc.gridx = 5;
+        buttonPanel.add(levelEditorButton, gbc);
 
         // Ajout du panneau des boutons au centre de ImagePanel
         imagePanel.add(buttonPanel, BorderLayout.CENTER);

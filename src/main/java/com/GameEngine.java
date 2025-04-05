@@ -21,7 +21,8 @@ public class GameEngine {
         CHAPTER_3,
         CHAPTER_4,
         CHAPTER_5,
-        SETTINGS_STATE;
+        SETTINGS_STATE,
+        LEVEL_EDITOR_MODE;
     }
 
     private boolean isGameRunning = true;
@@ -122,6 +123,8 @@ public class GameEngine {
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
+        this.sceneManager.addToMainPanel(this.levelEditorView, GameState.LEVEL_EDITOR_MODE.toString());
+        
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
