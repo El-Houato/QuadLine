@@ -14,7 +14,6 @@ import java.util.ArrayList;
 
 public class StrongTranslationTile extends Tile {
 	private final Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
 
 	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);

@@ -3,8 +3,6 @@ package com.core;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.json.JSONFileManager;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SoundEffect;
 import com.util.Verbose;
 
 import com.core.segments.*;
@@ -19,7 +17,6 @@ import com.model.UndoRedoModel;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import javax.swing.Timer;
 
 

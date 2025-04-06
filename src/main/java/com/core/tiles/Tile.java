@@ -17,7 +17,8 @@ import javax.swing.ImageIcon;
 public class Tile implements Observable, Verbose {
 	public enum Direction {
 		UP("UP"), DOWN("DOWN"), LEFT("LEFT"), RIGHT("RIGHT");
-		// 3   4   5   6
+
+		// 3 4 5 6
 		private String value;
 
 		Direction(String value) {
@@ -41,7 +42,8 @@ public class Tile implements Observable, Verbose {
 
 	public enum DirectionType {
 		DIRECT("DIRECT"), INDIRECT("INDIRECT");
-		// 0   1
+
+		// 0 1
 		public String value;
 
 		DirectionType(String value) {
@@ -78,12 +80,25 @@ public class Tile implements Observable, Verbose {
 	}
 
 	// Getters
-	public String getType() { return "INERT"; }
-	public int[] getPos() { return this.pos; }
-	public int getIPos() { return this.pos[0]; }
-	public int getJPos() { return this.pos[1]; }
+	public String getType() {
+		return "INERT";
+	}
 
-	public ArrayList<QuadLineNode> getNodes() { return this.nodes; }
+	public int[] getPos() {
+		return this.pos;
+	}
+
+	public int getIPos() {
+		return this.pos[0];
+	}
+
+	public int getJPos() {
+		return this.pos[1];
+	}
+
+	public ArrayList<QuadLineNode> getNodes() {
+		return this.nodes;
+	}
 
 	public ImageIcon getIcon() {
 		return ImageLoader.getImage(getType());
@@ -94,7 +109,7 @@ public class Tile implements Observable, Verbose {
 	 * real Segment[] array without permission.
 	 * 
 	 * @return Segment[this.nodes]
-	*/
+	 */
 	public QuadLineNode[] getEdges() {
 		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
@@ -105,7 +120,9 @@ public class Tile implements Observable, Verbose {
 		return nodes;
 	}
 
-	public QuadLineNode getEdge(int i) { return this.nodes.get(i); }
+	public QuadLineNode getEdge(int i) {
+		return this.nodes.get(i);
+	}
 
 	// Setters
 	public void addEdge(QuadLineNode node) {
@@ -123,7 +140,8 @@ public class Tile implements Observable, Verbose {
 	}
 
 	public void replaceNode(QuadLineNode newNode) {
-		if (newNode == null) return;
+		if (newNode == null)
+			return;
 
 		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(newNode)) {
@@ -136,14 +154,16 @@ public class Tile implements Observable, Verbose {
 
 	// Tile logic
 	public void bind(QuadLineGraph g) {
-		/* Tile class does absolutly nothing here
+		/*
+		 * Tile class does absolutly nothing here
 		 * because it doesn't bind
 		 * with any other tile...
 		 */
 	}
 
 	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		/* Direct and indirect here respectivly refer to:
+		/*
+		 * Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite
 		 */
@@ -157,14 +177,12 @@ public class Tile implements Observable, Verbose {
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
 				System.out.println(
-					((QuadLineGarageNode) this.nodes.get(i)).toString()
-				);
+						((QuadLineGarageNode) this.nodes.get(i)).toString());
 				continue;
 			}
 			if (this.nodes.get(i) instanceof QuadLineTeleportationNode) {
 				System.out.println(
-					((QuadLineTeleportationNode) this.nodes.get(i)).toString()
-				);
+						((QuadLineTeleportationNode) this.nodes.get(i)).toString());
 				continue;
 			}
 
