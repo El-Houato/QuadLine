@@ -9,6 +9,7 @@ import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
 
 public class ChameleonTile extends Tile {
+    private DirectionType directionType;
     private final Direction direction;
     private final ArrayList<Tile> tiles;
     private Tile currentTile;
@@ -19,12 +20,13 @@ public class ChameleonTile extends Tile {
 
     private TileState currentState;
 
-    public ChameleonTile(int i, int j, int sides, Direction dir) {
+    public ChameleonTile(int i, int j, int sides, Direction dir, DirectionType directionType) {
         super(i, j, sides);
         this.direction = dir;
+        this.directionType = directionType;
 
         this.tiles = new ArrayList<>();
-        this.tiles.add(new RotationTile(i, j, sides));
+        this.tiles.add(new RotationTile(i, j, sides, this.directionType));
         this.tiles.add(new WeakTranslationTile(i, j, sides, this.direction));
         this.tiles.add(new StrongTranslationTile(i, j, sides, this.direction));
 
@@ -45,6 +47,7 @@ public class ChameleonTile extends Tile {
 
     @Override
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+        bind(g);
         this.currentTile.execute(g, undoRedo);
         updateState(g);
     }
@@ -56,7 +59,6 @@ public class ChameleonTile extends Tile {
         currentIndex = (currentIndex + 1) % states.length; // Cycle à travers les états
         currentState = states[currentIndex];
         currentTile = tiles.get(currentIndex);
-        bind(g);
     }
 
     public Direction getDirection() {

@@ -7,9 +7,11 @@ import com.core.graph.*;
 import com.model.UndoRedoModel;
 
 public class RotationTile extends Tile {
+	private DirectionType directionType;
 
-	public RotationTile(int i, int j, int sides) {
+	public RotationTile(int i, int j, int sides, DirectionType directionType) {
 		super(i, j, sides);
+		this.directionType = directionType;
 	}
 
 	// Getters:

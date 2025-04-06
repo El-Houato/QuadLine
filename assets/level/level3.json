@@ -1,151 +1,152 @@
 {
-  "Segment1": {
-      "x": 5,
-      "y": 2,
-      "isHeavy": false
-  	},
-      "tile1": {
-      "i": 1,
-      "j": 1,
-      "tiletype": "weaktranslation",
-      "direction": "DOWN",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  },
-  "tile2": {
-      "i": 2,
-      "j": 1,
-      "tiletype": "rotation",
-      "direction": "INDIRECT",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  },
-  "tile3": {
-      "i": 2,
-      "j": 2,
-      "tiletype": "strongtranslation",
-      "direction": "RIGHT",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  },
-  "tile4": {
-      "i": 2,
-      "j": 3,
-      "tiletype": "rotation",
-      "direction": "INDIRECT",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  },
-  "tile5": {
-      "i": 1,
-      "j": 3,
-      "tiletype": "strongtranslation",
-      "direction": "UP",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": true
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  },
-  "tile6": {
-      "i": 3,
-      "j": 1,
-      "tiletype": "strongtranslation",
-      "direction": "UP",
-      "sides": [
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          }
-      ]
-  }
+    "Segment1": {
+        "x": 5,
+        "y": 2,
+        "isHeavy": false
+    },
+    "tile1": {
+        "i": 1,
+        "j": 1,
+        "tiletype": "weaktranslation",
+        "direction": "DOWN",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    },
+    "tile2": {
+        "i": 2,
+        "j": 1,
+        "tiletype": "chameleon",
+        "direction": "DOWN",
+        "directionType": "DIRECT",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    },
+    "tile3": {
+        "i": 2,
+        "j": 2,
+        "tiletype": "strongtranslation",
+        "direction": "RIGHT",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    },
+    "tile4": {
+        "i": 2,
+        "j": 3,
+        "tiletype": "rotation",
+        "direction": "INDIRECT",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    },
+    "tile5": {
+        "i": 1,
+        "j": 3,
+        "tiletype": "strongtranslation",
+        "direction": "UP",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": true
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    },
+    "tile6": {
+        "i": 3,
+        "j": 1,
+        "tiletype": "strongtranslation",
+        "direction": "UP",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            },
+            {
+                "type": 0,
+                "isGarage": false
+            }
+        ]
+    }
 }

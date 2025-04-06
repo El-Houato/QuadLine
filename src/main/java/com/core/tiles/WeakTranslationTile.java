@@ -9,22 +9,22 @@ import javax.swing.ImageIcon;
 
 import com.core.graph.*;
 import com.model.UndoRedoModel;
-public class WeakTranslationTile extends Tile{
 
-    private final Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
+public class WeakTranslationTile extends Tile {
+
+	private final Direction direction;
 
 	public WeakTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
 	}
-    
+
 	public Tile.Direction getDirection() {
 		return this.direction;
 	}
 
-    @Override
+	@Override
 	public String getType() {
 		String res = "";
 		switch (this.direction) {
@@ -44,18 +44,18 @@ public class WeakTranslationTile extends Tile{
 		return res;
 	}
 
-    @Override
-    public ImageIcon getIcon() {
-        return ImageLoader.getImage(getType());
-    }
+	@Override
+	public ImageIcon getIcon() {
+		return ImageLoader.getImage(getType());
+	}
 
-    @Override
+	@Override
 	public void bind(QuadLineGraph g) {
 
-        final int i = this.pos[0] * 2;
+		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-        ArrayList<QuadLineNode> nodes = null;
+		ArrayList<QuadLineNode> nodes = null;
 
 		switch (this.direction) {
 			case UP: {
@@ -81,9 +81,9 @@ public class WeakTranslationTile extends Tile{
 			}
 		}
 
-        int size = nodes.size();
+		int size = nodes.size();
 
-        for (int k = 0; k < size; k++) {
+		for (int k = 0; k < size; k++) {
 			QuadLineNode first = nodes.get(k % size);
 			QuadLineNode second = nodes.get((k + 1) % size);
 
@@ -97,11 +97,11 @@ public class WeakTranslationTile extends Tile{
 					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
 					first);
 		}
-    }
+	}
 
-    @Override
-    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
-    }
+	@Override
+	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+	}
 
 }
