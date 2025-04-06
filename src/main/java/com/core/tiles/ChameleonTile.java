@@ -49,12 +49,12 @@ public class ChameleonTile extends Tile {
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
         bind(g);
         this.currentTile.execute(g, undoRedo);
-        updateState(g);
+        updateState();
     }
 
     private TileState[] states = TileState.values();
 
-    private void updateState(QuadLineGraph g) {
+    private void updateState() {
         int currentIndex = currentState.ordinal();
         currentIndex = (currentIndex + 1) % states.length; // Cycle à travers les états
         currentState = states[currentIndex];
