@@ -2,7 +2,8 @@
 	"Segment1": {
       "x": 1,
       "y": 4,
-	  "isHeavy": true
+	  "isHeavy": true,
+	  "segmenttype": 0
   	},
 	"tile1": {
 		"i": 1,
