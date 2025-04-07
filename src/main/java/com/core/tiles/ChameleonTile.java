@@ -32,7 +32,6 @@ public class ChameleonTile extends Tile {
 
         this.currentTile = tiles.get(0);
         this.currentState = TileState.ROTATION;
-
     }
 
     @Override
@@ -42,12 +41,13 @@ public class ChameleonTile extends Tile {
 
     @Override
     public void bind(QuadLineGraph g) {
-        this.currentTile.bind(g);
+        this.tiles.get(0).bind(g);
+        this.tiles.get(1).bind(g);
+        this.tiles.get(2).bind(g);
     }
 
     @Override
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        bind(g);
         this.currentTile.execute(g, undoRedo);
         updateState();
     }
@@ -73,5 +73,4 @@ public class ChameleonTile extends Tile {
     public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
     }
-
 }

@@ -89,19 +89,20 @@ public class WeakTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_WEAK_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_WEAK_TRANSLATION),
 					first);
 		}
 	}
 
 	@Override
 	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+		System.out.println("WEAKING !!!");
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION), undoRedo);
 	}
 
 }

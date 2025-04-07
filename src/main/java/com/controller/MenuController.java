@@ -91,7 +91,6 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        System.out.println("MenuController: update() appelé avec action = " + action);
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;

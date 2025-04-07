@@ -116,12 +116,12 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 
@@ -133,12 +133,12 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 
@@ -150,19 +150,20 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 	}
 
 	@Override
 	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+		System.out.println("STRONGING !!!");
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION), undoRedo);
 		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }

@@ -45,6 +45,7 @@ public class RotationTile extends Tile {
 
 	@Override
 	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+		System.out.println("ROTATING !!!");
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}
