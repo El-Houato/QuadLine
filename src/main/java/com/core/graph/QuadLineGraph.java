@@ -51,10 +51,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
+
+		System.out.println("ROTATING");
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
-
 
 			if (segment == null) continue;
 
@@ -72,9 +73,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			GraphLabel reverse = label.getReversedAction();
 			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse);
 
-			if (previousNode != null &&
-					previousNode.getNextContent() == currentNode.getCurrentContent())
-				currentNode.moveSeg(label);
+			// Seems incorrect
+			if (
+				previousNode != null 
+				&& previousNode.getNextContent() == currentNode.getCurrentContent()
+			) currentNode.moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {

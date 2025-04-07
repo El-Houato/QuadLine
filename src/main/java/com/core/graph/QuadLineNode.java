@@ -31,4 +31,19 @@ public class QuadLineNode extends Node<Segment> {
 			&& this.coords[1] == node.coords[1]
 		);
 	}
+
+	@Override
+	public String toString() {
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")" + (this.currentContent != null ? ": has segment" : "");
+
+		String links = "";
+
+		for (GraphLabel key : this.paths.keySet()) {
+			final Node linkedNode = this.paths.get(key);
+
+			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
+		}
+
+		return firstLine + "\n" + links;
+	}
 }

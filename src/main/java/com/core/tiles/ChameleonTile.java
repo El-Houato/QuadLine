@@ -44,6 +44,10 @@ public class ChameleonTile extends Tile {
         this.tiles.get(0).bind(g);
         this.tiles.get(1).bind(g);
         this.tiles.get(2).bind(g);
+
+        System.out.println(this.tiles.get(0) + " " + this.tiles.get(1) + " " + this.tiles.get(2));
+
+        g.display();
     }
 
     @Override
