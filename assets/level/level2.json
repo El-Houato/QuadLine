@@ -7,7 +7,7 @@
 	"tile1": {
 		"i": 1,
 		"j": 2,
-		"tiletype": "translation",
+		"tiletype": "strongtranslation",
 		"direction": "DOWN",
 		"sides": [
 			{
@@ -31,7 +31,7 @@
 	"tile2": {
 		"i": 2,
 		"j": 1,
-		"tiletype": "translation",
+		"tiletype": "strongtranslation",
 		"direction": "RIGHT",
 		"sides": [
 			{
@@ -79,7 +79,7 @@
 	"tile4": {
 		"i": 2,
 		"j": 3,
-		"tiletype": "translation",
+		"tiletype": "strongtranslation",
 		"direction": "LEFT",
 		"sides": [
 			{
@@ -103,7 +103,7 @@
 	"tile5": {
 		"i": 3,
 		"j": 2,
-		"tiletype": "translation",
+		"tiletype": "strongtranslation",
 		"direction": "UP",
 		"sides": [
 			{
