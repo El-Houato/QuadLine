@@ -211,7 +211,7 @@ public class Level implements Observable, Verbose {
 			case "linked_rotation":
 				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
 			case "weaktranslation":
-				return new WeakTranslationTile(i, j, i, Direction.fromInt(direction));
+				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			default:
 				return null;
 		}
