@@ -3,6 +3,12 @@
       "x": 1,
       "y": 4,
       "isHeavy": false,
+      "segmenttype": 0
+  	},
+    "Segment2": {
+      "x": 5,
+      "y": 4,
+      "isHeavy": false,
       "segmenttype": 4
   	},
     "tile1": {
