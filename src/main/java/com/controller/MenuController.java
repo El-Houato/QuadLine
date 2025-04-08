@@ -107,14 +107,14 @@ public class MenuController implements Observer {
                     SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
                                                                                       // de jeu
                 }
-                if (!this.manager.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
+                if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
                         && this.manager.gameState != GameState.SETTINGS_STATE) {
-                    this.manager.getNavigationView().setVisible(true);
+                    this.gameEngine.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
                     SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
-                    this.manager.getNavigationView().setVisible(false);
+                    this.gameEngine.getNavigationView().setVisible(false);
                 }
             }
         }
@@ -171,7 +171,6 @@ public class MenuController implements Observer {
                 this.manager.prevGameState = this.manager.gameState;
                 this.manager.gameState = GameState.IN_GAME;
             }
-
             SoundManager.playMusic();
         }
         if (action.equals("START_GAME")) {

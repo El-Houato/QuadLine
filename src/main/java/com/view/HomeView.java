@@ -11,9 +11,7 @@ import com.LevelManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
-import com.view.components.GifPanel;
-import com.view.components.CustomButton;
-
+import com.util.graph.Node;
 import com.view.components.*;
 
 import com.core.segments.*;
@@ -62,7 +60,6 @@ public class HomeView extends JPanel implements Observable {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-
                 final Graphics2D g2d = (Graphics2D) g;
 
                 TileComponent.paintComponent(
@@ -73,19 +70,27 @@ public class HomeView extends JPanel implements Observable {
                     HomeView.this.level.getTile(0, 0)
                 );
 
-                SegmentComponent.paintComponent(
-                    g2d,
-                    currentSide,
-                    gifPanel.getWidth()/2 - 75,
-                    gifPanel.getHeight()/2 - 75,
-                    new QuadLineNode(
-                        (HomeView.this.currentSide - 1) % 2 == 1 ? HomeView.this.currentSide - 1 : 0,
-                        (HomeView.this.currentSide - 1) % 2 == 0 ? HomeView.this.currentSide - 1 : 0
-                    ),
-                    150,
-                    SegmentType.ZERO
-                );
+                Segment segment = null;
+                QuadLineNode nodeWithSegment = null;
 
+                for (Node node : level.getGraph().getNodes()) {
+                    if (node.getCurrentContent() instanceof Segment) {
+                        segment = (Segment) node.getCurrentContent();
+                        nodeWithSegment = (QuadLineNode) node;
+                        break;
+                    }
+                }
+                if (segment != null && nodeWithSegment != null) {
+                    SegmentComponent.paintComponent(
+                        g2d,
+                        currentSide,
+                        gifPanel.getWidth()/2 - 75,
+                        gifPanel.getHeight()/2 - 75,
+                        nodeWithSegment,
+                        150,
+                        segment
+                    );
+                }
             }
         };
 

@@ -1,7 +1,8 @@
 {
-    "Segment": {
+    "Segment1": {
       "x": 0,
-      "y": 1
+      "y": 1,
+      "isHeavy": false
   	},
     "tile1": {
       "i": 0,

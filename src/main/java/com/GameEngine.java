@@ -46,7 +46,6 @@ public class GameEngine {
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
-    private MultiplayerModeView multiplayerModeView;
     private NavigationView navigationView;
 
     private LevelDisplay levelDisplay;
