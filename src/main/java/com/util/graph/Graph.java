@@ -1,8 +1,6 @@
 package com.util.graph;
 
 import java.util.ArrayList;
-import com.core.segments.Segment;
-import java.util.Set;
 import java.util.HashMap;
 
 // import com.core.graph.QuadLineGarageNode;
@@ -96,10 +94,13 @@ public class Graph<T extends Node> {
 			final T oldNode = this.nodes.get(k);
 
 			if (oldNode.equals(newNode)) {
-				System.out.println("REPLACEMENT 0");
+				System.out.println("Match found: " + newNode + " = " + oldNode);
 
 				HashMap<GraphLabel, T> paths = oldNode.getPaths();
-				System.out.println("Path size: " + paths.size());
+
+				System.out.println(paths);
+
+				paths.forEach((key, value) -> System.out.println(key + " : " + value));
 
 				// Set old bindings to new node
 				newNode.setPaths(paths);
@@ -111,22 +112,19 @@ public class Graph<T extends Node> {
 
 				// this.nodes.set(k, newNode);
 
-				System.out.println("REPLACEMENT 1");
 
 				// Update references in connected nodes
 				for (GraphLabel path : paths.keySet()) {
 					System.out.println(path.toString());
 					
 					if (!path.isDirectAction()) {
-						System.out.println("REPLACEMENT 2");
 						T back_cell = paths.get(path);
 						if (back_cell == null) continue;
-
-						System.out.println("REPLACEMENT 3");
 
 						back_cell.getPaths().put(path.getReversedAction(), newNode);
 					}
 				}
+
 				break;
 			}
 		}
@@ -135,8 +133,8 @@ public class Graph<T extends Node> {
 	/**
 	 * Retrieves a node by its coordinates.
 	 *
-	 * @param i X-coordinate
-	 * @param j Y-coordinate
+	 * @param i y-coordinate
+	 * @param j X-coordinate
 	 * @return The node at the specified coordinates, or null if not found
 	 * 
 	 * @author Maxence ABRILE

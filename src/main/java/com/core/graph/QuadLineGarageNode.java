@@ -2,11 +2,7 @@ package com.core.graph;
 
 import com.util.graph.*;
 
-import com.core.segments.Segment;
 import com.core.segments.SegmentType;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * A node representing the garage (where segments have to go)
@@ -24,17 +20,15 @@ public class QuadLineGarageNode extends QuadLineNode {
 	}
 
 	public QuadLineGarageNode(int i, int j) {
-		this(i, j, SegmentType.ONE);
+		this(i, j, SegmentType.ZERO);
 	}
+
+	public SegmentType getSegmentTypeAccepted() { return this.segmentTypeAccepted; }
 
 	@Override
 	public boolean isValid() {
-		// Warning:
-		// this.currentContent is a Segment because this class
-		// extends QuadLineNode which only uses Segments
-
 		if (this.currentContent == null) return false;
-		return this.currentContent.getType() == this.segmentTypeAccepted;
+		return this.currentContent.getType() == segmentTypeAccepted;
 	}
 
 	// Displaying methods

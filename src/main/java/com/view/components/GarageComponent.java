@@ -21,82 +21,94 @@ public class GarageComponent {
 		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
 		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;
 
+		final int gap = 8;
+
 		switch (k) {
-			case 0: {
-				// TOP
-				g2d.setColor(Color.RED);
-				g2d.fillRect(x - segHeight/2, y - segHeight/2, tileSize + segHeight, segHeight);
-
-				g2d.setColor(Color.BLACK);
-				g2d.drawRect(x - segHeight/2, y - segHeight/2, tileSize + segHeight, segHeight);
-				// GarageComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
-				return;
-			}
-			case 1: {
-				// LEFT
-				g2d.setColor(Color.RED);
-				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
-
-				g2d.setColor(Color.BLACK);
-				g2d.drawRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
-				// GarageComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
-				return;
-			}
+			case 0:
 			case 2: {
-				// BOTTOM
-				g2d.setColor(Color.RED);
-				g2d.fillRect(x - segHeight/2, y - segHeight + segHeight/2, tileSize + segHeight, segHeight);
-
+				// TOP & BOTTOM
 				g2d.setColor(Color.BLACK);
-				g2d.drawRect(x - segHeight/2, y - segHeight + segHeight/2, tileSize + segHeight, segHeight);
-				// GarageComponent.paintDots(g2d, x + tileSize/2, y - segHeight/4 + 1, false, type);
+
+				int start, end;
+
+				start = x + gap + 5;
+				end = x + tileSize - gap - 5;
+
+				g2d.drawLine(start, y + gap, end, y + gap); // Top line
+				g2d.drawLine(start, y - gap, end, y - gap); // Bottom line
+
+				GarageComponent.paintDots(g2d, (start + end)/2, y + gap, false, type); // Top dots
+				GarageComponent.paintDots(g2d, (start + end)/2, y - gap, false, type); // Bottom dots
 				return;
 			}
+			case 1:
 			case 3: {
-				// RIGHT
-				g2d.setColor(Color.RED);
-				g2d.fillRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
+				// LEFT & RIGHT
 
 				g2d.setColor(Color.BLACK);
-				g2d.drawRect(x - segHeight/2, y - segHeight/2, segHeight, tileSize + segHeight);
-				// GarageComponent.paintDots(g2d, x + segHeight/4 - 3, y + tileSize/2, true, type);
+
+				int start, end;
+
+				start = y + gap + 5;
+				end = y + tileSize - gap - 5;
+
+				g2d.drawLine(x - gap, start, x - gap, end); // Left line
+				g2d.drawLine(x + gap, start, x + gap, end); // Right line
+
+				GarageComponent.paintDots(g2d, x - gap, (end + start)/2, true, type); // Left dots
+				GarageComponent.paintDots(g2d, x + gap, (end + start)/2, true, type); // Right dots
 				return;
 			}
 		}
 	}
 
-	private static void paintSquare(Graphics2D g2d, int x, int y) {
+	private static void paintSquare(Graphics2D g2d, int x, int y, boolean isVertical) {
 		g2d.setColor(Color.WHITE);
-		g2d.fillRect(x - segHeight/4, y - segHeight/4, segHeight/2, segHeight/2);
+
+		if (!isVertical) {
+			g2d.drawLine(x - 2, y, x + 2, y);
+
+			g2d.setColor(Color.BLACK);
+			g2d.drawLine(x, y, x, y);
+		} 
+
+		if (isVertical) {
+			g2d.drawLine(x, y - 2, x, y + 2);
+
+			g2d.setColor(Color.BLACK);
+			g2d.drawLine(x, y, x, y);
+		}
 	}
 
 	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
 		g2d.setColor(Color.WHITE);
 
+		System.out.println(type);
+
 		switch (type) {
 			case ONE: {
-				GarageComponent.paintSquare(g2d, x, y);
+				GarageComponent.paintSquare(g2d, x, y, isVertical);
 				return;
 			}
 			case TWO: {
 				if (!isVertical) {
-					GarageComponent.paintSquare(g2d, x - segHeight/2, y);
-					GarageComponent.paintSquare(g2d, x + segHeight/2, y);
+					GarageComponent.paintSquare(g2d, x - 2, y, false);
+					GarageComponent.paintSquare(g2d, x + 2, y, false);
 				} else {
-					GarageComponent.paintSquare(g2d, x, y - segHeight/2);
-					GarageComponent.paintSquare(g2d, x, y + segHeight/2);
+					GarageComponent.paintSquare(g2d, x, y - 2, true);
+					GarageComponent.paintSquare(g2d, x, y + 2, true);
 				}
 				return;
 			}
 			case THREE: {
 				if (!isVertical) {
-					GarageComponent.paintSquare(g2d, x - segHeight, y);
-					GarageComponent.paintSquare(g2d, x, y);
-					GarageComponent.paintSquare(g2d, x + segHeight, y);
+					GarageComponent.paintSquare(g2d, x - 4, y, false);
+					GarageComponent.paintSquare(g2d, x, y, false);
+					GarageComponent.paintSquare(g2d, x + 4, y, false);
 				} else {
-					GarageComponent.paintSquare(g2d, x, y - segHeight);
-					GarageComponent.paintSquare(g2d, x, y);
-					GarageComponent.paintSquare(g2d, x, y + segHeight);
+					GarageComponent.paintSquare(g2d, x, y - 4, true);
+					GarageComponent.paintSquare(g2d, x, y, true);
+					GarageComponent.paintSquare(g2d, x, y + 4, true);
 				}
 				return;
 			}

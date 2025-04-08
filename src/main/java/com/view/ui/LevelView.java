@@ -1,6 +1,7 @@
 package com.view.ui;
 
 import com.util.Verbose;
+import com.util.HitboxDebug;
 
 import com.core.Level;
 import com.core.graph.QuadLineGarageNode;
@@ -11,7 +12,10 @@ import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
 
-import com.core.segments.Segment;
+// Debug
+import com.view.components.NodeComponent;
+
+import com.core.segments.*;
 
 import javax.swing.*;
 
@@ -22,7 +26,7 @@ import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
-public class LevelView extends JPanel implements Verbose {
+public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
 
 	public LevelView(Level level) {
@@ -35,6 +39,8 @@ public class LevelView extends JPanel implements Verbose {
 		((GridLayout) getLayout()).setVgap(10);
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
+
+		this.setBackground(Color.WHITE);
 
 		this.clickListeners();
 	}
@@ -96,10 +102,20 @@ public class LevelView extends JPanel implements Verbose {
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
-					// System.out.println("DISPLAYED NODE: " + (edges[k] instanceof QuadLineGarageNode));
+					if (HitboxDebug.HITBOX_DEBUG_MODE) {
+						if(edges[k] instanceof QuadLineNode) {
+							NodeComponent.paintComponent(
+								g2d,
+								k,
+								horizontalLevelGap,
+								verticalLevelGap,
+								edges[k],
+								tileSize
+							);
+						}
+					}
 
-					if(edges[k] instanceof QuadLineGarageNode){
-						// Change color
+					if (edges[k] instanceof QuadLineGarageNode){
 						GarageComponent.paintComponent(
 							g2d,
 							k,
@@ -107,11 +123,12 @@ public class LevelView extends JPanel implements Verbose {
 							verticalLevelGap,
 							edges[k],
 							tileSize,
-							edges[k].getCurrentContent().getType()
+							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 						);
 					}
-					
+				
 					if (edges[k].getCurrentContent() instanceof Segment) {
+						if (edges[k].getCurrentContent() == null) continue;
 						SegmentComponent.paintComponent(
 							g2d,
 							k,
@@ -119,7 +136,7 @@ public class LevelView extends JPanel implements Verbose {
 							verticalLevelGap,
 							edges[k],
 							tileSize,
-							edges[k].getCurrentContent().getType()
+							edges[k].getCurrentContent()
 						);
 					}
 				}
@@ -154,47 +171,36 @@ public class LevelView extends JPanel implements Verbose {
 		});
 	}
 
-	/*
-	 * public void rotateTile(TileUI rotationTile, JPanel cell) {
-	 * Icon icon = rotationTile.getIcon();
-	 * if (icon instanceof ImageIcon) {
-	 * ImageIcon rotatedIcon = rotateImageIcon((ImageIcon) icon);
-	 * rotationTile.setIcon(rotatedIcon);
-	 * 
-	 * Component[] components = cell.getComponents();
-	 * for (Component component : components) {
-	 * if (component instanceof JLabel) {
-	 * ((JLabel) component).setIcon(rotatedIcon);
-	 * break;
-	 * }
-	 * }
-	 * 
-	 * cell.revalidate();
-	 * cell.repaint();
-	 * }
-	 * }
-	 * 
-	 * private ImageIcon rotateImageIcon(ImageIcon icon) {
-	 * int w = icon.getIconWidth();
-	 * int h = icon.getIconHeight();
-	 * 
-	 * BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-	 * Graphics2D g2d = img.createGraphics();
-	 * g2d.drawImage(icon.getImage(), 0, 0, null);
-	 * g2d.dispose();
-	 * 
-	 * BufferedImage rotatedImg = new BufferedImage(h, w,
-	 * BufferedImage.TYPE_INT_ARGB);
-	 * AffineTransform transform = new AffineTransform();
-	 * transform.translate(h / 2.0, w / 2.0);
-	 * transform.rotate(Math.toRadians(90));
-	 * transform.translate(-w / 2.0, -h / 2.0);
-	 * 
-	 * AffineTransformOp op = new AffineTransformOp(transform,
-	 * AffineTransformOp.TYPE_BILINEAR);
-	 * op.filter(img, rotatedImg);
-	 * 
-	 * return new ImageIcon(rotatedImg);
-	 * }
-	 */
+	
+	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
+		if (icon == null)
+			return null;
+
+		int imgWidth = icon.getIconWidth();
+		int imgHeight = icon.getIconHeight();
+
+		int maxWidth = (int) (cellWidth * 0.3);
+		int maxHeight = (int) (cellHeight * 0.3);
+
+		double widthRatio = (double) maxWidth / imgWidth;
+		double heightRatio = (double) maxHeight / imgHeight;
+		double scaleFactor = Math.min(widthRatio, heightRatio);
+
+		int newWidth = (int) (imgWidth * scaleFactor);
+		int newHeight = (int) (imgHeight * scaleFactor);
+
+		if (newWidth <= 0 || newHeight <= 0) {
+			return icon;
+		}
+
+		Image image = icon.getImage();
+		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+		return new ImageIcon(resizedImage);
+	}
+	
+	public void reloadLevel() { 
+		new LevelView(this.level); 
+		//TODO : rajouter la fonction de fermeture de l'ecran
+	}
+
 }

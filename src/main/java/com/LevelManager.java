@@ -11,7 +11,6 @@ public class LevelManager {
         int levelSize = (levelNumber==0) ? 3 : 5 ;
         currentLevel = new Level(levelSize);
         currentLevel.createLevel(levelNumber);
-        System.out.println("Level " + levelNumber + " chargé !");
         return currentLevel;
     }
 

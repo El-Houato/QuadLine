@@ -4,9 +4,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.Verbose;
 
-import com.core.segments.Segment;
-
-import com.util.graph.GraphLabel;
 import com.core.graph.*;
 
 import com.model.UndoRedoModel;
@@ -99,7 +96,6 @@ public class Tile implements Observable, Verbose {
 	 * @return Segment[this.nodes]
 	*/
 	public QuadLineNode[] getEdges() {
-		@SuppressWarnings("unchecked") // Unchecked type casting
 		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
 		for (int i = 0; i < this.sides; i++) {
@@ -124,6 +120,18 @@ public class Tile implements Observable, Verbose {
 
 	public void setEdge(int i, QuadLineNode node) {
 		this.nodes.set(i, node);
+	}
+
+	public void replaceNode(QuadLineNode newNode) {
+		if (newNode == null) return;
+
+		for (int i = 0; i < this.nodes.size(); i++) {
+			if (this.nodes.get(i).equals(newNode)) {
+				this.nodes.set(i, newNode);
+
+				System.out.println("REPLACED");
+			}
+		}
 	}
 
 	// Tile logic
