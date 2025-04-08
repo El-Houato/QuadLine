@@ -251,17 +251,18 @@ public class Level implements Observable, Verbose {
 
 			int segmentX = (int) reader.read(baseKey + ".x");
 			int segmentY = (int) reader.read(baseKey + ".y");
+			int segmenttype = (int) reader.read(baseKey + ".segmenttype");
 
-			this.placeSegment(segmentX, segmentY);
+			this.placeSegment(segmentX, segmentY, segmenttype);
 			index++;
 		}
 	}
 
-	private void placeSegment(int x, int y) {
+	private void placeSegment(int x, int y, int segmenttype) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
 
 		if (targetNode != null) {
-			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
+			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
