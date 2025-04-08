@@ -13,19 +13,23 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             }
         ]
     },
@@ -37,19 +41,23 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             }
         ]
     },
@@ -62,19 +70,23 @@
         "sides": [
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": true
+                "isGarage": true,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             },
             {
                 "type": 0,
-                "isGarage": false
+                "isGarage": false,
+                "isLocked": false
             }
         ]
     }
