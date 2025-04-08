@@ -99,29 +99,29 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
+	private void addTile(Tile tile, boolean sides [][]) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
 		this.tiles[i / 2][j / 2] = tile;
 
-		QuadLineNode node0 = this.getOrCreateNode(i - 1, j, side1);
-		QuadLineNode node1 = this.getOrCreateNode(i, j - 1, side2);
-		QuadLineNode node2 = this.getOrCreateNode(i + 1, j, side3);
-		QuadLineNode node3 = this.getOrCreateNode(i, j + 1, side4);
+		QuadLineNode node0 = getOrCreateNode(i - 1, j, sides[0][0], sides[0][1],0);
+		QuadLineNode node1 = getOrCreateNode(i, j - 1, sides[1][0], sides[1][1],0);
+		QuadLineNode node2 = getOrCreateNode(i + 1, j, sides[2][0], sides[2][1],0);
+		QuadLineNode node3 = getOrCreateNode(i, j + 1, sides[3][0], sides[3][1],0);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
 	/* Made by ChatGPT */
-	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
+	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
 
 		if (isGarage && node instanceof QuadLineGarageNode) return node;
 		if (!isGarage && node != null) return node;
 
-		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j));
+		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j, isLocked, segmentTypeAccepted) : new QuadLineNode(i, j));
 
 		this.replaceNode(res);
 		return res;
@@ -144,10 +144,6 @@ public class Level implements Observable, Verbose {
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
-
-		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
-		this.replaceNode(garage);
-
 		loadSegments(reader);
 
 		this.bindTiles();
@@ -168,35 +164,70 @@ public class Level implements Observable, Verbose {
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
+
+			//Stock the value of "isGarage" wich is the first element and "isLocked" wich is the second element.
+			boolean sides [][] = new boolean[4][2]; 
 			
-			boolean side1 = loadNode(reader, baseKey, 0);
-			boolean side2 = loadNode(reader, baseKey, 1);
-			boolean side3 = loadNode(reader, baseKey, 2);
-			boolean side4 = loadNode(reader, baseKey, 3);
+			boolean side1 = isGarage(reader, baseKey, 0);
+			boolean side2 = isGarage(reader, baseKey, 1);
+			boolean side3 = isGarage(reader, baseKey, 2);
+			boolean side4 = isGarage(reader, baseKey, 3);
+
+			boolean locked1 = isLocked(reader, baseKey, 0);
+			boolean locked2 = isLocked(reader, baseKey, 1);
+			boolean locked3 = isLocked(reader, baseKey, 2);
+			boolean locked4 = isLocked(reader, baseKey, 3);
+
+			sides[0][0] = side1; //isGarage
+			sides[0][1] = locked1; //isLocked
+
+			sides[1][0] = side2;
+			sides[1][1] = locked2;
+
+			sides[2][0] = side3;
+			sides[2][1] = locked3;
+
+			sides[3][0] = side4;
+			sides[3][1] = locked4;
 	
 			Tile newTile = createTile(tileType, i, j, direction);
-			if (newTile != null) this.addTile(newTile, side1, side2, side3, side4);
+			if (newTile != null) this.addTile(newTile, sides);
 	
 			index++;
 		}
 	}
 
-	private boolean loadNode(JSONFileManager reader, String baseKey, int index) {
-		// Lire directement le tableau complet 'sides' du JSON
+	private boolean isGarage(JSONFileManager reader, String baseKey, int index) {
+
 		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-		
-		// Vérifier que la liste 'sides' est valide et que l'index est dans les limites
+
 		if (sides != null && index >= 0 && index < sides.size()) {
-			// Récupérer l'objet à l'index spécifique
+
 			Map<String, Object> side = sides.get(index);
 			
 			if (side != null && side.containsKey("isGarage")) {
-				// Accéder à la valeur 'isGarage'
+
 				boolean isGarage = (boolean) side.get("isGarage");
 				return isGarage;
 			}
 		}
+		return false;
+	}
 
+	private boolean isLocked(JSONFileManager reader, String baseKey, int index) {
+
+		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+
+		if (sides != null && index >= 0 && index < sides.size()) {
+
+			Map<String, Object> side = sides.get(index);
+			
+			if (side != null && side.containsKey("isLocked")) {
+
+				boolean isLocked = (boolean) side.get("isLocked");
+				return isLocked;
+			}
+		}
 		return false;
 	}
 
