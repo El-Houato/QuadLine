@@ -116,7 +116,21 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					}
 
 					if (edges[k] instanceof QuadLineGarageNode){
-						GarageComponent.paintComponent(
+						QuadLineGarageNode edge = (QuadLineGarageNode) edges[k];
+						if(edge.getIsLocked()){
+							g2d.setColor(Color.MAGENTA);
+							GarageComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
+							);
+						}else{
+							g2d.setColor(Color.BLACK);
+							GarageComponent.paintComponent(
 							g2d,
 							k,
 							horizontalLevelGap,
@@ -125,6 +139,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							tileSize,
 							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 						);
+						}
 					}
 				
 					if (edges[k].getCurrentContent() instanceof Segment) {
