@@ -168,15 +168,15 @@ public class Level implements Observable, Verbose {
 			//Stock the value of "isGarage" wich is the first element and "isLocked" wich is the second element.
 			boolean sides [][] = new boolean[4][2]; 
 			
-			boolean side1 = isGarage(reader, baseKey, 0);
-			boolean side2 = isGarage(reader, baseKey, 1);
-			boolean side3 = isGarage(reader, baseKey, 2);
-			boolean side4 = isGarage(reader, baseKey, 3);
+			boolean side1 = checkSideProperty(reader, baseKey, 0, "isGarage");
+			boolean side2 = checkSideProperty(reader, baseKey, 1,"isGarage");
+			boolean side3 = checkSideProperty(reader, baseKey, 2,"isGarage");
+			boolean side4 = checkSideProperty(reader, baseKey, 3,"isGarage");
 
-			boolean locked1 = isLocked(reader, baseKey, 0);
-			boolean locked2 = isLocked(reader, baseKey, 1);
-			boolean locked3 = isLocked(reader, baseKey, 2);
-			boolean locked4 = isLocked(reader, baseKey, 3);
+			boolean locked1 = checkSideProperty(reader, baseKey, 0, "isLocked");
+			boolean locked2 = checkSideProperty(reader, baseKey, 1, "isLocked");
+			boolean locked3 = checkSideProperty(reader, baseKey, 2, "isLocked");
+			boolean locked4 = checkSideProperty(reader, baseKey, 3, "isLocked");
 
 			sides[0][0] = side1; //isGarage
 			sides[0][1] = locked1; //isLocked
@@ -197,35 +197,14 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	private boolean isGarage(JSONFileManager reader, String baseKey, int index) {
-
+	private boolean checkSideProperty(JSONFileManager reader, String baseKey, int index, String propertyKey) {
 		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-
+	
 		if (sides != null && index >= 0 && index < sides.size()) {
-
 			Map<String, Object> side = sides.get(index);
-			
-			if (side != null && side.containsKey("isGarage")) {
-
-				boolean isGarage = (boolean) side.get("isGarage");
-				return isGarage;
-			}
-		}
-		return false;
-	}
-
-	private boolean isLocked(JSONFileManager reader, String baseKey, int index) {
-
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-
-		if (sides != null && index >= 0 && index < sides.size()) {
-
-			Map<String, Object> side = sides.get(index);
-			
-			if (side != null && side.containsKey("isLocked")) {
-
-				boolean isLocked = (boolean) side.get("isLocked");
-				return isLocked;
+	
+			if (side != null && side.containsKey(propertyKey)) {
+				return (boolean) side.get(propertyKey);
 			}
 		}
 		return false;
