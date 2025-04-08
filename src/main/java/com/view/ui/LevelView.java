@@ -129,7 +129,10 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				
 					if (edges[k].getCurrentContent() instanceof Segment) {
 						if (edges[k].getCurrentContent() == null) continue;
-						SegmentComponent.paintComponent(
+						Segment segment = (Segment) edges[k].getCurrentContent();
+						if(segment.getType() == SegmentType.KEY) {
+							g2d.setColor(Color.BLUE);
+							SegmentComponent.paintComponent(
 							g2d,
 							k,
 							horizontalLevelGap,
@@ -138,6 +141,18 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							tileSize,
 							edges[k].getCurrentContent()
 						);
+						}else{
+							g2d.setColor(Color.BLACK);
+							SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent()
+						);
+						}
 					}
 				}
 			}
