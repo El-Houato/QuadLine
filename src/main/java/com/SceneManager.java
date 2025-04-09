@@ -93,4 +93,8 @@ public class SceneManager extends JFrame implements Observable {
         return this.prevGameState;
     }
 
+    public GameState getGameState(){
+        return this.gameState;
+    }
+
 }

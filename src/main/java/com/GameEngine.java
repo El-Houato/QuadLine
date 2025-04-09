@@ -197,6 +197,7 @@ public class GameEngine {
     public void setLevel(Level level) {
         this.level = level;
         this.level.addObserver(this.gameController);
+        this.level.addObserver(this.menuController);
     }
 
     public void setCurrentLevelNumber(int levelNumber) {

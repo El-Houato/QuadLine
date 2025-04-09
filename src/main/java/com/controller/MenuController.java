@@ -1,6 +1,7 @@
 package com.controller;
 
 import javax.swing.JButton;
+import javax.swing.SwingUtilities;
 
 import com.GameEngine;
 import com.LevelManager;
@@ -11,6 +12,7 @@ import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.view.LevelDisplay;
+import com.view.ui.VictoryPopup;
 
 /**
  * <h1>MenuController</h1>
@@ -144,7 +146,6 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("SHOW_NEXT_PAGE")) {
                     this.gameEngine.getChallengeModeView().showNextPage();
                 }
-
                 if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
                     this.gameEngine.getChallengeModeView().showPreviousPage();
                 }
@@ -191,10 +192,36 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
             }
         }
-        if (action.equals("GAME_FINISHED")){
-            this.manager.showScene(GameState.TITLE_SCREEN);
-            this.gameEngine.getNavigationView().setVisible(true);
+        if (action.equals("GAME_FINISHED")) {
+            if (manager.getGameState() == GameState.IN_GAME){ 
+                SwingUtilities.invokeLater(() -> {
+                    VictoryPopup popup = new VictoryPopup(manager);
+                    popup.setRetryAction(e -> {
+                        reloadCurrentLevel();
+                        popup.dispose();
+                    });
+                    popup.setMenuAction(e -> {
+                        manager.showScene(GameState.TITLE_SCREEN); 
+                        manager.gameState = GameState.TITLE_SCREEN;
+                        if (!gameEngine.getNavigationView().isVisible()) {
+                            gameEngine.getNavigationView().setVisible(true);
+                        }
+                        popup.dispose();
+                    });
+                    popup.setVisible(true);
+                });
+            }
         }
     }
 
+    public void reloadCurrentLevel() {
+        int currentLevelNumber = gameEngine.getCurrentLevelNumber();
+
+        gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
+        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
+
+        manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
+        manager.showScene(GameState.IN_GAME);
+        manager.setComponentVisible(gameEngine.getNavigationView(), false);
+    }
 }
