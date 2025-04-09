@@ -1,6 +1,5 @@
 package com.view.components;
 
-import com.core.graph.QuadLineNode;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
