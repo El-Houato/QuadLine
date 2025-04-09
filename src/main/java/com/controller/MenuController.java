@@ -196,6 +196,11 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
             }
         }
+        if (action.equals("GAME_FINISHED")){
+            System.out.println("je rentre");
+            this.manager.showScene(GameState.TITLE_SCREEN);
+            this.gameEngine.getNavigationView().setVisible(true);
+        }
     }
 
 }

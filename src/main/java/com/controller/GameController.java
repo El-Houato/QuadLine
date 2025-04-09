@@ -41,22 +41,24 @@ public class GameController implements Observer {
     @Override
     public void update(Observable o, Object arg, String action) {
         if (action.equals("GAME_FINISHED")) {
-            SwingUtilities.invokeLater(() -> {
-                VictoryPopup popup = new VictoryPopup(manager);
-                popup.setRetryAction(e -> {
-                    reloadCurrentLevel();
-                    popup.dispose();
+            if (true){ // TODO : MODIFER CA EVIDEMMENT
+                SwingUtilities.invokeLater(() -> {
+                    VictoryPopup popup = new VictoryPopup(manager);
+                    popup.setRetryAction(e -> {
+                        reloadCurrentLevel();
+                        popup.dispose();
+                    });
+                    popup.setMenuAction(e -> {
+                        manager.showScene(GameState.TITLE_SCREEN); 
+                        manager.gameState = GameState.TITLE_SCREEN;
+                        if (!gameEngine.getNavigationView().isVisible()) {
+                            gameEngine.getNavigationView().setVisible(true);
+                        }
+                        popup.dispose();
+                    });
+                    popup.setVisible(true);
                 });
-                popup.setMenuAction(e -> {
-                    manager.showScene(GameState.TITLE_SCREEN); // On demande au SceneManager de gérer le retour
-                    manager.gameState = GameState.TITLE_SCREEN;
-                    if (!gameEngine.getNavigationView().isVisible()) {
-                        gameEngine.getNavigationView().setVisible(true);
-                    }
-                    popup.dispose();
-                });
-                popup.setVisible(true);
-            });
+            }
         }
     }
 

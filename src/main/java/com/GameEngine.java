@@ -54,7 +54,7 @@ public class GameEngine {
 
     private MenuController menuController;
     private ChapterController chapterController;
-    private GameController controller;
+    private GameController gameController;
 
     private Level level;
     private int currentLevelNumber;
@@ -73,7 +73,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.controller = new GameController(this.model, this);
+        this.gameController = new GameController(this.model, this);
 
         // * CORE
         this.level = null;
@@ -86,7 +86,7 @@ public class GameEngine {
         // ? A quoi cela sert-t-il?
         SwingUtilities.invokeLater(() -> {
             addAllPanels();
-            this.controller.setState("Running");
+            this.gameController.setState("Running");
         });
 
         this.gameLoop();
@@ -103,7 +103,7 @@ public class GameEngine {
             lastTime = now;
 
             while (delta >= 1) {
-                this.controller.updateGame(1f / this.fps);
+                this.gameController.updateGame(1f / this.fps);
                 delta -= 1;
             }
 
@@ -142,7 +142,7 @@ public class GameEngine {
     private void addAllObservers() {
         this.sceneManager.addObserver(this.menuController);
         this.sceneManager.addObserver(this.chapterController);
-        this.sceneManager.addObserver(this.controller);
+        this.sceneManager.addObserver(this.gameController);
 
         this.homeView.addObserver(this.menuController);
         this.storyModeView.addObserver(this.menuController);
@@ -196,7 +196,7 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
-        this.level.addObserver(this.controller);
+        this.level.addObserver(this.gameController);
     }
 
     public void setCurrentLevelNumber(int levelNumber) {

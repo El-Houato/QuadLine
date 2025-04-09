@@ -6,12 +6,10 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.view.ui.LevelView;
 import com.LevelManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
-import com.util.graph.Node;
 import com.view.components.*;
 
 import com.core.segments.*;
@@ -23,12 +21,9 @@ import java.awt.event.MouseAdapter;
 
 public class HomeView extends JPanel implements Observable {
     private GifPanel gifPanel;
-    private JButton playButton;
     private final List<Observer> observers = new ArrayList<>();
 
     private Level level;
-
-    private int currentSide = 0;
 
     public HomeView() {
         setLayout(new BorderLayout());
@@ -38,18 +33,15 @@ public class HomeView extends JPanel implements Observable {
         gifPanel.setLayout(new BorderLayout());
 
         this.level = LevelManager.loadLevel(0);
-
-        // Ajouter un bouton "Jouer"
-        playButton = new CustomButton("Jouer");
-        playButton.setPreferredSize(new Dimension(200, 60));
-        playButton.addActionListener(e -> {
-            System.out.println("Bouton Jouer cliqué !"); // DEBUG
-            notifyObservers(this, playButton, "START_GAME");
+        this.level.addObserver((Observable, o, event) -> {
+            if (level.getGraph().isLevelSolved()) {
+                notifyObservers(this, null, "START_GAME");
+            }
         });
 
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setOpaque(false);
-        buttonPanel.add(playButton);
+        if (level.getGraph().isLevelSolved()) {
+            notifyObservers(this, null, "START_GAME");
+        }
 
         JPanel centerPanel = new JPanel() {
             @Override
@@ -114,8 +106,6 @@ public class HomeView extends JPanel implements Observable {
                 final int x = (int) (clickCoords.getX() - gifPanel.getWidth()/2 - 75) / 75;
                 final int y = (int) (clickCoords.getY() - gifPanel.getHeight()/2 - 75) / 75;
 
-                System.out.println("(" + x + ", " + y + ")");
-
                 if (x < -1 || x > 0 || y < -1 || y > 1) return;
 
                 level.execute(0, 0, level.getUndoRedoModel());
@@ -133,7 +123,6 @@ public class HomeView extends JPanel implements Observable {
         centerPanel.setOpaque(false);
 
         gifPanel.add(centerPanel, BorderLayout.CENTER);
-        gifPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         add(gifPanel);
 

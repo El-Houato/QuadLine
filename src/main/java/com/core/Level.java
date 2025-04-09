@@ -283,11 +283,13 @@ public class Level implements Observable, Verbose {
 		if (u == null) {
 			System.err.println("UndoRedo Model is null");
 		}
+		System.out.println("JE SYS EXECUTE");
 
 		this.tiles[y][x].execute(this.graph, u);
 		
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
+			System.out.println(this.getObservers().size());
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
 
