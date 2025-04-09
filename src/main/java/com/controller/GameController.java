@@ -30,7 +30,6 @@ public class GameController implements Observer {
         // Logique de mise à jour du jeu (mouvements, animations, etc.)
     }
 
-
     @Override
     public void update(Observable o, Object arg, String action) {
         

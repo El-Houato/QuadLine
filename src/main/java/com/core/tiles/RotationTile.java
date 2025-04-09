@@ -3,8 +3,8 @@ package com.core.tiles;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
+import com.core.Level;
 import com.core.graph.*;
-import com.model.UndoRedoModel;
 
 public class RotationTile extends Tile {
 	private Tile.DirectionType directionType = null;
@@ -43,8 +43,8 @@ public class RotationTile extends Tile {
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
+	public void execute(QuadLineGraph g) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}
 }
