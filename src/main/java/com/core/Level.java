@@ -3,8 +3,6 @@ package com.core;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.json.JSONFileManager;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SoundEffect;
 import com.util.Verbose;
 
 import com.core.segments.*;
@@ -19,7 +17,6 @@ import com.model.UndoRedoModel;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import javax.swing.Timer;
 
 
@@ -36,6 +33,7 @@ import javax.swing.Timer;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
+	private int levelNumber;
 	private UndoRedoModel undoRedo;
 
 	// Timer properties
@@ -68,6 +66,10 @@ public class Level implements Observable, Verbose {
 
 	public Tile getTile(int i, int j) {
 		return tiles[i][j];
+	}
+
+	public int getLevelNumber() {
+		return this.levelNumber;
 	}
 
 	/**
@@ -141,6 +143,7 @@ public class Level implements Observable, Verbose {
 	
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+		this.levelNumber = levelNumber;
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
@@ -259,7 +262,8 @@ public class Level implements Observable, Verbose {
 
 	private void placeSegment(int x, int y) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
-
+		System.out.println("placeSegment");
+		System.out.println("targeted node : " + targetNode + " "+ x + " " + y);
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
 		} else {
@@ -288,7 +292,6 @@ public class Level implements Observable, Verbose {
         }
 
         this.log("\n");
-		// this.display();
 	}
 
 	/**

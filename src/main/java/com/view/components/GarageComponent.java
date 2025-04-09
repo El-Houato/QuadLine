@@ -82,9 +82,6 @@ public class GarageComponent {
 
 	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
 		g2d.setColor(Color.WHITE);
-
-		System.out.println(type);
-
 		switch (type) {
 			case ONE: {
 				GarageComponent.paintSquare(g2d, x, y, isVertical);

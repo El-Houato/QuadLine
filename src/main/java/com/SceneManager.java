@@ -6,10 +6,9 @@ import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
+import com.view.HomeView;
 import com.util.sound.SoundManager.MusicScene;
 import com.view.MainMenuView;
-import com.view.NavigationView;
-
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,10 +16,9 @@ import java.util.List;
 public class SceneManager extends JFrame implements Observable {
     private final List<Observer> observers = new ArrayList<>();
 
-    private CardLayout cardLayout;
     private JPanel mainPanel;
-    private JPanel southPanel;
-    private NavigationView navigationView;
+    private CardLayout cardLayout;
+    private HomeView homeView;
 
     public GameState gameState;
     public GameState prevGameState;
@@ -46,18 +44,16 @@ public class SceneManager extends JFrame implements Observable {
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation(dim.width / 2 - getWidth() / 2, dim.height / 2 - getHeight() / 2);
 
-        cardLayout = new CardLayout();
-        mainPanel = new JPanel(cardLayout);
-        mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
+        this.cardLayout = new CardLayout();
+        this.mainPanel = new JPanel(cardLayout);
+        this.homeView = new HomeView();
+        this.mainPanel.add(homeView, GameState.HOME_PAGE.toString());
+        this.gameState = GameState.HOME_PAGE;
 
-        navigationView = new NavigationView();
-        southPanel = new JPanel(new BorderLayout()); // Utilisation de BorderLayout pour le southPanel
-        southPanel.add(navigationView);
-        this.gameState = GameState.TITLE_SCREEN;
+        this.mainPanel.add(new MainMenuView(), GameState.TITLE_SCREEN.toString());
 
-        getContentPane().add(mainPanel, BorderLayout.CENTER);
-        getContentPane().add(southPanel, BorderLayout.SOUTH);
-        showScene(gameState);
+        getContentPane().add(this.mainPanel, BorderLayout.CENTER);
+        showScene(this.gameState);
 
         setVisible(true);
         setLocationRelativeTo(null);
@@ -74,19 +70,23 @@ public class SceneManager extends JFrame implements Observable {
         this.mainPanel.add(comp, constraints);
     }
 
+    public void addToSouthPanel(Component comp) {
+        getContentPane().add(comp, BorderLayout.SOUTH);
+    }
+
     public void setComponentVisible(Component component, boolean visible) {
         if (component != null) {
             component.setVisible(visible);
         }
     }
 
-    public NavigationView getNavigationView() {
-        return this.navigationView;
-    }
-
     @Override
     public List<Observer> getObservers() {
         return observers;
+    }
+
+    public HomeView getHomeView() {
+        return this.homeView;
     }
 
     public GameState getPreviousState() {

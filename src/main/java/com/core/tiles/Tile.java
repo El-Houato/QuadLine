@@ -128,8 +128,6 @@ public class Tile implements Observable, Verbose {
 		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(newNode)) {
 				this.nodes.set(i, newNode);
-
-				System.out.println("REPLACED");
 			}
 		}
 	}
@@ -171,6 +169,16 @@ public class Tile implements Observable, Verbose {
 			System.out.println(this.nodes.get(i).toString());
 		}
 	}
+
+	public int getSideForNode(QuadLineNode node) {
+		for (int i = 0; i < this.nodes.size(); i++) {
+			if (this.nodes.get(i).equals(node)) {
+				return i;
+			}
+		}
+		return -1;
+	}
+	
 
 	@Override
 	public List<Observer> getObservers() {

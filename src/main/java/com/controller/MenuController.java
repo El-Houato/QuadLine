@@ -3,9 +3,9 @@ package com.controller;
 import javax.swing.JButton;
 
 import com.GameEngine;
+import com.LevelManager;
 import com.SceneManager;
 import com.GameEngine.GameState;
-import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
@@ -41,7 +41,7 @@ import com.view.LevelDisplay;
  * can react to scene changes.
  * </p>
  * 
- * @version 2.0
+ * @version 3.0
  */
 public class MenuController implements Observer {
 
@@ -91,7 +91,6 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        System.out.println("MenuController: update() appelé avec action = " + action);
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
@@ -108,14 +107,14 @@ public class MenuController implements Observer {
                     SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
                                                                                       // de jeu
                 }
-                if (!this.manager.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
+                if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
                         && this.manager.gameState != GameState.SETTINGS_STATE) {
-                    this.manager.getNavigationView().setVisible(true);
+                    this.gameEngine.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
                     SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
-                    this.manager.getNavigationView().setVisible(false);
+                    this.gameEngine.getNavigationView().setVisible(false);
                 }
             }
         }
@@ -167,15 +166,16 @@ public class MenuController implements Observer {
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
-                this.manager.setComponentVisible(this.manager.getNavigationView(), false);
+                this.gameEngine.getNavigationView().setVisible(false);
                 // TODO: Revoir le getter
-
                 this.manager.prevGameState = this.manager.gameState;
                 this.manager.gameState = GameState.IN_GAME;
-
             }
-
             SoundManager.playMusic();
+        }
+        if (action.equals("START_GAME")) {
+            this.manager.showScene(GameState.TITLE_SCREEN);
+            this.gameEngine.getNavigationView().setVisible(true);
         }
 
         if (action.equals("UPDATE_MOVE")) {
@@ -195,6 +195,11 @@ public class MenuController implements Observer {
             if (this.gameEngine.getLevelDisplay().getMenuBar() != null) {
                 this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
             }
+        }
+        if (action.equals("GAME_FINISHED")){
+            System.out.println("je rentre");
+            this.manager.showScene(GameState.TITLE_SCREEN);
+            this.gameEngine.getNavigationView().setVisible(true);
         }
     }
 
