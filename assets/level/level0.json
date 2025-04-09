@@ -12,15 +12,15 @@
       "sides": [
           {
               "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
-              "isGarage": false
-          },
-          {
-              "type": 0,
               "isGarage": true
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          },
+          {
+              "type": 0,
+              "isGarage": false
           },
           {
               "type": 0,

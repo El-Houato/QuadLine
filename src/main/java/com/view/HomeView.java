@@ -24,7 +24,6 @@ import java.awt.event.MouseAdapter;
 public class HomeView extends JPanel implements Observable {
     private GifPanel gifPanel;
     private JButton playButton;
-    private LevelView levelView;
     private final List<Observer> observers = new ArrayList<>();
 
     private Level level;
@@ -40,14 +39,9 @@ public class HomeView extends JPanel implements Observable {
 
         this.level = LevelManager.loadLevel(0);
 
-        levelView = new LevelView(this.level);
-        levelView.setOpaque(false);
-        levelView.setBackground(new Color(0, 0, 0, 0)); // Couleur complètement transparente
-
         // Ajouter un bouton "Jouer"
         playButton = new CustomButton("Jouer");
         playButton.setPreferredSize(new Dimension(200, 60));
-        
         playButton.addActionListener(e -> {
             System.out.println("Bouton Jouer cliqué !"); // DEBUG
             notifyObservers(this, playButton, "START_GAME");
@@ -61,54 +55,53 @@ public class HomeView extends JPanel implements Observable {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                final Graphics2D g2d = (Graphics2D) g;
-                Tile tile =    HomeView.this.level.getTile(0, 0);
+                Graphics2D g2d = (Graphics2D) g;
+
+                Tile tile = level.getTile(0, 0);
+                if (tile == null) return;
+
+                int tileSize = 150;
+                int coordX = gifPanel.getWidth() / 2 - tileSize/2;
+                int coordY = gifPanel.getHeight() / 2 - tileSize/2;
 
                 TileComponent.paintComponent(
                     g2d,
-                    gifPanel.getWidth()/2 - 75,
-                    gifPanel.getHeight()/2 - 75,
-                    150,
+                    coordX,
+                    coordY,
+                    tileSize,
                     tile
                 );
 
-                Segment segment = null;
-                QuadLineNode nodeWithSegment = null;
-                QuadLineGarageNode garageNode = null;
+                QuadLineNode[] edges = tile.getEdges();
+                ArrayList<QuadLineNode> visited = new ArrayList<>();
+                for (int k = 0; k < edges.length; k++){
+                    QuadLineNode node = edges[k];
+                    if (node == null || visited.contains(node)) continue;
+                    visited.add(node);
 
-                for (Node node : level.getGraph().getNodes()) {
-                    if (node.getCurrentContent() instanceof Segment) {
-                        segment = (Segment) node.getCurrentContent();
-                        nodeWithSegment = (QuadLineNode) node;
-                        break;
-                    } if (node instanceof QuadLineGarageNode){
-                        garageNode = (QuadLineGarageNode) node; 
+                    if (node instanceof QuadLineGarageNode garageNode){
+                        GarageComponent.paintComponent(
+                            g2d,
+                            k,
+                            coordX,
+                            coordY,
+                            garageNode,
+                            150,
+                            ((QuadLineGarageNode) garageNode).getSegmentTypeAccepted()
+                        );
                     }
-                }
-                if (segment != null && nodeWithSegment != null) {
-                    SegmentComponent.paintComponent(
-                        g2d,
-                        currentSide,
-                        gifPanel.getWidth()/2 - 75,
-                        gifPanel.getHeight()/2 - 75,
-                        new QuadLineNode(
-                            (HomeView.this.currentSide - 1) % 2 == 1 ? HomeView.this.currentSide - 1 : 0,
-                            (HomeView.this.currentSide - 1) % 2 == 0 ? HomeView.this.currentSide - 1 : 0
-                        ),
-                        150,
-                        segment
-                    );
-                }
-                if (garageNode instanceof QuadLineGarageNode){
-                    GarageComponent.paintComponent(
-                        g2d,
-                        currentSide,
-                        gifPanel.getWidth()/2 - 75,
-                        gifPanel.getHeight()/2 - 75,
-                        garageNode,
-                        150,
-                        ((QuadLineGarageNode) garageNode).getSegmentTypeAccepted()
-                    );
+
+                    if (node.getCurrentContent() instanceof Segment segment){
+                        SegmentComponent.paintComponent(
+                            g2d,
+                            k,
+                            coordX,
+                            coordY,
+                            node,
+                            tileSize,
+                            segment
+                        );
+                    }
                 }
             }
         };
@@ -125,7 +118,7 @@ public class HomeView extends JPanel implements Observable {
 
                 if (x < -1 || x > 0 || y < -1 || y > 1) return;
 
-                HomeView.this.currentSide = (HomeView.this.currentSide + 1) % 4;
+                level.execute(0, 0, level.getUndoRedoModel());
 
                 HomeView.this.revalidate();
                 HomeView.this.repaint();

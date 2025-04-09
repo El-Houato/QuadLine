@@ -45,6 +45,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public void execute(GraphLabel label, UndoRedoModel u) {
+		System.out.println("APPEL DE EXECUTE");
 		if (isLevelSolved()) {
 			System.out.println("Level Solved");
 			SoundManager.stop();

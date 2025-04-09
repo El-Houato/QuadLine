@@ -292,7 +292,6 @@ public class Level implements Observable, Verbose {
         }
 
         this.log("\n");
-		// this.display();
 	}
 
 	/**
