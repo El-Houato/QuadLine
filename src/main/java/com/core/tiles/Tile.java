@@ -3,10 +3,8 @@ package com.core.tiles;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.Verbose;
-
+import com.core.Level;
 import com.core.graph.*;
-
-import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
@@ -140,7 +138,7 @@ public class Tile implements Observable, Verbose {
 		 */
 	}
 
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+	public void execute(QuadLineGraph g) {
 		/* Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite

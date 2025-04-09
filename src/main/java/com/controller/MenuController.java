@@ -163,6 +163,7 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevel().addObserver(this.gameEngine.getMenuController());
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel()));
                 this.gameEngine.getLevelDisplay().getMenuBar().addObserver(this.gameEngine.getMenuController());
+                this.gameEngine.getLevelDisplay().addObserver(this.gameEngine.getMenuController());
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
@@ -178,10 +179,10 @@ public class MenuController implements Observer {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("UNDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                    this.gameEngine.getLevel().undoAction();
                 }
                 if (buttonAction.equals("REDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                    this.gameEngine.getLevel().redoAction();
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }

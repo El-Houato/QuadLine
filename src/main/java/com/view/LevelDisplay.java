@@ -54,7 +54,6 @@ public class LevelDisplay extends JPanel implements Observable {
 	public ImageIcon resizedIcon(ImageIcon icon) {
 		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
 		ImageIcon newIcon = new ImageIcon(imageRedim);
-
 		return new ImageIcon(imageRedim);
 	}
 

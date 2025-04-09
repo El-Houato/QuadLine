@@ -160,7 +160,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
 				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				LevelView.this.level.execute(y, x, LevelView.this.level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x);
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();
