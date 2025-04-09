@@ -71,7 +71,8 @@ public class HomeView extends JPanel implements Observable {
                     if (node == null || visited.contains(node)) continue;
                     visited.add(node);
 
-                    if (node instanceof QuadLineGarageNode garageNode){
+                    if (node instanceof QuadLineGarageNode){
+                        QuadLineGarageNode garageNode = (QuadLineGarageNode) node;
                         GarageComponent.paintComponent(
                             g2d,
                             k,
@@ -83,7 +84,8 @@ public class HomeView extends JPanel implements Observable {
                         );
                     }
 
-                    if (node.getCurrentContent() instanceof Segment segment){
+                    if (node.getCurrentContent() instanceof Segment){
+                        Segment segment = node.getCurrentContent();
                         SegmentComponent.paintComponent(
                             g2d,
                             k,

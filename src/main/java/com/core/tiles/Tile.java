@@ -128,8 +128,6 @@ public class Tile implements Observable, Verbose {
 		for (int i = 0; i < this.nodes.size(); i++) {
 			if (this.nodes.get(i).equals(newNode)) {
 				this.nodes.set(i, newNode);
-
-				System.out.println("REPLACED");
 			}
 		}
 	}
