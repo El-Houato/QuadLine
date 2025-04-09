@@ -30,8 +30,6 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public boolean isValid() {
-		if (this.currentContent != null && this.currentContent.getType() == SegmentType.KEY && this.isLocked) unLock();
-
 		if (this.currentContent == null || this.isLocked) return false;
 
 		return this.currentContent.getType() == segmentTypeAccepted;
