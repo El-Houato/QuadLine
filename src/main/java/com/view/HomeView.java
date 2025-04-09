@@ -6,6 +6,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.GameEngine.GameState;
 import com.LevelManager;
 import com.core.Level;
 import com.util.Observable;
@@ -33,16 +34,14 @@ public class HomeView extends JPanel implements Observable {
         gifPanel.setLayout(new BorderLayout());
 
         this.level = LevelManager.loadLevel(0);
-        this.level.addObserver((Observable, o, event) -> {
+        Runnable checkLevelSolved = () -> {
             if (level.getGraph().isLevelSolved()) {
-                notifyObservers(this, null, "START_GAME");
+                notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE");
             }
-        });
-
-        if (level.getGraph().isLevelSolved()) {
-            notifyObservers(this, null, "START_GAME");
-        }
-
+        };
+        
+        this.level.addObserver((Observable, o, event) -> checkLevelSolved.run());
+        checkLevelSolved.run(); 
         JPanel centerPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {

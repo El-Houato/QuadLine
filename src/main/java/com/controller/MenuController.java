@@ -173,11 +173,6 @@ public class MenuController implements Observer {
             }
             SoundManager.playMusic();
         }
-        if (action.equals("START_GAME")) {
-            this.manager.showScene(GameState.TITLE_SCREEN);
-            this.gameEngine.getNavigationView().setVisible(true);
-        }
-
         if (action.equals("UPDATE_MOVE")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
@@ -197,7 +192,6 @@ public class MenuController implements Observer {
             }
         }
         if (action.equals("GAME_FINISHED")){
-            System.out.println("je rentre");
             this.manager.showScene(GameState.TITLE_SCREEN);
             this.gameEngine.getNavigationView().setVisible(true);
         }
