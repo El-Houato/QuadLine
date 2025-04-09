@@ -197,6 +197,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	}
 
 	public boolean isLevelSolved() {
+		System.out.println("teste si il est solved");
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;

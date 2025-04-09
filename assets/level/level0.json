@@ -12,23 +12,19 @@
       "sides": [
           {
               "type": 0,
-              "isGarage": false,
-              "isHeavy": false
+              "isGarage": false
           },
           {
               "type": 0,
-              "isGarage": false,
-              "isHeavy": false
+              "isGarage": false
           },
           {
               "type": 0,
-              "isGarage": false,
-              "isHeavy": false
+              "isGarage": true
           },
           {
               "type": 0,
-              "isGarage": false,
-              "isHeavy": false
+              "isGarage": false
           }
       ]
   }

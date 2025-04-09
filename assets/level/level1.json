@@ -40,11 +40,11 @@
           },
           {
               "type": 0,
-              "isGarage": true
+              "isGarage": false
           },
           {
               "type": 0,
-              "isGarage": false
+              "isGarage": true
           },
           {
               "type": 0,

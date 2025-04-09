@@ -15,6 +15,7 @@ import com.util.graph.Node;
 import com.view.components.*;
 
 import com.core.segments.*;
+import com.core.tiles.Tile;
 import com.core.graph.*;
 
 import java.awt.event.MouseEvent;
@@ -61,23 +62,27 @@ public class HomeView extends JPanel implements Observable {
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 final Graphics2D g2d = (Graphics2D) g;
+                Tile tile =    HomeView.this.level.getTile(0, 0);
 
                 TileComponent.paintComponent(
                     g2d,
                     gifPanel.getWidth()/2 - 75,
                     gifPanel.getHeight()/2 - 75,
                     150,
-                    HomeView.this.level.getTile(0, 0)
+                    tile
                 );
 
                 Segment segment = null;
                 QuadLineNode nodeWithSegment = null;
+                QuadLineGarageNode garageNode = null;
 
                 for (Node node : level.getGraph().getNodes()) {
                     if (node.getCurrentContent() instanceof Segment) {
                         segment = (Segment) node.getCurrentContent();
                         nodeWithSegment = (QuadLineNode) node;
                         break;
+                    } if (node instanceof QuadLineGarageNode){
+                        garageNode = (QuadLineGarageNode) node; 
                     }
                 }
                 if (segment != null && nodeWithSegment != null) {
@@ -86,9 +91,23 @@ public class HomeView extends JPanel implements Observable {
                         currentSide,
                         gifPanel.getWidth()/2 - 75,
                         gifPanel.getHeight()/2 - 75,
-                        nodeWithSegment,
+                        new QuadLineNode(
+                            (HomeView.this.currentSide - 1) % 2 == 1 ? HomeView.this.currentSide - 1 : 0,
+                            (HomeView.this.currentSide - 1) % 2 == 0 ? HomeView.this.currentSide - 1 : 0
+                        ),
                         150,
                         segment
+                    );
+                }
+                if (garageNode instanceof QuadLineGarageNode){
+                    GarageComponent.paintComponent(
+                        g2d,
+                        currentSide,
+                        gifPanel.getWidth()/2 - 75,
+                        gifPanel.getHeight()/2 - 75,
+                        garageNode,
+                        150,
+                        ((QuadLineGarageNode) garageNode).getSegmentTypeAccepted()
                     );
                 }
             }
