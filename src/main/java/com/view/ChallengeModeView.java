@@ -201,6 +201,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
 
     @Override
     public void onThemeChanged(Theme newTheme) {
+        System.out.println("ChallemgeModeView");
         if (this.getComponent(0) instanceof ImagePanel imagePanel) {
             imagePanel.setBackgroundImage(newTheme.getBackgroundImage()); 
         }

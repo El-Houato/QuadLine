@@ -8,7 +8,6 @@ import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
 import com.util.theme.DefaultTheme;
-import com.util.theme.Theme;
 import com.util.theme.ThemeManager;
 import com.view.ChallengeModeView;
 import com.view.HomeView;
@@ -128,7 +127,7 @@ public class GameEngine {
         this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
-        this.settingsView = new SettingsView(this.sceneManager);
+        this.settingsView = new SettingsView(this.sceneManager, this.themeManager);
         this.homeView = this.sceneManager.getHomeView();
         this.levelDisplay = null;
         this.menuBarView = null;

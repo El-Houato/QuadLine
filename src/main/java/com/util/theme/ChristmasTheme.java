@@ -7,43 +7,43 @@ public class ChristmasTheme implements Theme {
 
     @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/blackCubeBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/christmasBackground.jpg");
     }
 
     @Override
     public Color getTitleColor() {
-        return Color.WHITE;
+        return new Color(220, 20, 60); 
     }
 
     @Override
     public Font getTitleFont() {
-        return new Font("Arial", Font.BOLD, 32);
+        return new Font("Comic Sans MS", Font.BOLD, 40);
     }
 
     @Override
     public Icon getPrevButtonIcon() {
-        return new ImageIcon(new ImageIcon("assets/image/buttons/leftArrow.png")
-            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
+        return new ImageIcon(new ImageIcon("assets/image/buttons/christmasLeft.png")
+            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     @Override
     public Icon getNextButtonIcon() {
-        return new ImageIcon(new ImageIcon("assets/image/buttons/rightArrow.png")
-            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
+        return new ImageIcon(new ImageIcon("assets/image/buttons/christmasRight.png")
+            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     @Override
     public Color getButtonColor() {
-        return new Color(50, 50, 50);
+        return new Color(0, 100, 0); // Vert sapin foncé
     }
 
     @Override
     public Color getButtonTextColor() {
-        return Color.WHITE;
+        return new Color(255, 215, 0); // Or
     }
 
     @Override
     public Font getButtonFont() {
-        return new Font("Arial", Font.PLAIN, 18);
+        return new Font("Verdana", Font.BOLD, 20); // Un peu plus épais et lisible
     }
 }

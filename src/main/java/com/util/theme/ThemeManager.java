@@ -14,7 +14,7 @@ public class ThemeManager {
 
     public void addObserver(ThemeObserver observer) {
         observers.add(observer);
-        observer.onThemeChanged(currentTheme); // Appliquer le thème actuel dès l'ajout
+        observer.onThemeChanged(currentTheme);
     }
 
     public void removeObserver(ThemeObserver observer) {
@@ -31,6 +31,7 @@ public class ThemeManager {
     }
 
     private void notifyObservers() {
+        System.out.println("observer notified");
         for (ThemeObserver observer : observers) {
             observer.onThemeChanged(currentTheme);
         }
