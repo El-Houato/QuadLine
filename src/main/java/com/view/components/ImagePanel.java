@@ -20,4 +20,8 @@ public class ImagePanel extends JPanel {
             g.drawImage(image, 0, 0, getWidth(), getHeight(), this);
         }
     }
+
+    public void setBackgroundImage(Image image){
+        this.image = image;
+    }
 }

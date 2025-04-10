@@ -1,40 +1,49 @@
 package com.util.theme;
 
-import java.awt.Color;
-import java.awt.Font;
-
-import com.util.sound.SoundManager.MusicScene;
+import java.awt.*;
+import javax.swing.*;
 
 public class ChristmasTheme implements Theme {
 
     @Override
-    public Color getBackgroundColor() {
-        return new Color(0, 102, 51); // Vert sapin
+    public Image getBackgroundImage() {
+        return Toolkit.getDefaultToolkit().createImage("assets/image/blackCubeBackground.jpg");
     }
 
     @Override
-    public Color getTileColor() {
-        return new Color(204, 0, 0); // Rouge Noël
+    public Color getTitleColor() {
+        return Color.WHITE;
     }
 
     @Override
-    public Color getSegmentColor(){
-        return new Color(255, 255, 255); // Blanc neige
+    public Font getTitleFont() {
+        return new Font("Arial", Font.BOLD, 32);
     }
 
     @Override
-    public Font getFont() {
-        return new Font("Georgia", Font.BOLD, 16); 
+    public Icon getPrevButtonIcon() {
+        return new ImageIcon(new ImageIcon("assets/image/buttons/leftArrow.png")
+            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
     }
 
     @Override
-    public String getBackgroundGifPath() {
-        return "assets/backgrounds/winter_wonderland.gif";
-        // A utiliser : https://app.lottiefiles.com/premium-assets/packs/featured/christmas-2916
+    public Icon getNextButtonIcon() {
+        return new ImageIcon(new ImageIcon("assets/image/buttons/rightArrow.png")
+            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
     }
 
     @Override
-    public MusicScene getThemeMusic() {
-        return MusicScene.CHRISTMAS;
+    public Color getButtonColor() {
+        return new Color(50, 50, 50);
+    }
+
+    @Override
+    public Color getButtonTextColor() {
+        return Color.WHITE;
+    }
+
+    @Override
+    public Font getButtonFont() {
+        return new Font("Arial", Font.PLAIN, 18);
     }
 }

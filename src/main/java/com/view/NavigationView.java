@@ -18,10 +18,12 @@ import java.awt.event.MouseEvent;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.ThemeObserver;
+import com.util.theme.Theme;
 import com.view.components.ImagePanel;
 import com.view.components.SVGButton;
 
-public class NavigationView extends JPanel implements Observable {
+public class NavigationView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
 
     public NavigationView() {
@@ -112,5 +114,10 @@ public class NavigationView extends JPanel implements Observable {
     @Override
     public List<Observer> getObservers() {
         return observers;
+    }
+
+    @Override
+    public void onThemeChanged(Theme theme){
+        
     }
 }

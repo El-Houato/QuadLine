@@ -1,31 +1,38 @@
 package com.util.theme;
 
+import com.util.ThemeObserver;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.util.ThemeObserver;
-
 public class ThemeManager {
+    private Theme currentTheme;
+    private final List<ThemeObserver> observers = new ArrayList<>();
 
-    private static Theme currentTheme = new DefaultTheme(); // Thème par défaut
-    private static final List<ThemeObserver> observers = new ArrayList<>();
-
-    public static Theme getCurrentTheme() {
-        return currentTheme;
+    public ThemeManager(Theme initialTheme) {
+        this.currentTheme = initialTheme;
     }
 
-    public static void setTheme(Theme newTheme) {
-        currentTheme = newTheme;
+    public void addObserver(ThemeObserver observer) {
+        observers.add(observer);
+        observer.onThemeChanged(currentTheme); // Appliquer le thème actuel dès l'ajout
+    }
+
+    public void removeObserver(ThemeObserver observer) {
+        observers.remove(observer);
+    }
+
+    public void setTheme(Theme newTheme) {
+        this.currentTheme = newTheme;
         notifyObservers();
     }
 
-    public static void addObserver(ThemeObserver observer) {
-        observers.add(observer);
+    public Theme getCurrentTheme() {
+        return currentTheme;
     }
 
-    private static void notifyObservers() {
-        for (ThemeObserver obs : observers) {
-            obs.onThemeChanged(currentTheme);
+    private void notifyObservers() {
+        for (ThemeObserver observer : observers) {
+            observer.onThemeChanged(currentTheme);
         }
     }
 }

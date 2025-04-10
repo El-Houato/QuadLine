@@ -1,39 +1,49 @@
 package com.util.theme;
 
-import java.awt.Color;
-import java.awt.Font;
-
-import com.util.sound.SoundManager.MusicScene;
+import java.awt.*;
+import javax.swing.*;
 
 public class DefaultTheme implements Theme {
 
     @Override
-    public Color getBackgroundColor() {
-        return new Color(30, 30, 30);
+    public Image getBackgroundImage() {
+        return Toolkit.getDefaultToolkit().createImage("assets/image/blackCubeBackground.jpg");
     }
 
     @Override
-    public Color getTileColor(){
-        return new Color(60, 60, 60); 
-    }
-
-    @Override
-    public Color getSegmentColor() {
+    public Color getTitleColor() {
         return Color.WHITE;
     }
 
     @Override
-    public Font getFont() {
-        return new Font("Arial", Font.PLAIN, 14);
+    public Font getTitleFont() {
+        return new Font("Arial", Font.BOLD, 32);
     }
 
     @Override
-    public String getBackgroundGifPath() {
-        return "/assets/backgrounds/default.gif"; // à adapter à ton projet
+    public Icon getPrevButtonIcon() {
+        return new ImageIcon(new ImageIcon("assets/image/buttons/leftArrow.png")
+            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
     }
 
     @Override
-    public MusicScene getThemeMusic() {
-        return MusicScene.TITLE_SCREEN;
+    public Icon getNextButtonIcon() {
+        return new ImageIcon(new ImageIcon("assets/image/buttons/rightArrow.png")
+            .getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
+    }
+
+    @Override
+    public Color getButtonColor() {
+        return new Color(50, 50, 50);
+    }
+
+    @Override
+    public Color getButtonTextColor() {
+        return Color.WHITE;
+    }
+
+    @Override
+    public Font getButtonFont() {
+        return new Font("Arial", Font.PLAIN, 18);
     }
 }
