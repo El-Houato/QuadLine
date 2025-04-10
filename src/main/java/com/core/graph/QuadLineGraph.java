@@ -19,6 +19,7 @@ import com.core.segments.*;
  * 
  * @author Maxence ABRILE
  * @author Sarah El MAHBOUB
+ * @author Mohamed IBRIR
  * @since 2025-03-22
  */
 public class QuadLineGraph extends Graph<QuadLineNode> {
@@ -51,12 +52,19 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
+
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-
 			if (segment == null) continue;
+
+			if(currentNode instanceof QuadLineGarageNode){
+				QuadLineGarageNode garageNode = (QuadLineGarageNode) currentNode;
+				if (garageNode.getCurrentContent() != null && garageNode.getIsLocked() && garageNode.getCurrentContent().getType() == SegmentType.KEY) {
+					garageNode.unLock();
+				}
+			}
 
 			// Teleportation logic
 			if (currentNode instanceof QuadLineTeleportationNode) {

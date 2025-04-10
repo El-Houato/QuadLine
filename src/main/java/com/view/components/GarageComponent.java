@@ -27,7 +27,7 @@ public class GarageComponent {
 			case 0:
 			case 2: {
 				// TOP & BOTTOM
-				g2d.setColor(Color.BLACK);
+				//g2d.setColor(Color.BLACK);
 
 				int start, end;
 
@@ -44,8 +44,7 @@ public class GarageComponent {
 			case 1:
 			case 3: {
 				// LEFT & RIGHT
-
-				g2d.setColor(Color.BLACK);
+				//g2d.setColor(Color.BLACK);
 
 				int start, end;
 
