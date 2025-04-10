@@ -144,5 +144,4 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
         revalidate();
         repaint();
     }
-        
 }
