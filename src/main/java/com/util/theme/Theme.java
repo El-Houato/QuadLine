@@ -15,6 +15,7 @@ public interface Theme {
     // Boutons navigation (flèches gauche/droite)
     Icon getPrevButtonIcon();
     Icon getNextButtonIcon();
+    
 
     // Boutons de niveaux
     Color getButtonColor();

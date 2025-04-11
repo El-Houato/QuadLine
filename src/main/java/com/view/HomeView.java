@@ -138,9 +138,8 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
 
     @Override
     public void onThemeChanged(Theme theme){
-        System.out.println("HomeView changed");
         if (gifPanel != null) {
-            gifPanel.setImage("assets/image/"+theme.getBackgroundImage().toString()+".gif");
+            gifPanel.setImage("assets/image/HomeBackground.gif");
         }
         revalidate();
         repaint();

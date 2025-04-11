@@ -26,6 +26,12 @@ import com.view.components.SVGButton;
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
 
+    private SVGButton homeButton;
+    private SVGButton storyModeButton;
+    private SVGButton challengeModeButton;
+    private SVGButton survivalModeButton;
+    private SVGButton settingsButton;
+
     public NavigationView() {
         setLayout(new BorderLayout());
 
@@ -43,27 +49,27 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         };
 
         // Bouton Home
-        SVGButton homeButton = new SVGButton("assets/image/buttons/HomeButton.svg");
+        homeButton = new SVGButton("assets/image/buttons/HomeButton.svg");
         homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
         homeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Story Mode
-        SVGButton storyModeButton = new SVGButton("assets/image/buttons/StoryButton.svg");
+        storyModeButton = new SVGButton("assets/image/buttons/StoryButton.svg");
         storyModeButton.addActionListener(e -> notifyObservers(this, GameState.STORY_MODE, "CHANGE_GAMESTATE"));
         storyModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Challenge Mode
-        SVGButton challengeModeButton = new SVGButton("assets/image/buttons/TrialButton.svg");
+        challengeModeButton = new SVGButton("assets/image/buttons/TrialButton.svg");
         challengeModeButton.addActionListener(e -> notifyObservers(this, GameState.CHALLENGE_MODE, "CHANGE_GAMESTATE"));
         challengeModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Survival Mode
-        SVGButton survivalModeButton = new SVGButton("assets/image/buttons/RushButton.svg");
+        survivalModeButton = new SVGButton("assets/image/buttons/RushButton.svg");
         survivalModeButton.addActionListener(e -> notifyObservers(this, GameState.SURVIVAL_MODE, "CHANGE_GAMESTATE"));
         survivalModeButton.addMouseListener(handCursorAdapter);
 
         // Bouton Settings
-        SVGButton settingsButton = new SVGButton("assets/image/buttons/SettingsButton.svg");
+        settingsButton = new SVGButton("assets/image/buttons/SettingsButton.svg");
         settingsButton
                 .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
         settingsButton.addMouseListener(handCursorAdapter);
@@ -118,6 +124,10 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
     @Override
     public void onThemeChanged(Theme theme){
-        
+        homeButton.setIcon(theme.getPrevButtonIcon());
+        storyModeButton.setIcon(theme.getNextButtonIcon());
+        challengeModeButton.setIcon(theme.getNextButtonIcon());
+        survivalModeButton.setIcon(theme.getNextButtonIcon());
+        settingsButton.setIcon(theme.getNextButtonIcon());
     }
 }

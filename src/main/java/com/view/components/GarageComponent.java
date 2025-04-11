@@ -3,11 +3,9 @@ package com.view.components;
 import com.core.segments.SegmentType;
 import com.core.graph.QuadLineNode;
 
-import javax.swing.*;
 import java.awt.*;
 
 public class GarageComponent {
-	private static int segHeight = 10;
 
 	public static void paintComponent(
 		Graphics2D g2d, 

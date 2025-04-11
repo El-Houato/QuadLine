@@ -4,7 +4,6 @@ import javax.swing.*;
 
 import com.util.Observable;
 import com.util.Observer;
-import com.util.ThemeObserver;
 
 import java.awt.*;
 import java.util.ArrayList;
