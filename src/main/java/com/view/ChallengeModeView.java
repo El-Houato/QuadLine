@@ -214,14 +214,6 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         prevButton.setIcon(newTheme.getPrevButtonIcon());
         nextButton.setIcon(newTheme.getNextButtonIcon());
 
-        for (Component comp : centerPanel.getComponents()) {
-            if (comp instanceof CustomButton button) {
-                button.setBackground(newTheme.getButtonColor());
-                button.setForeground(newTheme.getButtonTextColor());
-                button.setFont(newTheme.getButtonFont());
-            }
-        }
-
         revalidate();
         repaint();
     }

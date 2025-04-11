@@ -1,7 +1,6 @@
 package com;
 
 import com.core.Level;
-import com.core.graph.QuadLineNode;
 
 public class LevelManager {
     private static Level currentLevel;
@@ -10,12 +9,6 @@ public class LevelManager {
         int levelSize = (levelNumber==0) ? 3 : 5 ;
         currentLevel = new Level(levelSize);
         currentLevel.createLevel(levelNumber);
-        System.out.println("Chargement du niveau 0...");
-        System.out.println("Graph nodes:");
-        for (QuadLineNode node : currentLevel.getGraph().getNodes()) {
-            System.out.println(" - Node: " + node);
-            System.out.println("   Contenu: " + node.getCurrentContent());
-        }
         return currentLevel;
     }
 

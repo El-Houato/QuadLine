@@ -1,11 +1,14 @@
 package com.view.components;
 import javax.swing.*;
 
+import com.util.ThemeObserver;
+import com.util.theme.Theme;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-public class CustomButton extends JButton {
+public class CustomButton extends JButton implements ThemeObserver {
 
     private Color color1 = new Color(255, 140, 0);
     private Color color2 = new Color(255, 69, 0);
@@ -63,5 +66,16 @@ public class CustomButton extends JButton {
 
         super.paintComponent(g);
         g2.dispose();
+    }
+
+    @Override
+    public void onThemeChanged(Theme newTheme) {
+        this.color1 = newTheme.getButtonGradientStart();
+        this.color2 = newTheme.getButtonGradientEnd();
+        this.hoverColor1 = newTheme.getButtonHoverGradientStart();
+        this.hoverColor2 = newTheme.getButtonHoverGradientEnd();
+        setForeground(newTheme.getButtonTextColor());
+        setFont(newTheme.getButtonFont());
+        repaint();
     }
 }

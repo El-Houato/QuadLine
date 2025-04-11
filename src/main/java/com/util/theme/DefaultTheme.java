@@ -46,4 +46,49 @@ public class DefaultTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Arial", Font.PLAIN, 18);
     }
+
+    @Override
+    public String getHomeButtonIconPath() {
+        return "assets/image/buttons/HomeButton.svg";
+    }
+
+    @Override
+    public String getStoryButtonIconPath() {
+        return "assets/image/buttons/StoryButton.svg";
+    }
+
+    @Override
+    public String getChallengeButtonIconPath() {
+        return "assets/image/buttons/TrialButton.svg";
+    }
+
+    @Override
+    public String getSurvivalButtonIconPath() {
+        return "assets/image/buttons/RushButton.svg";
+    }
+
+    @Override
+    public String getSettingsButtonIconPath() {
+        return "assets/image/buttons/SettingsButton.svg";
+    }
+
+    @Override
+    public Color getButtonGradientStart() {
+        return new Color(255, 140, 0);
+    }
+    
+    @Override
+    public Color getButtonGradientEnd() {
+        return new Color(255, 69, 0);
+    }
+    
+    @Override
+    public Color getButtonHoverGradientStart() {
+        return new Color(255, 160, 50);
+    }
+    
+    @Override
+    public Color getButtonHoverGradientEnd() {
+        return new Color(255, 89, 50);
+    }
 }
