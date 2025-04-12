@@ -23,7 +23,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.level = level;
 
 		// Configuration de la barre de menu
-		this.setLayout(new BorderLayout());
+		this.setLayout(new FlowLayout());
 		this.setPreferredSize(new Dimension(400, 70));
 		this.setOpaque(false); // Fond transparent pour permettre un dégradé
 
@@ -33,7 +33,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		// Bouton Information
-		ImageIcon infIcon = new ImageIcon("assets/image/informationButton.png");
+		ImageIcon infIcon = new ImageIcon("assets/image/in-game-buttons/info.png");
 		this.infoButton = createStyledButton(infIcon);
 		this.infoButton.addActionListener(e -> notifyObservers(this, GameState.INFORMATION_STATE, "CHANGE_GAMESTATE"));
 
@@ -48,18 +48,23 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.timeLabel.setForeground(Color.WHITE);
 
 		// Ajout des composants
-		this.add(this.homeButton, BorderLayout.WEST);
-		this.add(this.timeLabel, BorderLayout.CENTER);
-		this.add(this.settingsButton, BorderLayout.EAST);
+		add(this.homeButton);
+		add(this.timeLabel);
+		add(this.settingsButton);
+		this.add(this.infoButton);
 	}
 
 	private JButton createStyledButton(ImageIcon icon) {
-		JButton button = new JButton(icon);
+		JButton button = new JButton();
 		button.setPreferredSize(new Dimension(60, 60));
 		button.setBackground(new Color(50, 50, 50));
 		button.setBorder(BorderFactory.createLineBorder(new Color(70, 130, 180), 2));
 		button.setFocusPainted(false);
 		button.setOpaque(true);
+
+		// Redimensionner l'icône pour qu'elle s'adapte à la taille du bouton
+		ImageIcon resizedIcon = new ImageIcon(icon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH));
+		button.setIcon(resizedIcon);
 
 		// Effet de survol
 		button.addMouseListener(new java.awt.event.MouseAdapter() {

@@ -110,7 +110,8 @@ public class MenuController implements Observer {
                                                                                       // de jeu
                 }
                 if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
-                        && this.manager.gameState != GameState.SETTINGS_STATE) {
+                        && this.manager.gameState != GameState.SETTINGS_STATE
+                        && this.manager.gameState != GameState.INFORMATION_STATE) {
                     this.gameEngine.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
@@ -193,7 +194,7 @@ public class MenuController implements Observer {
             }
         }
         if (action.equals("GAME_FINISHED")) {
-            if (manager.getGameState() == GameState.IN_GAME){ 
+            if (manager.getGameState() == GameState.IN_GAME) {
                 SwingUtilities.invokeLater(() -> {
                     VictoryPopup popup = new VictoryPopup(manager);
                     popup.setRetryAction(e -> {
@@ -201,7 +202,7 @@ public class MenuController implements Observer {
                         popup.dispose();
                     });
                     popup.setMenuAction(e -> {
-                        manager.showScene(GameState.TITLE_SCREEN); 
+                        manager.showScene(GameState.TITLE_SCREEN);
                         manager.gameState = GameState.TITLE_SCREEN;
                         if (!gameEngine.getNavigationView().isVisible()) {
                             gameEngine.getNavigationView().setVisible(true);
