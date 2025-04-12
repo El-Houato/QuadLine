@@ -112,7 +112,6 @@ public class MenuController implements Observer {
                     this.manager.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
-                    SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
                     this.manager.getNavigationView().setVisible(false);
                 }

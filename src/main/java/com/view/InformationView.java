@@ -96,6 +96,33 @@ public class InformationView extends JPanel implements Observable {
          */
     }
 
+    private void segmentsPanelContent(){
+        segmentsPanel.add(createRow(
+                "assets/image/segments/UP.png",
+                "Up Segment",
+                "A segment that moves objects upwards when activated. "
+                        + "It can be used to create vertical paths or to lift objects to higher levels."));
+
+        segmentsPanel.add(createRow(
+                "assets/image/segments/DOWN.png",
+                "Down Segment",
+                "A segment that moves objects downwards when activated. "
+                        + "It can be used to create vertical paths or to lower objects to lower levels."));
+
+        segmentsPanel.add(createRow(
+                "assets/image/segments/LEFT.png",
+                "Left Segment",
+                "A segment that moves objects to the left when activated. "
+                        + "It can be used to create horizontal paths or to push objects to the left."));
+
+        segmentsPanel.add(createRow(
+                "assets/image/segments/RIGHT.png",
+                "Right Segment",
+                "A segment that moves objects to the right when activated. "
+                        + "It can be used to create horizontal paths or to push objects to the right."));
+    }
+
+
     private JPanel createRow(String imagePath, String name, String description) {
         JPanel row = new JPanel(new FlowLayout());
 
