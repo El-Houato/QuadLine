@@ -139,7 +139,7 @@ public class GameEngine {
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
-        this.sceneManager.addToMainPanel(this.settingsView, GameState.INFORMATION_STATE.toString());
+        // TODO this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
