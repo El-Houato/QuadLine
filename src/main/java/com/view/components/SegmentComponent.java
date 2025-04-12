@@ -65,71 +65,45 @@ public class SegmentComponent {
 		}
 
 		// segment.getType()
-		SegmentComponent.paintDots(g2d, centerX, centerY, k % 2 != 0, SegmentType.ONE);
+		SegmentComponent.paintDots(g2d, drawX + tileSize/2, drawY, SegmentType.THREE);
 
 		// Restauration
 		g2d.setTransform(old);
 	}
 
-	private static void paintSquare(Graphics2D g2d, int x, int y, boolean isVertical) {
+	private static void paintSquare(Graphics2D g2d, int x, int y) {
 		g2d.setColor(Color.BLACK);
+		g2d.fillRect(
+			x,
+			y,
+			segHeight,
+			segHeight
+		);
 
-		if (!isVertical) {
-			// Display black square behind to hide segment "heavyness" white line
-			g2d.fillRect(
-				x - 2 * segHeight/4 - 1,
-				y - segHeight/2 + 2,
-				segHeight + 2,
-				segHeight - 1
-			);
-
-
-			g2d.setColor(Color.WHITE);
-			g2d.fillRect(x - segHeight/4, y - segHeight/4 + 1, segHeight/2, segHeight/2);
-		} 
-
-		if (isVertical) {
-			// Display black square behind to hide segment "heavyness" white line
-			g2d.fillRect(
-				x - 2 * segHeight/4 + 1,
-				y - segHeight/2 + 1,
-				segHeight,
-				segHeight + 1
-			);
-
-			g2d.setColor(Color.WHITE);
-			g2d.fillRect(x - segHeight/4 + 1, y - segHeight/4 + 2, segHeight/2, segHeight/2);
-		}
+		g2d.setColor(Color.WHITE);
+		g2d.fillRect(
+			x + segHeight/4 + 1,
+			y + segHeight/4 + 1,
+			segHeight/2,
+			segHeight/2
+		);
 	}
 
-	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
+	private static void paintDots(Graphics2D g2d, int x, int y, SegmentType type) {
 		g2d.setColor(Color.WHITE);
 
 		switch (type) {
-			case ONE: {
-				SegmentComponent.paintSquare(g2d, x, y, isVertical);
-				return;
-			}
 			case TWO: {
-				if (!isVertical) {
-					SegmentComponent.paintSquare(g2d, x - segHeight/2, y, isVertical);
-					SegmentComponent.paintSquare(g2d, x + segHeight/2, y, isVertical);
-				} else {
-					SegmentComponent.paintSquare(g2d, x, y - segHeight/2, isVertical);
-					SegmentComponent.paintSquare(g2d, x, y + segHeight/2, isVertical);
-				}
+				SegmentComponent.paintSquare(g2d, x - segHeight/2, y);
+				SegmentComponent.paintSquare(g2d, x + segHeight/2, y);
 				return;
 			}
 			case THREE: {
-				if (!isVertical) {
-					SegmentComponent.paintSquare(g2d, x - segHeight, y, isVertical);
-					SegmentComponent.paintSquare(g2d, x, y, isVertical);
-					SegmentComponent.paintSquare(g2d, x + segHeight, y, isVertical);
-				} else {
-					SegmentComponent.paintSquare(g2d, x, y - segHeight, isVertical);
-					SegmentComponent.paintSquare(g2d, x, y, isVertical);
-					SegmentComponent.paintSquare(g2d, x, y + segHeight, isVertical);
-				}
+				SegmentComponent.paintSquare(g2d, x - segHeight, y);
+				SegmentComponent.paintSquare(g2d, x + segHeight, y);
+			}
+			case ONE: {
+				SegmentComponent.paintSquare(g2d, x, y);
 				return;
 			}
 
