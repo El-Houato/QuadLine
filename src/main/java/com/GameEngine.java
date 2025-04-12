@@ -8,16 +8,19 @@ import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
 import com.view.ChallengeModeView;
+import com.view.HomeView;
 import com.view.InGameMenuBarView;
 import com.view.InformationView;
 import com.view.LevelDisplay;
 import com.view.SettingsView;
+import com.view.NavigationView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 
 public class GameEngine {
 
     public enum GameState {
+        HOME_PAGE,
         TITLE_SCREEN,
         STORY_MODE,
         CHALLENGE_MODE,
@@ -42,17 +45,20 @@ public class GameEngine {
 
     private GameModel model;
 
+    private HomeView homeView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
+    private NavigationView navigationView;
+
     private LevelDisplay levelDisplay;
     private InGameMenuBarView menuBarView;
     private SettingsView settingsView;
-    private InformationView informationView;
+    // TODO: private InformationView informationView;
 
     private MenuController menuController;
     private ChapterController chapterController;
-    private GameController controller;
+    private GameController gameController;
 
     private Level level;
     private int currentLevelNumber;
@@ -71,7 +77,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.controller = new GameController(this.model, this);
+        this.gameController = new GameController(this.model, this);
 
         // * CORE
         this.level = null;
@@ -84,7 +90,7 @@ public class GameEngine {
         // ? A quoi cela sert-t-il?
         SwingUtilities.invokeLater(() -> {
             addAllPanels();
-            this.controller.setState("Running");
+            this.gameController.setState("Running");
         });
 
         this.gameLoop();
@@ -101,7 +107,7 @@ public class GameEngine {
             lastTime = now;
 
             while (delta >= 1) {
-                this.controller.updateGame(1f / this.fps);
+                this.gameController.updateGame(1f / this.fps);
                 delta -= 1;
             }
 
@@ -119,15 +125,19 @@ public class GameEngine {
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
         this.settingsView = new SettingsView(this.sceneManager);
-        this.informationView = new InformationView();
+        this.homeView = this.sceneManager.getHomeView();
+        // TODO: this.informationView = new InformationView();
         this.levelDisplay = null;
         this.menuBarView = null;
+        this.navigationView = new NavigationView();
+        this.navigationView.setVisible(false);
     }
 
     private void addAllPanels() {
         this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
+        this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.settingsView, GameState.INFORMATION_STATE.toString());
         // Forcer la mise à jour des composants
@@ -138,15 +148,16 @@ public class GameEngine {
     private void addAllObservers() {
         this.sceneManager.addObserver(this.menuController);
         this.sceneManager.addObserver(this.chapterController);
-        this.sceneManager.addObserver(this.controller);
+        this.sceneManager.addObserver(this.gameController);
 
+        this.homeView.addObserver(this.menuController);
         this.storyModeView.addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
-        this.informationView.addObserver(this.menuController);
+        // TODO : this.informationView.addObserver(this.menuController);
 
-        this.sceneManager.getNavigationView().addObserver(this.menuController);
+        this.navigationView.addObserver(this.menuController);
 
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
@@ -191,7 +202,8 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
-        this.level.addObserver(this.controller);
+        this.level.addObserver(this.gameController);
+        this.level.addObserver(this.menuController);
     }
 
     public void setCurrentLevelNumber(int levelNumber) {
@@ -208,6 +220,10 @@ public class GameEngine {
 
     public void setMenuBarView(InGameMenuBarView menuBarView) {
         this.menuBarView = menuBarView;
+    }
+
+    public NavigationView getNavigationView() {
+        return this.navigationView;
     }
 
 }

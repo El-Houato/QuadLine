@@ -18,7 +18,7 @@ public class SegmentComponent {
 		int tileSize,
 		Segment segment
 	) {
-		g2d.setColor(Color.BLACK);
+		// g2d.setColor(Color.BLACK);
 
 		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
 		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;

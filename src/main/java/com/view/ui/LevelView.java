@@ -90,9 +90,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				final int coordX = horizontalLevelGap + i * tileSize;
-				final int coordY = verticalLevelGap + j * tileSize;
-
 				if (tile == null) continue;
 
 				// Calculate segment coords
@@ -116,7 +113,21 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					}
 
 					if (edges[k] instanceof QuadLineGarageNode){
-						GarageComponent.paintComponent(
+						QuadLineGarageNode edge = (QuadLineGarageNode) edges[k];
+						if(edge.getIsLocked()){
+							g2d.setColor(Color.MAGENTA);
+							GarageComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
+							);
+						}else{
+							g2d.setColor(Color.BLACK);
+							GarageComponent.paintComponent(
 							g2d,
 							k,
 							horizontalLevelGap,
@@ -125,11 +136,15 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							tileSize,
 							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 						);
+						}
 					}
 				
 					if (edges[k].getCurrentContent() instanceof Segment) {
 						if (edges[k].getCurrentContent() == null) continue;
-						SegmentComponent.paintComponent(
+						Segment segment = (Segment) edges[k].getCurrentContent();
+						if(segment.getType() == SegmentType.KEY) {
+							g2d.setColor(Color.BLUE);
+							SegmentComponent.paintComponent(
 							g2d,
 							k,
 							horizontalLevelGap,
@@ -138,6 +153,18 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							tileSize,
 							edges[k].getCurrentContent()
 						);
+						}else{
+							g2d.setColor(Color.BLACK);
+							SegmentComponent.paintComponent(
+							g2d,
+							k,
+							horizontalLevelGap,
+							verticalLevelGap,
+							edges[k],
+							tileSize,
+							edges[k].getCurrentContent()
+						);
+						}
 					}
 				}
 			}
@@ -163,7 +190,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
 				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				LevelView.this.level.execute(y, x, LevelView.this.level.getUndoRedoModel());
+				LevelView.this.level.execute(y, x);
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();

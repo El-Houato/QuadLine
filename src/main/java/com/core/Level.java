@@ -3,8 +3,6 @@ package com.core;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.json.JSONFileManager;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SoundEffect;
 import com.util.Verbose;
 
 import com.core.segments.*;
@@ -15,11 +13,11 @@ import com.util.graph.*;
 import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
-import com.model.UndoRedoModel;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+import java.util.Stack;
+
 import javax.swing.Timer;
 
 
@@ -27,7 +25,7 @@ import javax.swing.Timer;
  * Describes an in game Level (instantiated by the GameModel)
  * 
  * @author Maxence ABRILE
- * @author Mohammed IBRIR
+ * @author Mohamed IBRIR
  * @author Marc YOUNAN
  * @author Ouahid HOUAT
  * @author Sarah El MAHBOUB
@@ -36,7 +34,9 @@ import javax.swing.Timer;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
-	private UndoRedoModel undoRedo;
+	private int levelNumber;
+	private Stack<GraphLabel> undo = new Stack<>();
+	private Stack<GraphLabel> redo = new Stack<>();
 
 	// Timer properties
 	private long elapsedTime;
@@ -46,16 +46,11 @@ public class Level implements Observable, Verbose {
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
-		this.graph = new QuadLineGraph();
-		this.undoRedo = new UndoRedoModel(this.graph);
+		this.graph = new QuadLineGraph(this);
 		this.elapsedTime = 0;
 		timer = new Timer(1000, e -> updateElapsedTime()); 
         timer.start();
 		this.log("New level created.");
-	}
-
-	public UndoRedoModel getUndoRedoModel() {
-		return this.undoRedo;
 	}
 
 	public QuadLineGraph getGraph() {
@@ -68,6 +63,23 @@ public class Level implements Observable, Verbose {
 
 	public Tile getTile(int i, int j) {
 		return tiles[i][j];
+	}
+
+	public Stack<GraphLabel> getUndo() {
+		return this.undo;
+	}
+	public void setUndo(Stack<GraphLabel> undo) {
+        this.undo = undo;
+    }
+	public Stack<GraphLabel> getRedo() {
+		return this.redo;
+	}
+	public void setRedo(Stack<GraphLabel> redo) {
+        this.redo = redo;
+    }
+
+	public int getLevelNumber() {
+		return this.levelNumber;
 	}
 
 	/**
@@ -93,35 +105,35 @@ public class Level implements Observable, Verbose {
 	 *           fail and lead to critical bugs or fatal errors.
 	 * 
 	 * @author Maxence ABRILE
-	 * @author Mohammed IBRIR
+	 * @author Mohamed IBRIR
 	 * @author Marc YOUNAN
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile, boolean side1, boolean side2, boolean side3, boolean side4) {
+	private void addTile(Tile tile, boolean sides [][]) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
 		this.tiles[i / 2][j / 2] = tile;
 
-		QuadLineNode node0 = this.getOrCreateNode(i - 1, j, side1);
-		QuadLineNode node1 = this.getOrCreateNode(i, j - 1, side2);
-		QuadLineNode node2 = this.getOrCreateNode(i + 1, j, side3);
-		QuadLineNode node3 = this.getOrCreateNode(i, j + 1, side4);
+		QuadLineNode node0 = getOrCreateNode(i - 1, j, sides[0][0], sides[0][1],0);
+		QuadLineNode node1 = getOrCreateNode(i, j - 1, sides[1][0], sides[1][1],0);
+		QuadLineNode node2 = getOrCreateNode(i + 1, j, sides[2][0], sides[2][1],0);
+		QuadLineNode node3 = getOrCreateNode(i, j + 1, sides[3][0], sides[3][1],0);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
 	}
 
 	/* Made by ChatGPT */
-	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage) {
+	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
 
 		if (isGarage && node instanceof QuadLineGarageNode) return node;
 		if (!isGarage && node != null) return node;
 
-		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j) : new QuadLineNode(i, j));
+		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j, isLocked, segmentTypeAccepted) : new QuadLineNode(i, j));
 
 		this.replaceNode(res);
 		return res;
@@ -141,13 +153,10 @@ public class Level implements Observable, Verbose {
 	
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+		this.levelNumber = levelNumber;
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
-
-		QuadLineGarageNode garage = new QuadLineGarageNode(3, 6);
-		this.replaceNode(garage);
-
 		loadSegments(reader);
 
 		this.bindTiles();
@@ -168,35 +177,49 @@ public class Level implements Observable, Verbose {
 			if (tileType == null || direction == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
+
+			//Stock the value of "isGarage" wich is the first element and "isLocked" wich is the second element.
+			boolean sides [][] = new boolean[4][2]; 
 			
-			boolean side1 = loadNode(reader, baseKey, 0);
-			boolean side2 = loadNode(reader, baseKey, 1);
-			boolean side3 = loadNode(reader, baseKey, 2);
-			boolean side4 = loadNode(reader, baseKey, 3);
+			boolean side1 = checkSideProperty(reader, baseKey, 0, "isGarage");
+			boolean side2 = checkSideProperty(reader, baseKey, 1,"isGarage");
+			boolean side3 = checkSideProperty(reader, baseKey, 2,"isGarage");
+			boolean side4 = checkSideProperty(reader, baseKey, 3,"isGarage");
+
+			boolean locked1 = checkSideProperty(reader, baseKey, 0, "isLocked");
+			boolean locked2 = checkSideProperty(reader, baseKey, 1, "isLocked");
+			boolean locked3 = checkSideProperty(reader, baseKey, 2, "isLocked");
+			boolean locked4 = checkSideProperty(reader, baseKey, 3, "isLocked");
+
+			sides[0][0] = side1; //isGarage
+			sides[0][1] = locked1; //isLocked
+
+			sides[1][0] = side2;
+			sides[1][1] = locked2;
+
+			sides[2][0] = side3;
+			sides[2][1] = locked3;
+
+			sides[3][0] = side4;
+			sides[3][1] = locked4;
 	
 			Tile newTile = createTile(tileType, i, j, direction);
-			if (newTile != null) this.addTile(newTile, side1, side2, side3, side4);
+			if (newTile != null) this.addTile(newTile, sides);
 	
 			index++;
 		}
 	}
 
-	private boolean loadNode(JSONFileManager reader, String baseKey, int index) {
-		// Lire directement le tableau complet 'sides' du JSON
+	private boolean checkSideProperty(JSONFileManager reader, String baseKey, int index, String propertyKey) {
 		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-		
-		// Vérifier que la liste 'sides' est valide et que l'index est dans les limites
+	
 		if (sides != null && index >= 0 && index < sides.size()) {
-			// Récupérer l'objet à l'index spécifique
 			Map<String, Object> side = sides.get(index);
-			
-			if (side != null && side.containsKey("isGarage")) {
-				// Accéder à la valeur 'isGarage'
-				boolean isGarage = (boolean) side.get("isGarage");
-				return isGarage;
+	
+			if (side != null && side.containsKey(propertyKey)) {
+				return (boolean) side.get(propertyKey);
 			}
 		}
-
 		return false;
 	}
 
@@ -251,20 +274,34 @@ public class Level implements Observable, Verbose {
 
 			int segmentX = (int) reader.read(baseKey + ".x");
 			int segmentY = (int) reader.read(baseKey + ".y");
+			int segmenttype = (int) reader.read(baseKey + ".segmenttype");
 
-			this.placeSegment(segmentX, segmentY);
+			this.placeSegment(segmentX, segmentY, segmenttype);
 			index++;
 		}
 	}
 
-	private void placeSegment(int x, int y) {
+	private void placeSegment(int x, int y, int segmenttype) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
-
+		System.out.println("placeSegment");
+		System.out.println("targeted node : " + targetNode + " "+ x + " " + y);
 		if (targetNode != null) {
-			targetNode.setContent(new Segment(SegmentType.ZERO, false)); // On place le segment
+			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
+	}
+
+	/**
+	 * Executes level with a test action.
+	 * 
+	 * @return void
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 */
+	public void execTest() {
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
 	/**
@@ -275,20 +312,14 @@ public class Level implements Observable, Verbose {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
-	public void execute(int y, int x, UndoRedoModel u) {
-		if (u == null) {
-			System.err.println("UndoRedo Model is null");
-		}
-
-		this.tiles[y][x].execute(this.graph, u);
-		
+	public void execute(int y, int x) {
+		this.tiles[y][x].execute(this.graph);
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
             notifyObservers(this, null, "GAME_FINISHED"); 
         }
 
         this.log("\n");
-		// this.display();
 	}
 
 	/**
@@ -422,6 +453,30 @@ public class Level implements Observable, Verbose {
 		}
     	return min + " : " + sec;
 	}
+
+	public void undoAction() {
+		System.out.println("on est dans le undoAction");
+		if (!undo.isEmpty()) {
+			GraphLabel lastAction = this.undo.pop();
+			this.graph.execute(lastAction.getReversedAction());
+			this.redo.push(lastAction);
+		}
+	}
+	
+	public void redoAction() {
+		if (!redo.isEmpty()) {
+			GraphLabel lastAction = this.redo.pop();
+			lastAction.setIsRedoneAction(true);
+			this.graph.execute(lastAction);
+			this.undo.push(lastAction);
+			
+		}
+	}
+
+	public void registerAction(GraphLabel label) {
+        undo.push(label);
+        redo.clear();
+    }
 
 	@Override
 	public List<Observer> getObservers() {

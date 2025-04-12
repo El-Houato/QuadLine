@@ -5,6 +5,7 @@ package com.core.segments;
  * 
  * @author Maxence ABRILE
  * @author Sarah El MAHBOUB
+ * @author Mohamed IBRIR
  * @since 2025-03-22 
 */
 public enum SegmentType {
@@ -12,7 +13,8 @@ public enum SegmentType {
 	ZERO(0),
 	ONE(1),
 	TWO(2),
-	THREE(3);
+	THREE(3),
+	KEY(4);
 
 	private final int value;
 
