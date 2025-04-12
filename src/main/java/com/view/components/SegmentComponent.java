@@ -57,17 +57,14 @@ public class SegmentComponent {
 		g2d.setColor(Color.BLACK);
 		g2d.fillRect(drawX, drawY, segLength, segHeight);
 
-		// segment.isHeavy()
-
-		if (true) {
+		if (segment.isHeavy()) {
 			g2d.setColor(Color.WHITE);
 			g2d.fillRect(drawX + segHeight, drawY + 3 * segHeight/8, segLength - 2 * segHeight, 2 * segHeight/8);
 		}
 
-		// segment.getType()
-		SegmentComponent.paintDots(g2d, drawX + tileSize/2, drawY, SegmentType.THREE);
+		SegmentComponent.paintDots(g2d, drawX + tileSize/2, drawY, segment.getType());
 
-		// Restauration
+		// Restore transform
 		g2d.setTransform(old);
 	}
 
