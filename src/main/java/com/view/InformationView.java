@@ -303,12 +303,12 @@ public class InformationView extends JPanel implements Observable {
                                 "This tile rotates when activated, changing the direction of anything that interacts with it."));
 
                 this.tilesPanel.add(createRow(
-                                "assets/image/tiles/RIGHT.png",
+                                "assets/image/tiles/STRONG_RIGHT.png",
                                 "Strong Tile",
                                 "A powerful tile that pushes everything in its path in a specific direction. If an object stands in the way, it will be moved along with the force."));
 
                 this.tilesPanel.add(createRow(
-                                "assets/image/tiles/UP.png",
+                                "assets/image/tiles/RIGHT.png",
                                 "Weak Tile",
                                 "Similar to the StrongTile, but with a gentler effect. It pushes objects in a specific direction but does not move items that are positioned directly to its sides."));
 
