@@ -2,9 +2,11 @@ package com.view;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicTabbedPaneUI;
+
+import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
 import com.view.components.CustomScrollBarUI;
@@ -28,20 +30,174 @@ public class InformationView extends JPanel implements Observable {
 
         public InformationView() {
                 setLayout(new BorderLayout());
-
                 instanciateAllComponents();
 
                 add(mainPanel, BorderLayout.CENTER);
                 add(northPanel, BorderLayout.NORTH);
                 fillTabs();
+
+                // Ajouter un ComponentListener pour ajuster dynamiquement les tailles
+                this.addComponentListener(new java.awt.event.ComponentAdapter() {
+                        @Override
+                        public void componentResized(java.awt.event.ComponentEvent e) {
+                                adjustRowWidths();
+                        }
+                });
+        }
+
+        private void adjustRowWidths() {
+                int availableWidth = this.getWidth() - 100;
+                for (Component component : tilesPanel.getComponents()) {
+                        if (component instanceof JPanel) {
+                                JPanel row = (JPanel) component;
+                                for (Component rowComponent : row.getComponents()) {
+                                        if (rowComponent instanceof JTextArea) {
+                                                JTextArea textArea = (JTextArea) rowComponent;
+                                                if (textArea.getText().length() > 0) { // Ajuster uniquement les
+                                                                                       // descriptions
+                                                        int preferredWidth = availableWidth / 3;
+                                                        int preferredHeight = calculateTextAreaHeight(textArea,
+                                                                        preferredWidth);
+                                                        textArea.setPreferredSize(
+                                                                        new Dimension(preferredWidth, preferredHeight));
+                                                }
+                                        }
+                                }
+                        }
+                }
+                tilesPanel.revalidate();
+                tilesPanel.repaint();
+        }
+
+        private int calculateTextAreaHeight(JTextArea textArea, int width) {
+                FontMetrics metrics = textArea.getFontMetrics(textArea.getFont());
+                int lineHeight = metrics.getHeight();
+                int textWidth = metrics.stringWidth(textArea.getText());
+                int lines = (int) Math.ceil((double) textWidth / width);
+                return lines * lineHeight;
         }
 
         private void instanciateAllComponents() {
-                this.northPanel = new JPanel();
-                this.mainPanel = new JPanel(new BorderLayout());
+                // =========================
+                // North Panel - Style amélioré
+                // =========================
+                this.northPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT)) {
+                        @Override
+                        protected void paintComponent(Graphics g) {
+                                super.paintComponent(g);
+                                Graphics2D g2 = (Graphics2D) g.create();
+                                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
+                                // Dégradé de couleur bleu foncé
+                                GradientPaint gp = new GradientPaint(
+                                                0, 0, new Color(70, 70, 90),
+                                                0, getHeight(), new Color(50, 50, 70));
+                                g2.setPaint(gp);
+                                g2.fillRect(0, 0, getWidth(), getHeight());
+
+                                // Bordure inférieure avec effet 3D
+                                g2.setColor(new Color(100, 100, 120));
+                                g2.fillRect(0, getHeight() - 3, getWidth(), 3);
+
+                                // Ombre portée subtile
+                                g2.setColor(new Color(0, 0, 0, 50));
+                                g2.fillRect(0, getHeight(), getWidth(), 5);
+
+                                g2.dispose();
+                        }
+                };
+                northPanel.setPreferredSize(new Dimension(800, 50));
+                northPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+                // =========================
+                // Main Panel - Style amélioré
+                // =========================
+                this.mainPanel = new JPanel(new BorderLayout()) {
+                        @Override
+                        protected void paintComponent(Graphics g) {
+                                super.paintComponent(g);
+                                Graphics2D g2 = (Graphics2D) g.create();
+                                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                                // Fond avec dégradé et coins arrondis
+                                int arc = 20;
+                                GradientPaint gp = new GradientPaint(
+                                                0, 0, new Color(60, 60, 80),
+                                                0, getHeight(), new Color(40, 40, 60));
+                                g2.setPaint(gp);
+                                g2.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+
+                                // Bordure avec effet 3D
+                                g2.setColor(new Color(100, 100, 120));
+                                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
+
+                                // Ombre intérieure pour profondeur
+                                g2.setColor(new Color(255, 255, 255, 20));
+                                g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, arc, arc);
+
+                                g2.dispose();
+                        }
+                };
+                mainPanel.setOpaque(false);
+                mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+                // =========================
+                // Personnalisation JTabbedPane
+                // =========================
                 this.tabbedPane = new JTabbedPane();
+                this.tabbedPane.setUI(new BasicTabbedPaneUI() {
+                        private final Color selectedTabColorStart = new Color(80, 120, 200);
+                        private final Color selectedTabColorEnd = new Color(40, 60, 120);
+                        private final Color unselectedTabColorStart = new Color(90, 90, 90);
+                        private final Color unselectedTabColorEnd = new Color(70, 70, 70);
 
+                        @Override
+                        protected void installDefaults() {
+                                super.installDefaults();
+                                tabAreaInsets.left = 10;
+                                tabInsets = new Insets(5, 20, 5, 20);
+                        }
+
+                        @Override
+                        protected void paintTabBackground(Graphics g, int tabPlacement, int tabIndex,
+                                        int x, int y, int w, int h, boolean isSelected) {
+                                Graphics2D g2 = (Graphics2D) g.create();
+                                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                                Color startColor = isSelected ? selectedTabColorStart : unselectedTabColorStart;
+                                Color endColor = isSelected ? selectedTabColorEnd : unselectedTabColorEnd;
+
+                                GradientPaint gp = new GradientPaint(x, y, startColor, x, y + h, endColor);
+                                g2.setPaint(gp);
+
+                                int arc = 15;
+                                g2.fillRoundRect(x, y, w, h, arc, arc);
+
+                                g2.dispose();
+                        }
+
+                        @Override
+                        protected void paintTabBorder(Graphics g, int tabPlacement, int tabIndex,
+                                        int x, int y, int w, int h, boolean isSelected) {
+                                Graphics2D g2 = (Graphics2D) g.create();
+                                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                                int arc = 15;
+                                g2.setColor(isSelected ? Color.WHITE : Color.GRAY);
+                                g2.drawRoundRect(x, y, w, h, arc, arc);
+
+                                g2.dispose();
+                        }
+
+                        @Override
+                        protected void paintContentBorder(Graphics g, int tabPlacement, int selectedIndex) {
+                                // Pas de bordure autour du contenu
+                        }
+                });
+
+                // =========================
+                // ScrollPanes & UI Perso
+                // =========================
                 this.tilesTab = new JScrollPane();
                 this.tilesTab.getVerticalScrollBar().setUI(new CustomScrollBarUI());
                 this.tilesTab.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
@@ -57,123 +213,137 @@ public class InformationView extends JPanel implements Observable {
                 this.garagesTab.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
                 this.garagesTab.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
+                // =========================
+                // Panels pour les contenus des onglets
+                // =========================
                 this.tilesPanel = new JPanel();
                 this.tilesPanel.setLayout(new BoxLayout(tilesPanel, BoxLayout.Y_AXIS));
+                this.tilesPanel.setOpaque(false);
 
                 this.segmentsPanel = new JPanel();
                 this.segmentsPanel.setLayout(new BoxLayout(segmentsPanel, BoxLayout.Y_AXIS));
+                this.segmentsPanel.setOpaque(false);
 
                 this.garagesPanel = new JPanel();
                 this.garagesPanel.setLayout(new BoxLayout(garagesPanel, BoxLayout.Y_AXIS));
-
-                this.tilesTab.add(tilesPanel);
-                this.segmentsTab.add(segmentsPanel);
-                this.garagesTab.add(garagesPanel);
-
-                this.northPanel.add(new JButton("close"));
-                this.mainPanel.add(tabbedPane, BorderLayout.CENTER);
-        }
-
-        private void fillTabs() {
-
-                fillTilesPanelContent();
+                this.garagesPanel.setOpaque(false);
 
                 this.tilesTab.setViewportView(tilesPanel);
                 this.segmentsTab.setViewportView(segmentsPanel);
                 this.garagesTab.setViewportView(garagesPanel);
 
+                // Bouton Close avec style amélioré
+                JButton closeButton = new JButton("Close");
+                closeButton.setPreferredSize(new Dimension(100, 35));
+                closeButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+                closeButton.setForeground(Color.WHITE);
+                closeButton.setBackground(new Color(80, 120, 200));
+                closeButton.setBorder(BorderFactory.createCompoundBorder(
+                                BorderFactory.createLineBorder(new Color(60, 90, 150), 2),
+                                BorderFactory.createEmptyBorder(5, 15, 5, 15)));
+                closeButton.setFocusPainted(false);
+                closeButton.addMouseListener(new java.awt.event.MouseAdapter() {
+                        public void mouseEntered(java.awt.event.MouseEvent evt) {
+                                closeButton.setBackground(new Color(100, 140, 220));
+                        }
+
+                        public void mouseExited(java.awt.event.MouseEvent evt) {
+                                closeButton.setBackground(new Color(80, 120, 200));
+                        }
+                });
+                closeButton.addActionListener(e -> notifyObservers(this, GameState.IN_GAME, "CHANGE_GAMESTATE"));
+
+                this.northPanel.add(closeButton);
+                this.mainPanel.add(tabbedPane, BorderLayout.CENTER);
+        }
+
+        private void fillTabs() {
+                fillTilesPanelContent();
+                fillSegmentsPanelContent();
+                fillGaragesPanelContent();
+
                 this.tabbedPane.addTab("Tiles", tilesTab);
                 this.tabbedPane.addTab("Segments", segmentsTab);
                 this.tabbedPane.addTab("Garages", garagesTab);
-                this.tabbedPane.setPreferredSize(new Dimension(800, 600));
-                this.tabbedPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-                this.tabbedPane.setFont(new Font("Arial", Font.BOLD, 16));
-                this.tabbedPane.setBackground(Color.LIGHT_GRAY);
-                this.tabbedPane.setForeground(Color.BLACK);
-                this.tabbedPane.setOpaque(true);
-                this.tabbedPane.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-                this.tabbedPane.setFocusable(true);
 
+                this.tabbedPane.setPreferredSize(new Dimension(800, 600));
+                this.tabbedPane.setFont(new Font("Arial", Font.BOLD, 16));
+                this.tabbedPane.setForeground(Color.WHITE);
+                this.tabbedPane.setOpaque(false);
+        }
+
+        private void fillGaragesPanelContent() {
+                this.garagesPanel.add(createRow(
+                                "assets/image/garages/basicGarage.png",
+                                "Basic Garage",
+                                "A fixed location where Segments must be placed. Nothing happens when a Segment enters a Garage, but the level is only completed once all Segments are stored in Garages."));
+
+                this.garagesPanel.add(createRow(
+                                "assets/image/garages/.png",
+                                "Locked Garage",
+                                "A special Garage that remains closed until a KeySegment is used. Once unlocked, it behaves like a regular Garage and can store a Segment. The level cannot be completed unless all LockedGarages are unlocked."));
+        }
+
+        private void fillSegmentsPanelContent() {
+                this.segmentsPanel.add(createRow(
+                                "assets/image/segments/basicSegment.png",
+                                "Basic Segment",
+                                "A movable bar that must be guided into a Garage to complete the puzzle. It slides across the grid and relies entirely on the surrounding Tiles to change its path and reach the correct destination."));
+
+                this.segmentsPanel.add(createRow(
+                                "assets/image/segments/.png",
+                                "Key Segment",
+                                "A special key used to unlock a LockedGarage. Once the key is used, it disappears from play, preventing repeated access."));
         }
 
         private void fillTilesPanelContent() {
-                tilesPanel.add(createRow(
+                this.tilesPanel.add(createRow(
                                 "assets/image/tiles/ROTATION.png",
                                 "Rotation Tile",
-                                "This tile rotates when activated, changing the direction of anything "
-                                                + "that interacts with it."));
-                tilesPanel.add(createRow(
+                                "This tile rotates when activated, changing the direction of anything that interacts with it."));
+
+                this.tilesPanel.add(createRow(
                                 "assets/image/tiles/RIGHT.png",
                                 "Strong Tile",
-                                "A powerful tile that pushes everything in its path in a specific direction. "
-                                                + "If an object stands in the way, it will be moved along with the force."));
+                                "A powerful tile that pushes everything in its path in a specific direction. If an object stands in the way, it will be moved along with the force."));
 
-                tilesPanel.add(createRow(
+                this.tilesPanel.add(createRow(
                                 "assets/image/tiles/UP.png",
                                 "Weak Tile",
-                                "Similar to the StrongTile, but with a gentler effect. "
-                                                + "It pushes objects in a specific direction but does not move items "
-                                                + "that are positioned directly to its sides."));
+                                "Similar to the StrongTile, but with a gentler effect. It pushes objects in a specific direction but does not move items that are positioned directly to its sides."));
 
-                tilesPanel.add(createRow(
+                this.tilesPanel.add(createRow(
                                 "assets/image/tiles/LINKED_ROTATION.png",
                                 "Linked Rotation Tile",
-                                "A special type of tile that is connected to another tile. "
-                                                + "When one of them is activated, the linked tile automatically rotates as well, "
-                                                + "creating a synchronized movement effect."));
+                                "A special type of tile that is connected to another tile. When one of them is activated, the linked tile automatically rotates as well, creating a synchronized movement effect."));
 
-                tilesPanel.add(createRow(
+                this.tilesPanel.add(createRow(
                                 "assets/image/tiles/Chameleon.png",
                                 "Chameleon",
-                                "A shape-shifting tile that takes on the properties of the RotationTile, "
-                                                +
-                                                "StrongTile, or WeakTile depending on how it's used. Each interaction changes "
-                                                + "its behavior, making it unpredictable and versatile."));
-                tilesPanel.add(createRow(
-                                "assets/image/tiles/ROTATION.png",
-                                "Rotation Tile",
-                                "This tile rotates when activated, changing the direction of anything "
-                                                + "that interacts with it."));
-                tilesPanel.add(createRow(
-                                "assets/image/tiles/RIGHT.png",
-                                "Strong Tile",
-                                "A powerful tile that pushes everything in its path in a specific direction. "
-                                                + "If an object stands in the way, it will be moved along with the force."));
-
-                tilesPanel.add(createRow(
-                                "assets/image/tiles/UP.png",
-                                "Weak Tile",
-                                "Similar to the StrongTile, but with a gentler effect. "
-                                                + "It pushes objects in a specific direction but does not move items "
-                                                + "that are positioned directly to its sides."));
-
-                tilesPanel.add(createRow(
-                                "assets/image/tiles/LINKED_ROTATION.png",
-                                "Linked Rotation Tile",
-                                "A special type of tile that is connected to another tile. "
-                                                + "When one of them is activated, the linked tile automatically rotates as well, "
-                                                + "creating a synchronized movement effect."));
-
-                tilesPanel.add(createRow(
-                                "assets/image/tiles/Chameleon.png",
-                                "Chameleon",
-                                "A shape-shifting tile that takes on the properties of the RotationTile, "
-                                                +
-                                                "StrongTile, or WeakTile depending on how it's used. Each interaction changes "
-                                                + "its behavior, making it unpredictable and versatile."));
-
+                                "A shape-shifting tile that takes on the properties of the RotationTile, StrongTile, or WeakTile depending on how it's used. Each interaction changes its behavior, making it unpredictable and versatile."));
         }
 
-        // TODO: Trouver des images pour les segments et les garages
         private JPanel createRow(String imagePath, String name, String description) {
                 JPanel row = new JPanel(new GridBagLayout()) {
                         @Override
                         protected void paintComponent(Graphics g) {
                                 super.paintComponent(g);
-                                Graphics2D g2 = (Graphics2D) g;
+                                Graphics2D g2 = (Graphics2D) g.create();
                                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                                g2.setColor(new Color(245, 245, 245));
-                                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+
+                                int width = getWidth();
+                                int height = getHeight();
+
+                                GradientPaint gp = new GradientPaint(
+                                                0, 0, new Color(245, 245, 245),
+                                                0, height, new Color(220, 220, 220));
+                                g2.setPaint(gp);
+                                g2.fillRoundRect(0, 0, width, height, 20, 20);
+
+                                g2.setColor(new Color(180, 180, 180, 70));
+                                g2.drawRoundRect(1, 1, width - 2, height - 2, 20, 20);
+
+                                g2.dispose();
                         }
                 };
                 row.setOpaque(false);
@@ -198,7 +368,7 @@ public class InformationView extends JPanel implements Observable {
                 gbc.fill = GridBagConstraints.NONE;
                 row.add(objImage, gbc);
 
-                // === NAME (multi-ligne avec JTextArea) ===
+                // === NAME ===
                 JTextArea objName = new JTextArea(name);
                 objName.setFont(new Font("Segoe UI", Font.BOLD, 16));
                 objName.setLineWrap(true);
@@ -236,5 +406,4 @@ public class InformationView extends JPanel implements Observable {
         public List<Observer> getObservers() {
                 return observers;
         }
-
 }
