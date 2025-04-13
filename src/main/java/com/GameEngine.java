@@ -31,6 +31,7 @@ public class GameEngine {
         CHAPTER_3,
         CHAPTER_4,
         CHAPTER_5,
+        LOADING_SCREEN,
         SETTINGS_STATE;
     }
 
