@@ -7,6 +7,7 @@ import java.awt.*;
 import javax.swing.*;
 import com.util.Observable;
 import com.util.Observer;
+import com.view.components.CustomScrollBarUI;
 
 public class InformationView extends JPanel implements Observable {
 
@@ -42,8 +43,19 @@ public class InformationView extends JPanel implements Observable {
                 this.tabbedPane = new JTabbedPane();
 
                 this.tilesTab = new JScrollPane();
+                this.tilesTab.getVerticalScrollBar().setUI(new CustomScrollBarUI());
+                this.tilesTab.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+                this.tilesTab.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
                 this.segmentsTab = new JScrollPane();
+                this.segmentsTab.getVerticalScrollBar().setUI(new CustomScrollBarUI());
+                this.segmentsTab.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+                this.segmentsTab.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
                 this.garagesTab = new JScrollPane();
+                this.garagesTab.getVerticalScrollBar().setUI(new CustomScrollBarUI());
+                this.garagesTab.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+                this.garagesTab.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
                 this.tilesPanel = new JPanel();
                 this.tilesPanel.setLayout(new BoxLayout(tilesPanel, BoxLayout.Y_AXIS));
@@ -110,92 +122,112 @@ public class InformationView extends JPanel implements Observable {
                                                 + "When one of them is activated, the linked tile automatically rotates as well, "
                                                 + "creating a synchronized movement effect."));
 
-                /*
-                 * tilesPanel.add(createRow(
-                 * "assets/image/tiles/Chameleon.png",
-                 * "Chameleon",
-                 * "A shape-shifting tile that takes on the properties of the RotationTile, "
-                 * +
-                 * "StrongTile, or WeakTile depending on how it’s used. Each interaction changes "
-                 * + "its behavior, making it unpredictable and versatile."
-                 * ));
-                 */
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/Chameleon.png",
+                                "Chameleon",
+                                "A shape-shifting tile that takes on the properties of the RotationTile, "
+                                                +
+                                                "StrongTile, or WeakTile depending on how it's used. Each interaction changes "
+                                                + "its behavior, making it unpredictable and versatile."));
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/ROTATION.png",
+                                "Rotation Tile",
+                                "This tile rotates when activated, changing the direction of anything "
+                                                + "that interacts with it."));
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/RIGHT.png",
+                                "Strong Tile",
+                                "A powerful tile that pushes everything in its path in a specific direction. "
+                                                + "If an object stands in the way, it will be moved along with the force."));
+
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/UP.png",
+                                "Weak Tile",
+                                "Similar to the StrongTile, but with a gentler effect. "
+                                                + "It pushes objects in a specific direction but does not move items "
+                                                + "that are positioned directly to its sides."));
+
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/LINKED_ROTATION.png",
+                                "Linked Rotation Tile",
+                                "A special type of tile that is connected to another tile. "
+                                                + "When one of them is activated, the linked tile automatically rotates as well, "
+                                                + "creating a synchronized movement effect."));
+
+                tilesPanel.add(createRow(
+                                "assets/image/tiles/Chameleon.png",
+                                "Chameleon",
+                                "A shape-shifting tile that takes on the properties of the RotationTile, "
+                                                +
+                                                "StrongTile, or WeakTile depending on how it's used. Each interaction changes "
+                                                + "its behavior, making it unpredictable and versatile."));
+
         }
 
         // TODO: Trouver des images pour les segments et les garages
-        private void segmentsPanelContent() {
-                segmentsPanel.add(createRow(
-                                "assets/image/segments/UP.png",
-                                "Up Segment",
-                                "A segment that moves objects upwards when activated. "
-                                                + "It can be used to create vertical paths or to lift objects to higher levels."));
-
-                segmentsPanel.add(createRow(
-                                "assets/image/segments/DOWN.png",
-                                "Down Segment",
-                                "A segment that moves objects downwards when activated. "
-                                                + "It can be used to create vertical paths or to lower objects to lower levels."));
-
-                segmentsPanel.add(createRow(
-                                "assets/image/segments/LEFT.png",
-                                "Left Segment",
-                                "A segment that moves objects to the left when activated. "
-                                                + "It can be used to create horizontal paths or to push objects to the left."));
-
-                segmentsPanel.add(createRow(
-                                "assets/image/segments/RIGHT.png",
-                                "Right Segment",
-                                "A segment that moves objects to the right when activated. "
-                                                + "It can be used to create horizontal paths or to push objects to the right."));
-        }
-
         private JPanel createRow(String imagePath, String name, String description) {
-                JPanel row = new JPanel(new FlowLayout());
+                JPanel row = new JPanel(new GridBagLayout()) {
+                        @Override
+                        protected void paintComponent(Graphics g) {
+                                super.paintComponent(g);
+                                Graphics2D g2 = (Graphics2D) g;
+                                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                                g2.setColor(new Color(245, 245, 245));
+                                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+                        }
+                };
+                row.setOpaque(false);
+                row.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
+                GridBagConstraints gbc = new GridBagConstraints();
+                gbc.insets = new Insets(5, 10, 5, 10);
+                gbc.gridy = 0;
+                gbc.anchor = GridBagConstraints.CENTER;
+
+                // === IMAGE ===
                 ImageIcon icon = new ImageIcon(imagePath);
-                icon = new ImageIcon(icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
+                icon = new ImageIcon(icon.getImage().getScaledInstance(64, 64, Image.SCALE_SMOOTH));
                 JLabel objImage = new JLabel(icon);
-                objImage.setPreferredSize(new Dimension(50, 50));
-                objImage.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
-                objImage.setHorizontalAlignment(SwingConstants.CENTER);
-                objImage.setVerticalAlignment(SwingConstants.CENTER);
-                objImage.setPreferredSize(new Dimension(50, 50));
-                objImage.setMaximumSize(new Dimension(50, 50));
-                objImage.setMinimumSize(new Dimension(50, 50));
-                objImage.setSize(new Dimension(50, 50));
+                objImage.setPreferredSize(new Dimension(64, 64));
                 objImage.setOpaque(true);
                 objImage.setBackground(Color.WHITE);
-                objImage.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
+                objImage.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1));
 
-                JLabel objName = new JLabel(name);
-                objName.setFont(new Font("Arial", Font.BOLD, 14));
-                objName.setPreferredSize(new Dimension(100, 50));
-                objName.setMaximumSize(new Dimension(100, 50));
-                objName.setMinimumSize(new Dimension(100, 50));
-                objName.setSize(new Dimension(100, 50));
-                objName.setOpaque(true);
-                objName.setBackground(Color.WHITE);
-                objName.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-                objName.setHorizontalAlignment(SwingConstants.CENTER);
-                objName.setVerticalAlignment(SwingConstants.CENTER);
-                objName.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
+                gbc.gridx = 0;
+                gbc.weightx = 0;
+                gbc.fill = GridBagConstraints.NONE;
+                row.add(objImage, gbc);
 
-                JLabel objDescription = new JLabel(description);
-                objDescription.setFont(new Font("Arial", Font.PLAIN, 12));
-                objDescription.setPreferredSize(new Dimension(200, 50));
-                objDescription.setMaximumSize(new Dimension(200, 50));
-                objDescription.setMinimumSize(new Dimension(200, 50));
-                objDescription.setSize(new Dimension(200, 50));
-                objDescription.setOpaque(true);
-                objDescription.setBackground(Color.WHITE);
-                objDescription.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-                objDescription.setHorizontalAlignment(SwingConstants.CENTER);
-                objDescription.setVerticalAlignment(SwingConstants.CENTER);
-                objDescription.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
+                // === NAME (multi-ligne avec JTextArea) ===
+                JTextArea objName = new JTextArea(name);
+                objName.setFont(new Font("Segoe UI", Font.BOLD, 16));
+                objName.setLineWrap(true);
+                objName.setWrapStyleWord(true);
+                objName.setEditable(false);
+                objName.setOpaque(false);
+                objName.setForeground(new Color(33, 33, 33));
+                objName.setBorder(null);
+                objName.setPreferredSize(new Dimension(150, 40));
 
-                row.add(objImage);
-                row.add(objName);
-                row.add(objDescription);
+                gbc.gridx = 1;
+                gbc.weightx = 0;
+                gbc.fill = GridBagConstraints.HORIZONTAL;
+                row.add(objName, gbc);
+
+                // === DESCRIPTION ===
+                JTextArea objDescription = new JTextArea(description);
+                objDescription.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                objDescription.setLineWrap(true);
+                objDescription.setWrapStyleWord(true);
+                objDescription.setEditable(false);
+                objDescription.setOpaque(false);
+                objDescription.setForeground(new Color(60, 60, 60));
+                objDescription.setBorder(null);
+
+                gbc.gridx = 2;
+                gbc.weightx = 1.0;
+                gbc.fill = GridBagConstraints.HORIZONTAL;
+                row.add(objDescription, gbc);
 
                 return row;
         }
