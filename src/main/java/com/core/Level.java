@@ -111,16 +111,16 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile, boolean sides [][]) {
+	private void addTile(Tile tile, boolean sides [][], int [] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
 		this.tiles[i / 2][j / 2] = tile;
 
-		QuadLineNode node0 = getOrCreateNode(i - 1, j, sides[0][0], sides[0][1],0);
-		QuadLineNode node1 = getOrCreateNode(i, j - 1, sides[1][0], sides[1][1],0);
-		QuadLineNode node2 = getOrCreateNode(i + 1, j, sides[2][0], sides[2][1],0);
-		QuadLineNode node3 = getOrCreateNode(i, j + 1, sides[3][0], sides[3][1],0);
+		QuadLineNode node0 = getOrCreateNode(i - 1, j, sides[0][0], sides[0][1], types[0]);
+		QuadLineNode node1 = getOrCreateNode(i, j - 1, sides[1][0], sides[1][1], types[1]);
+		QuadLineNode node2 = getOrCreateNode(i + 1, j, sides[2][0], sides[2][1], types[2]);
+		QuadLineNode node3 = getOrCreateNode(i, j + 1, sides[3][0], sides[3][1], types[3]);
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
@@ -179,7 +179,8 @@ public class Level implements Observable, Verbose {
 			}
 
 			//Stock the value of "isGarage" wich is the first element and "isLocked" wich is the second element.
-			boolean sides [][] = new boolean[4][2]; 
+			boolean sides [][] = new boolean[4][3];
+			int types [] = new int [4];
 			
 			boolean side1 = checkSideProperty(reader, baseKey, 0, "isGarage");
 			boolean side2 = checkSideProperty(reader, baseKey, 1,"isGarage");
@@ -190,6 +191,16 @@ public class Level implements Observable, Verbose {
 			boolean locked2 = checkSideProperty(reader, baseKey, 1, "isLocked");
 			boolean locked3 = checkSideProperty(reader, baseKey, 2, "isLocked");
 			boolean locked4 = checkSideProperty(reader, baseKey, 3, "isLocked");
+
+			int type1 = GarageType(reader, baseKey, 0);
+			int type2 = GarageType(reader, baseKey, 1);
+			int type3 = GarageType(reader, baseKey, 2);
+			int type4 = GarageType(reader, baseKey, 3);
+
+			types[0] = type1;
+			types[1] = type2;
+			types[2] = type3;
+			types[3] = type4;
 
 			sides[0][0] = side1; //isGarage
 			sides[0][1] = locked1; //isLocked
@@ -204,7 +215,7 @@ public class Level implements Observable, Verbose {
 			sides[3][1] = locked4;
 	
 			Tile newTile = createTile(tileType, i, j, direction);
-			if (newTile != null) this.addTile(newTile, sides);
+			if (newTile != null) this.addTile(newTile, sides, types);
 	
 			index++;
 		}
@@ -221,6 +232,19 @@ public class Level implements Observable, Verbose {
 			}
 		}
 		return false;
+	}
+
+	private int GarageType(JSONFileManager reader, String baseKey, int index) {
+		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+	
+		if (sides != null && index >= 0 && index < sides.size()) {
+			Map<String, Object> side = sides.get(index);
+	
+			if (side != null && side.containsKey("type")) {
+				return (int) side.get("type");
+			}
+		}
+		return 0;
 	}
 
 	private Tile createTile(String tileType, int i, int j, String direction) {
