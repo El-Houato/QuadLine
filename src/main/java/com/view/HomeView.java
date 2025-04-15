@@ -11,6 +11,8 @@ import com.LevelManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.ThemeObserver;
+import com.util.theme.Theme;
 import com.view.components.*;
 
 import com.core.segments.*;
@@ -20,7 +22,7 @@ import com.core.graph.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 
-public class HomeView extends JPanel implements Observable {
+public class HomeView extends JPanel implements Observable, ThemeObserver {
     private GifPanel gifPanel;
     private final List<Observer> observers = new ArrayList<>();
 
@@ -133,5 +135,13 @@ public class HomeView extends JPanel implements Observable {
     public List<Observer> getObservers() {
         return observers;
     }    
-}
 
+    @Override
+    public void onThemeChanged(Theme theme){
+        if (gifPanel != null) {
+            gifPanel.setImage("assets/image/HomeBackground.gif");
+        }
+        revalidate();
+        repaint();
+    }
+}

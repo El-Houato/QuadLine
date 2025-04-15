@@ -94,7 +94,13 @@ public class SoundManager {
         A_NEW_ERA_OF_EXAMINATION_BEGINS,
         THE_FRAGRANCE_OF_DARK_COFFEE,
         A_NEW_ERA_OF_RESEARCH,
-
+        //les musics des themes
+        STEAMPUNK,
+        PIXEL_ART,
+        CARNIVAL,
+        CHRISTMAS,
+        HALLOWEEN,
+        VALENTINE
     }
 
     public enum SoundEffect {

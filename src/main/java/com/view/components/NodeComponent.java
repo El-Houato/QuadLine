@@ -5,7 +5,6 @@ import com.core.graph.QuadLineNode;
 import java.awt.*;
 
 public class NodeComponent {
-	private static int segHeight = 10;
 
 	public static void paintComponent(
 		Graphics2D g2d, 
