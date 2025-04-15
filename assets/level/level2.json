@@ -3,13 +3,13 @@
       "x": 2,
       "y": 5,
 	  "isHeavy": false,
-	  "segmenttype": 0
+	  "segmenttype": 1
   	},
 	"Segment2": {
       "x": 1,
       "y": 4,
 	  "isHeavy": false,
-	  "segmenttype": 0
+	  "segmenttype": 2
   	},
 	"Segment3": {
       "x": 7,
@@ -45,7 +45,7 @@
 				"isLocked": false
 			},
 			{
-				"type": 0,
+				"type": 1,
 				"isGarage": true,
 				"isLocked": true
 			}
@@ -91,7 +91,7 @@
 				"isLocked": false
 			},
 			{
-				"type": 0,
+				"type": 2,
 				"isGarage": true,
 				"isLocked": true
 			},
