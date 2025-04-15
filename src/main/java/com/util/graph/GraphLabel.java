@@ -25,6 +25,28 @@ public class GraphLabel {
 	private final int i;
 	private final int j;
 	private final Action action;
+	private boolean isReversedAction = false;
+	private boolean isRedoneAction = false;
+
+	/**
+	 * Getters and setters.
+	 * 
+	 * @author Sarah El MAHBOUB
+ 	 * @since 2025-03-26
+	 */
+	public boolean getIsRedoneAction() {
+		return this.isRedoneAction;
+	}
+	public boolean getIsReversedAction() {
+		return this.isReversedAction;
+	}
+	//Setters:
+	public void setReversedAction(boolean isReversed) {
+		this.isReversedAction = isReversed;
+	}
+	public void setIsRedoneAction(boolean isRedone) {
+		this.isRedoneAction = isRedone;
+	}
 
 	/**
 	 * Constructs a GraphLabel with the specified coordinates and action.
@@ -129,7 +151,9 @@ public class GraphLabel {
 				resAction = Action.DIRECT_TRANSLATION;
 				break;
 		}
-		return new GraphLabel(this.i, this.j, resAction);
+		GraphLabel reversedLabel = new GraphLabel(this.i, this.j, resAction);
+		reversedLabel.setReversedAction(true);
+		return reversedLabel;
 	}
 
 	/**

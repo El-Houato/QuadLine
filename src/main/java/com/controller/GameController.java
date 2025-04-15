@@ -2,13 +2,6 @@ package com.controller;
 
 import com.util.Observer;
 import com.util.Observable;
-import com.view.LevelDisplay;
-import com.view.ui.VictoryPopup;
-
-import javax.swing.SwingUtilities;
-
-import com.GameEngine.GameState;
-import com.LevelManager;
 import com.GameEngine;
 import com.SceneManager;
 import com.model.GameModel;
@@ -37,39 +30,8 @@ public class GameController implements Observer {
         // Logique de mise à jour du jeu (mouvements, animations, etc.)
     }
 
-
     @Override
     public void update(Observable o, Object arg, String action) {
-        if (action.equals("GAME_FINISHED")) {
-            if (true){ // TODO : MODIFER CA EVIDEMMENT
-                SwingUtilities.invokeLater(() -> {
-                    VictoryPopup popup = new VictoryPopup(manager);
-                    popup.setRetryAction(e -> {
-                        reloadCurrentLevel();
-                        popup.dispose();
-                    });
-                    popup.setMenuAction(e -> {
-                        manager.showScene(GameState.TITLE_SCREEN); 
-                        manager.gameState = GameState.TITLE_SCREEN;
-                        if (!gameEngine.getNavigationView().isVisible()) {
-                            gameEngine.getNavigationView().setVisible(true);
-                        }
-                        popup.dispose();
-                    });
-                    popup.setVisible(true);
-                });
-            }
-        }
-    }
-
-    public void reloadCurrentLevel() {
-        int currentLevelNumber = gameEngine.getCurrentLevelNumber();
-
-        gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
-        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
-
-        manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
-        manager.showScene(GameState.IN_GAME);
-        manager.setComponentVisible(gameEngine.getNavigationView(), false);
+        
     }
 }

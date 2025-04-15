@@ -9,9 +9,8 @@ import java.util.Set;
 
 import java.util.ArrayList;
 
+import com.core.Level;
 import com.core.segments.*;
-
-import com.model.UndoRedoModel;
 
 /**
  * QuadLineGraph class extends a Graph with QuadLineNodes
@@ -20,13 +19,16 @@ import com.model.UndoRedoModel;
  * 
  * @author Maxence ABRILE
  * @author Sarah El MAHBOUB
+ * @author Mohamed IBRIR
  * @since 2025-03-22
  */
 public class QuadLineGraph extends Graph<QuadLineNode> {
+	private Level level;
 
-	public QuadLineGraph() {
+	public QuadLineGraph(Level level) {
 		super();
 		this.nodes = new ArrayList<QuadLineNode>();
+		this.level = level;
 	}
 
 	// QuadLineGraph logic
@@ -44,22 +46,24 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22
 	 */
-	public void execute(GraphLabel label, UndoRedoModel u) {
+	public void execute(GraphLabel label) {
 		if (isLevelSolved()) {
 			SoundManager.stop();
 			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
+
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-
 			if (segment == null) continue;
 
-			if (!segment.isHeavy()) {
-				currentNode.moveSeg(label);
-				continue;
+			if(currentNode instanceof QuadLineGarageNode){
+				QuadLineGarageNode garageNode = (QuadLineGarageNode) currentNode;
+				if (garageNode.getCurrentContent() != null && garageNode.getIsLocked() && garageNode.getCurrentContent().getType() == SegmentType.KEY) {
+					garageNode.unLock();
+				}
 			}
 
 			// Teleportation logic
@@ -69,7 +73,18 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			}
 
 			GraphLabel reverse = label.getReversedAction();
-			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse);
+			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
+			//Undo Redo logic:
+			if (!label.getIsReversedAction()) {
+				if (!label.getIsRedoneAction()) {
+					this.level.registerAction(label);
+				}
+			}
+
+			if (!segment.isHeavy()) {
+				currentNode.moveSeg(label);
+				continue;
+			}
 
 			if (previousNode != null &&
 					previousNode.getNextContent() == currentNode.getCurrentContent())
@@ -134,13 +149,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
-			this.execute(paths.get(i), null);
+			this.execute(paths.get(i));
 		}
 
 		final boolean isValidSolution = this.isValid();
 
 		for (int i = paths.size() - 1; i >= 0; i--) {
-			this.execute(paths.get(i).getReversedAction(), null);
+			this.execute(paths.get(i).getReversedAction());
 		}
 
 		return isValidSolution;

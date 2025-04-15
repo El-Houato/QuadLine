@@ -111,7 +111,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
 
                 if (x < -1 || x > 0 || y < -1 || y > 1) return;
 
-                level.execute(0, 0, level.getUndoRedoModel());
+                level.execute(0, 0);
 
                 HomeView.this.revalidate();
                 HomeView.this.repaint();

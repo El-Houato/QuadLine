@@ -6,7 +6,6 @@ import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
-import com.model.UndoRedoModel;
 
 import com.view.ui.ImageLoader;
 
@@ -32,16 +31,16 @@ public class StrongTranslationTile extends Tile {
 		String res = "";
 		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "STRONG-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "STRONG-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "STRONG-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "STRONG-TRANSLATION-RIGHT";
 				break;
 		}
 		return res;
@@ -162,8 +161,8 @@ public class StrongTranslationTile extends Tile {
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+	public void execute(QuadLineGraph g) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
 		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }
