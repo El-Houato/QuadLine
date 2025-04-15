@@ -46,30 +46,30 @@ public class HalloweenTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Verdana", Font.BOLD, 20);
     }
-
+    // TODO : ajouter les images specifique a chaque theme
     @Override
     public String getHomeButtonIconPath() {
-        return "assets/image/buttons/HalloweenHome.svg";
+        return "assets/image/buttons/HomeButton.svg";
     }
 
     @Override
     public String getStoryButtonIconPath() {
-        return "assets/image/buttons/HalloweenStory.svg";
+        return "assets/image/buttons/StoryButton.svg";
     }
 
     @Override
     public String getChallengeButtonIconPath() {
-        return "assets/image/buttons/HalloweenTrial.svg";
+        return "assets/image/buttons/TrialButton.svg";
     }
 
     @Override
     public String getSurvivalButtonIconPath() {
-        return "assets/image/buttons/HalloweenRush.svg";
+        return "assets/image/buttons/RushButton.svg";
     }
 
     @Override
     public String getSettingsButtonIconPath() {
-        return "assets/image/buttons/HalloweenSettings.svg";
+        return "assets/image/buttons/SettingsButton.svg";
     }
 
     @Override

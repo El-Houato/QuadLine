@@ -201,14 +201,18 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
 
     @Override
     public void onThemeChanged(Theme newTheme) {
-        if (this.getComponent(0) instanceof ImagePanel imagePanel) {
-            imagePanel.setBackgroundImage(newTheme.getBackgroundImage()); 
+        Component comp = this.getComponent(0);
+        if (comp instanceof ImagePanel) {
+            ImagePanel imagePanel = (ImagePanel) comp;
+            imagePanel.setBackgroundImage(newTheme.getBackgroundImage());
         }
 
+
         Component northComponent = ((BorderLayout) getLayout()).getLayoutComponent(BorderLayout.NORTH);
-        if (northComponent instanceof JLabel titleLabel) {
-            titleLabel.setForeground(newTheme.getTitleColor());
-            titleLabel.setFont(newTheme.getTitleFont());
+        if (northComponent instanceof JLabel) {
+            JLabel titleJLabel = (JLabel) northComponent;
+            titleJLabel.setForeground(newTheme.getTitleColor());
+            titleJLabel.setFont(newTheme.getTitleFont());
         }
 
         prevButton.setIcon(newTheme.getPrevButtonIcon());

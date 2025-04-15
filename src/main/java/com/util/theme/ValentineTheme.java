@@ -46,30 +46,30 @@ public class ValentineTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Verdana", Font.PLAIN, 20);
     }
-
+    // TODO : ajouter les images specifique a chaque
     @Override
     public String getHomeButtonIconPath() {
-        return "assets/image/buttons/ValentineHome.svg";
+        return "assets/image/buttons/HomeButton.svg";
     }
 
     @Override
     public String getStoryButtonIconPath() {
-        return "assets/image/buttons/ValentineStory.svg";
+        return "assets/image/buttons/StoryButton.svg";
     }
 
     @Override
     public String getChallengeButtonIconPath() {
-        return "assets/image/buttons/ValentineTrial.svg";
+        return "assets/image/buttons/TrialButton.svg";
     }
 
     @Override
     public String getSurvivalButtonIconPath() {
-        return "assets/image/buttons/ValentineRush.svg";
+        return "assets/image/buttons/RushButton.svg";
     }
 
     @Override
     public String getSettingsButtonIconPath() {
-        return "assets/image/buttons/ValentineSettings.svg";
+        return "assets/image/buttons/SettingsButton.svg";
     }
 
     @Override
