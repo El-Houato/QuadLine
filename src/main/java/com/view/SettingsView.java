@@ -183,10 +183,17 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         themeComboBox.addActionListener(e -> {
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
-            System.out.println("teste le changement de theme vers le theme"+selectedTheme);
             this.themeManager.setTheme(selectedTheme);
         });
         add(themePanel);
+
+        // -- Définir le thème par défaut au démarrage
+        String defaultThemeName = "Default"; // adapte si nécessaire
+        themeComboBox.setSelectedItem(defaultThemeName);
+        Theme defaultTheme = availableThemes.get(defaultThemeName);
+        if (defaultTheme != null) {
+            this.themeManager.setTheme(defaultTheme);
+        }
     }
 
     private JSlider createStyledSlider(int initialValue) {

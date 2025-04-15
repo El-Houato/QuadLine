@@ -31,7 +31,6 @@ public class ThemeManager {
     }
 
     private void notifyObservers() {
-        System.out.println("observer notified");
         for (ThemeObserver observer : observers) {
             observer.onThemeChanged(currentTheme);
         }

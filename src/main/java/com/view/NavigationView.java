@@ -130,7 +130,6 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
     @Override
     public void onThemeChanged(Theme theme){
-        System.out.println("je rentre dans nv");
         homeButton.setIcon(theme.getHomeButtonIconPath());
         storyModeButton.setIcon(theme.getStoryButtonIconPath());
         challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
