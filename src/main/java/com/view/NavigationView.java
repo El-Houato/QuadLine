@@ -1,16 +1,18 @@
 package com.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.image.BufferedImage;
-import java.io.File;
+import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -20,7 +22,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
-import com.view.components.ImagePanel;
 import com.view.components.SVGButton;
 
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
@@ -34,7 +35,25 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
     public NavigationView() {
         setLayout(new BorderLayout());
+        setBackground(new Color(30, 20, 10));
 
+        JPanel navigationBar = new JPanel(new GridBagLayout());
+        navigationBar.setOpaque(false);
+
+        JPanel navContainer = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2 = (Graphics2D) g;
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(50, 30, 20));
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 40, 40); 
+            }
+        };
+        navContainer.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+        navContainer.setOpaque(false);
+        navContainer.add(navigationBar, BorderLayout.CENTER);
+        
         // Méthode pour changer le curseur
         MouseAdapter handCursorAdapter = new MouseAdapter() {
             @Override
@@ -74,17 +93,6 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
                 .addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
         settingsButton.addMouseListener(handCursorAdapter);
 
-        // Chargement de l'image de fond
-        BufferedImage background = null;
-        try {
-            background = ImageIO.read(new File("assets/image/NavigationViewBackground.png"));
-        } catch (Exception e) {
-            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
-        }
-
-        // Utilisation de ImagePanel pour l'image de fond
-        ImagePanel imagePanel = new ImagePanel(background);
-        imagePanel.setLayout(new BorderLayout());
 
         // Panneau des boutons
         JPanel buttonPanel = new JPanel(new GridBagLayout());
@@ -110,11 +118,8 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         gbc.gridx = 4;
         buttonPanel.add(settingsButton, gbc);
 
-        // Ajout du panneau des boutons au centre de ImagePanel
-        imagePanel.add(buttonPanel, BorderLayout.CENTER);
-
-        // Ajout de ImagePanel à NavigationView
-        this.add(imagePanel, BorderLayout.CENTER);
+        navigationBar.add(buttonPanel);
+        this.add(navContainer, BorderLayout.SOUTH);
     }
 
     @Override

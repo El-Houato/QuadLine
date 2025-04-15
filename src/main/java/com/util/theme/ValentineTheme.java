@@ -12,12 +12,12 @@ public class ValentineTheme implements Theme {
 
     @Override
     public Color getTitleColor() {
-        return new Color(255, 105, 180); // Rose vif
+        return new Color(255, 105, 180);
     }
 
     @Override
     public Font getTitleFont() {
-        return new Font("Segoe Script", Font.BOLD, 38); // Style doux et romantique
+        return new Font("Segoe Script", Font.BOLD, 38);
     }
 
     @Override
@@ -34,12 +34,12 @@ public class ValentineTheme implements Theme {
 
     @Override
     public Color getButtonColor() {
-        return new Color(255, 182, 193); // Rose clair
+        return new Color(255, 182, 193);
     }
 
     @Override
     public Color getButtonTextColor() {
-        return new Color(139, 0, 0); // Rouge profond
+        return new Color(139, 0, 0);
     }
 
     @Override
@@ -74,21 +74,21 @@ public class ValentineTheme implements Theme {
 
     @Override
     public Color getButtonGradientStart() {
-        return new Color(255, 105, 180); // Rose bonbon
+        return new Color(255, 105, 180);
     }
 
     @Override
     public Color getButtonGradientEnd() {
-        return new Color(255, 182, 193); // Dégradé doux
+        return new Color(255, 182, 193);
     }
 
     @Override
     public Color getButtonHoverGradientStart() {
-        return new Color(255, 240, 245); // Rose très clair
+        return new Color(255, 240, 245);
     }
 
     @Override
     public Color getButtonHoverGradientEnd() {
-        return new Color(255, 192, 203); // Rose pastel
+        return new Color(255, 192, 203);
     }
 }

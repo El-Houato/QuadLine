@@ -14,8 +14,10 @@ import com.util.ThemeObserver;
 import com.util.sound.SoundManager;
 import com.util.theme.ChristmasTheme;
 import com.util.theme.DefaultTheme;
+import com.util.theme.HalloweenTheme;
 import com.util.theme.Theme;
 import com.util.theme.ThemeManager;
+import com.util.theme.ValentineTheme;
 import com.view.components.CustomSpinner;
 
 public class SettingsView extends JPanel implements Observable, ThemeObserver {
@@ -32,7 +34,9 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
 
     private final Map<String, Theme> availableThemes = Map.of(
     "Default", new DefaultTheme(),
-    "Christmas", new ChristmasTheme()
+    "Christmas", new ChristmasTheme(),
+    "Halloween", new HalloweenTheme(),
+    "Valentine", new ValentineTheme()
     );
 
 
