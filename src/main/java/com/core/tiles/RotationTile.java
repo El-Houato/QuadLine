@@ -3,7 +3,6 @@ package com.core.tiles;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.Level;
 import com.core.graph.*;
 
 public class RotationTile extends Tile {

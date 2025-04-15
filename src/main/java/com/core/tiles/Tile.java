@@ -3,7 +3,6 @@ package com.core.tiles;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.Verbose;
-import com.core.Level;
 import com.core.graph.*;
 import com.view.ui.ImageLoader;
 

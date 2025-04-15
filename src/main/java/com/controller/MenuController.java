@@ -116,11 +116,11 @@ public class MenuController implements Observer {
                 }
                 if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
                         && this.manager.gameState != GameState.SETTINGS_STATE
+                        && this.manager.gameState != GameState.INFORMATION_STATE
                         && this.manager.gameState != GameState.LOADING_SCREEN) {
                     this.gameEngine.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
-                    SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
                     this.gameEngine.getNavigationView().setVisible(false);
                 }

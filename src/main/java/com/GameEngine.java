@@ -10,6 +10,7 @@ import com.model.GameModel;
 import com.view.ChallengeModeView;
 import com.view.HomeView;
 import com.view.InGameMenuBarView;
+import com.view.InformationView;
 import com.view.LevelDisplay;
 import com.view.SettingsView;
 import com.view.NavigationView;
@@ -32,7 +33,9 @@ public class GameEngine {
         CHAPTER_4,
         CHAPTER_5,
         LOADING_SCREEN,
-        SETTINGS_STATE;
+        SETTINGS_STATE,
+        INFORMATION_STATE;
+
     }
 
     private boolean isGameRunning = true;
@@ -52,6 +55,7 @@ public class GameEngine {
     private LevelDisplay levelDisplay;
     private InGameMenuBarView menuBarView;
     private SettingsView settingsView;
+    private InformationView informationView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -123,6 +127,7 @@ public class GameEngine {
         this.survivalModeView = new SurvivalModeView();
         this.settingsView = new SettingsView(this.sceneManager);
         this.homeView = this.sceneManager.getHomeView();
+        this.informationView = new InformationView();
         this.levelDisplay = null;
         this.menuBarView = null;
         this.navigationView = new NavigationView();
@@ -135,6 +140,7 @@ public class GameEngine {
         this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
+        this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
@@ -150,6 +156,7 @@ public class GameEngine {
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
+        this.informationView.addObserver(this.menuController);
 
         this.navigationView.addObserver(this.menuController);
 

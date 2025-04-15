@@ -5,7 +5,6 @@ import javax.swing.ImageIcon;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.Level;
 import com.core.graph.*;
 
 import com.view.ui.ImageLoader;
@@ -32,16 +31,16 @@ public class StrongTranslationTile extends Tile {
 		String res = "";
 		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "STRONG-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "STRONG-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "STRONG-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "STRONG-TRANSLATION-RIGHT";
 				break;
 		}
 		return res;

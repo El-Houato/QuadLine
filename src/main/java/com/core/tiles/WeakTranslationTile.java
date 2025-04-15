@@ -28,16 +28,16 @@ public class WeakTranslationTile extends Tile{
 		String res = "";
 		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "WEAK-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "WEAK-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "WEAK-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "WEAK-TRANSLATION-RIGHT";
 				break;
 		}
 		return res;
