@@ -3,6 +3,7 @@ package com.view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
@@ -13,7 +14,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.JComponent;
 import javax.swing.JPanel;
+import javax.swing.Timer;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -104,19 +108,19 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
         // Ajout des boutons au panneau
         gbc.gridx = 0;
-        buttonPanel.add(homeButton, gbc);
+        buttonPanel.add(new HoverWrapper(homeButton), gbc);
 
         gbc.gridx = 1;
-        buttonPanel.add(storyModeButton, gbc);
+        buttonPanel.add(new HoverWrapper(storyModeButton), gbc);
 
         gbc.gridx = 2;
-        buttonPanel.add(challengeModeButton, gbc);
+        buttonPanel.add(new HoverWrapper(challengeModeButton), gbc);
 
         gbc.gridx = 3;
-        buttonPanel.add(survivalModeButton, gbc);
+        buttonPanel.add(new HoverWrapper(survivalModeButton), gbc);
 
         gbc.gridx = 4;
-        buttonPanel.add(settingsButton, gbc);
+        buttonPanel.add(new HoverWrapper(settingsButton), gbc);
 
         navigationBar.add(buttonPanel);
         this.add(navContainer, BorderLayout.SOUTH);
@@ -135,4 +139,40 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         survivalModeButton.setIcon(theme.getNextButtonIcon());
         settingsButton.setIcon(theme.getNextButtonIcon());
     }
+    private class HoverWrapper extends JPanel {
+        private int offsetY = 0;
+    
+        public HoverWrapper(SVGButton button) {
+            setLayout(new BorderLayout());
+            setOpaque(false);
+            setBorder(BorderFactory.createLineBorder(new Color(100, 70, 50), 2, false)); // carré
+    
+            add(button, BorderLayout.CENTER);
+    
+            // Hover animation
+            MouseAdapter hoverEffect = new MouseAdapter() {
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    offsetY = -5;
+                    repaint();
+                }
+    
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    offsetY = 0;
+                    repaint();
+                }
+            };
+            button.addMouseListener(hoverEffect);
+        }
+    
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g;
+            g2.translate(0, offsetY); // effet flottant
+            super.paintComponent(g2);
+        }
+    }
+    
+
 }
