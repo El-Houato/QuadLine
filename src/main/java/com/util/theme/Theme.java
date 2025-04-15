@@ -33,6 +33,4 @@ public interface Theme {
     String getChallengeButtonIconPath();
     String getSurvivalButtonIconPath();
     String getSettingsButtonIconPath();
-
-    
 }

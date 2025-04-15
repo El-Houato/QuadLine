@@ -3,7 +3,6 @@ package com.view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
@@ -14,9 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
-import javax.swing.JComponent;
 import javax.swing.JPanel;
-import javax.swing.Timer;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -133,11 +130,12 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
     @Override
     public void onThemeChanged(Theme theme){
-        homeButton.setIcon(theme.getPrevButtonIcon());
-        storyModeButton.setIcon(theme.getNextButtonIcon());
-        challengeModeButton.setIcon(theme.getNextButtonIcon());
-        survivalModeButton.setIcon(theme.getNextButtonIcon());
-        settingsButton.setIcon(theme.getNextButtonIcon());
+        System.out.println("je rentre dans nv");
+        homeButton.setIcon(theme.getHomeButtonIconPath());
+        storyModeButton.setIcon(theme.getStoryButtonIconPath());
+        challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
+        survivalModeButton.setIcon(theme.getSurvivalButtonIconPath());
+        settingsButton.setIcon(theme.getSettingsButtonIconPath());
     }
     private class HoverWrapper extends JPanel {
         private int offsetY = 0;
