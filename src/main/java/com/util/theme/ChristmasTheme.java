@@ -6,8 +6,18 @@ import javax.swing.*;
 public class ChristmasTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Christmas";
+    }
+
+    @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/christmasBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/ChristmasBackground.png");
+    }
+
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/ChristmasHomeBackground.gif";
     }
 
     @Override

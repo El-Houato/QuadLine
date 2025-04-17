@@ -4,9 +4,12 @@ import java.awt.*;
 import javax.swing.*;
 
 public interface Theme {
+    // Nom du theme
+    String getThemeName();
 
-    // Image de fond (ex: pour ImagePanel)
+    // Image de fond 
     Image getBackgroundImage();
+    String getHomeBackgroundImage();
 
     // Titre
     Color getTitleColor();
@@ -15,7 +18,6 @@ public interface Theme {
     // Boutons navigation (flèches gauche/droite)
     Icon getPrevButtonIcon();
     Icon getNextButtonIcon();
-
 
     // Boutons de niveaux
     Color getButtonColor();

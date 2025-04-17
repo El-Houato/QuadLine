@@ -6,8 +6,18 @@ import javax.swing.*;
 public class HalloweenTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Halloween";
+    }
+
+    @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/halloweenBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/HalloweenBackground.png");
+    }
+
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/HalloweenHomeBackground.gif";
     }
 
     @Override

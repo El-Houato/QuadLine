@@ -6,8 +6,19 @@ import javax.swing.*;
 public class DefaultTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Default";
+    }
+
+    @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/Background.png");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/DefaultBackground.png");
+    }
+
+    
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/DefaultHomeBackground.gif";
     }
 
     @Override

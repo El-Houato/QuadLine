@@ -6,8 +6,18 @@ import javax.swing.*;
 public class ValentineTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Valentine";
+    }
+
+    @Override
     public Image getBackgroundImage() {
         return Toolkit.getDefaultToolkit().createImage("assets/image/valentineBackground.jpg");
+    }
+
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/ValentineHomeBackground.gif";
     }
 
     @Override
