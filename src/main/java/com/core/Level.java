@@ -13,13 +13,13 @@ import com.util.graph.*;
 import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
+import com.core.tiles.Tile.DirectionType;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Stack;
 
 import javax.swing.Timer;
-
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -41,15 +41,15 @@ public class Level implements Observable, Verbose {
 	// Timer properties
 	private long elapsedTime;
 	private Timer timer;
-	
+
 	private final List<Observer> observers = new ArrayList<>();
 
 	public Level(int n) {
 		this.tiles = new Tile[n][n];
 		this.graph = new QuadLineGraph(this);
 		this.elapsedTime = 0;
-		timer = new Timer(1000, e -> updateElapsedTime()); 
-        timer.start();
+		timer = new Timer(1000, e -> updateElapsedTime());
+		timer.start();
 		this.log("New level created.");
 	}
 
@@ -130,8 +130,10 @@ public class Level implements Observable, Verbose {
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
 
-		if (isGarage && node instanceof QuadLineGarageNode) return node;
-		if (!isGarage && node != null) return node;
+		if (isGarage && node instanceof QuadLineGarageNode)
+			return node;
+		if (!isGarage && node != null)
+			return node;
 
 		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j, isLocked, segmentTypeAccepted) : new QuadLineNode(i, j));
 
@@ -142,15 +144,16 @@ public class Level implements Observable, Verbose {
 	private void replaceNode(QuadLineNode newNode) {
 		for (Tile[] tileRow : this.tiles) {
 			for (Tile tile : tileRow) {
-				if (tile == null) continue;
-				
+				if (tile == null)
+					continue;
+
 				tile.replaceNode(newNode);
 			}
 		}
 
 		this.graph.replaceNode(newNode);
 	}
-	
+
 	public void createLevel(int levelNumber) {
 		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 		this.levelNumber = levelNumber;
@@ -174,7 +177,9 @@ public class Level implements Observable, Verbose {
 			String tileType = (String) reader.read(baseKey + ".tiletype");
 			String direction = (String) reader.read(baseKey + ".direction");
 
-			if (tileType == null || direction == null) {
+			String directionType = (String) reader.read(baseKey + ".directionType");
+
+			if (tileType == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
 
@@ -247,18 +252,34 @@ public class Level implements Observable, Verbose {
 		return 0;
 	}
 
-	private Tile createTile(String tileType, int i, int j, String direction) {
+	private int GarageType(JSONFileManager reader, String baseKey, int index) {
+		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+	
+		if (sides != null && index >= 0 && index < sides.size()) {
+			Map<String, Object> side = sides.get(index);
+	
+			if (side != null && side.containsKey("type")) {
+				return (int) side.get("type");
+			}
+		}
+		return 0;
+	}
+
+	private Tile createTile(String tileType, int i, int j, String direction, String directionType) {
 		switch (tileType) {
 			case "strongtranslation":
 				return new StrongTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "rotation":
-				return new RotationTile(i, j, 4);
+				return new RotationTile(i, j, 4, DirectionType.fromInt(directionType));
 			case "inert":
 				return new Tile(i, j, 4);
 			case "linked_rotation":
 				return new LinkedRotationTile(i, j, 4, null); // Temporairement null
 			case "weaktranslation":
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
+			case "chameleon":
+				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
+			
 			default:
 				return null;
 		}
@@ -340,8 +361,8 @@ public class Level implements Observable, Verbose {
 		this.tiles[y][x].execute(this.graph);
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
-            notifyObservers(this, null, "GAME_FINISHED"); 
-        }
+			notifyObservers(this, null, "GAME_FINISHED");
+		}
 
         this.log("\n");
 	}
@@ -450,29 +471,27 @@ public class Level implements Observable, Verbose {
 	}
 
 	private void updateElapsedTime() {
-        this.elapsedTime++;
-        notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
-    }
+		this.elapsedTime++;
+		notifyObservers(this, getFormattedElapsedTime(), "TIME_UPDATED");
+	}
 
 	public void stopTimer() {
 		this.timer.stop();
 	}
 
 	public String getFormattedElapsedTime() {
-    	long minutes = this.elapsedTime / 60;
-    	long seconds = this.elapsedTime % 60;
+		long minutes = this.elapsedTime / 60;
+		long seconds = this.elapsedTime % 60;
 		String min = "";
 		String sec = "";
 		if (minutes < 10) {
 			min += "0" + minutes;
-		}
-		else {
+		} else {
 			min += minutes;
 		}
 		if (seconds < 10) {
 			sec += "0" + seconds;
-		}
-		else {
+		} else {
 			sec += seconds;
 		}
     	return min + " : " + sec;

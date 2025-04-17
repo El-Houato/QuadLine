@@ -28,6 +28,7 @@
 		"j": 2,
 		"tiletype": "strongtranslation",
 		"direction": "DOWN",
+		"directionType": "DIRECT",
 		"sides": [
 			{
 				"type": 0,
