@@ -11,6 +11,7 @@ import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.ThemeObserver;
+import com.util.json.JSONFileManager;
 import com.util.sound.SoundManager;
 import com.util.theme.ChristmasTheme;
 import com.util.theme.DefaultTheme;
@@ -160,6 +161,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         exitPanel.add(exitButton);
         add(exitPanel);
 
+         //!THEME
         JPanel themePanel = new JPanel();
         themePanel.setOpaque(false);
         themePanel.setLayout(new BoxLayout(themePanel, BoxLayout.Y_AXIS));
@@ -257,4 +259,61 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         repaint();
     }
     
+    private int readHeight(JSONFileManager reader) {
+        int height = (int) reader.read("settings.dimension.height");
+        return height;
+    }
+
+    private int readWidth(JSONFileManager reader) {
+        int width = (int) reader.read("settings.dimension.width");
+        return width;
+    }
+
+    private int readMusic(JSONFileManager reader) {
+        int music = (int) reader.read("settings.audio.music");
+        return music;
+    }
+
+    private int readEffects(JSONFileManager reader) {
+        int effect = (int) reader.read("settings.audio.effect");
+        return effect;
+    }
+
+    private int readTheme(JSONFileManager reader) {
+        int theme = (int) reader.read("settings.theme");
+        return theme;
+    }
+
+    private void SaveSettings(){
+        JSONFileManager writer = new JSONFileManager("settings.json");
+        // writer.write("settings.dimension.width", this.dimensionSpinner.width);
+        // writer.write("settings.dimension.height", this.dimensionSpinner.getValue().height);
+        // writer.write("settings.audio.music", this.musicSlider.getValue());
+        // writer.write("settings.audio.effect", this.soundSlider.getValue());
+        // writer.write("settings.theme", this.themeComboBox.getSelectedIndex());
+        // writer.close();
+    }
+
+    public static void main(String [] args){
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+
+    // Lecture des dimensions
+    int width = (int) reader.read("settings.dimension.width");
+    int height = (int) reader.read("settings.dimension.height");
+
+    // Lecture des paramètres audio
+    int musicVolume = (int) reader.read("settings.audio.music");
+    int effectVolume = (int) reader.read("settings.audio.effect");
+
+    // Lecture du thème
+    String theme = (String) reader.read("settings.theme");
+
+    // Affichage des paramètres
+    System.out.println("=== Settings ===");
+    System.out.println("Screen Dimension: " + width + " x " + height);
+    System.out.println("Music Volume: " + musicVolume);
+    System.out.println("Sound Effects Volume: " + effectVolume);
+    System.out.println("Theme: " + theme);
+
+    }
 }
