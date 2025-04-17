@@ -167,7 +167,7 @@ public class Level implements Observable, Verbose {
 
 			String directionType = (String) reader.read(baseKey + ".directionType");
 
-			if (tileType == null || direction == null) {
+			if (tileType == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
 
@@ -208,7 +208,7 @@ public class Level implements Observable, Verbose {
 			case "strongtranslation":
 				return new StrongTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "rotation":
-				return new RotationTile(i, j, 4, DirectionType.fromInt(direction));
+				return new RotationTile(i, j, 4, DirectionType.fromInt(directionType));
 			case "inert":
 				return new Tile(i, j, 4);
 			case "linked_rotation":
@@ -216,7 +216,7 @@ public class Level implements Observable, Verbose {
 			case "weaktranslation":
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "chameleon":
-				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.fromInt(directionType));
+				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
 			default:
 				return null;
 		}

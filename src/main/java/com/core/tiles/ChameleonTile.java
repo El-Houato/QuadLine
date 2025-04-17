@@ -9,21 +9,27 @@ import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
 
 public class ChameleonTile extends Tile {
-    private DirectionType directionType;
+    public enum TileState {
+        ROTATION, WEAK_TRANSLATION, STRONG_TRANSLATION;
+    }
+
+    private final DirectionType directionType;
     private final Direction direction;
     private final ArrayList<Tile> tiles;
     private Tile currentTile;
 
-    public enum TileState {
-        ROTATION, WEAK_TRANSLATION, STRONG_TRANSLATION
-    }
-
     private TileState currentState;
+    /**
+     * An array containing all possible values of the TileState enumeration.
+     * This is used to represent the different states that a tile can have.
+     */
+    private TileState[] states = TileState.values();
 
     public ChameleonTile(int i, int j, int sides, Direction dir, DirectionType directionType) {
         super(i, j, sides);
         this.direction = dir;
         this.directionType = directionType;
+        System.out.println(this.directionType.toString());
 
         this.tiles = new ArrayList<>();
         this.tiles.add(new RotationTile(i, j, sides, this.directionType));
@@ -45,8 +51,6 @@ public class ChameleonTile extends Tile {
         this.tiles.get(1).bind(g);
         this.tiles.get(2).bind(g);
 
-        System.out.println(this.tiles.get(0) + " " + this.tiles.get(1) + " " + this.tiles.get(2));
-
         g.display();
     }
 
@@ -55,8 +59,6 @@ public class ChameleonTile extends Tile {
         this.currentTile.execute(g, undoRedo);
         updateState();
     }
-
-    private TileState[] states = TileState.values();
 
     private void updateState() {
         int currentIndex = currentState.ordinal();
@@ -67,6 +69,10 @@ public class ChameleonTile extends Tile {
 
     public Direction getDirection() {
         return this.direction;
+    }
+
+    public DirectionType getDirectionType() {
+        return this.directionType;
     }
 
     public Tile getCurrentTile() {

@@ -81,7 +81,7 @@
         "i": 2,
         "j": 3,
         "tiletype": "rotation",
-        "direction": "INDIRECT",
+        "directionType": "INDIRECT",
         "sides": [
             {
                 "type": 0,
