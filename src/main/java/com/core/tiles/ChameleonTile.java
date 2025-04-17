@@ -47,22 +47,21 @@ public class ChameleonTile extends Tile {
 
     @Override
     public void bind(QuadLineGraph g) {
-        this.tiles.get(0).bind(g);
-        this.tiles.get(1).bind(g);
-        this.tiles.get(2).bind(g);
-
-        g.display();
+        for (Tile tile : tiles) {
+            tile.nodes = this.nodes;
+            tile.bind(g);
+        }
     }
 
     @Override
     public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        this.currentTile.execute(g, undoRedo);
+        currentTile.execute(g, undoRedo);
         updateState();
     }
 
     private void updateState() {
         int currentIndex = currentState.ordinal();
-        currentIndex = (currentIndex + 1) % states.length; // Cycle à travers les états
+        currentIndex = (currentIndex + 1) % states.length;
         currentState = states[currentIndex];
         currentTile = tiles.get(currentIndex);
     }
