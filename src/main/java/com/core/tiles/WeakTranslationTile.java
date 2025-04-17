@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
-import com.model.UndoRedoModel;
 
 public class WeakTranslationTile extends Tile {
 
@@ -100,9 +99,9 @@ public class WeakTranslationTile extends Tile {
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+	public void execute(QuadLineGraph g) {
 		System.out.println("WEAKING !!!");
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION), undoRedo);
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION));
 	}
 
 }

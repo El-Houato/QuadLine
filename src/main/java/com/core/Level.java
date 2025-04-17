@@ -219,7 +219,7 @@ public class Level implements Observable, Verbose {
 			sides[3][0] = side4;
 			sides[3][1] = locked4;
 	
-			Tile newTile = createTile(tileType, i, j, direction);
+			Tile newTile = createTile(tileType, i, j, direction, directionType);
 			if (newTile != null) this.addTile(newTile, sides, types);
 	
 			index++;
@@ -237,19 +237,6 @@ public class Level implements Observable, Verbose {
 			}
 		}
 		return false;
-	}
-
-	private int GarageType(JSONFileManager reader, String baseKey, int index) {
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-	
-		if (sides != null && index >= 0 && index < sides.size()) {
-			Map<String, Object> side = sides.get(index);
-	
-			if (side != null && side.containsKey("type")) {
-				return (int) side.get("type");
-			}
-		}
-		return 0;
 	}
 
 	private int GarageType(JSONFileManager reader, String baseKey, int index) {

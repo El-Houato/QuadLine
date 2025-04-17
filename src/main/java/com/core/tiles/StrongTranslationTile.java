@@ -160,9 +160,8 @@ public class StrongTranslationTile extends Tile {
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		System.out.println("STRONGING !!!");
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION), undoRedo);
+	public void execute(QuadLineGraph g) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION));
 		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }

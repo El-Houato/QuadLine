@@ -1,28 +1,28 @@
 {
 	"Segment1": {
-      "x": 2,
-      "y": 5,
-	  "isHeavy": false,
-	  "segmenttype": 1
-  	},
+		"x": 2,
+		"y": 5,
+		"isHeavy": false,
+		"segmenttype": 1
+	},
 	"Segment2": {
-      "x": 1,
-      "y": 4,
-	  "isHeavy": false,
-	  "segmenttype": 2
-  	},
+		"x": 1,
+		"y": 4,
+		"isHeavy": false,
+		"segmenttype": 2
+	},
 	"Segment3": {
-      "x": 7,
-      "y": 4,
-	  "isHeavy": false,
-	  "segmenttype": 4
-  	},
+		"x": 7,
+		"y": 4,
+		"isHeavy": false,
+		"segmenttype": 4
+	},
 	"Segment4": {
-      "x": 4,
-      "y": 7,
-	  "isHeavy": false,
-	  "segmenttype": 4
-  	},
+		"x": 4,
+		"y": 7,
+		"isHeavy": false,
+		"segmenttype": 4
+	},
 	"tile1": {
 		"i": 1,
 		"j": 2,
@@ -84,7 +84,7 @@
 		"i": 2,
 		"j": 2,
 		"tiletype": "rotation",
-		"direction": "DIRECT",
+		"directionType": "DIRECT",
 		"sides": [
 			{
 				"type": 0,

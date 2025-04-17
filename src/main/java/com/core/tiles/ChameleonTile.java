@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import javax.swing.ImageIcon;
 
 import com.core.graph.QuadLineGraph;
-import com.model.UndoRedoModel;
 import com.view.ui.ImageLoader;
 
 public class ChameleonTile extends Tile {
@@ -54,8 +53,8 @@ public class ChameleonTile extends Tile {
     }
 
     @Override
-    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        currentTile.execute(g, undoRedo);
+    public void execute(QuadLineGraph g) {
+        currentTile.execute(g);
         updateState();
     }
 
