@@ -35,7 +35,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         // Create the center panel with level buttons
         BufferedImage background = null;
         try {
-            background = ImageIO.read(new File("assets/image/blackCubeBackground.jpg"));
+            background = ImageIO.read(new File("assets/image/Background.png"));
         } catch (Exception e) {
             throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
         }

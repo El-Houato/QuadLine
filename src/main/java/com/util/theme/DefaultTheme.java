@@ -7,7 +7,7 @@ public class DefaultTheme implements Theme {
 
     @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/blackCubeBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/Background.png");
     }
 
     @Override

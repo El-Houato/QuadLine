@@ -11,23 +11,26 @@ import com.core.tiles.Tile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
-
 // Debug
 import com.view.components.NodeComponent;
 
 import com.core.segments.*;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import java.awt.*;
 
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
 public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
+	private BufferedImage backgroundImage;
 
 	public LevelView(Level level) {
 		this.level = level;
@@ -40,7 +43,11 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
 
-		this.setBackground(Color.WHITE);
+		try {
+			backgroundImage = ImageIO.read(new File("assets/image/LevelImage.png"));
+		} catch (Exception e) {
+			System.err.println("Warning: Could not load background image.");
+		}
 
 		this.clickListeners();
 	}
@@ -57,6 +64,9 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
+		if (backgroundImage != null) {
+			g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+		}
 		final Graphics2D g2d = (Graphics2D) g;
 
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -197,37 +207,4 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 			}
 		});
 	}
-
-	
-	public static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
-		if (icon == null)
-			return null;
-
-		int imgWidth = icon.getIconWidth();
-		int imgHeight = icon.getIconHeight();
-
-		int maxWidth = (int) (cellWidth * 0.3);
-		int maxHeight = (int) (cellHeight * 0.3);
-
-		double widthRatio = (double) maxWidth / imgWidth;
-		double heightRatio = (double) maxHeight / imgHeight;
-		double scaleFactor = Math.min(widthRatio, heightRatio);
-
-		int newWidth = (int) (imgWidth * scaleFactor);
-		int newHeight = (int) (imgHeight * scaleFactor);
-
-		if (newWidth <= 0 || newHeight <= 0) {
-			return icon;
-		}
-
-		Image image = icon.getImage();
-		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-		return new ImageIcon(resizedImage);
-	}
-	
-	public void reloadLevel() { 
-		new LevelView(this.level); 
-		//TODO : rajouter la fonction de fermeture de l'ecran
-	}
-
 }

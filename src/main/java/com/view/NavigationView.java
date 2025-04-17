@@ -3,6 +3,7 @@ package com.view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
@@ -99,7 +100,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         JPanel buttonPanel = new JPanel(new GridBagLayout());
         buttonPanel.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.gridy = 0;
 
@@ -142,8 +143,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         public HoverWrapper(SVGButton button) {
             setLayout(new BorderLayout());
             setOpaque(false);
-            setBorder(BorderFactory.createLineBorder(new Color(100, 70, 50), 2, false)); // carré
-    
+        
             add(button, BorderLayout.CENTER);
     
             // Hover animation

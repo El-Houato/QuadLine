@@ -6,7 +6,6 @@ import java.awt.Graphics2D;
 import java.io.File;
 import java.net.URL;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import com.kitfox.svg.SVGDiagram;
 import com.kitfox.svg.SVGException;
