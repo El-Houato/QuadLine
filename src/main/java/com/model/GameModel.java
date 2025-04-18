@@ -38,7 +38,7 @@ public class GameModel implements Observer, Observable, Verbose {
 		if (o instanceof Level) {
 			Level model = (Level) o;
 
-			this.log("Update from {Level}");
+			// this.log("Update from {Level}");
 		}
 	}
 
