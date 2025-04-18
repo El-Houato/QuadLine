@@ -10,6 +10,7 @@ import javax.swing.SwingWorker;
 import com.GameEngine;
 import com.LevelManager;
 import com.SceneManager;
+import com.core.Level;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
@@ -159,17 +160,13 @@ public class MenuController implements Observer {
             }
         }
         if (action.equals("LOAD_LEVEL")) {
-            SoundManager.stop();
-            SoundManager.playSoundEffect(SoundEffect.GAME_START_SOUND_EFFECT);
-            gameEngine.getNavigationView().setVisible(false);
-
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
 
                 // Création et affichage de l'écran de chargement
                 LoadingScreen loadingScreen = new LoadingScreen();
-                loadingScreen.setMessage("Loading Level " + levelNumber);
+                loadingScreen.setMessage("Initialisation...");
                 this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
                 this.manager.showScene(GameState.LOADING_SCREEN);
 
@@ -177,21 +174,50 @@ public class MenuController implements Observer {
                 new SwingWorker<Void, Integer>() {
                     @Override
                     protected Void doInBackground() throws Exception {
-                        // Simulation de progression (à remplacer par votre vraie logique)
-                        for (int i = 0; i <= 100; i += 10) {
-                            Thread.sleep(150); // Simulation du temps de chargement
-                            publish(i); // Met à jour la progression
-                        }
+                        // Étape 1: Préparation (10%)
+                        publish(10);
+                        loadingScreen.setMessage("Arrêt des sons...");
+                        SoundManager.stop();
+                        SoundManager.playSoundEffect(SoundEffect.GAME_START_SOUND_EFFECT);
+                        gameEngine.getNavigationView().setVisible(false);
 
-                        // Chargement réel du niveau
+                        // Étape 2: Chargement du niveau (30%)
+                        loadingScreen.setMessage("Chargement du niveau " + levelNumber + "...");
+                        publish(30);
                         gameEngine.setCurrentLevelNumber(levelNumber);
-                        gameEngine.setLevel(LevelManager.loadLevel(levelNumber));
+                        Level level = LevelManager.loadLevel(levelNumber); // Charge le niveau (étape longue)
+                        gameEngine.setLevel(level);
+
+                        // Étape 3: Initialisation de l'affichage (20%)
+                        loadingScreen.setMessage("Préparation de l'interface...");
+                        publish(50);
+                        gameEngine.getLevel().addObserver(gameEngine.getMenuController());
+                        LevelDisplay levelDisplay = new LevelDisplay(level);
+                        gameEngine.setLevelDisplay(levelDisplay);
+
+                        // Étape 4: Configuration des observateurs (10%)
+                        loadingScreen.setMessage("Finalisation...");
+                        publish(60);
+                        levelDisplay.getMenuBar().addObserver(gameEngine.getMenuController());
+                        levelDisplay.addObserver(gameEngine.getMenuController());
+
+                        // Étape 5: Ajout à l'interface (10%)
+                        publish(70);
+                        manager.addToMainPanel(levelDisplay, GameState.IN_GAME.toString());
+
+                        // Étape 6: Mise à jour de l'état (10%)
+                        publish(90);
+                        manager.prevGameState = manager.gameState;
+                        manager.gameState = GameState.IN_GAME;
+
+                        // Terminé !
+                        publish(100);
                         return null;
                     }
 
                     @Override
                     protected void process(List<Integer> chunks) {
-                        // Met à jour la barre de progression
+                        // Met à jour la progression avec la dernière valeur
                         int progress = chunks.get(chunks.size() - 1);
                         loadingScreen.setProgress(progress);
                     }
@@ -200,30 +226,17 @@ public class MenuController implements Observer {
                     protected void done() {
                         try {
                             get(); // Vérifie les erreurs
-
-                            // Initialisation après chargement
-                            gameEngine.getLevel().addObserver(gameEngine.getMenuController());
-                            gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
-                            gameEngine.getLevelDisplay().getMenuBar().addObserver(gameEngine.getMenuController());
-                            gameEngine.getLevelDisplay().addObserver(gameEngine.getMenuController());
-
-                            // Passage à l'écran de jeu
-                            manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                             manager.showScene(GameState.IN_GAME);
-
-                            // Mise à jour de l'état du jeu
-                            manager.prevGameState = manager.gameState;
-                            manager.gameState = GameState.IN_GAME;
                             SoundManager.playMusic();
-
                         } catch (Exception e) {
                             e.printStackTrace();
-                            // Gestion des erreurs
-                            JOptionPane.showMessageDialog(null,
-                                    "Erreur de chargement du niveau",
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Erreur de chargement du niveau : " + e.getMessage(),
                                     "Erreur",
                                     JOptionPane.ERROR_MESSAGE);
                             manager.showScene(GameState.TITLE_SCREEN);
+                            gameEngine.getNavigationView().setVisible(true); // Réaffiche la navigation
                         }
                     }
                 }.execute();
