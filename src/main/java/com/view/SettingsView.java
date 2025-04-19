@@ -78,7 +78,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         dimensionLabel.setAlignmentX(CENTER_ALIGNMENT);
         spinnerPanel.add(dimensionLabel);
         spinnerPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-
+        
         dimensionSpinner = new CustomSpinner<>(
                 screenSizes,
                 (newDimension) -> {
@@ -88,6 +88,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
                         this.sceneManager.setSize(newDimension);
                         this.sceneManager.setLocationRelativeTo(null);
                     }
+                    SaveDimension(newDimension.width, newDimension.height);
                 },
                 (dimension) -> dimension.width + " x " + dimension.height);
         spinnerPanel.add(dimensionSpinner);
@@ -111,6 +112,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         musicSlider.addChangeListener(e -> {
             float volume = musicSlider.getValue() / 100f;
             SoundManager.setMusicVolume(volume);
+            //SaveMusic((int)volume);
         });
         slidersPanel.add(musicSlider);
         slidersPanel.add(Box.createRigidArea(new Dimension(0, 20)));
@@ -127,6 +129,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         soundSlider.addChangeListener(e -> {
             float volume = soundSlider.getValue() / 100f;
             SoundManager.setSoundEffectVolume(volume);
+            //SaveEffect((int)volume);
         });
         slidersPanel.add(soundSlider);
 
@@ -184,6 +187,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
 
         themeComboBox.addActionListener(e -> {
             String selected = (String) themeComboBox.getSelectedItem();
+            SaveTheme(selected);
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);
         });
@@ -248,7 +252,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     public void onThemeChanged(Theme newTheme) {
         setBackground(newTheme.getButtonColor());
         title.setForeground(newTheme.getTitleColor());
-    
+
         // Trouver le nom du thème sélectionné
         availableThemes.forEach((name, theme) -> {
             if (theme.getClass().equals(newTheme.getClass())) {
@@ -258,62 +262,47 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     
         repaint();
     }
-    
-    private int readHeight(JSONFileManager reader) {
-        int height = (int) reader.read("settings.dimension.height");
-        return height;
-    }
 
-    private int readWidth(JSONFileManager reader) {
-        int width = (int) reader.read("settings.dimension.width");
-        return width;
-    }
-
-    private int readMusic(JSONFileManager reader) {
-        int music = (int) reader.read("settings.audio.music");
+    private static float readMusic() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        float music = (float) reader.read("settings.audio.music");
         return music;
     }
 
-    private int readEffects(JSONFileManager reader) {
-        int effect = (int) reader.read("settings.audio.effect");
+    private static float readEffects() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        float effect = (float) reader.read("settings.audio.effect");
         return effect;
     }
 
-    private int readTheme(JSONFileManager reader) {
-        int theme = (int) reader.read("settings.theme");
+    private static String readTheme() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        String theme = (String) reader.read("settings.theme");
         return theme;
     }
 
-    private void SaveSettings(){
-        JSONFileManager writer = new JSONFileManager("settings.json");
-        // writer.write("settings.dimension.width", this.dimensionSpinner.width);
-        // writer.write("settings.dimension.height", this.dimensionSpinner.getValue().height);
-        // writer.write("settings.audio.music", this.musicSlider.getValue());
-        // writer.write("settings.audio.effect", this.soundSlider.getValue());
-        // writer.write("settings.theme", this.themeComboBox.getSelectedIndex());
-        // writer.close();
+    private void SaveDimension(int width, int height){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.dimension.width", width);
+        writer.writeLine("settings.dimension.height", height);
     }
 
-    public static void main(String [] args){
-        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+    private void SaveMusic(float music){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.audio.music", musicSlider);
+    }
 
-    // Lecture des dimensions
-    int width = (int) reader.read("settings.dimension.width");
-    int height = (int) reader.read("settings.dimension.height");
+    private void SaveEffect(float effect){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.audio.effect", soundSlider);
+    }
 
-    // Lecture des paramètres audio
-    int musicVolume = (int) reader.read("settings.audio.music");
-    int effectVolume = (int) reader.read("settings.audio.effect");
-
-    // Lecture du thème
-    String theme = (String) reader.read("settings.theme");
-
-    // Affichage des paramètres
-    System.out.println("=== Settings ===");
-    System.out.println("Screen Dimension: " + width + " x " + height);
-    System.out.println("Music Volume: " + musicVolume);
-    System.out.println("Sound Effects Volume: " + effectVolume);
-    System.out.println("Theme: " + theme);
-
+    private void SaveTheme(String theme){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.theme", theme);
     }
 }
