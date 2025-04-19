@@ -14,6 +14,7 @@ import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.core.tiles.Tile.DirectionType;
+import com.core.tiles.TriangleTile.Orientation;
 
 import java.util.List;
 import java.util.Map;
@@ -187,7 +188,7 @@ public class Level implements Observable, Verbose {
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
 			String direction = (String) reader.read(baseKey + ".direction");
-
+			String orientation = (String) reader.read(baseKey +".orientation");
 			String directionType = (String) reader.read(baseKey + ".directionType");
 
 			if (tileType == null) {
@@ -208,7 +209,7 @@ public class Level implements Observable, Verbose {
 				types[k] = type;
 			}
 	
-			Tile newTile = createTile(tileType, i, j, direction, directionType);
+			Tile newTile = createTile(tileType, i, j, direction, directionType, orientation);
 			if (newTile != null) this.addTile(newTile, sides, types);
 	
 			index++;
@@ -241,7 +242,7 @@ public class Level implements Observable, Verbose {
 		return 0;
 	}
 
-	private Tile createTile(String tileType, int i, int j, String direction, String directionType) {
+	private Tile createTile(String tileType, int i, int j, String direction, String directionType, String orientation) {
 		switch (tileType) {
 			case "strongtranslation":
 				return new StrongTranslationTile(i, j, 4, Direction.fromInt(direction));
@@ -256,10 +257,9 @@ public class Level implements Observable, Verbose {
 			case "chameleon":
 				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
 			case "triangle":
-				TriangleTile.Orientation orient = "UP".equals(direction) ?
-					TriangleTile.Orientation.UP : TriangleTile.Orientation.DOWN;
-				return new TriangleTile(i, j, orient);
-			
+				if (orientation != null) {
+					return new TriangleTile(i, j, Orientation.fromInt(orientation));
+				}
 			default:
 				return null;
 		}

@@ -1,6 +1,7 @@
 package com.view.components;
 
 import com.core.segments.*;
+import com.core.tiles.TriangleTile;
 import com.core.graph.QuadLineNode;
 
 import java.awt.*;
@@ -142,4 +143,110 @@ public class SegmentComponent {
 			default: return;
 		}
 	}
+
+	public static void paintTriangleSegmentComponent(Graphics2D g2d, int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation, Segment segment) {
+		g2d.setColor(Color.BLACK);
+		int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+
+		if (orientation == TriangleTile.Orientation.UP) {
+			switch (k) {
+				case 0: // bas-gauche
+					x1 = baseX;
+					y1 = baseY + tileSize;
+					x2 = baseX + tileSize / 2;
+					y2 = baseY;
+					break;
+				case 1: // bas-droit
+					x1 = baseX + tileSize;
+					y1 = baseY + tileSize;
+					x2 = baseX + tileSize / 2;
+					y2 = baseY;
+					break;
+				case 2: // base
+					x1 = baseX;
+					y1 = baseY + tileSize;
+					x2 = baseX + tileSize;
+					y2 = baseY + tileSize;
+					break;
+				default:
+					return;
+			}
+		} else {
+			switch (k) {
+				case 0: // base
+					x1 = baseX + tileSize / 2;
+					y1 = baseY + tileSize;
+					x2 = baseX;
+					y2 = baseY;
+					break;
+				case 1: // haut-droit
+					x1 = baseX + tileSize / 2;
+					y1 = baseY + tileSize;
+					x2 = baseX + tileSize;
+					y2 = baseY;
+					break;
+				case 2: // haut
+					x1 = baseX;
+					y1 = baseY;
+					x2 = baseX + tileSize;
+					y2 = baseY;
+					break;
+				default:
+					return;
+			}
+		}
+
+		// Dessiner un segment entre x1,y1 et x2,y2
+		Graphics2D gCopy = (Graphics2D) g2d.create();
+		gCopy.setStroke(new BasicStroke(segHeight));
+		gCopy.drawLine(x1, y1, x2, y2);
+
+		// Dessiner les points comme dans paintDots si besoin
+		if (segment.getType() != SegmentType.ZERO) {
+			// (facultatif) on peut adapter `paintDots` à une version diagonale
+		}
+
+		gCopy.dispose();
+	}
+
+	public static Point[] getTriangleSegmentPoints(int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation) {
+		Point p1 = new Point();
+		Point p2 = new Point();
+	
+		if (orientation == TriangleTile.Orientation.UP) {
+			switch (k) {
+				case 0: // bas-gauche
+					p1.setLocation(baseX, baseY + tileSize);
+					p2.setLocation(baseX + tileSize / 2, baseY);
+					break;
+				case 1: // bas-droit
+					p1.setLocation(baseX + tileSize, baseY + tileSize);
+					p2.setLocation(baseX + tileSize / 2, baseY);
+					break;
+				case 2: // base
+					p1.setLocation(baseX, baseY + tileSize);
+					p2.setLocation(baseX + tileSize, baseY + tileSize);
+					break;
+			}
+		} else {
+			switch (k) {
+				case 0: // base
+					p1.setLocation(baseX + tileSize / 2, baseY + tileSize);
+					p2.setLocation(baseX, baseY);
+					break;
+				case 1: // haut-droit
+					p1.setLocation(baseX + tileSize, baseY);
+					p2.setLocation(baseX + tileSize / 2, baseY + tileSize);
+					break;
+				case 2: // haut-gauche
+					p1.setLocation(baseX, baseY);
+					p2.setLocation(baseX + tileSize, baseY);
+					break;
+			}
+		}
+	
+		return new Point[]{p1, p2};
+	}
+	
+
 }

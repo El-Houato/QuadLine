@@ -8,6 +8,7 @@ import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
 
 import com.core.tiles.Tile;
+import com.core.tiles.TriangleTile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
@@ -92,6 +93,9 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 				if (tile == null) continue;
 
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
+
 				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
 
@@ -99,22 +103,42 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
-					if (HitboxDebug.HITBOX_DEBUG_MODE) {
+					//if (HitboxDebug.HITBOX_DEBUG_MODE) {
 						if(edges[k] instanceof QuadLineNode) {
-							NodeComponent.paintComponent(
-								g2d,
-								k,
-								horizontalLevelGap,
-								verticalLevelGap,
-								edges[k],
-								tileSize
-							);
+							if (tile instanceof TriangleTile){
+								TriangleTile triangle = (TriangleTile) tile;
+								System.out.println("Triangle tile at: " + i + "," + j);
+								NodeComponent.paintTriangleNodeComponent(g2d,
+									k,
+									coordX,
+									coordY,
+									tileSize, 
+									triangle.getOrientation()
+								);
+							} else {
+								NodeComponent.paintComponent(
+									g2d,
+									k,
+									horizontalLevelGap,
+									verticalLevelGap,
+									edges[k],
+									tileSize
+								);
+							}
 						}
-					}
+					//}
 
 					if (edges[k] instanceof QuadLineGarageNode){
 						QuadLineGarageNode edge = (QuadLineGarageNode) edges[k];
-						if(edge.getIsLocked()){
+						if (tile instanceof TriangleTile triangle) {
+							GarageComponent.paintTriangleGarageComponent(
+								g2d, k,
+								coordX, coordY,
+								tileSize,
+								triangle.getOrientation(),
+								((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
+							);
+						}else if (edge.getIsLocked()){
 							g2d.setColor(Color.MAGENTA);
 							GarageComponent.paintComponent(
 							g2d,
@@ -142,7 +166,15 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					if (edges[k].getCurrentContent() instanceof Segment) {
 						if (edges[k].getCurrentContent() == null) continue;
 						Segment segment = (Segment) edges[k].getCurrentContent();
-						if(segment.getType() == SegmentType.KEY) {
+						if (tile instanceof TriangleTile triangle) {
+							SegmentComponent.paintTriangleSegmentComponent(
+								g2d, k,
+								coordX, coordY,
+								tileSize,
+								triangle.getOrientation(),
+								segment
+							);
+						} else if(segment.getType() == SegmentType.KEY) {
 							g2d.setColor(Color.BLUE);
 							SegmentComponent.paintComponent(
 							g2d,
@@ -223,11 +255,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		Image image = icon.getImage();
 		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
 		return new ImageIcon(resizedImage);
-	}
-	
-	public void reloadLevel() { 
-		new LevelView(this.level); 
-		//TODO : rajouter la fonction de fermeture de l'ecran
 	}
 
 }

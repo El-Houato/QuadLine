@@ -3,13 +3,37 @@ package com.core.tiles;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.ImageIcon;
+
 import com.core.graph.*;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
+import com.view.ui.ImageLoader;
 
 public class TriangleTile extends Tile {
-    public enum Orientation { UP, DOWN }
+    public enum Orientation { 
+        UP("UP") , DOWN("DOWN");
+
+        private String value;
+
+		Orientation(String value) {
+			this.value = value;
+		}
+
+		public String getValue() {
+			return value;
+		}
+
+		public static Orientation fromInt(String value) {
+			for (Orientation or : Orientation.values()) {
+				if (or.getValue().equals(value)) {
+					return or;
+				}
+			}
+			throw new IllegalArgumentException("Valeur de direction inconnue : " + value);
+		}
+    }
 
     private Orientation orientation;
 
@@ -20,8 +44,13 @@ public class TriangleTile extends Tile {
 
     @Override
     public String getType() {
-        return "TRIANGLE_ROTATION";
+        return "TRIANGLE";
     }
+
+    @Override
+    public ImageIcon getIcon() {
+		return ImageLoader.getImage(getType());
+	}
 
     @Override
     public void bind(QuadLineGraph g) {
