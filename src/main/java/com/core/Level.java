@@ -110,7 +110,7 @@ public class Level implements Observable, Verbose {
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
- 	*/
+ 	
 	private void addTile(Tile tile, boolean sides [][], int [] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
@@ -124,6 +124,35 @@ public class Level implements Observable, Verbose {
 
 		this.graph.addNodes(node0, node1, node2, node3);
 		tile.addEdges(node0, node1, node2, node3);
+	}*/
+
+	private void addTile(Tile tile, boolean[][] sides, int[] types) {
+		final int i = tile.getIPos() * 2;
+		final int j = tile.getJPos() * 2;
+	
+		this.tiles[i / 2][j / 2] = tile;
+	
+		List<int[]> offsets = tile.getNodeOffsets();  // Ex: (0,0), (1,2), etc.
+		List<QuadLineNode> createdNodes = new ArrayList<>();
+	
+		for (int k = 0; k < offsets.size(); k++) {
+			int[] offset = offsets.get(k);
+			int ni = i + offset[0];
+			int nj = j + offset[1];
+	
+			boolean isGarage = k < sides.length && sides[k][0];
+			boolean isLocked = k < sides.length && sides[k][1];
+			int segmentType = k < types.length ? types[k] : 0;
+	
+			QuadLineNode node = getOrCreateNode(ni, nj, isGarage, isLocked, segmentType);
+			createdNodes.add(node);
+		}
+	
+		// Ajoute les nodes au graphe (utile pour debug ou suivi global)
+		this.graph.addNodes(createdNodes.toArray(new QuadLineNode[0]));
+	
+		// On connecte la tuile à ses nodes dans l’ordre géométrique
+		tile.addEdges(createdNodes.toArray(new QuadLineNode[0]));
 	}
 
 	/* Made by ChatGPT */
@@ -322,18 +351,6 @@ public class Level implements Observable, Verbose {
 		} else {
 			throw new RuntimeException("No node found at (" + x + ", " + y + ")");
 		}
-	}
-
-	/**
-	 * Executes level with a test action.
-	 * 
-	 * @return void
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 */
-	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
 	}
 
 	/**

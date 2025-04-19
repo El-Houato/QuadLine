@@ -198,4 +198,14 @@ public class Tile implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
+	public List<int[]> getNodeOffsets() {
+		List<int[]> offsets = new ArrayList<>();
+		offsets.add(new int[]{-1, 0}); // left
+		offsets.add(new int[]{0, -1}); // up
+		offsets.add(new int[]{1, 0});  // right
+		offsets.add(new int[]{0, 1});  // down
+		return offsets;
+	}
+	
 }
