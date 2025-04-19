@@ -14,7 +14,6 @@ import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.core.tiles.Tile.DirectionType;
-import com.model.GameModel;
 
 import java.util.List;
 import java.util.Map;
@@ -111,22 +110,7 @@ public class Level implements Observable, Verbose {
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
- 	
-	private void addTile(Tile tile, boolean sides [][], int [] types) {
-		final int i = tile.getIPos() * 2;
-		final int j = tile.getJPos() * 2;
-
-		this.tiles[i / 2][j / 2] = tile;
-
-		QuadLineNode node0 = getOrCreateNode(i - 1, j, sides[0][0], sides[0][1], types[0]);
-		QuadLineNode node1 = getOrCreateNode(i, j - 1, sides[1][0], sides[1][1], types[1]);
-		QuadLineNode node2 = getOrCreateNode(i + 1, j, sides[2][0], sides[2][1], types[2]);
-		QuadLineNode node3 = getOrCreateNode(i, j + 1, sides[3][0], sides[3][1], types[3]);
-
-		this.graph.addNodes(node0, node1, node2, node3);
-		tile.addEdges(node0, node1, node2, node3);
-	}*/
-
+ 	*/
 	private void addTile(Tile tile, boolean[][] sides, int[] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
@@ -209,42 +193,20 @@ public class Level implements Observable, Verbose {
 			if (tileType == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-
+			int nbSides = tileType.equals("triangle") ? 3 : 4; // TODO : a readapter pour les hexagonales
 			//Stock the value of "isGarage" wich is the first element and "isLocked" wich is the second element.
-			boolean sides [][] = new boolean[4][3];
-			int types [] = new int [4];
+			boolean sides [][] = new boolean[nbSides][3];
+			int types [] = new int [nbSides];
 			
-			boolean side1 = checkSideProperty(reader, baseKey, 0, "isGarage");
-			boolean side2 = checkSideProperty(reader, baseKey, 1,"isGarage");
-			boolean side3 = checkSideProperty(reader, baseKey, 2,"isGarage");
-			boolean side4 = checkSideProperty(reader, baseKey, 3,"isGarage");
-
-			boolean locked1 = checkSideProperty(reader, baseKey, 0, "isLocked");
-			boolean locked2 = checkSideProperty(reader, baseKey, 1, "isLocked");
-			boolean locked3 = checkSideProperty(reader, baseKey, 2, "isLocked");
-			boolean locked4 = checkSideProperty(reader, baseKey, 3, "isLocked");
-
-			int type1 = GarageType(reader, baseKey, 0);
-			int type2 = GarageType(reader, baseKey, 1);
-			int type3 = GarageType(reader, baseKey, 2);
-			int type4 = GarageType(reader, baseKey, 3);
-
-			types[0] = type1;
-			types[1] = type2;
-			types[2] = type3;
-			types[3] = type4;
-
-			sides[0][0] = side1; //isGarage
-			sides[0][1] = locked1; //isLocked
-
-			sides[1][0] = side2;
-			sides[1][1] = locked2;
-
-			sides[2][0] = side3;
-			sides[2][1] = locked3;
-
-			sides[3][0] = side4;
-			sides[3][1] = locked4;
+			for (int k = 0; k < nbSides; k++) {
+				boolean isGarage = checkSideProperty(reader, baseKey, k, "isGarage");
+				boolean isLocked = checkSideProperty(reader, baseKey, k, "isLocked");
+				int type = GarageType(reader, baseKey, k);
+			
+				sides[k][0] = isGarage;
+				sides[k][1] = isLocked;
+				types[k] = type;
+			}
 	
 			Tile newTile = createTile(tileType, i, j, direction, directionType);
 			if (newTile != null) this.addTile(newTile, sides, types);
@@ -293,6 +255,10 @@ public class Level implements Observable, Verbose {
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "chameleon":
 				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
+			case "triangle":
+				TriangleTile.Orientation orient = "UP".equals(direction) ?
+					TriangleTile.Orientation.UP : TriangleTile.Orientation.DOWN;
+				return new TriangleTile(i, j, orient);
 			
 			default:
 				return null;
@@ -527,75 +493,4 @@ public class Level implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
-
-	public void createTriangleLevel() {
-		this.levelNumber = -1; 
-	
-		int rows = 6;
-		int cols = 6;
-		this.tiles = new Tile[rows][cols];
-	
-		// === Triangle 1 : pointe vers le haut ===
-		int i1 = 2, j1 = 2;
-		TriangleTile triangle1 = new TriangleTile(i1, j1, TriangleTile.Orientation.UP);
-	
-		boolean[][] sides1 = new boolean[3][2]; 
-		int[] types1 = new int[3];             
-	
-		// Tous les côtés simples sans garage
-		sides1[0][0] = false; sides1[0][1] = false; types1[0] = 0;
-		sides1[1][0] = false; sides1[1][1] = false; types1[1] = 0;
-		sides1[2][0] = false; sides1[2][1] = false; types1[2] = 0;
-	
-		this.addTile(triangle1, sides1, types1);
-	
-		// === Triangle 2 : pointe vers le bas ===
-		int i2 = 3, j2 = 2;
-		TriangleTile triangle2 = new TriangleTile(i2, j2, TriangleTile.Orientation.DOWN);
-	
-		boolean[][] sides2 = new boolean[3][2];
-		int[] types2 = new int[3];
-	
-		sides2[0][0] = false; sides2[0][1] = false; types2[0] = 0;
-		sides2[1][0] = false; sides2[1][1] = false; types2[1] = 0;
-		sides2[2][0] = false; sides2[2][1] = false; types2[2] = 0;
-	
-		this.addTile(triangle2, sides2, types2);
-	
-		// === Lier tous les tiles au graphe ===
-		this.bindTiles();
-	
-		// === Placer un segment pour test ===
-		// ATTENTION : les coordonnées des nodes sont doublées => (2,2) * 2 = (4,4), etc.
-		int startX = 4;
-		int startY = 3;
-		int segmentType = 0;
-	
-		this.placeSegment(startX, startY, segmentType);
-	}
-
-	/**
- * Execute une tuile triangle à la position (i, j)
- * et vérifie si le niveau triangle est résolu.
- *
- * @author Marc
- */
-	public void executeTriangleLevel(int i, int j) {
-		if (this.tiles[i][j] == null) {
-			System.out.println("Aucune tuile à cette position !");
-			return;
-		}
-
-		this.tiles[i][j].execute(this.graph);
-
-		if (graph.isLevelSolved()) {
-			this.stopTimer();
-			System.out.println("✅ Niveau triangle terminé !");
-		} else {
-			System.out.println("▶️ Exécution terminée pour (" + i + ", " + j + ")");
-		}
-
-		this.log("\n");
-	}
-
 }

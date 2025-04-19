@@ -52,6 +52,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
+		System.out.println("execution graph");
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
