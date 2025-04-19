@@ -580,22 +580,22 @@ public class Level implements Observable, Verbose {
  *
  * @author Marc
  */
-public void executeTriangleLevel(int i, int j) {
-	if (this.tiles[i][j] == null) {
-		System.out.println("Aucune tuile à cette position !");
-		return;
+	public void executeTriangleLevel(int i, int j) {
+		if (this.tiles[i][j] == null) {
+			System.out.println("Aucune tuile à cette position !");
+			return;
+		}
+
+		this.tiles[i][j].execute(this.graph);
+
+		if (graph.isLevelSolved()) {
+			this.stopTimer();
+			System.out.println("✅ Niveau triangle terminé !");
+		} else {
+			System.out.println("▶️ Exécution terminée pour (" + i + ", " + j + ")");
+		}
+
+		this.log("\n");
 	}
-
-	this.tiles[i][j].execute(this.graph);
-
-	if (graph.isLevelSolved()) {
-		this.stopTimer();
-		System.out.println("✅ Niveau triangle terminé !");
-	} else {
-		System.out.println("▶️ Exécution terminée pour (" + i + ", " + j + ")");
-	}
-
-	this.log("\n");
-}
 
 }
