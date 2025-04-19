@@ -14,7 +14,7 @@ import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
 import com.view.components.*;
-
+import com.view.ui.LoadingScreen;
 import com.core.segments.*;
 import com.core.tiles.Tile;
 import com.core.graph.*;
@@ -35,15 +35,76 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
-        this.level = LevelManager.loadLevel(0);
-        Runnable checkLevelSolved = () -> {
-            if (level.getGraph().isLevelSolved()) {
-                notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE");
+        // Création et affichage de l'écran de chargement
+        LoadingScreen loadingScreen = new LoadingScreen();
+        gifPanel.add(loadingScreen, BorderLayout.CENTER);
+        loadingScreen.setMessage("Loading...");
+
+        // Chargement asynchrone
+        new SwingWorker<Void, Integer>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                // Étape 1: Préparation (10%)
+                publish(10);
+                Thread.sleep(500); // Simule une étape longue
+
+                // Étape 2: Chargement du niveau (30%)
+                publish(30);
+                level = LevelManager.loadLevel(0); // Charge le niveau
+
+                // Étape 3: Initialisation de l'affichage (20%)
+                publish(50);
+                Thread.sleep(500); // Simule une étape longue
+
+                // Étape 4: Configuration des observateurs (10%)
+                publish(70);
+                Thread.sleep(500); // Simule une étape longue
+
+                // Étape 5: Finalisation (30%)
+                publish(100);
+                level.addObserver((observable, o, event) -> {
+                    if (level.getGraph().isLevelSolved()) {
+                        notifyObservers(HomeView.this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE");
+                    }
+                });
+
+                return null;
             }
-        };
-        
-        this.level.addObserver((Observable, o, event) -> checkLevelSolved.run());
-        checkLevelSolved.run(); 
+
+            @Override
+            protected void process(List<Integer> chunks) {
+                // Met à jour la progression avec la dernière valeur
+                int progress = chunks.get(chunks.size() - 1);
+                loadingScreen.setProgress(progress);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get(); // Vérifie les erreurs
+                    gifPanel.remove(loadingScreen); // Retire l'écran de chargement
+
+                    // Ajout du panneau central après le chargement
+                    JPanel centerPanel = createCenterPanel();
+                    gifPanel.add(centerPanel, BorderLayout.CENTER);
+
+                    revalidate();
+                    repaint();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Erreur de chargement du niveau : " + e.getMessage(),
+                            "Erreur",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }.execute();
+
+        add(gifPanel);
+    }
+
+    private JPanel createCenterPanel() {
         JPanel centerPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -51,51 +112,50 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
                 Graphics2D g2d = (Graphics2D) g;
 
                 Tile tile = level.getTile(0, 0);
-                if (tile == null) return;
+                if (tile == null)
+                    return;
 
                 int tileSize = 150;
-                int coordX = gifPanel.getWidth() / 2 - tileSize/2;
-                int coordY = gifPanel.getHeight() / 2 - tileSize/2;
+                int coordX = gifPanel.getWidth() / 2 - tileSize / 2;
+                int coordY = gifPanel.getHeight() / 2 - tileSize / 2;
 
                 TileComponent.paintComponent(
-                    g2d,
-                    coordX,
-                    coordY,
-                    tileSize,
-                    tile
-                );
+                        g2d,
+                        coordX,
+                        coordY,
+                        tileSize,
+                        tile);
 
                 QuadLineNode[] edges = tile.getEdges();
                 ArrayList<QuadLineNode> visited = new ArrayList<>();
-                for (int k = 0; k < edges.length; k++){
+                for (int k = 0; k < edges.length; k++) {
                     QuadLineNode node = edges[k];
-                    if (node == null || visited.contains(node)) continue;
+                    if (node == null || visited.contains(node))
+                        continue;
                     visited.add(node);
 
-                    if (node instanceof QuadLineGarageNode){
+                    if (node instanceof QuadLineGarageNode) {
                         QuadLineGarageNode garageNode = (QuadLineGarageNode) node;
                         GarageComponent.paintComponent(
-                            g2d,
-                            k,
-                            coordX,
-                            coordY,
-                            garageNode,
-                            150,
-                            ((QuadLineGarageNode) garageNode).getSegmentTypeAccepted()
-                        );
+                                g2d,
+                                k,
+                                coordX,
+                                coordY,
+                                garageNode,
+                                150,
+                                ((QuadLineGarageNode) garageNode).getSegmentTypeAccepted());
                     }
 
-                    if (node.getCurrentContent() instanceof Segment){
+                    if (node.getCurrentContent() instanceof Segment) {
                         Segment segment = node.getCurrentContent();
                         SegmentComponent.paintComponent(
-                            g2d,
-                            k,
-                            coordX,
-                            coordY,
-                            node,
-                            tileSize,
-                            segment
-                        );
+                                g2d,
+                                k,
+                                coordX,
+                                coordY,
+                                node,
+                                tileSize,
+                                segment);
                     }
                 }
             }
@@ -106,10 +166,11 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
             public void mouseClicked(MouseEvent e) {
                 Point clickCoords = e.getPoint();
 
-                final int x = (int) (clickCoords.getX() - gifPanel.getWidth()/2 - 75) / 75;
-                final int y = (int) (clickCoords.getY() - gifPanel.getHeight()/2 - 75) / 75;
+                final int x = (int) (clickCoords.getX() - gifPanel.getWidth() / 2 - 75) / 75;
+                final int y = (int) (clickCoords.getY() - gifPanel.getHeight() / 2 - 75) / 75;
 
-                if (x < -1 || x > 0 || y < -1 || y > 1) return;
+                if (x < -1 || x > 0 || y < -1 || y > 1)
+                    return;
 
                 level.execute(0, 0);
 
@@ -119,25 +180,21 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
         });
 
         centerPanel.setPreferredSize(new Dimension(
-            gifPanel.getWidth(),
-            gifPanel.getHeight()
-        ));
+                gifPanel.getWidth(),
+                gifPanel.getHeight()));
 
         centerPanel.setOpaque(false);
 
-        gifPanel.add(centerPanel, BorderLayout.CENTER);
-
-        add(gifPanel);
-
+        return centerPanel;
     }
 
     @Override
     public List<Observer> getObservers() {
         return observers;
-    }    
+    }
 
     @Override
-    public void onThemeChanged(Theme theme){
+    public void onThemeChanged(Theme theme) {
         if (gifPanel != null) {
             gifPanel.setImage("assets/image/HomeBackground.gif");
         }
