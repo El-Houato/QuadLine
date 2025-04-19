@@ -14,6 +14,7 @@ import com.core.graph.*;
 import com.core.tiles.*;
 import com.core.tiles.Tile.Direction;
 import com.core.tiles.Tile.DirectionType;
+import com.model.GameModel;
 
 import java.util.List;
 import java.util.Map;
@@ -132,7 +133,7 @@ public class Level implements Observable, Verbose {
 	
 		this.tiles[i / 2][j / 2] = tile;
 	
-		List<int[]> offsets = tile.getNodeOffsets();  // Ex: (0,0), (1,2), etc.
+		List<int[]> offsets = tile.getNodeOffsets(); 
 		List<QuadLineNode> createdNodes = new ArrayList<>();
 	
 		for (int k = 0; k < offsets.size(); k++) {
@@ -148,10 +149,7 @@ public class Level implements Observable, Verbose {
 			createdNodes.add(node);
 		}
 	
-		// Ajoute les nodes au graphe (utile pour debug ou suivi global)
 		this.graph.addNodes(createdNodes.toArray(new QuadLineNode[0]));
-	
-		// On connecte la tuile à ses nodes dans l’ordre géométrique
 		tile.addEdges(createdNodes.toArray(new QuadLineNode[0]));
 	}
 
@@ -529,5 +527,75 @@ public class Level implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
+	public void createTriangleLevel() {
+		this.levelNumber = -1; 
+	
+		int rows = 6;
+		int cols = 6;
+		this.tiles = new Tile[rows][cols];
+	
+		// === Triangle 1 : pointe vers le haut ===
+		int i1 = 2, j1 = 2;
+		TriangleTile triangle1 = new TriangleTile(i1, j1, TriangleTile.Orientation.UP);
+	
+		boolean[][] sides1 = new boolean[3][2]; 
+		int[] types1 = new int[3];             
+	
+		// Tous les côtés simples sans garage
+		sides1[0][0] = false; sides1[0][1] = false; types1[0] = 0;
+		sides1[1][0] = false; sides1[1][1] = false; types1[1] = 0;
+		sides1[2][0] = false; sides1[2][1] = false; types1[2] = 0;
+	
+		this.addTile(triangle1, sides1, types1);
+	
+		// === Triangle 2 : pointe vers le bas ===
+		int i2 = 3, j2 = 2;
+		TriangleTile triangle2 = new TriangleTile(i2, j2, TriangleTile.Orientation.DOWN);
+	
+		boolean[][] sides2 = new boolean[3][2];
+		int[] types2 = new int[3];
+	
+		sides2[0][0] = false; sides2[0][1] = false; types2[0] = 0;
+		sides2[1][0] = false; sides2[1][1] = false; types2[1] = 0;
+		sides2[2][0] = false; sides2[2][1] = false; types2[2] = 0;
+	
+		this.addTile(triangle2, sides2, types2);
+	
+		// === Lier tous les tiles au graphe ===
+		this.bindTiles();
+	
+		// === Placer un segment pour test ===
+		// ATTENTION : les coordonnées des nodes sont doublées => (2,2) * 2 = (4,4), etc.
+		int startX = 4;
+		int startY = 3;
+		int segmentType = 0;
+	
+		this.placeSegment(startX, startY, segmentType);
+	}
+
+	/**
+ * Execute une tuile triangle à la position (i, j)
+ * et vérifie si le niveau triangle est résolu.
+ *
+ * @author Marc
+ */
+public void executeTriangleLevel(int i, int j) {
+	if (this.tiles[i][j] == null) {
+		System.out.println("Aucune tuile à cette position !");
+		return;
+	}
+
+	this.tiles[i][j].execute(this.graph);
+
+	if (graph.isLevelSolved()) {
+		this.stopTimer();
+		System.out.println("✅ Niveau triangle terminé !");
+	} else {
+		System.out.println("▶️ Exécution terminée pour (" + i + ", " + j + ")");
+	}
+
+	this.log("\n");
+}
 
 }
