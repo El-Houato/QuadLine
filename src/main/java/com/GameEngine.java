@@ -173,7 +173,7 @@ public class GameEngine {
         this.themeManager.addObserver(challengeModeView);
         this.themeManager.addObserver(navigationView);
         this.themeManager.addObserver(homeView);
-        //this.menuBarView.addObserver(this.menuController);
+        // this.menuBarView.addObserver(this.menuController);
     }
 
     public ChapterManager getChapterManager() {

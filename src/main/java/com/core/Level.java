@@ -51,7 +51,7 @@ public class Level implements Observable, Verbose {
 		this.elapsedTime = 0;
 		timer = new Timer(1000, e -> updateElapsedTime());
 		timer.start();
-		this.log("New level created.");
+		// this.log("New level created.");
 	}
 
 	public QuadLineGraph getGraph() {
@@ -69,15 +69,18 @@ public class Level implements Observable, Verbose {
 	public Stack<GraphLabel> getUndo() {
 		return this.undo;
 	}
+
 	public void setUndo(Stack<GraphLabel> undo) {
-        this.undo = undo;
-    }
+		this.undo = undo;
+	}
+
 	public Stack<GraphLabel> getRedo() {
 		return this.redo;
 	}
+
 	public void setRedo(Stack<GraphLabel> redo) {
-        this.redo = redo;
-    }
+		this.redo = redo;
+	}
 
 	public int getLevelNumber() {
 		return this.levelNumber;
@@ -110,9 +113,9 @@ public class Level implements Observable, Verbose {
 	 * @author Marc YOUNAN
 	 * @author Ouahid HOUAT
 	 * @author Sarah El MAHBOUB
-	 * @since 2025-03-22 
- 	*/
-	private void addTile(Tile tile, boolean[][] sides, int[] types) {
+	 * @since 2025-03-22
+	 */
+	private void addTile(Tile tile, boolean sides[][], int[] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 	
@@ -147,7 +150,8 @@ public class Level implements Observable, Verbose {
 		if (!isGarage && node != null)
 			return node;
 
-		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j, isLocked, segmentTypeAccepted) : new QuadLineNode(i, j));
+		QuadLineNode res = (isGarage ? new QuadLineGarageNode(i, j, isLocked, segmentTypeAccepted)
+				: new QuadLineNode(i, j));
 
 		this.replaceNode(res);
 		return res;
@@ -218,10 +222,10 @@ public class Level implements Observable, Verbose {
 
 	private boolean checkSideProperty(JSONFileManager reader, String baseKey, int index, String propertyKey) {
 		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-	
+
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);
-	
+
 			if (side != null && side.containsKey(propertyKey)) {
 				return (boolean) side.get(propertyKey);
 			}
@@ -231,10 +235,10 @@ public class Level implements Observable, Verbose {
 
 	private int GarageType(JSONFileManager reader, String baseKey, int index) {
 		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
-	
+
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);
-	
+
 			if (side != null && side.containsKey("type")) {
 				return (int) side.get("type");
 			}
@@ -309,7 +313,7 @@ public class Level implements Observable, Verbose {
 	private void placeSegment(int x, int y, int segmenttype) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
 		System.out.println("placeSegment");
-		System.out.println("targeted node : " + targetNode + " "+ x + " " + y);
+		System.out.println("targeted node : " + targetNode + " " + x + " " + y);
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
@@ -331,8 +335,7 @@ public class Level implements Observable, Verbose {
 			this.stopTimer();
 			notifyObservers(this, null, "GAME_FINISHED");
 		}
-
-        this.log("\n");
+		// this.log("\n");
 	}
 
 	/**
@@ -341,7 +344,7 @@ public class Level implements Observable, Verbose {
 	 * @return void
 	 */
 	private void bindTiles() {
-		this.log("Binding tiles.");
+		// this.log("Binding tiles.");
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null)
@@ -426,7 +429,7 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void display() {
-		this.log("Displaying current level in console :");
+		// this.log("Displaying current level in console :");
 
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
@@ -462,7 +465,7 @@ public class Level implements Observable, Verbose {
 		} else {
 			sec += seconds;
 		}
-    	return min + " : " + sec;
+		return min + " : " + sec;
 	}
 
 	public void undoAction() {
@@ -473,21 +476,21 @@ public class Level implements Observable, Verbose {
 			this.redo.push(lastAction);
 		}
 	}
-	
+
 	public void redoAction() {
 		if (!redo.isEmpty()) {
 			GraphLabel lastAction = this.redo.pop();
 			lastAction.setIsRedoneAction(true);
 			this.graph.execute(lastAction);
 			this.undo.push(lastAction);
-			
+
 		}
 	}
 
 	public void registerAction(GraphLabel label) {
-        undo.push(label);
-        redo.clear();
-    }
+		undo.push(label);
+		redo.clear();
+	}
 
 	@Override
 	public List<Observer> getObservers() {

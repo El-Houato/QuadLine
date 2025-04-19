@@ -157,7 +157,8 @@ public class Tile implements Observable, Verbose {
 	}
 
 	public void execute(QuadLineGraph g) {
-		/* Direct and indirect here respectivly refer to:
+		/*
+		 * Direct and indirect here respectivly refer to:
 		 * - for rotation tiles: Clockwise (CW) and Anticlockwise (ACW)
 		 * - for translation tiles: The same direction or the opposite
 		 */
@@ -165,7 +166,7 @@ public class Tile implements Observable, Verbose {
 
 	// Displaying methods
 	public void display() {
-		this.log("---------- Tile nodes ----------");
+		// this.log("---------- Tile nodes ----------");
 
 		for (int i = 0; i < this.nodes.size(); i++) {
 
@@ -192,7 +193,6 @@ public class Tile implements Observable, Verbose {
 		}
 		return -1;
 	}
-	
 
 	@Override
 	public List<Observer> getObservers() {
