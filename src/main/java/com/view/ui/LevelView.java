@@ -78,8 +78,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				final int coordX = horizontalLevelGap + j * tileSize;
-				final int coordY = verticalLevelGap + i * tileSize;
+				final int coordX = horizontalLevelGap + i * tileSize;
+				final int coordY = verticalLevelGap + j * tileSize;
 
 				if (tile == null) continue;
 
