@@ -53,6 +53,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     public SettingsView(SceneManager sceneManager, ThemeManager themeManager) {
         this.sceneManager = sceneManager;
         this.themeManager = themeManager;
+
         // Fond dégradé, marges et layout vertical
         setOpaque(false);
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -112,7 +113,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         musicSlider.addChangeListener(e -> {
             float volume = musicSlider.getValue() / 100f;
             SoundManager.setMusicVolume(volume);
-            //SaveMusic((int)volume);
+            SaveMusic(musicSlider.getValue());
         });
         slidersPanel.add(musicSlider);
         slidersPanel.add(Box.createRigidArea(new Dimension(0, 20)));
@@ -129,7 +130,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         soundSlider.addChangeListener(e -> {
             float volume = soundSlider.getValue() / 100f;
             SoundManager.setSoundEffectVolume(volume);
-            //SaveEffect((int)volume);
+            SaveEffect(soundSlider.getValue());
         });
         slidersPanel.add(soundSlider);
 
@@ -194,7 +195,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         add(themePanel);
 
         // -- Définir le thème par défaut au démarrage
-        String defaultThemeName = "Default"; // adapte si nécessaire
+        String defaultThemeName = readTheme(); // adapte si nécessaire
         themeComboBox.setSelectedItem(defaultThemeName);
         Theme defaultTheme = availableThemes.get(defaultThemeName);
         if (defaultTheme != null) {
@@ -291,13 +292,13 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     private void SaveMusic(float music){
         JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
         writer.loadFile();
-        writer.writeLine("settings.audio.music", musicSlider);
+        writer.writeLine("settings.audio.music", music);
     }
 
     private void SaveEffect(float effect){
         JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
         writer.loadFile();
-        writer.writeLine("settings.audio.effect", soundSlider);
+        writer.writeLine("settings.audio.effect", effect);
     }
 
     private void SaveTheme(String theme){
