@@ -52,45 +52,57 @@ public class NodeComponent {
 			int baseY,
 			int tileSize,
 			TriangleTile.Orientation orientation) {
-
 		g2d.setColor(Color.RED);
 		final int r = 10;
 		final int gap = r / 2;
 
-		int centerX = baseX + tileSize / 2;
-		int centerY = baseY + tileSize / 2;
-
 		int x = 0, y = 0;
 
 		if (orientation == TriangleTile.Orientation.UP) {
+			// Points des coins du triangle
+			int topX = baseX + tileSize / 2;
+			int topY = baseY;
+			int leftX = baseX;
+			int leftY = baseY + tileSize;
+			int rightX = baseX + tileSize;
+			int rightY = baseY + tileSize;
+
 			switch (k) {
-				case 0:
-					x = baseX;
-					y = baseY + tileSize;
-					break; // bas-gauche
-				case 1:
-					x = baseX + tileSize;
-					y = baseY + tileSize;
-					break; // bas-droit
-				case 2:
-					x = baseX + tileSize / 2;
-					y = baseY;
-					break; // haut-centre
+				case 0: // gauche
+					x = (leftX + topX) / 2;
+					y = (leftY + topY) / 2;
+					break;
+				case 1: // droite
+					x = (rightX + topX) / 2;
+					y = (rightY + topY) / 2;
+					break;
+				case 2: // base
+					x = (leftX + rightX) / 2;
+					y = leftY;
+					break;
 			}
 		} else {
+			// Orientation.DOWN
+			int bottomX = baseX + tileSize / 2;
+			int bottomY = baseY + tileSize;
+			int leftX = baseX;
+			int leftY = baseY;
+			int rightX = baseX + tileSize;
+			int rightY = baseY;
+
 			switch (k) {
-				case 0:
-					x = baseX + tileSize / 2;
-					y = baseY + tileSize;
-					break; // bas-centre
-				case 1:
-					x = baseX + tileSize;
-					y = baseY;
-					break; // haut-droit
-				case 2:
-					x = baseX;
-					y = baseY;
-					break; // haut-gauche
+				case 0: // base (haut)
+					x = (leftX + rightX) / 2;
+					y = leftY;
+					break;
+				case 1: // droite
+					x = (rightX + bottomX) / 2;
+					y = (rightY + bottomY) / 2;
+					break;
+				case 2: // gauche
+					x = (leftX + bottomX) / 2;
+					y = (leftY + bottomY) / 2;
+					break;
 			}
 		}
 

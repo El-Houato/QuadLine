@@ -78,8 +78,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
 
-				final int coordX = horizontalLevelGap + i * tileSize;
-				final int coordY = verticalLevelGap + j * tileSize;
+				final int coordX = horizontalLevelGap + j * tileSize;
+				final int coordY = verticalLevelGap + i * tileSize;
 
 				if (tile == null) continue;
 
@@ -93,8 +93,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 				if (tile == null) continue;
 
-				final int coordX = horizontalLevelGap + i * tileSize;
-				final int coordY = verticalLevelGap + j * tileSize;
+				final int coordX = horizontalLevelGap + j * tileSize;
+				final int coordY = verticalLevelGap + i * tileSize;
 
 				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
@@ -108,13 +108,20 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							if (tile instanceof TriangleTile){
 								TriangleTile triangle = (TriangleTile) tile;
 								System.out.println("Triangle tile at: " + i + "," + j);
-								NodeComponent.paintTriangleNodeComponent(g2d,
+								NodeComponent.paintTriangleNodeComponent(
+									g2d,
 									k,
 									coordX,
 									coordY,
 									tileSize, 
 									triangle.getOrientation()
 								);
+								System.out.println("Tile (" + i + "," + j + "), orientation=" + triangle.getOrientation());
+								System.out.println("Coordonnes (" + coordX + "," + coordY + ")");
+								System.out.println("edge[0] = " + edges[0]);
+								System.out.println("edge[1] = " + edges[1]);
+								System.out.println("edge[2] = " + edges[2]);
+
 							} else {
 								NodeComponent.paintComponent(
 									g2d,

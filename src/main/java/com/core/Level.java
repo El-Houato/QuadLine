@@ -335,7 +335,6 @@ public class Level implements Observable, Verbose {
 			this.stopTimer();
 			notifyObservers(this, null, "GAME_FINISHED");
 		}
-		// this.log("\n");
 	}
 
 	/**
@@ -429,8 +428,6 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void display() {
-		// this.log("Displaying current level in console :");
-
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null)
