@@ -10,6 +10,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import com.GameEngine;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -20,14 +21,14 @@ public class LevelDisplay extends JPanel implements Observable {
 	private InGameMenuBarView menuBar;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public LevelDisplay(Level level) {
-		this.levelView = new LevelView(level);
-		this.menuBar = new InGameMenuBarView(level);
+	public LevelDisplay(GameEngine gameEngine) {
+		this.levelView = new LevelView(gameEngine.getLevel());
+		this.menuBar = new InGameMenuBarView(gameEngine);
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
 		this.add(this.levelView, BorderLayout.CENTER);
-		this.add(undoRedoPanel(level), BorderLayout.SOUTH);
+		this.add(undoRedoPanel(gameEngine.getLevel()), BorderLayout.SOUTH);
 	}
 
 	private JPanel undoRedoPanel(Level level) {
