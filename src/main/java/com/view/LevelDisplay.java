@@ -19,6 +19,7 @@ import com.view.ui.LevelView;
 public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
 	private InGameMenuBarView menuBar;
+	
 	private final List<Observer> observers = new ArrayList<>();
 
 	public LevelDisplay(GameEngine gameEngine) {
