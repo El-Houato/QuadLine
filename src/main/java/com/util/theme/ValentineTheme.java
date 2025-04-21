@@ -101,4 +101,9 @@ public class ValentineTheme implements Theme {
     public Color getButtonHoverGradientEnd() {
         return new Color(255, 192, 203);
     }
+
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/ValentinenavBar.png";
+    }
 }

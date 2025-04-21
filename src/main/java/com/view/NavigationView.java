@@ -1,23 +1,24 @@
 package com.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 import com.GameEngine.GameState;
 import com.util.Observable;
@@ -35,21 +36,30 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
     private SVGButton survivalModeButton;
     private SVGButton settingsButton;
 
+    private BufferedImage navBarBackground;
+
+    private JPanel navContainer ;
+
     public NavigationView() {
         setLayout(new BorderLayout());
-        setBackground(new Color(30, 20, 10));
+        setOpaque(false);
+
+        try {
+            navBarBackground = ImageIO.read(new File("assets/image/DefaultnavBar1.png"));
+        } catch (IOException e) {
+            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+        }
 
         JPanel navigationBar = new JPanel(new GridBagLayout());
         navigationBar.setOpaque(false);
 
-        JPanel navContainer = new JPanel(new BorderLayout()) {
+        navContainer = new JPanel(new BorderLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                Graphics2D g2 = (Graphics2D) g;
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(50, 30, 20));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 40, 40); 
+                if (navBarBackground != null) {
+                    g.drawImage(navBarBackground, 0, 0, getWidth(), getHeight(), this);
+                } 
             }
         };
         navContainer.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
@@ -136,6 +146,13 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
         survivalModeButton.setIcon(theme.getSurvivalButtonIconPath());
         settingsButton.setIcon(theme.getSettingsButtonIconPath());
+
+        try {
+            navBarBackground = ImageIO.read(new File(theme.getNavbarBackgroundPath()));
+            navContainer.repaint();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     private class HoverWrapper extends JPanel {
         private int offsetY = 0;

@@ -102,4 +102,9 @@ public class DefaultTheme implements Theme {
     public Color getButtonHoverGradientEnd() {
         return new Color(255, 89, 50);
     }
+
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/DefaultnavBar1.png";
+    }
 }

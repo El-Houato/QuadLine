@@ -37,7 +37,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         try {
             background = ImageIO.read(new File("assets/image/DefaultBackground.png"));
         } catch (Exception e) {
-            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+            throw new RuntimeException("Chargement de l'image de fond du mode Challenge : echec");
         }
         ImagePanel mainPanel = new ImagePanel(background);
         mainPanel.setLayout(new BorderLayout());

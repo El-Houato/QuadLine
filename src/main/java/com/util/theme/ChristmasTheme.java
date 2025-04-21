@@ -102,4 +102,8 @@ public class ChristmasTheme implements Theme {
         return new Color(255, 218, 185); // Beige
     }
 
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/ChristmasnavBar.png";
+    }
 }

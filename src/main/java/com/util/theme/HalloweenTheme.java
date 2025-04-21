@@ -101,4 +101,9 @@ public class HalloweenTheme implements Theme {
     public Color getButtonHoverGradientEnd() {
         return new Color(255, 69, 0); // Rouge effrayant
     }
+
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/HalloweennavBar.png";
+    }
 }
