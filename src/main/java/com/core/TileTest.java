@@ -14,7 +14,7 @@ public class TileTest {
     public static void main(String[] args) {
         Tile baseTile = new RotationTile(0, 0, 4);
         
-        Tile fragileTile = new FragileTile(baseTile, 2);
+        Tile fragileTile = new FragileTile(baseTile, 6);
         
         System.out.println("État initial de la tuile fragile:");
         System.out.println("Type: " + fragileTile.getType());

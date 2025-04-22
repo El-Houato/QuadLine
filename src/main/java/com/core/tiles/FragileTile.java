@@ -10,7 +10,12 @@ public class FragileTile extends TileDecorator {
     
     public FragileTile(Tile tile, int maxUses) {
         super(tile);
-        this.usesLeft = maxUses;
+        if (maxUses > 4) {
+            this.usesLeft = 4;
+        }
+        else {
+            this.usesLeft = maxUses;
+        }
     }
 
 	public int getUsesLeft() {
