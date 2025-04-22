@@ -79,9 +79,9 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         dimensionLabel.setAlignmentX(CENTER_ALIGNMENT);
         spinnerPanel.add(dimensionLabel);
         spinnerPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        
         dimensionSpinner = new CustomSpinner<>(
                 screenSizes,
+                getMatchingDimensionFromList(),
                 (newDimension) -> {
                     if (newDimension.width == 1920 && newDimension.height == 1080) {
                         goFullScreen(this.sceneManager);
@@ -113,7 +113,6 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         musicSlider.addChangeListener(e -> {
             float volume = musicSlider.getValue() / 100f;
             SoundManager.setMusicVolume(volume);
-            SaveMusic(musicSlider.getValue());
         });
         slidersPanel.add(musicSlider);
         slidersPanel.add(Box.createRigidArea(new Dimension(0, 20)));
@@ -130,7 +129,6 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         soundSlider.addChangeListener(e -> {
             float volume = soundSlider.getValue() / 100f;
             SoundManager.setSoundEffectVolume(volume);
-            SaveEffect(soundSlider.getValue());
         });
         slidersPanel.add(soundSlider);
 
@@ -264,17 +262,17 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         repaint();
     }
 
-    private static float readMusic() {
-        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
-        float music = (float) reader.read("settings.audio.music");
-        return music;
+    private Dimension getMatchingDimensionFromList() {
+        Dimension current = new Dimension(readWidth(), readHeight());
+        for (Dimension dim : screenSizes) {
+            if (dim.width == current.width && dim.height == current.height) {
+                return dim;
+            }
+        }
+        return screenSizes.get(0); // fallback
     }
-
-    private static float readEffects() {
-        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
-        float effect = (float) reader.read("settings.audio.effect");
-        return effect;
-    }
+    
+    
 
     private static String readTheme() {
         JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
@@ -289,21 +287,21 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         writer.writeLine("settings.dimension.height", height);
     }
 
-    private void SaveMusic(float music){
-        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
-        writer.loadFile();
-        writer.writeLine("settings.audio.music", music);
-    }
-
-    private void SaveEffect(float effect){
-        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
-        writer.loadFile();
-        writer.writeLine("settings.audio.effect", effect);
-    }
-
     private void SaveTheme(String theme){
         JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
         writer.loadFile();
         writer.writeLine("settings.theme", theme);
+    }
+
+    private static int readHeight() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int height = (int) reader.read("settings.dimension.height");
+        return height;
+    }
+
+    private static int readWidth() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int width = (int) reader.read("settings.dimension.width");
+        return width;
     }
 }
