@@ -321,6 +321,13 @@ public class InformationView extends JPanel implements Observable {
                                 "assets/image/tiles/Chameleon.png",
                                 "Chameleon",
                                 "A shape-shifting tile that takes on the properties of the RotationTile, StrongTile, or WeakTile depending on how it's used. Each interaction changes its behavior, making it unpredictable and versatile."));
+
+                this.tilesPanel.add(createRow(
+                        "assets/image/tiles/FragileTile.png",
+                        "Fragile Tile",
+                        "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable."));
+                
+
         }
 
         private JPanel createRow(String imagePath, String name, String description) {
