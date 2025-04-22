@@ -1,0 +1,32 @@
+{
+    "Segment1": {
+      "x": 0,
+      "y": 1,
+      "isHeavy": false,
+      "segmenttype": 0
+  	},
+    "tile1": {
+      "i": 0,
+      "j": 0,
+      "tiletype": "rotation",
+      "direction": "DIRECT",
+      "sides": [
+          {
+              "type": 0,
+              "isGarage": true
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          },
+          {
+              "type": 0,
+              "isGarage": false
+          }
+      ]
+  }
+}

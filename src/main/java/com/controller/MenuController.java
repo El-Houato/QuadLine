@@ -1,16 +1,18 @@
 package com.controller;
 
 import javax.swing.JButton;
+import javax.swing.SwingUtilities;
 
 import com.GameEngine;
+import com.LevelManager;
 import com.SceneManager;
 import com.GameEngine.GameState;
-import com.core.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.view.LevelDisplay;
+import com.view.ui.VictoryPopup;
 
 /**
  * <h1>MenuController</h1>
@@ -41,7 +43,7 @@ import com.view.LevelDisplay;
  * can react to scene changes.
  * </p>
  * 
- * @version 2.0
+ * @version 3.0
  */
 public class MenuController implements Observer {
 
@@ -91,7 +93,6 @@ public class MenuController implements Observer {
      */
     @Override
     public void update(Observable o, Object arg, String action) {
-        System.out.println("MenuController: update() appelé avec action = " + action);
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
@@ -108,17 +109,14 @@ public class MenuController implements Observer {
                     SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
                                                                                       // de jeu
                 }
-                if (this.manager.gameState == GameState.IN_GAME
-                        || this.manager.gameState == GameState.SETTINGS_STATE
-                        || this.manager.gameState == GameState.LEVEL_EDITOR_MODE) {
-                    this.manager.getNavigationView().setVisible(false);
-                } else if (!this.manager.getNavigationView().isVisible()) {
-                    this.manager.getNavigationView().setVisible(true);
+                if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
+                        && this.manager.gameState != GameState.SETTINGS_STATE) {
+                    this.gameEngine.getNavigationView().setVisible(true);
                 }
                 if (mode == GameState.SETTINGS_STATE) {
                     SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
-                    this.manager.getNavigationView().setVisible(false);
+                    this.gameEngine.getNavigationView().setVisible(false);
                 }
             }
         }
@@ -150,7 +148,6 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("SHOW_NEXT_PAGE")) {
                     this.gameEngine.getChallengeModeView().showNextPage();
                 }
-
                 if (buttonAction.equals("SHOW_PREVIOUS_PAGE")) {
                     this.gameEngine.getChallengeModeView().showPreviousPage();
                 }
@@ -169,29 +166,26 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevel().addObserver(this.gameEngine.getMenuController());
                 this.gameEngine.setLevelDisplay(new LevelDisplay(this.gameEngine.getLevel()));
                 this.gameEngine.getLevelDisplay().getMenuBar().addObserver(this.gameEngine.getMenuController());
+                this.gameEngine.getLevelDisplay().addObserver(this.gameEngine.getMenuController());
 
                 this.manager.addToMainPanel(this.gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
                 this.manager.showScene(GameState.IN_GAME);
-                this.manager.setComponentVisible(this.manager.getNavigationView(), false);
+                this.gameEngine.getNavigationView().setVisible(false);
                 // TODO: Revoir le getter
-
                 this.manager.prevGameState = this.manager.gameState;
                 this.manager.gameState = GameState.IN_GAME;
-
             }
-
             SoundManager.playMusic();
         }
-
         if (action.equals("UPDATE_MOVE")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 String buttonAction = (String) button.getClientProperty("action");
                 if (buttonAction.equals("UNDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().undoAction();
+                    this.gameEngine.getLevel().undoAction();
                 }
                 if (buttonAction.equals("REDO")) {
-                    this.gameEngine.getLevel().getUndoRedoModel().redoAction();
+                    this.gameEngine.getLevel().redoAction();
                 }
                 this.gameEngine.getLevelDisplay().repaint();
             }
@@ -201,6 +195,36 @@ public class MenuController implements Observer {
                 this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
             }
         }
+        if (action.equals("GAME_FINISHED")) {
+            if (manager.getGameState() == GameState.IN_GAME){ 
+                SwingUtilities.invokeLater(() -> {
+                    VictoryPopup popup = new VictoryPopup(manager);
+                    popup.setRetryAction(e -> {
+                        reloadCurrentLevel();
+                        popup.dispose();
+                    });
+                    popup.setMenuAction(e -> {
+                        manager.showScene(GameState.TITLE_SCREEN); 
+                        manager.gameState = GameState.TITLE_SCREEN;
+                        if (!gameEngine.getNavigationView().isVisible()) {
+                            gameEngine.getNavigationView().setVisible(true);
+                        }
+                        popup.dispose();
+                    });
+                    popup.setVisible(true);
+                });
+            }
+        }
     }
 
+    public void reloadCurrentLevel() {
+        int currentLevelNumber = gameEngine.getCurrentLevelNumber();
+
+        gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
+        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
+
+        manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
+        manager.showScene(GameState.IN_GAME);
+        manager.setComponentVisible(gameEngine.getNavigationView(), false);
+    }
 }
