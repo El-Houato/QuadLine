@@ -59,4 +59,9 @@ public class QuadLineGarageNode extends QuadLineNode {
 	}
 
 	public boolean getIsLocked() {return isLocked;}
+
+    public void clear() {
+        this.currentContent = null;
+		this.isLocked = false;
+    }
 }
