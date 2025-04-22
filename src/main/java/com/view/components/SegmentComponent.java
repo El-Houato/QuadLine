@@ -54,22 +54,40 @@ public class SegmentComponent {
 			}
 		}
 
-		g2d.setColor(Color.BLACK);
-		g2d.fillRect(drawX, drawY, segLength, segHeight);
+		Color oldColor = g2d.getColor();
+
+		g2d.fillRect(
+			drawX,
+			drawY,
+			segLength,
+			segHeight
+		);
 
 		if (segment.isHeavy()) {
 			g2d.setColor(Color.WHITE);
-			g2d.fillRect(drawX + segHeight, drawY + 3 * segHeight/8, segLength - 2 * segHeight, 2 * segHeight/8);
+
+			g2d.fillRect(
+				drawX + segHeight,
+				drawY + 3 * segHeight/8,
+				segLength - 2 * segHeight,
+				2 * segHeight/8
+			);
 		}
 
-		SegmentComponent.paintDots(g2d, drawX + tileSize/2, drawY, segment.getType());
+		g2d.setColor(oldColor);
+		SegmentComponent.paintDots(
+			g2d,
+			drawX + tileSize/2,
+			drawY,
+			segment.getType(),
+			oldColor
+		);
 
 		// Restore transform
 		g2d.setTransform(old);
 	}
 
 	private static void paintSquare(Graphics2D g2d, int x, int y) {
-		g2d.setColor(Color.BLACK);
 		g2d.fillRect(
 			x,
 			y,
@@ -86,9 +104,7 @@ public class SegmentComponent {
 		);
 	}
 
-	private static void paintDots(Graphics2D g2d, int x, int y, SegmentType type) {
-		g2d.setColor(Color.WHITE);
-
+	private static void paintDots(Graphics2D g2d, int x, int y, SegmentType type, Color color) {
 		switch (type) {
 			case TWO: {
 				SegmentComponent.paintSquare(g2d, x - segHeight/2, y);
