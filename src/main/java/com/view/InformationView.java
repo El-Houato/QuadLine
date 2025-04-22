@@ -5,6 +5,7 @@ import java.util.List;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
+import javax.swing.text.View;
 
 import com.GameEngine.GameState;
 import com.util.Observable;
@@ -72,9 +73,11 @@ public class InformationView extends JPanel implements Observable {
         private int calculateTextAreaHeight(JTextArea textArea, int width) {
                 FontMetrics metrics = textArea.getFontMetrics(textArea.getFont());
                 int lineHeight = metrics.getHeight();
-                int textWidth = metrics.stringWidth(textArea.getText());
-                int lines = (int) Math.ceil((double) textWidth / width);
-                return lines * lineHeight;
+                View view = textArea.getUI().getRootView(textArea).getView(0);
+                view.setSize(width, Integer.MAX_VALUE);
+                int preferredHeight = (int) view.getPreferredSpan(View.Y_AXIS);
+
+                return Math.max(lineHeight, preferredHeight);
         }
 
         private void instanciateAllComponents() {
@@ -325,7 +328,7 @@ public class InformationView extends JPanel implements Observable {
                 this.tilesPanel.add(createRow(
                         "assets/image/tiles/FragileTile.png",
                         "Fragile Tile",
-                        "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n The color guide: \n 🟥 Red = 7 uses left \n 🟧 Orange = 6 uses left \n 🟨 Yellow = 5 uses left \n 🟩 Green = 4 uses left \n 🟦 Cyan = 3 uses left \n 🟦 Blue = 2 uses left \n 🟪 Magenta = 1 use left"));
+                        "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n 🟪 Magenta = 7 uses left \n 🟦 Blue = 6 uses left \n 🟦 Cyan = 5 uses left \n 🟩 Green = 4 uses left \n 🟨 Yellow = 3 uses left \n 🟧 Orange = 2 uses left \n 🟥 Red = 1 use left"));
                 
 
         }
