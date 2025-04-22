@@ -1,35 +1,40 @@
 package com.view;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.*;
 
+import com.GameEngine;
 import com.GameEngine.GameState;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
 public class InGameMenuBarView extends JPanel implements Observable {
-	private Level level;
+
 	private JLabel timeLabel;
 	private JButton homeButton;
 	private JButton settingsButton;
 	private JButton infoButton;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public InGameMenuBarView(Level level) {
-		this.level = level;
+	private GameEngine gameEngine;
+	private Level level;
 
+	public InGameMenuBarView(GameEngine gameEngine) {
 		// Configuration de la barre de menu
+		this.gameEngine = gameEngine;
+		this.level = gameEngine.getLevel();
+
 		this.setLayout(new FlowLayout());
 		this.setPreferredSize(new Dimension(400, 70));
-		this.setOpaque(false); // Fond transparent pour permettre un dégradé
+		this.setOpaque(false);
 
 		// Bouton "Home"
 		ImageIcon homeIcon = new ImageIcon("assets/image/in-game-buttons/home.png");
-		this.homeButton = createStyledButton(resizedIcon(homeIcon));
+		this.homeButton = createStyledButton(homeIcon);
 		this.homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
 
 		// Bouton Information
@@ -39,7 +44,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 
 		// Bouton "Settings"
 		ImageIcon settingsIcon = new ImageIcon("assets/image/in-game-buttons/settings.png");
-		this.settingsButton = createStyledButton(resizedIcon(settingsIcon));
+		this.settingsButton = createStyledButton(settingsIcon);
 		this.settingsButton.addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
 
 		// Label pour le temps écoulé
@@ -51,41 +56,56 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		add(this.homeButton);
 		add(this.timeLabel);
 		add(this.settingsButton);
-		this.add(this.infoButton);
+		add(this.infoButton);
 	}
 
-	private JButton createStyledButton(ImageIcon icon) {
+	private JButton createStyledButton(ImageIcon originalIcon) {
+		// 1. Création du bouton avec des dimensions optimales
 		JButton button = new JButton();
-		button.setPreferredSize(new Dimension(60, 60));
-		button.setBackground(new Color(50, 50, 50));
-		button.setBorder(BorderFactory.createLineBorder(new Color(70, 130, 180), 2));
+		final int BUTTON_SIZE = 64; // Correspond à la taille de vos images sources
+		final int ICON_SIZE = 56; // Taille légèrement réduite pour la marge
+
+		button.setPreferredSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
+		button.setMinimumSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
+		button.setMaximumSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
+
+		// 2. Configuration visuelle du bouton
+		button.setBackground(new Color(50, 50, 50, 200)); // Arrière-plan semi-transparent
+		button.setBorder(BorderFactory.createCompoundBorder(
+				BorderFactory.createLineBorder(new Color(70, 130, 180, 150), 2),
+				BorderFactory.createEmptyBorder(4, 4, 4, 4) // Marge interne
+		));
 		button.setFocusPainted(false);
+		button.setContentAreaFilled(true);
 		button.setOpaque(true);
 
-		// Redimensionner l'icône pour qu'elle s'adapte à la taille du bouton
-		ImageIcon resizedIcon = new ImageIcon(icon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH));
-		button.setIcon(resizedIcon);
+		// 3. Redimensionnement haute qualité de l'icône
+		BufferedImage resizedIcon = new BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB_PRE);
+		Graphics2D g2d = resizedIcon.createGraphics();
 
-		// Effet de survol
-		button.addMouseListener(new java.awt.event.MouseAdapter() {
-			@Override
-			public void mouseEntered(java.awt.event.MouseEvent evt) {
-				button.setBackground(new Color(70, 130, 180));
-			}
+		// Configuration du rendu haute qualité
+		g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
+		// Redimensionnement proportionnel
+		Image originalImage = originalIcon.getImage();
+		g2d.drawImage(originalImage, 0, 0, ICON_SIZE, ICON_SIZE, null);
+		g2d.dispose();
+
+		// 4. Application de l'icône avec surclassement pour le rendu
+		button.setIcon(new ImageIcon(resizedIcon) {
 			@Override
-			public void mouseExited(java.awt.event.MouseEvent evt) {
-				button.setBackground(new Color(50, 50, 50));
+			public synchronized void paintIcon(Component c, Graphics g, int x, int y) {
+				Graphics2D g2d = (Graphics2D) g.create();
+				g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+						RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+				g2d.drawImage(getImage(), x, y, getIconWidth(), getIconHeight(), null);
+				g2d.dispose();
 			}
 		});
 
 		return button;
-	}
-
-	private ImageIcon resizedIcon(ImageIcon icon) {
-		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-		ImageIcon newIcon = new ImageIcon(imageRedim);
-		return new ImageIcon(imageRedim);
 	}
 
 	public void updateTimeLabel() {
@@ -121,4 +141,5 @@ public class InGameMenuBarView extends JPanel implements Observable {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
 }

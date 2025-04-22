@@ -19,13 +19,18 @@ public class CustomSpinner<T> extends JPanel {
     private Function<T, String> valueFormatter; // Fonction pour formater les valeurs
 
     // Constructeur général avec action personnalisée et formatage
-    public CustomSpinner(List<T> values, Consumer<T> valueChangedCallback, Function<T, String> valueFormatter) {
+    public CustomSpinner(List<T> values,T defaultValue, Consumer<T> valueChangedCallback, Function<T, String> valueFormatter) {
         if (values == null || values.isEmpty()) {
             throw new IllegalArgumentException("La liste des valeurs ne peut pas être vide.");
         }
         this.values = values;
         this.valueChangedCallback = valueChangedCallback;
         this.valueFormatter = valueFormatter != null ? valueFormatter : Object::toString;
+        this.currentValue = values.get(currentValueIndex);
+
+        // Trouver l'index correspondant à la valeur par défaut
+        int index = values.indexOf(defaultValue);
+        this.currentValueIndex = index >= 0 ? index : 0;
         this.currentValue = values.get(currentValueIndex);
 
         // Création et style du label

@@ -48,8 +48,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 */
 	public void execute(GraphLabel label) {
 		if (isLevelSolved()) {
-			SoundManager.stop();
-			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
 
@@ -222,4 +220,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		
 		return true;  
 	}
+
+    public void clear() {
+        for (QuadLineNode node : this.nodes) {
+			if (node instanceof QuadLineGarageNode) {
+				((QuadLineGarageNode) node).clear();
+			}
+		}
+		for (QuadLineNode node : this.nodes) {
+			node.clear();
+		}
+    }
 }

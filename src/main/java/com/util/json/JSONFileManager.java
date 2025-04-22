@@ -113,7 +113,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
     }
 
     // Chargement du fichier JSON existant
-    private void loadFile() {
+    public void loadFile() {
         File file = new File(this.path);
         if (file.exists()) {
             try {
