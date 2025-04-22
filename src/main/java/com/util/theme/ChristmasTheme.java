@@ -59,27 +59,27 @@ public class ChristmasTheme implements Theme {
     
     @Override
     public String getHomeButtonIconPath() {
-        return "assets/image/buttons/oldHomeButton.svg";
+        return "assets/image/buttons/HomeButton.svg";
     }
 
     @Override
     public String getStoryButtonIconPath() {
-        return "assets/image/buttons/oldStoryButton.svg";
+        return "assets/image/buttons/StoryButton.svg";
     }
 
     @Override
     public String getChallengeButtonIconPath() {
-        return "assets/image/buttons/oldTrialButton.svg";
+        return "assets/image/buttons/TrialButton.svg";
     }
 
     @Override
     public String getSurvivalButtonIconPath() {
-        return "assets/image/buttons/oldRushButton.svg";
+        return "assets/image/buttons/RushButton.svg";
     }
 
     @Override
     public String getSettingsButtonIconPath() {
-        return "assets/image/buttons/oldSettingsButton.svg";
+        return "assets/image/buttons/SettingsButton.svg";
     }
 
     @Override
