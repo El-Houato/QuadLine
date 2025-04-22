@@ -5,6 +5,7 @@ package com.core.segments;
  * (Remember, an heavy segment has different properties)
  * 
  * @author Maxence ABRILE
+ * @author Mohamed IBRIR
  * @since 2025-03-22 
 */
 public class Segment {

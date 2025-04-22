@@ -1,16 +1,23 @@
 package com.core.tiles;
 
 import com.util.graph.GraphLabel;
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
-import com.model.UndoRedoModel;
 
 public class RotationTile extends Tile {
-	private Tile.DirectionType directionType = null;
+	private DirectionType directionType;
 
-	public RotationTile(int i, int j, int sides) {
+	public RotationTile(int i, int j, int sides, DirectionType directionType) {
 		super(i, j, sides);
 		this.type = "ROTATION";
+		this.directionType = directionType;
 	}
+
+	//Getters:
+	@Override
+	public String getType() { return this.type; }
+
 
 	// TransitionTile logic
 	@Override
@@ -25,12 +32,12 @@ public class RotationTile extends Tile {
 			g.bindNodes(
 				this.nodes.get(k % this.sides),
 				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
-				this.nodes.get((k+1) % this.sides)
+				this.nodes.get((k + 1) % this.sides)
 			);
 
 			// DirectionType : DIRECT
 			g.bindNodes(
-				this.nodes.get((k+1) % this.sides),
+				this.nodes.get((k + 1) % this.sides),
 				new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
 				this.nodes.get(k % this.sides)
 			);
@@ -38,7 +45,8 @@ public class RotationTile extends Tile {
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), undoRedo);
+	public void execute(QuadLineGraph g) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}
 }

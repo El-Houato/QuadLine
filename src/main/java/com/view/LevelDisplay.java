@@ -11,7 +11,6 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.GameEngine;
-import com.SceneManager;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
@@ -20,22 +19,17 @@ import com.view.ui.LevelView;
 public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
 	private InGameMenuBarView menuBar;
+	
 	private final List<Observer> observers = new ArrayList<>();
-	private GameEngine gameEngine;
 
-	public LevelDisplay(Level level, GameEngine gameEngine) {
-		this.levelView = new LevelView(level);
-		this.gameEngine = gameEngine;
-		this.menuBar = this.gameEngine.getMenuBarView();
+	public LevelDisplay(GameEngine gameEngine) {
+		this.levelView = new LevelView(gameEngine.getLevel());
+		this.menuBar = new InGameMenuBarView(gameEngine);
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
 		this.add(this.levelView, BorderLayout.CENTER);
-		this.add(undoRedoPanel(level), BorderLayout.SOUTH);
-	}
-
-	public LevelView getLevelView(){
-		return this.levelView;
+		this.add(undoRedoPanel(gameEngine.getLevel()), BorderLayout.SOUTH);
 	}
 
 	private JPanel undoRedoPanel(Level level) {
@@ -62,8 +56,11 @@ public class LevelDisplay extends JPanel implements Observable {
 	public ImageIcon resizedIcon(ImageIcon icon) {
 		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
 		ImageIcon newIcon = new ImageIcon(imageRedim);
-		System.out.println("Taille de l'icône undo : " + newIcon.getIconWidth() + "x" + newIcon.getIconHeight());
 		return new ImageIcon(imageRedim);
+	}
+
+	public InGameMenuBarView getMenuBar() {
+		return this.menuBar;
 	}
 
 	@Override

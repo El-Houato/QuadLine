@@ -73,4 +73,10 @@ public class SVGButton extends JButton {
             g2d.dispose();
         }
     }
+    
+    public void setIcon(String svgPath) {
+        loadSVG(svgPath);
+        repaint();
+    }
+
 }

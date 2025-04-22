@@ -1,7 +1,6 @@
 package com.core.tiles;
 
 import com.core.graph.QuadLineGraph;
-import com.model.UndoRedoModel;
 import javax.swing.ImageIcon;
 
 public abstract class TileDecorator extends Tile {
@@ -36,7 +35,7 @@ public abstract class TileDecorator extends Tile {
     }
     
     @Override
-    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-        this.decoratedTile.execute(g, undoRedo);
+    public void execute(QuadLineGraph g) {
+        this.decoratedTile.execute(g);
     }
 }

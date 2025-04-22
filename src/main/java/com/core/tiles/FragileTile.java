@@ -1,9 +1,6 @@
 package com.core.tiles;
-import javax.swing.ImageIcon;
 
 import com.core.graph.QuadLineGraph;
-import com.model.UndoRedoModel;
-import com.view.ui.ImageLoader;
 
 public class FragileTile extends TileDecorator {
 	private int usesLeft;
@@ -23,10 +20,10 @@ public class FragileTile extends TileDecorator {
 	}
 
 	@Override
-    public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
+    public void execute(QuadLineGraph g) {
         if (this.usesLeft > 0) {
             this.usesLeft--;
-            super.execute(g, undoRedo);
+            super.execute(g);
         }
 		else if (this.usesLeft == 0){
 			this.setType("INERT");

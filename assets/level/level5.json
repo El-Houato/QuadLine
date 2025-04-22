@@ -1,61 +1,63 @@
 {
     "Segment1": {
-      "x": 3,
-      "y": 2
-  	},
+        "x": 3,
+        "y": 2,
+        "isHeavy": false,
+        "segmenttype": 0
+    },
     "tile1": {
         "i": 2,
         "j": 1,
         "tiletype": "inert",
-        "direction": "DIRECT",
+        "directionType": "DIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
     "tile2": {
         "i": 2,
         "j": 2,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "RIGHT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
@@ -63,29 +65,29 @@
         "i": 2,
         "j": 3,
         "tiletype": "linked_rotation",
-        "direction": "INDIRECT",
-        "linkedTo" : 1,
+        "directionType": "INDIRECT",
+        "linkedTo": 1,
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": true,
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
-            },
-            {
-                "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     }
-  }
+}

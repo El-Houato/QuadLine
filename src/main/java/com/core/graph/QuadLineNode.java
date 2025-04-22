@@ -3,36 +3,55 @@ package com.core.graph;
 import com.util.graph.*;
 
 import com.core.segments.Segment;
-import com.core.segments.SegmentType;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Main node type of the game.
  * It's a node extending Segment.
  * 
  * @author Maxence ABRILE
- * @since 2025-03-22 
-*/
+ * @since 2025-03-22
+ */
 public class QuadLineNode extends Node<Segment> {
 
 	public QuadLineNode(int i, int j) {
 		super(i, j);
 	}
 
-	// TODO: Maybe false, depends of if the level can have more segments than garage or not
-	public boolean isValid() { return true; }
+	// TODO: Maybe false, depends of if the level can have more segments than garage
+	// or not
+	public boolean isValid() {
+		return true;
+	}
 
 	@Override
 	public boolean equals(Object o) {
-		if (!(o instanceof QuadLineNode)) return false;
+		if (!(o instanceof QuadLineNode))
+			return false;
 
 		QuadLineNode node = (QuadLineNode) o;
 
-		return (
-			this.coords[0] == node.coords[0]
-			&& this.coords[1] == node.coords[1]
-		);
+		return (this.coords[0] == node.coords[0]
+				&& this.coords[1] == node.coords[1]);
+	}
+
+	@Override
+	public String toString() {
+		final String firstLine = "Node: (" + this.coords[0] + ", " + this.coords[1] + ")"
+				+ (this.currentContent != null ? ": has segment" : "");
+
+		String links = "";
+
+		for (GraphLabel key : this.paths.keySet()) {
+			final Node linkedNode = this.paths.get(key);
+
+			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
+		}
+
+		return firstLine + "\n" + links;
+	}
+
+	public void clear() {
+		this.currentContent = null;
+		this.paths.clear();
 	}
 }

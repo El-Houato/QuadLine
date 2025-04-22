@@ -3,21 +3,18 @@ package com.core.tiles;
 import javax.swing.ImageIcon;
 
 import com.util.graph.GraphLabel;
-
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
-import com.core.segments.Segment;
-
-import com.model.UndoRedoModel;
 
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 
-public class TranslationTile extends Tile {
+public class StrongTranslationTile extends Tile {
 	private final Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
 
-	public TranslationTile(int i, int j, int sides, Tile.Direction dir) {
+	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
@@ -29,30 +26,30 @@ public class TranslationTile extends Tile {
 	}
 
 	@Override
-    public String getType() { 
+	public String getType() {
 		String res = "";
-		switch(this.direction) {
+		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "STRONG-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "STRONG-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "STRONG-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "STRONG-TRANSLATION-RIGHT";
 				break;
 		}
 		this.type = res;
 		return res;
 	}
 
-    @Override
-    public ImageIcon getIcon() {
-        return ImageLoader.getImage(getType());
-    }
+	@Override
+	public ImageIcon getIcon() {
+		return ImageLoader.getImage(getType());
+	}
 
 	@Override
 	public void bind(QuadLineGraph g) {
@@ -62,7 +59,6 @@ public class TranslationTile extends Tile {
 		ArrayList<QuadLineNode> sideNodes0 = null;
 		ArrayList<QuadLineNode> nodes = null;
 		ArrayList<QuadLineNode> sideNodes1 = null;
-
 		switch (this.direction) {
 			case UP: {
 				sideNodes0 = g.getNodesByYAxis(j - 1); // Left
@@ -119,16 +115,14 @@ public class TranslationTile extends Tile {
 			QuadLineNode second = nodes.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
+					first);
 		}
 
 		// Side 0 (Left or Top)
@@ -138,16 +132,14 @@ public class TranslationTile extends Tile {
 			QuadLineNode second = sideNodes0.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
+					first);
 		}
 
 		// Side 1 (Right or Bottom)
@@ -157,21 +149,20 @@ public class TranslationTile extends Tile {
 			QuadLineNode second = sideNodes1.get((k + 1) % size);
 
 			g.bindNodes(
-				first,
-				new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
-				second
-			);
+					first,
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
+					second);
 
 			g.bindNodes(
-				second,
-				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
-				first
-			);
+					second,
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
+					first);
 		}
 	}
 
 	@Override
-	public void execute(QuadLineGraph g, UndoRedoModel undoRedo) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION), undoRedo);
+	public void execute(QuadLineGraph g) {
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION));
+		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }

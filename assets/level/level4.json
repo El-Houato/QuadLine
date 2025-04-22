@@ -1,61 +1,63 @@
 {
     "Segment1": {
-      "x": 1,
-      "y": 2
-  	},
+        "x": 1,
+        "y": 2,
+        "isHeavy": false,
+        "segmenttype": 0
+    },
     "tile1": {
         "i": 1,
         "j": 1,
         "tiletype": "rotation",
-        "direction": "INDIRECT",
+        "directionType": "INDIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
     "tile2": {
         "i": 1,
         "j": 2,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "LEFT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
@@ -63,55 +65,55 @@
         "i": 1,
         "j": 3,
         "tiletype": "rotation",
-        "direction": "INDIRECT",
+        "directionType": "INDIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
     "tile4": {
         "i": 2,
         "j": 1,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "DOWN",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
@@ -119,55 +121,55 @@
         "i": 2,
         "j": 2,
         "tiletype": "inert",
-        "direction": "DIRECT",
+        "directionType": "DIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
     "tile6": {
         "i": 2,
         "j": 3,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "UP",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
@@ -175,55 +177,55 @@
         "i": 3,
         "j": 1,
         "tiletype": "inert",
-        "direction": "DIRECT",
+        "directionType": "DIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
     "tile8": {
         "i": 3,
         "j": 2,
-        "tiletype": "translation",
+        "tiletype": "strongtranslation",
         "direction": "RIGHT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": true,
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
-            },
-            {
-                "type": 0,
-                "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     },
@@ -231,28 +233,28 @@
         "i": 3,
         "j": 3,
         "tiletype": "rotation",
-        "direction": "INDIRECT",
+        "directionType": "INDIRECT",
         "sides": [
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             },
             {
                 "type": 0,
                 "isGarage": false,
-                "isHeavy": false
+                "isLocked": false
             }
         ]
     }
-  }
+}
