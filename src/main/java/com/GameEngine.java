@@ -49,6 +49,7 @@ public class GameEngine {
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
+    private LevelEditorController levelEditorController;
 
     private Level level;
     private int currentLevelNumber;
@@ -69,6 +70,7 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.gameController = new GameController(this.model, this);
+        this.levelEditorController = new LevelEditorController(this.levelEditorModel, this.levelEditorView);
 
         // * CORE
         this.level = null;

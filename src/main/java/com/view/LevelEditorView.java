@@ -3,43 +3,184 @@ package com.view;
 import com.GameEngine.GameState;
 import com.model.LevelEditorModel;
 
-// Own package utils
+// Own packages utils
 import com.util.Observer;
 import com.util.Observable;
 import com.util.HitboxDebug;
 
-import java.util.ArrayList;
-import java.util.List;
+// Own packages core
+import com.core.tiles.*;
+
+// Own packages components
+import com.view.components.*;
 
 // GUI Utils
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+// Java utils
+import java.util.ArrayList;
+import java.util.List;
 
 public class LevelEditorView extends JPanel implements Observer, Observable, HitboxDebug {
-
 	private final List<Observer> observers = new ArrayList<>();
 
+	private LevelEditorModel model;
+
+	private JPanel levelSection;
+	private JPanel levelComponent;
+	private JPanel inventorySection;
+
+	private final int tileSize = 70;
+
 	public LevelEditorView(LevelEditorModel model) {
-		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+		this.model = model;
+		this.model.addObserver(this);
 
-		JLabel titleLabel = new JLabel("Level Editor");
-		add(titleLabel);
+		this.setLayout(new BorderLayout());
 
-		JButton homeButton = new JButton("HOME");
-		homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
-		add(homeButton);
+		this.levelSection	  = new JPanel();
+		this.inventorySection = new JPanel();
 
-		JButton saveButton = new JButton("Save Level");
-		saveButton.addActionListener(e -> notifyObservers(this, null, "SAVE_LEVEL"));
-		add(saveButton);
+		this.initLevelComponent();
+		this.initInventory();
 
-		JButton loadButton = new JButton("Load Level");
-		loadButton.addActionListener(e -> notifyObservers(this, null, "LOAD_LEVEL"));
-		add(loadButton);
+		this.add(this.levelSection, BorderLayout.NORTH);
+		this.add(this.inventorySection, BorderLayout.SOUTH);
+
+		// setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+
+		// JLabel titleLabel = new JLabel("Level Editor");
+		// add(titleLabel);
+
+		// JButton homeButton = new JButton("HOME");
+		// homeButton.addActionListener(e -> notifyObservers(this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE"));
+		// add(homeButton);
+
+		// JButton saveButton = new JButton("Save Level");
+		// saveButton.addActionListener(e -> notifyObservers(this, null, "SAVE_LEVEL"));
+		// add(saveButton);
+
+		// JButton loadButton = new JButton("Load Level");
+		// loadButton.addActionListener(e -> notifyObservers(this, null, "LOAD_LEVEL"));
+		// add(loadButton);
 	}
+
+	private void initLevelComponent() {
+		final int size = LevelEditorView.this.model.getSize();
+
+		this.levelSection.setLayout(new BorderLayout());
+		this.levelSection.setPreferredSize(new Dimension(
+			(size + 1) * LevelEditorView.this.tileSize,
+			(size + 1) * LevelEditorView.this.tileSize
+		));
+
+		this.levelComponent	= new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+
+				final Graphics2D g2d = (Graphics2D) g;
+
+				final int gridWidth = LevelEditorView.this.tileSize * size;
+				final int gridHeight = LevelEditorView.this.tileSize * size;
+
+				final int offsetX = (getWidth() - gridWidth) / 2;
+				final int offsetY = (getHeight() - gridHeight) / 2;
+
+				for (int i = 0; i < size; i++) {
+					for (int j = 0; j < size; j++) {
+						final int coordX = i * LevelEditorView.this.tileSize;
+						final int coordY = j * LevelEditorView.this.tileSize;
+
+						// Display empty tiles
+						if (LevelEditorView.this.model.getTile(i, j) == null) {
+							g2d.setColor(new Color(200, 200, 200));
+							g2d.setStroke(new BasicStroke(2));
+
+							g2d.drawRect(coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.tileSize);
+							continue;
+						}
+
+						TileComponent.paintComponent(g2d, coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.model.getTile(i, j));
+					}
+				}
+			}
+		};
+
+		this.levelSection.add(this.levelComponent, BorderLayout.CENTER);
+	}
+
+	private void initInventory() {
+		this.inventorySection.setLayout(new FlowLayout());
+
+		final JLabel rotTile = new JLabel(
+			this.resizeIcon(new RotationTile(0, 0, 4).getIcon(), 50, 50)
+		);
+		rotTile.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				notifyObservers(LevelEditorView.this, RotationTile.class, "item-selected");
+			}
+		});
+
+		final JLabel weakTransTile = new JLabel(
+			this.resizeIcon(new WeakTranslationTile(0, 0, 4, Tile.Direction.RIGHT).getIcon(), 50, 50)
+		);
+		weakTransTile.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				notifyObservers(LevelEditorView.this, WeakTranslationTile.class, "item-selected");
+			}
+		});
+
+		final JLabel strongTransTile = new JLabel(
+			this.resizeIcon(new StrongTranslationTile(0, 0, 4, Tile.Direction.RIGHT).getIcon(), 50, 50)
+		);
+		strongTransTile.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				notifyObservers(LevelEditorView.this, StrongTranslationTile.class, "item-selected");
+			}
+		});
+
+		final JLabel linkedTile = new JLabel(
+			this.resizeIcon(new LinkedRotationTile(0, 0, 4, null).getIcon(), 35, 35)
+		);
+		linkedTile.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				notifyObservers(LevelEditorView.this, LinkedRotationTile.class, "item-selected");
+			}
+		});
+
+		this.inventorySection.add(rotTile);
+		this.inventorySection.add(weakTransTile);
+		this.inventorySection.add(strongTransTile);
+		this.inventorySection.add(linkedTile);
+	}
+
+	private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
+        Image img = icon.getImage();
+        Image resizedImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(resizedImg);
+    }
 
 	@Override
 	public void update(Observable o, Object arg, String action) {
+		if (o instanceof LevelEditorModel) {
+			if (arg instanceof Tile[][]) {
+				if (action.equals("tile-updated")) this.levelComponent.repaint();
+			}
 
+			// if (arg instanceof Tile) {
+				if (action.equals("current-tile-updated")) {
+					System.out.println("current-tile-updated");
+				}
+			// }
+		}
 	}
 
 	@Override

@@ -96,6 +96,7 @@ public class MenuController implements Observer {
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
+
                 if (this.manager.gameState != mode) {
                     if (this.manager.gameState == GameState.SETTINGS_STATE) {
                         SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
@@ -106,16 +107,24 @@ public class MenuController implements Observer {
                     this.manager.gameState = mode;
                     this.manager.showScene(mode);
                     SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
-                    SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
-                                                                                      // de jeu
+                    SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode de jeu
                 }
-                if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
-                        && this.manager.gameState != GameState.SETTINGS_STATE) {
+
+                if (
+                    !this.gameEngine.getNavigationView().isVisible() &&
+                    this.manager.gameState != GameState.IN_GAME && 
+                    this.manager.gameState != GameState.SETTINGS_STATE
+                ) {
                     this.gameEngine.getNavigationView().setVisible(true);
                 }
+
                 if (mode == GameState.SETTINGS_STATE) {
                     SoundManager.stop();
                     SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
+                    this.gameEngine.getNavigationView().setVisible(false);
+                }
+
+                if (mode == GameState.LEVEL_EDITOR_MODE) {
                     this.gameEngine.getNavigationView().setVisible(false);
                 }
             }
