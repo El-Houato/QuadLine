@@ -1,5 +1,6 @@
 package com.view.components;
 
+import com.core.tiles.FragileTile;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
@@ -7,6 +8,11 @@ import java.awt.*;
 
 public class TileComponent {
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
+		if (tile instanceof FragileTile) {
+			g2d.setColor(FragileTileColor((FragileTile)tile));
+			g2d.fillRect(coordX, coordY, tileSize, tileSize);
+		}
+
 		g2d.setColor(Color.BLACK);
 		g2d.setStroke(new BasicStroke(2));
 		g2d.drawRect(
@@ -49,5 +55,33 @@ public class TileComponent {
 		Image image = icon.getImage();
 		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
 		return new ImageIcon(resizedImage);
+	}
+
+	private static Color FragileTileColor(FragileTile tile) {
+		Color res = Color.WHITE;
+		switch (tile.getUsesLeft()) {
+			case 1: 
+				res = Color.RED;
+				break;
+			case 2: 
+				res = Color.ORANGE;
+				break;
+			case 3: 
+				res = Color.YELLOW;
+				break;
+			case 4: 
+				res = Color.GREEN;
+				break;
+			case 5: 
+				res = Color.CYAN;
+				break;
+			case 6: 
+				res = Color.BLUE;
+				break;
+			case 7: 
+				res = Color.MAGENTA;
+				break;
+		}
+		return res;
 	}
 }
