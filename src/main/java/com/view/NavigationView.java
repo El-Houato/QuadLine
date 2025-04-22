@@ -45,7 +45,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         setOpaque(false);
 
         try {
-            navBarBackground = ImageIO.read(new File("assets/image/DefaultnavBar1.png"));
+            navBarBackground = ImageIO.read(new File("assets/image/DefaultnavBar.png"));
         } catch (IOException e) {
             throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
         }
