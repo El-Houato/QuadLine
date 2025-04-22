@@ -82,13 +82,13 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			protected void paintComponent(Graphics g) {
 				super.paintComponent(g);
 
-				final Graphics2D g2d = (Graphics2D) g;
-
 				final int gridWidth = LevelEditorView.this.tileSize * size;
 				final int gridHeight = LevelEditorView.this.tileSize * size;
 
 				final int offsetX = (getWidth() - gridWidth) / 2;
 				final int offsetY = (getHeight() - gridHeight) / 2;
+
+				final Graphics2D g2d = (Graphics2D) g;
 
 				for (int i = 0; i < size; i++) {
 					for (int j = 0; j < size; j++) {
@@ -96,13 +96,20 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 						final int coordY = j * LevelEditorView.this.tileSize;
 
 						// Display empty tiles
-						if (LevelEditorView.this.model.getTile(i, j) == null) {
-							g2d.setColor(new Color(200, 200, 200));
-							g2d.setStroke(new BasicStroke(2));
+						g2d.setColor(new Color(200, 200, 200));
+						g2d.setStroke(new BasicStroke(2));
 
-							g2d.drawRect(coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.tileSize);
-							continue;
-						}
+						g2d.drawRect(coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.tileSize);
+					}
+				}
+
+				for (int i = 0; i < size; i++) {
+					for (int j = 0; j < size; j++) {
+						final int coordX = i * LevelEditorView.this.tileSize;
+						final int coordY = j * LevelEditorView.this.tileSize;
+
+						// Display empty tiles
+						if (LevelEditorView.this.model.getTile(i, j) == null) continue;
 
 						TileComponent.paintComponent(g2d, coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.model.getTile(i, j));
 					}
@@ -113,12 +120,21 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		this.levelComponent.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				// TODO: Recalculate coords
-				final int i = ((int) e.getPoint().getX()) / LevelEditorView.this.tileSize - 4;
-				final int j = ((int) e.getPoint().getY()) / LevelEditorView.this.tileSize;
+				final int size = LevelEditorView.this.model.getSize();
+				final int tileSize = LevelEditorView.this.tileSize;
+
+				final int gridWidth = tileSize * size;
+				final int gridHeight = tileSize * size;
+
+				final int offsetX = (levelComponent.getWidth() - gridWidth) / 2;
+				final int offsetY = (levelComponent.getHeight() - gridHeight) / 2;
+
+				final int i = (e.getX() - offsetX) / tileSize;
+				final int j = (e.getY() - 5) / tileSize;
+
+				if (i < 0 || j < 0 || i >= size || j >= size) return;
 
 				System.out.println("(" + i + ", " + j + ")");
-
 				notifyObservers(LevelEditorView.this, new int[]{i, j}, "tile-placed");
 			}
 		});
