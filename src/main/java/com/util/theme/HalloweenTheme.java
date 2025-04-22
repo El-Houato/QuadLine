@@ -22,12 +22,12 @@ public class HalloweenTheme implements Theme {
 
     @Override
     public Color getTitleColor() {
-        return new Color(255, 140, 0); // Orange citrouille
+        return new Color(255, 250, 250);
     }
 
     @Override
     public Font getTitleFont() {
-        return new Font("Creepster", Font.BOLD, 42); // Si la police est dispo, sinon fallback sur Serif
+        return new Font("Serif", Font.BOLD, 42); 
     }
 
     @Override
@@ -44,19 +44,19 @@ public class HalloweenTheme implements Theme {
 
     @Override
     public Color getButtonColor() {
-        return new Color(48, 25, 52); // Violet sombre
+        return new Color(48, 25, 52); 
     }
 
     @Override
     public Color getButtonTextColor() {
-        return new Color(255, 255, 255); // Blanc fantomatique
+        return new Color(255, 255, 255); 
     }
 
     @Override
     public Font getButtonFont() {
         return new Font("Verdana", Font.BOLD, 20);
     }
-    // TODO : ajouter les images specifique a chaque theme
+    
     @Override
     public String getHomeButtonIconPath() {
         return "assets/image/buttons/HomeButton.svg";
@@ -84,22 +84,22 @@ public class HalloweenTheme implements Theme {
 
     @Override
     public Color getButtonGradientStart() {
-        return new Color(80, 0, 0); // Rouge sang
+        return new Color(80, 0, 0); 
     }
 
     @Override
     public Color getButtonGradientEnd() {
-        return new Color(153, 50, 204); // Violet sorcier
+        return new Color(153, 50, 204); 
     }
 
     @Override
     public Color getButtonHoverGradientStart() {
-        return new Color(255, 165, 0); // Orange vif
+        return new Color(255, 165, 0); 
     }
 
     @Override
     public Color getButtonHoverGradientEnd() {
-        return new Color(255, 69, 0); // Rouge effrayant
+        return new Color(255, 69, 0);
     }
 
     @Override 

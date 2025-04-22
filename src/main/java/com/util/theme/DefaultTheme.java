@@ -105,6 +105,6 @@ public class DefaultTheme implements Theme {
 
     @Override 
     public String getNavbarBackgroundPath(){
-        return "assets/image/DefaultnavBar1.png";
+        return "assets/image/DefaultnavBar.png";
     }
 }

@@ -12,7 +12,7 @@ public class ValentineTheme implements Theme {
 
     @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/valentineBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/ValentineBackground.png");
     }
 
     @Override
@@ -22,7 +22,7 @@ public class ValentineTheme implements Theme {
 
     @Override
     public Color getTitleColor() {
-        return new Color(255, 105, 180);
+        return new Color(255, 255, 255);
     }
 
     @Override
@@ -56,7 +56,7 @@ public class ValentineTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Verdana", Font.PLAIN, 20);
     }
-    // TODO : ajouter les images specifique a chaque
+    
     @Override
     public String getHomeButtonIconPath() {
         return "assets/image/buttons/HomeButton.svg";
