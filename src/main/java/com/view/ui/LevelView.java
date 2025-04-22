@@ -263,5 +263,4 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
 		return new ImageIcon(resizedImage);
 	}
-
 }

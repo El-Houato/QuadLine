@@ -192,7 +192,7 @@ public class MenuController implements Observer {
                         loadingScreen.setMessage("Préparation de l'interface...");
                         publish(50);
                         gameEngine.getLevel().addObserver(gameEngine.getMenuController());
-                        LevelDisplay levelDisplay = new LevelDisplay(level);
+                        LevelDisplay levelDisplay = new LevelDisplay(gameEngine);
                         gameEngine.setLevelDisplay(levelDisplay);
 
                         // Étape 4: Configuration des observateurs (10%)
@@ -264,8 +264,13 @@ public class MenuController implements Observer {
             if (manager.getGameState() == GameState.IN_GAME) {
                 SwingUtilities.invokeLater(() -> {
                     VictoryPopup popup = new VictoryPopup(manager);
+                    SoundManager.stop();
+                    SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
                     popup.setRetryAction(e -> {
-                        reloadCurrentLevel();
+
+                        LevelManager.reloadCurrentLevel();
+                        SoundManager.playMusic();
+                        this.gameEngine.getLevelDisplay().repaint();
                         popup.dispose();
                     });
                     popup.setMenuAction(e -> {
@@ -282,14 +287,4 @@ public class MenuController implements Observer {
         }
     }
 
-    public void reloadCurrentLevel() {
-        int currentLevelNumber = gameEngine.getCurrentLevelNumber();
-
-        gameEngine.setLevel(LevelManager.loadLevel(currentLevelNumber));
-        gameEngine.setLevelDisplay(new LevelDisplay(gameEngine.getLevel()));
-
-        manager.addToMainPanel(gameEngine.getLevelDisplay(), GameState.IN_GAME.toString());
-        manager.showScene(GameState.IN_GAME);
-        manager.setComponentVisible(gameEngine.getNavigationView(), false);
-    }
 }

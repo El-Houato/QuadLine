@@ -493,4 +493,20 @@ public class Level implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
+	public void reloadLevel() {
+		// Clear the graph and tiles
+		this.graph.clear();
+		this.tiles = new Tile[getSize()][getSize()];
+
+		// Reload the level
+		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+
+		loadTiles(reader);
+		linkRotationTiles(reader);
+		loadSegments(reader);
+
+		this.bindTiles();
+	}
+
 }

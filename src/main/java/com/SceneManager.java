@@ -5,6 +5,7 @@ import javax.swing.*;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.json.JSONFileManager;
 import com.util.sound.SoundManager;
 import com.view.HomeView;
 import com.util.sound.SoundManager.MusicScene;
@@ -28,8 +29,8 @@ public class SceneManager extends JFrame implements Observable {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        int width = (int) (1920 * 0.6);
-        int height = (int) (1080 * 0.6);
+        int width = readWidth();
+        int height = readHeight();
         setSize(width, height);
 
         int minWidth = (int) (1920 * 0.4);
@@ -97,4 +98,15 @@ public class SceneManager extends JFrame implements Observable {
         return this.gameState;
     }
 
+    private static int readHeight() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int height = (int) reader.read("settings.dimension.height");
+        return height;
+    }
+
+    private static int readWidth() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int width = (int) reader.read("settings.dimension.width");
+        return width;
+    }
 }
