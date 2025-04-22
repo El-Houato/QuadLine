@@ -71,6 +71,7 @@ public class Tile implements Observable, Verbose {
 
 	protected ArrayList<QuadLineNode> nodes; // UP, LEFT, DOWN, RIGHT
 	private final List<Observer> observers = new ArrayList<>();
+	protected String type = "INERT";
 
 	public Tile(int i, int j, int sides) {
 		this.pos = new int[] { i, j }; // Set tile position
@@ -81,7 +82,7 @@ public class Tile implements Observable, Verbose {
 	}
 
 	// Getters
-	public String getType() { return "INERT"; }
+	public String getType() { return this.type; }
 	public int[] getPos() { return this.pos; }
 	public int getIPos() { return this.pos[0]; }
 	public int getJPos() { return this.pos[1]; }
@@ -91,10 +92,9 @@ public class Tile implements Observable, Verbose {
 	public ImageIcon getIcon() {
 		return ImageLoader.getImage(getType());
 	}
-	
-	public void setIcon(String type) {
-		ImageLoader.getImage(type);
-		System.out.println("Type de l'image: " + this.getIcon());
+
+	public void setType(String t) {
+		this.type = t;
 	}
 
 	/**

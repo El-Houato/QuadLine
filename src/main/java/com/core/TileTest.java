@@ -14,7 +14,7 @@ public class TileTest {
     public static void main(String[] args) {
         Tile baseTile = new RotationTile(0, 0, 4);
         
-        Tile fragileTile = new FragileTile(baseTile, 1);
+        Tile fragileTile = new FragileTile(baseTile, 2);
         
         System.out.println("État initial de la tuile fragile:");
         System.out.println("Type: " + fragileTile.getType());
@@ -26,6 +26,7 @@ public class TileTest {
             System.out.println("\n--- Exécution " + (i + 1) + " ---");
 			QuadLineGraph g = new QuadLineGraph();
             fragileTile.execute(g, new UndoRedoModel(g));
+            System.out.println("Utilisations restantes: " + ((FragileTile) fragileTile).getUsesLeft());
         }
 
         System.out.println("\nÉtat de la tuile fragile après 4 exécutions:");

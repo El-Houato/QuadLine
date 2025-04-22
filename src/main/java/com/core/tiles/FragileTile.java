@@ -24,7 +24,7 @@ public class FragileTile extends TileDecorator {
             super.execute(g, undoRedo);
         }
 		else if (this.usesLeft == 0){
-			this.setIcon("INERT");
+			this.setType("INERT");
 		}
         System.out.println("Type de l'image: " + this.getIcon().toString());
     }
@@ -35,8 +35,8 @@ public class FragileTile extends TileDecorator {
     }
 
     @Override
-    public void setIcon(String type) {
-        super.setIcon(type);
+    public void setType(String t){
+        super.setType(t);
     }
 
 }

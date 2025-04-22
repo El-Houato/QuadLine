@@ -45,6 +45,7 @@ public class TranslationTile extends Tile {
 				res = "TRANSLATION-RIGHT";
 				break;
 		}
+		this.type = res;
 		return res;
 	}
 

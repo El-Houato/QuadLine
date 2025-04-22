@@ -26,9 +26,8 @@ public abstract class TileDecorator extends Tile {
     }
 
     @Override
-    public void setIcon(String type) {
-        this.decoratedTile.setIcon(type);
-        System.out.println("Icône dans le décorateur mise à jour avec le type : " + this.decoratedTile.getIcon());
+    public void setType(String t){
+        this.decoratedTile.setType(t);
     }
     
     @Override

@@ -9,12 +9,8 @@ public class RotationTile extends Tile {
 
 	public RotationTile(int i, int j, int sides) {
 		super(i, j, sides);
+		this.type = "ROTATION";
 	}
-
-	//Getters:
-	@Override
-	public String getType() { return "ROTATION"; }
-
 
 	// TransitionTile logic
 	@Override
