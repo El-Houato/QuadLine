@@ -19,6 +19,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.SwingUtilities;
 
 // Java utils
 import java.util.ArrayList;
@@ -135,11 +136,78 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 				if (i < 0 || j < 0 || i >= size || j >= size) return;
 
 				System.out.println("(" + i + ", " + j + ")");
-				notifyObservers(LevelEditorView.this, new int[]{i, j}, "tile-placed");
+
+				if (SwingUtilities.isLeftMouseButton(e)) {
+					notifyObservers(LevelEditorView.this, new int[]{i, j}, "tile-placed");
+				}
+
+				if (SwingUtilities.isRightMouseButton(e)) {
+					if (LevelEditorView.this.model.getTile(i, j) == null) return;
+
+					LevelEditorView.this.displayMenuPanel(e.getPoint());
+				}
 			}
 		});
 
 		this.levelSection.add(this.levelComponent, BorderLayout.CENTER);
+	}
+
+	private void displayMenuPanel(Point point) {
+		JPopupMenu popup = new JPopupMenu();
+
+		// FIRST SECTION
+		JMenuItem infoItem = new JMenuItem("Afficher infos");
+		infoItem.addActionListener(e -> {
+			System.out.println("Afficher infos de la tuile cliquée");
+		});
+
+		popup.add(infoItem);
+
+		popup.addSeparator();
+
+		// SECOND SECTION
+		JMenu rotateSubMenu = new JMenu("Rotate");
+		JMenuItem rotLeft = new JMenuItem("Clockwise");
+		JMenuItem rotRight = new JMenuItem("Counter clockwise");
+
+		rotLeft.addActionListener(e -> notifyObservers(this, "LEFT", "rotate-tile"));
+		rotRight.addActionListener(e -> notifyObservers(this, "RIGHT", "rotate-tile"));
+
+		rotateSubMenu.add(rotLeft);
+		rotateSubMenu.add(rotRight);
+
+		popup.add(rotateSubMenu);
+
+		JMenu addSegmentSubMenu = new JMenu("ADD/DEL Segment");
+		JMenuItem segmentTop = new JMenuItem("UP");
+		JMenuItem segmentRight = new JMenuItem("RIGHT");
+		JMenuItem segmentBottom = new JMenuItem("DOWN");
+		JMenuItem segmentLeft = new JMenuItem("LEFT");
+
+		segmentTop.addActionListener(e -> notifyObservers(this, "UP", "toogle-segment"));
+		segmentRight.addActionListener(e -> notifyObservers(this, "RIGHT", "toogle-segment"));
+		segmentBottom.addActionListener(e -> notifyObservers(this, "BOTTOM", "toogle-segment"));
+		segmentLeft.addActionListener(e -> notifyObservers(this, "LEFT", "toogle-segment"));
+
+		addSegmentSubMenu.add(segmentTop);
+		addSegmentSubMenu.add(segmentRight);
+		addSegmentSubMenu.add(segmentBottom);
+		addSegmentSubMenu.add(segmentLeft);
+
+		popup.add(addSegmentSubMenu);
+
+		popup.addSeparator();
+
+		// THIRD SECTION
+		JMenuItem deleteItem = new JMenuItem("Delete tile");
+		deleteItem.addActionListener(e -> {
+			System.out.println("Suppression de la tuile");
+			notifyObservers(this, point, "delete-tile");
+		});
+
+		popup.add(deleteItem);
+
+		popup.show(levelComponent, point.x, point.y);
 	}
 
 	private void initInventory() {
