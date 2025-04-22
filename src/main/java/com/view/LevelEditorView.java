@@ -144,7 +144,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 				if (SwingUtilities.isRightMouseButton(e)) {
 					if (LevelEditorView.this.model.getTile(i, j) == null) return;
 
-					LevelEditorView.this.displayMenuPanel(e.getPoint());
+					LevelEditorView.this.displayMenuPanel(e.getPoint(), i, j);
 				}
 			}
 		});
@@ -152,7 +152,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		this.levelSection.add(this.levelComponent, BorderLayout.CENTER);
 	}
 
-	private void displayMenuPanel(Point point) {
+	private void displayMenuPanel(Point point, int i, int j) {
 		JPopupMenu popup = new JPopupMenu();
 
 		// FIRST SECTION
@@ -167,11 +167,11 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 		// SECOND SECTION
 		JMenu rotateSubMenu = new JMenu("Rotate");
-		JMenuItem rotLeft = new JMenuItem("Clockwise");
-		JMenuItem rotRight = new JMenuItem("Counter clockwise");
+		JMenuItem rotRight = new JMenuItem("Clockwise");
+		JMenuItem rotLeft = new JMenuItem("Counter clockwise");
 
-		rotLeft.addActionListener(e -> notifyObservers(this, "LEFT", "rotate-tile"));
-		rotRight.addActionListener(e -> notifyObservers(this, "RIGHT", "rotate-tile"));
+		rotRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-right"));
+		rotLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-left"));
 
 		rotateSubMenu.add(rotLeft);
 		rotateSubMenu.add(rotRight);
@@ -184,10 +184,10 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		JMenuItem segmentBottom = new JMenuItem("DOWN");
 		JMenuItem segmentLeft = new JMenuItem("LEFT");
 
-		segmentTop.addActionListener(e -> notifyObservers(this, "UP", "toogle-segment"));
-		segmentRight.addActionListener(e -> notifyObservers(this, "RIGHT", "toogle-segment"));
-		segmentBottom.addActionListener(e -> notifyObservers(this, "BOTTOM", "toogle-segment"));
-		segmentLeft.addActionListener(e -> notifyObservers(this, "LEFT", "toogle-segment"));
+		segmentTop.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-up"));
+		segmentRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-right"));
+		segmentBottom.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-bottom"));
+		segmentLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-left"));
 
 		addSegmentSubMenu.add(segmentTop);
 		addSegmentSubMenu.add(segmentRight);
@@ -268,8 +268,9 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 	@Override
 	public void update(Observable o, Object arg, String action) {
 		if (o instanceof LevelEditorModel) {
-			if (arg instanceof Tile[][]) {
-				if (action.equals("tile-updated")) this.levelComponent.repaint();
+			if (action.equals("tile-updated")) {
+				System.out.println("Repainted");
+				this.levelComponent.repaint();
 			}
 
 			// if (arg instanceof Tile) {

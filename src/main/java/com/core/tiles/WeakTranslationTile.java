@@ -7,10 +7,12 @@ import java.util.ArrayList;
 
 import javax.swing.ImageIcon;
 
-import com.core.graph.*;
-public class WeakTranslationTile extends Tile{
+import com.core.tiles.behaviour.Rotatable;
 
-    private final Tile.Direction direction;
+import com.core.graph.*;
+
+public class WeakTranslationTile extends Tile implements Rotatable {
+    private Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 
 	public WeakTranslationTile(int i, int j, int sides, Tile.Direction dir) {
@@ -51,6 +53,11 @@ public class WeakTranslationTile extends Tile{
     public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
     }
+
+    // Setters
+	public void setDirection(Tile.Direction dir) {
+		this.direction = dir;
+	}
 
     @Override
 	public void bind(QuadLineGraph g) {

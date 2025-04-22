@@ -6,6 +6,7 @@ import com.util.Observable;
 
 // Own packages core
 import com.core.tiles.*;
+import com.core.tiles.behaviour.Rotatable;
 
 // Java utils
 import java.util.ArrayList;
@@ -44,10 +45,32 @@ public class LevelEditorModel implements Observable {
 		}
 	}
 
+	// Level editor logic
 	public void setCurrentTile(Class<? extends Tile> tile) {
 		this.currentTile = tile;
 		notifyObservers(this, null, "current-tile-updated");
 	}
+
+	public void rotateTileRight(int i, int j) {
+		System.out.println("rotateTileRight");
+		if (this.tiles[i][j] instanceof Rotatable) {
+			((Rotatable) this.tiles[i][j]).rotateRight();
+			notifyObservers(this, null, "tile-updated");
+		}
+	}
+
+	public void rotateTileLeft(int i, int j) {
+		System.out.println("rotateTileLeft");
+		if (this.tiles[i][j] instanceof Rotatable) {
+			((Rotatable) this.tiles[i][j]).rotateLeft();
+			notifyObservers(this, null, "tile-updated");
+		}
+	}
+
+	public void toogleSegmentUp(int i, int j) { }
+	public void toogleSegmentRight(int i, int j) { }
+	public void toogleSegmentBottom(int i, int j) { }
+	public void toogleSegmentLeft(int i, int j) { }
 
 	// Observable interface
 	@Override

@@ -31,11 +31,37 @@ public class LevelEditorController implements Observer {
 				}
 			}
 
-			if (action.equals("tile-placed")) {
-				if (arg instanceof int[]) {
-					final int[] pos = (int[]) arg;
+			if (arg instanceof int[]) {
+				final int[] pos = (int[]) arg;
 
+				if (action.equals("tile-placed")) {
 					this.model.setTile(pos[0], pos[1]);
+				}
+
+				// Rotate
+				if (action.equals("rotate-tile-left")) {
+					this.model.rotateTileLeft(pos[0], pos[1]);
+				}
+
+				if (action.equals("rotate-tile-right")) {
+					this.model.rotateTileRight(pos[0], pos[1]);
+				}
+
+				// Add ans delete segment
+				if (action.equals("toogle-segment-up")) {
+					this.model.toogleSegmentUp(pos[0], pos[1]);
+				}
+
+				if (action.equals("toogle-segment-right")) {
+					this.model.toogleSegmentRight(pos[0], pos[1]);
+				}
+
+				if (action.equals("toogle-segment-bottom")) {
+					this.model.toogleSegmentBottom(pos[0], pos[1]);
+				}
+
+				if (action.equals("toogle-segment-left")) {
+					this.model.toogleSegmentLeft(pos[0], pos[1]);
 				}
 			}
 		}
