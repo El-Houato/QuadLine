@@ -18,6 +18,10 @@ public class WeakTranslationTile extends Tile{
 
 		this.direction = dir;
 	}
+
+	public WeakTranslationTile(int i, int j, int sides) {
+		this(i, j, sides, Tile.Direction.RIGHT);
+	}
     
 	public Tile.Direction getDirection() {
 		return this.direction;

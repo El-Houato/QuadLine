@@ -17,7 +17,7 @@ public class LevelEditorModel implements Observable {
 	private Tile[][] tiles;
 	private final int size = 7;
 
-	private Tile currentTile;
+	private Class<? extends Tile> currentTile;
 
 	public LevelEditorModel() {
 		this.tiles = new Tile[this.size][this.size];
@@ -32,12 +32,20 @@ public class LevelEditorModel implements Observable {
 
 	// Setters
 	public void setTile(int i, int j) {
-		this.tiles[i][j] = currentTile;
-		notifyObservers(this, this.tiles, "tile-updated");
+		if (currentTile == null) return;
+
+		try {
+			this.tiles[i][j] = currentTile.getConstructor(int.class, int.class, int.class)
+			.newInstance(i, j, this.size);
+			
+			notifyObservers(this, this.tiles, "tile-updated");
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	public void setCurrentTile(Class<? extends Tile> tile) {
-		// this.currentTile = tile;
+		this.currentTile = tile;
 		notifyObservers(this, null, "current-tile-updated");
 	}
 

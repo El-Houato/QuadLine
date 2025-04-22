@@ -114,7 +114,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				// TODO: Recalculate coords
-				final int i = ((int) e.getPoint().getX()) / LevelEditorView.this.tileSize;
+				final int i = ((int) e.getPoint().getX()) / LevelEditorView.this.tileSize - 4;
 				final int j = ((int) e.getPoint().getY()) / LevelEditorView.this.tileSize;
 
 				System.out.println("(" + i + ", " + j + ")");

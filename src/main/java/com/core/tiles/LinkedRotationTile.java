@@ -11,6 +11,10 @@ public class LinkedRotationTile extends Tile {
 		super(i, j, sides);
 		this.linkedTile = t;
 	}
+
+    public LinkedRotationTile(int i, int j, int sides) {
+        this(i, j, sides, null);
+    }
     
     public void setLinkedTile(Tile linkedTile) {
         this.linkedTile = linkedTile;

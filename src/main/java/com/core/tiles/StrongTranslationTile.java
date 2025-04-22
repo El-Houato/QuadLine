@@ -22,6 +22,10 @@ public class StrongTranslationTile extends Tile {
 		this.direction = dir;
 	}
 
+	public StrongTranslationTile(int i, int j, int sides) {
+		this(i, j, sides, Tile.Direction.RIGHT);
+	}
+
 	// Getters
 	public Tile.Direction getDirection() {
 		return this.direction;
