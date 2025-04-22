@@ -1,13 +1,9 @@
 {
-    "settings":{
-        "dimension":{
-            "width": 800,
-            "height": 600
-        },
-        "audio":{
-            "music": 100,
-            "effect" : 100
-        },
-        "theme": "Default"
-    }
+	"settings": {
+		"dimension": {
+			"width": 1920,
+			"height": 1080
+		},
+		"theme": "Christmas"
+	}
 }
