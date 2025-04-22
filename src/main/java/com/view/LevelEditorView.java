@@ -135,8 +135,6 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 				if (i < 0 || j < 0 || i >= size || j >= size) return;
 
-				System.out.println("(" + i + ", " + j + ")");
-
 				if (SwingUtilities.isLeftMouseButton(e)) {
 					notifyObservers(LevelEditorView.this, new int[]{i, j}, "tile-placed");
 				}
@@ -158,7 +156,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		// FIRST SECTION
 		JMenuItem infoItem = new JMenuItem("Afficher infos");
 		infoItem.addActionListener(e -> {
-			System.out.println("Afficher infos de la tuile cliquée");
+			// System.out.println("Afficher infos de la tuile cliquée");
 		});
 
 		popup.add(infoItem);
@@ -201,8 +199,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		// THIRD SECTION
 		JMenuItem deleteItem = new JMenuItem("Delete tile");
 		deleteItem.addActionListener(e -> {
-			System.out.println("Suppression de la tuile");
-			notifyObservers(this, point, "delete-tile");
+			notifyObservers(this, new int[]{i, j}, "tile-deleted");
 		});
 
 		popup.add(deleteItem);
@@ -269,7 +266,6 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 	public void update(Observable o, Object arg, String action) {
 		if (o instanceof LevelEditorModel) {
 			if (action.equals("tile-updated")) {
-				System.out.println("Repainted");
 				this.levelComponent.repaint();
 			}
 

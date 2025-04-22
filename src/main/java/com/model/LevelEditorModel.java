@@ -52,7 +52,6 @@ public class LevelEditorModel implements Observable {
 	}
 
 	public void rotateTileRight(int i, int j) {
-		System.out.println("rotateTileRight");
 		if (this.tiles[i][j] instanceof Rotatable) {
 			((Rotatable) this.tiles[i][j]).rotateRight();
 			notifyObservers(this, null, "tile-updated");
@@ -60,7 +59,6 @@ public class LevelEditorModel implements Observable {
 	}
 
 	public void rotateTileLeft(int i, int j) {
-		System.out.println("rotateTileLeft");
 		if (this.tiles[i][j] instanceof Rotatable) {
 			((Rotatable) this.tiles[i][j]).rotateLeft();
 			notifyObservers(this, null, "tile-updated");
@@ -71,6 +69,11 @@ public class LevelEditorModel implements Observable {
 	public void toogleSegmentRight(int i, int j) { }
 	public void toogleSegmentBottom(int i, int j) { }
 	public void toogleSegmentLeft(int i, int j) { }
+
+	public void deleteTile(int i, int j) {
+		this.tiles[i][j] = null;
+		notifyObservers(this, null, "tile-updated");
+	}
 
 	// Observable interface
 	@Override

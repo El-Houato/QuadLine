@@ -63,6 +63,10 @@ public class LevelEditorController implements Observer {
 				if (action.equals("toogle-segment-left")) {
 					this.model.toogleSegmentLeft(pos[0], pos[1]);
 				}
+
+				if (action.equals("tile-deleted")) {
+					this.model.deleteTile(pos[0], pos[1]);
+				}
 			}
 		}
 	}
