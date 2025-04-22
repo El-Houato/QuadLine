@@ -31,7 +31,7 @@ public class LevelEditorModel implements Observable {
 	public Tile getTile(int i, int j) { return this.tiles[i][j]; }
 
 	// Setters
-	public void setTile(Tile tile, int i, int j) {
+	public void setTile(int i, int j) {
 		this.tiles[i][j] = currentTile;
 		notifyObservers(this, this.tiles, "tile-updated");
 	}

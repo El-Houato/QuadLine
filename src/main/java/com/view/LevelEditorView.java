@@ -110,6 +110,19 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			}
 		};
 
+		this.levelComponent.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				// TODO: Recalculate coords
+				final int i = ((int) e.getPoint().getX()) / LevelEditorView.this.tileSize;
+				final int j = ((int) e.getPoint().getY()) / LevelEditorView.this.tileSize;
+
+				System.out.println("(" + i + ", " + j + ")");
+
+				notifyObservers(LevelEditorView.this, new int[]{i, j}, "tile-placed");
+			}
+		});
+
 		this.levelSection.add(this.levelComponent, BorderLayout.CENTER);
 	}
 

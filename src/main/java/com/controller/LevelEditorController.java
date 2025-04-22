@@ -30,6 +30,21 @@ public class LevelEditorController implements Observer {
 					}
 				}
 			}
+
+			if (action.equals("tile-placed")) {
+				if (arg instanceof int[]) {
+					final int[] pos = (int[]) arg;
+
+					if (pos[0] < 0 || pos[0] > 6) {
+						throw new RuntimeException("Click coordinates (X) are to high or to low.");
+					}
+					if (pos[1] < 0 || pos[1] > 6) {
+						throw new RuntimeException("Click coordinates (Y) are to high or to low.");
+					}
+
+					this.model.setTile(pos[0], pos[1]);
+				}
+			}
 		}
 	}
 }
