@@ -75,7 +75,8 @@ public class LevelEditorModel implements Observable {
 	private void toogleSegment(int i, int j, int segPos) {
 		final Tile tile = this.level.getTile(j, i);
 
-		if (tile == null || tile.getEdge(segPos) == null) return;
+		// if (tile == null || tile.getEdge(segPos) == null) return; // In case of
+		if (tile == null) return;
 
 		if (tile.getEdge(segPos).getCurrentContent() != null) tile.getEdge(segPos).setContent(null);
 		else tile.getEdge(segPos).setContent(new Segment(SegmentType.ZERO, false));
@@ -99,8 +100,38 @@ public class LevelEditorModel implements Observable {
 		this.toogleSegment(i, j, 1);
 	}
 
+	public void deleteAdjascentSegments(int i, int j) {
+		// Delete all segments around the tile if there is no tile around
+
+		final Tile tile = this.level.getTile(j, i);
+		Tile adjascentTile = null;
+
+		if (tile == null) return;
+
+		// Up
+		adjascentTile = this.level.getTile(j - 1, i);
+		if (adjascentTile == null) tile.getEdge(0).setContent(null);
+
+		// Right
+		adjascentTile = this.level.getTile(j, i + 1);
+		if (adjascentTile == null) tile.getEdge(3).setContent(null);
+
+		// Down
+		adjascentTile = this.level.getTile(j + 1, i);
+		if (adjascentTile == null) tile.getEdge(2).setContent(null);
+
+		// // Left
+		adjascentTile = this.level.getTile(j, i - 1);
+		if (adjascentTile == null) tile.getEdge(1).setContent(null);
+	}
+
 	public void deleteTile(int i, int j) {
+		// FIRST: Delete adjascents segments
+		// SECOND: Delete tile
+
+		this.deleteAdjascentSegments(i, j);
 		this.level.setTile(null, j, i);
+
 		notifyObservers(this, null, "tile-updated");
 	}
 
