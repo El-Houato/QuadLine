@@ -1,6 +1,5 @@
 package com.view.components;
 
-import com.core.graph.QuadLineNode;
 import com.core.tiles.Tile;
 
 import javax.swing.*;
@@ -8,7 +7,7 @@ import java.awt.*;
 
 public class TileComponent {
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
-		g2d.setColor(Color.BLACK);
+		g2d.setColor(Color.WHITE);
 		g2d.setStroke(new BasicStroke(2));
 		g2d.drawRect(
 			coordX,

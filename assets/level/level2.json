@@ -1,33 +1,34 @@
 {
 	"Segment1": {
-      "x": 2,
-      "y": 5,
-	  "isHeavy": false,
-	  "segmenttype": 0
-  	},
+		"x": 2,
+		"y": 5,
+		"isHeavy": false,
+		"segmenttype": 1
+	},
 	"Segment2": {
-      "x": 1,
-      "y": 4,
-	  "isHeavy": false,
-	  "segmenttype": 0
-  	},
+		"x": 1,
+		"y": 4,
+		"isHeavy": false,
+		"segmenttype": 2
+	},
 	"Segment3": {
-      "x": 7,
-      "y": 4,
-	  "isHeavy": false,
-	  "segmenttype": 4
-  	},
+		"x": 7,
+		"y": 4,
+		"isHeavy": false,
+		"segmenttype": 4
+	},
 	"Segment4": {
-      "x": 4,
-      "y": 7,
-	  "isHeavy": false,
-	  "segmenttype": 4
-  	},
+		"x": 4,
+		"y": 7,
+		"isHeavy": false,
+		"segmenttype": 4
+	},
 	"tile1": {
 		"i": 1,
 		"j": 2,
 		"tiletype": "strongtranslation",
 		"direction": "DOWN",
+		"directionType": "DIRECT",
 		"sides": [
 			{
 				"type": 0,
@@ -45,7 +46,7 @@
 				"isLocked": false
 			},
 			{
-				"type": 0,
+				"type": 1,
 				"isGarage": true,
 				"isLocked": true
 			}
@@ -83,7 +84,7 @@
 		"i": 2,
 		"j": 2,
 		"tiletype": "rotation",
-		"direction": "DIRECT",
+		"directionType": "DIRECT",
 		"sides": [
 			{
 				"type": 0,
@@ -91,7 +92,7 @@
 				"isLocked": false
 			},
 			{
-				"type": 0,
+				"type": 2,
 				"isGarage": true,
 				"isLocked": true
 			},

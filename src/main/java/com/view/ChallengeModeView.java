@@ -5,6 +5,8 @@ import javax.swing.*;
 
 import com.util.Observable;
 import com.util.Observer;
+import com.util.ThemeObserver;
+import com.util.theme.Theme;
 import com.view.components.CustomButton;
 import com.view.components.ImagePanel;
 
@@ -16,7 +18,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ChallengeModeView extends JPanel implements Observable {
+public class ChallengeModeView extends JPanel implements Observable, ThemeObserver {
     private final int NUMBER_OF_LEVELS = 100; // Total number of levels
     private final int LEVELS_PER_PAGE = 20; // Levels per page
     private final int LEVELS_PER_ROW = 5; // Levels per row
@@ -33,9 +35,9 @@ public class ChallengeModeView extends JPanel implements Observable {
         // Create the center panel with level buttons
         BufferedImage background = null;
         try {
-            background = ImageIO.read(new File("assets/image/blackCubeBackground.jpg"));
+            background = ImageIO.read(new File("assets/image/DefaultBackground.png"));
         } catch (Exception e) {
-            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+            throw new RuntimeException("Chargement de l'image de fond du mode Challenge : echec");
         }
         ImagePanel mainPanel = new ImagePanel(background);
         mainPanel.setLayout(new BorderLayout());
@@ -174,10 +176,12 @@ public class ChallengeModeView extends JPanel implements Observable {
         int endLevel = Math.min(startLevel + LEVELS_PER_PAGE, NUMBER_OF_LEVELS);
 
         for (int i = startLevel; i < endLevel; i++) {
-            CustomButton button = new CustomButton("" + (i + 1));
+            int levelNumber = i+1;
+            CustomButton button = new CustomButton("" + (levelNumber));
             button.setPreferredSize(new Dimension(80, 80));
-            button.putClientProperty("action", "LEVEL_" + (i + 1));
-            button.addActionListener(e -> notifyObservers(this, button, "CHANGE_LEVEL"));
+            button.putClientProperty("action", (levelNumber));
+            button.addActionListener(e -> notifyObservers(this, button, "LOAD_LEVEL"));
+
             gbc.gridx = (i - startLevel) % LEVELS_PER_ROW;
             gbc.gridy = (i - startLevel) / LEVELS_PER_ROW;
             centerPanel.add(button, gbc);
@@ -196,4 +200,28 @@ public class ChallengeModeView extends JPanel implements Observable {
     public List<Observer> getObservers() {
         return observers;
     }
+
+    @Override
+    public void onThemeChanged(Theme newTheme) {
+        Component comp = this.getComponent(0);
+        if (comp instanceof ImagePanel) {
+            ImagePanel imagePanel = (ImagePanel) comp;
+            imagePanel.setBackgroundImage(newTheme.getBackgroundImage());
+        }
+
+
+        Component northComponent = ((BorderLayout) getLayout()).getLayoutComponent(BorderLayout.NORTH);
+        if (northComponent instanceof JLabel) {
+            JLabel titleJLabel = (JLabel) northComponent;
+            titleJLabel.setForeground(newTheme.getTitleColor());
+            titleJLabel.setFont(newTheme.getTitleFont());
+        }
+
+        prevButton.setIcon(newTheme.getPrevButtonIcon());
+        nextButton.setIcon(newTheme.getNextButtonIcon());
+
+        revalidate();
+        repaint();
+    }
+
 }

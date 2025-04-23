@@ -5,20 +5,41 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.SceneManager;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.ThemeObserver;
+import com.util.json.JSONFileManager;
 import com.util.sound.SoundManager;
+import com.util.theme.ChristmasTheme;
+import com.util.theme.DefaultTheme;
+import com.util.theme.HalloweenTheme;
+import com.util.theme.Theme;
+import com.util.theme.ThemeManager;
+import com.util.theme.ValentineTheme;
 import com.view.components.CustomSpinner;
 
-public class SettingsView extends JPanel implements Observable {
+public class SettingsView extends JPanel implements Observable, ThemeObserver {
     private SceneManager sceneManager;
+    private ThemeManager themeManager;
     private JLabel title;
     private JSlider musicSlider;
     private JSlider soundSlider;
+
+    private JComboBox<String> themeComboBox;
+
     private CustomSpinner<Dimension> dimensionSpinner;
     private final List<Observer> observers = new ArrayList<>();
+
+    private final Map<String, Theme> availableThemes = Map.of(
+    "Default", new DefaultTheme(),
+    "Christmas", new ChristmasTheme(),
+    "Halloween", new HalloweenTheme(),
+    "Valentine", new ValentineTheme()
+    );
+
 
     // Liste des tailles de fenêtres
     private final ArrayList<Dimension> screenSizes = new ArrayList<>(
@@ -29,8 +50,10 @@ public class SettingsView extends JPanel implements Observable {
                     new Dimension(1920, 1080) // Résolution Full HD pour l'exemple
             ));
 
-    public SettingsView(SceneManager sceneManager) {
+    public SettingsView(SceneManager sceneManager, ThemeManager themeManager) {
         this.sceneManager = sceneManager;
+        this.themeManager = themeManager;
+
         // Fond dégradé, marges et layout vertical
         setOpaque(false);
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -56,9 +79,9 @@ public class SettingsView extends JPanel implements Observable {
         dimensionLabel.setAlignmentX(CENTER_ALIGNMENT);
         spinnerPanel.add(dimensionLabel);
         spinnerPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-
         dimensionSpinner = new CustomSpinner<>(
                 screenSizes,
+                getMatchingDimensionFromList(),
                 (newDimension) -> {
                     if (newDimension.width == 1920 && newDimension.height == 1080) {
                         goFullScreen(this.sceneManager);
@@ -66,6 +89,7 @@ public class SettingsView extends JPanel implements Observable {
                         this.sceneManager.setSize(newDimension);
                         this.sceneManager.setLocationRelativeTo(null);
                     }
+                    SaveDimension(newDimension.width, newDimension.height);
                 },
                 (dimension) -> dimension.width + " x " + dimension.height);
         spinnerPanel.add(dimensionSpinner);
@@ -139,6 +163,42 @@ public class SettingsView extends JPanel implements Observable {
         exitPanel.add(exitButton);
         add(exitPanel);
 
+         //!THEME
+        JPanel themePanel = new JPanel();
+        themePanel.setOpaque(false);
+        themePanel.setLayout(new BoxLayout(themePanel, BoxLayout.Y_AXIS));
+        themePanel.setBorder(new EmptyBorder(10, 0, 20, 0));
+
+        JLabel themeLabel = new JLabel("Select Theme", JLabel.CENTER);
+        themeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 18));
+        themeLabel.setForeground(Color.WHITE);
+        themeLabel.setAlignmentX(CENTER_ALIGNMENT);
+        themePanel.add(themeLabel);
+        themePanel.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        themeComboBox = new JComboBox<>(
+            availableThemes.keySet().toArray(new String[0])
+        );
+        themeComboBox.setMaximumSize(new Dimension(200, 30));
+        themeComboBox.setAlignmentX(CENTER_ALIGNMENT);
+        themePanel.add(themeComboBox);
+        themePanel.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        themeComboBox.addActionListener(e -> {
+            String selected = (String) themeComboBox.getSelectedItem();
+            SaveTheme(selected);
+            Theme selectedTheme = availableThemes.get(selected);
+            this.themeManager.setTheme(selectedTheme);
+        });
+        add(themePanel);
+
+        // -- Définir le thème par défaut au démarrage
+        String defaultThemeName = readTheme(); // adapte si nécessaire
+        themeComboBox.setSelectedItem(defaultThemeName);
+        Theme defaultTheme = availableThemes.get(defaultThemeName);
+        if (defaultTheme != null) {
+            this.themeManager.setTheme(defaultTheme);
+        }
     }
 
     private JSlider createStyledSlider(int initialValue) {
@@ -185,5 +245,63 @@ public class SettingsView extends JPanel implements Observable {
     @Override
     public List<Observer> getObservers() {
         return observers;
+    }
+
+    @Override
+    public void onThemeChanged(Theme newTheme) {
+        setBackground(newTheme.getButtonColor());
+        title.setForeground(newTheme.getTitleColor());
+
+        // Trouver le nom du thème sélectionné
+        availableThemes.forEach((name, theme) -> {
+            if (theme.getClass().equals(newTheme.getClass())) {
+                themeComboBox.setSelectedItem(name);
+            }
+        });
+    
+        repaint();
+    }
+
+    private Dimension getMatchingDimensionFromList() {
+        Dimension current = new Dimension(readWidth(), readHeight());
+        for (Dimension dim : screenSizes) {
+            if (dim.width == current.width && dim.height == current.height) {
+                return dim;
+            }
+        }
+        return screenSizes.get(0); // fallback
+    }
+    
+    
+
+    private static String readTheme() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        String theme = (String) reader.read("settings.theme");
+        return theme;
+    }
+
+    private void SaveDimension(int width, int height){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.dimension.width", width);
+        writer.writeLine("settings.dimension.height", height);
+    }
+
+    private void SaveTheme(String theme){
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.theme", theme);
+    }
+
+    private static int readHeight() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int height = (int) reader.read("settings.dimension.height");
+        return height;
+    }
+
+    private static int readWidth() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        int width = (int) reader.read("settings.dimension.width");
+        return width;
     }
 }

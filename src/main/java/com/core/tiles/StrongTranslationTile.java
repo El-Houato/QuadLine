@@ -5,7 +5,6 @@ import javax.swing.ImageIcon;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.Level;
 import com.core.graph.*;
 
 import com.view.ui.ImageLoader;
@@ -14,7 +13,6 @@ import java.util.ArrayList;
 
 public class StrongTranslationTile extends Tile {
 	private final Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
 
 	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
@@ -32,16 +30,16 @@ public class StrongTranslationTile extends Tile {
 		String res = "";
 		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "STRONG-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "STRONG-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "STRONG-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "STRONG-TRANSLATION-RIGHT";
 				break;
 		}
 		return res;
@@ -117,12 +115,12 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 
@@ -134,12 +132,12 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 
@@ -151,19 +149,19 @@ public class StrongTranslationTile extends Tile {
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_STRONG_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_STRONG_TRANSLATION),
 					first);
 		}
 	}
 
 	@Override
 	public void execute(QuadLineGraph g) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION));
 		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }
