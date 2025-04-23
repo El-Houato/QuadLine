@@ -53,27 +53,36 @@ public class Level implements Observable, Verbose {
 		this.log("New level created.");
 	}
 
+	// Getters
 	public QuadLineGraph getGraph() {
 		return this.graph;
 	}
 
 	public int getSize() {
-		return tiles.length;
+		return this.tiles.length;
 	}
 
 	public Tile getTile(int i, int j) {
-		return tiles[i][j];
+		return this.tiles[i][j];
 	}
 
 	public Stack<GraphLabel> getUndo() {
 		return this.undo;
 	}
-	public void setUndo(Stack<GraphLabel> undo) {
-        this.undo = undo;
-    }
+
 	public Stack<GraphLabel> getRedo() {
 		return this.redo;
 	}
+
+	// Setters
+	public void setTile(Tile tile, int i, int j) {
+		this.tiles[i][j] = tile;
+	}
+
+	public void setUndo(Stack<GraphLabel> undo) {
+        this.undo = undo;
+    }
+
 	public void setRedo(Stack<GraphLabel> redo) {
         this.redo = redo;
     }
