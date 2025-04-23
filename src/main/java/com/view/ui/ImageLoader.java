@@ -19,6 +19,7 @@ public class ImageLoader {
         images.put("STRONG-TRANSLATION-LEFT", new ImageIcon(path + "STRONG_LEFT.png"));
         images.put("STRONG-TRANSLATION-RIGHT", new ImageIcon(path + "STRONG_RIGHT.png"));
         images.put("TRIANGLE", new ImageIcon(path + "TRIANGLE.png"));
+        images.put("HEXAGON", new ImageIcon(path + "HEX.png"));
         images.put("LINKED_ROTATION", new ImageIcon(path + "LINKED_ROTATION.png"));
     }
     
