@@ -96,7 +96,7 @@ public class Tile implements Observable, Verbose {
 	public QuadLineNode[] getEdges() {
 		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
-		for (int i = 0; i < this.sides; i++) {
+		for (int i = 0; i < this.nodes.size(); i++) {
 			nodes[i] = this.nodes.get(i);
 		}
 

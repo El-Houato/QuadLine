@@ -8,6 +8,7 @@ import com.util.Observable;
 import com.core.Level;
 import com.core.tiles.*;
 import com.core.tiles.behaviour.Rotatable;
+import com.core.segments.*;
 
 // Java utils
 import java.util.ArrayList;
@@ -33,20 +34,16 @@ public class LevelEditorModel implements Observable {
 	// Getters
 	public int getSize() { return this.size; }
 	
-	public Tile getTile(int i, int j) { return this.level.getTile(i, j); }
+	public Tile getTile(int i, int j) { return this.level.getTile(j, i); }
 
 	// Setters
 	public void setTile(int i, int j) {
 		if (currentTile == null) return;
 
 		try {
-			this.level.setTile(
-				currentTile
-				.getConstructor(int.class, int.class, int.class)
-				.newInstance(i * 2, j * 2, this.size),
-
-				i,
-				j
+			this.level.addTile(
+				currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size),
+				new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}}
 			);
 			
 			notifyObservers(this, null, "tile-updated");
@@ -62,26 +59,48 @@ public class LevelEditorModel implements Observable {
 	}
 
 	public void rotateTileRight(int i, int j) {
-		if (this.level.getTile(i, j) instanceof Rotatable) {
-			((Rotatable) this.level.getTile(i, j)).rotateRight();
+		if (this.level.getTile(j, i) instanceof Rotatable) {
+			((Rotatable) this.level.getTile(j, i)).rotateRight();
 			notifyObservers(this, null, "tile-updated");
 		}
 	}
 
 	public void rotateTileLeft(int i, int j) {
-		if (this.level.getTile(i, j) instanceof Rotatable) {
-			((Rotatable) this.level.getTile(i, j)).rotateLeft();
+		if (this.level.getTile(j, i) instanceof Rotatable) {
+			((Rotatable) this.level.getTile(j, i)).rotateLeft();
 			notifyObservers(this, null, "tile-updated");
 		}
 	}
 
-	public void toogleSegmentUp(int i, int j) { }
-	public void toogleSegmentRight(int i, int j) { }
-	public void toogleSegmentBottom(int i, int j) { }
-	public void toogleSegmentLeft(int i, int j) { }
+	private void toogleSegment(int i, int j, int segPos) {
+		final Tile tile = this.level.getTile(j, i);
+
+		if (tile == null || tile.getEdge(segPos) == null) return;
+
+		if (tile.getEdge(segPos).getCurrentContent() != null) tile.getEdge(segPos).setContent(null);
+		else tile.getEdge(segPos).setContent(new Segment(SegmentType.ZERO, false));
+
+		notifyObservers(this, null, "tile-updated");
+	}
+
+	public void toogleSegmentUp(int i, int j) {
+		this.toogleSegment(i, j, 0);
+	}
+
+	public void toogleSegmentRight(int i, int j) {
+		this.toogleSegment(i, j, 3);
+	}
+
+	public void toogleSegmentBottom(int i, int j) {
+		this.toogleSegment(i, j, 2);
+	}
+
+	public void toogleSegmentLeft(int i, int j) {
+		this.toogleSegment(i, j, 1);
+	}
 
 	public void deleteTile(int i, int j) {
-		this.level.setTile(null, i, j);
+		this.level.setTile(null, j, i);
 		notifyObservers(this, null, "tile-updated");
 	}
 

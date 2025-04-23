@@ -8,7 +8,7 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 public class SegmentComponent {
-	private static int segHeight = 11;
+	public static int segHeight = 12;
 
 	public static void paintComponent(
 		Graphics2D g2d, 

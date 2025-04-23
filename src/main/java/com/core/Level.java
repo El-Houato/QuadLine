@@ -120,7 +120,7 @@ public class Level implements Observable, Verbose {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22 
  	*/
-	private void addTile(Tile tile, boolean sides [][]) {
+	public void addTile(Tile tile, boolean sides[][]) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 

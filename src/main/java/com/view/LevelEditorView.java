@@ -10,6 +10,7 @@ import com.util.HitboxDebug;
 
 // Own packages core
 import com.core.tiles.*;
+import com.core.graph.*;
 
 // Own packages components
 import com.view.components.*;
@@ -113,6 +114,40 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 						if (LevelEditorView.this.model.getTile(i, j) == null) continue;
 
 						TileComponent.paintComponent(g2d, coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.model.getTile(i, j));
+					}
+				}
+
+				ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
+
+				for (int i = 0; i < size; i++) {
+					for (int j = 0; j < size; j++) {
+						final int coordX = i * LevelEditorView.this.tileSize;
+						final int coordY = j * LevelEditorView.this.tileSize;
+
+						final Tile tile = LevelEditorView.this.model.getTile(i, j);
+
+						// Display empty tiles
+						if (tile == null) continue;
+
+						QuadLineNode[] edges = tile.getEdges();
+
+						for (int k = 0; k < edges.length; k++) {
+							if (visitedNodes.contains(edges[k])) continue;
+							visitedNodes.add(edges[k]);
+
+							if (edges[k] == null || edges[k].getCurrentContent() == null) continue;
+
+							g2d.setColor(new Color(0, 0, 0));
+							SegmentComponent.paintComponent(
+								g2d,
+								k,
+								offsetX,
+								offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2,
+								edges[k],
+								LevelEditorView.this.tileSize,
+								edges[k].getCurrentContent()
+							);
+						}
 					}
 				}
 			}
