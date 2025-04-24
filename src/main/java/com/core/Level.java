@@ -517,8 +517,19 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void saveState() {
-		LevelState state = new LevelState(graph.getNodes());
-    	undo.push(state);
+		List<QuadLineNode> copiedNodes = new ArrayList<>();
+
+		for (QuadLineNode node : graph.getNodes()) {
+			if (node instanceof QuadLineGarageNode) {
+				copiedNodes.add(((QuadLineGarageNode) node).deepCopy());
+			} else if (node instanceof QuadLineTeleportationNode) {
+				copiedNodes.add(((QuadLineTeleportationNode) node).deepCopy());
+			} else {
+				copiedNodes.add(node.deepCopy());
+			}
+		}
+
+		undo.push(new LevelState(copiedNodes));
 		redo.clear();
 	}
 

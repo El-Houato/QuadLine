@@ -1,6 +1,7 @@
 package com.core.graph;
 
 import com.util.graph.*;
+import com.core.segments.Segment;
 
 import com.core.segments.SegmentType;
 
@@ -64,4 +65,23 @@ public class QuadLineGarageNode extends QuadLineNode {
         this.currentContent = null;
 		this.isLocked = false;
     }
+
+	@Override
+	public void copyFrom(QuadLineNode other) {
+		super.copyFrom(other);
+		if (other instanceof QuadLineGarageNode garageOther) {
+			this.isLocked = garageOther.isLocked;
+			this.segmentTypeAccepted = garageOther.segmentTypeAccepted;
+		}
+	}
+
+	@Override
+	public QuadLineGarageNode deepCopy() {
+		QuadLineGarageNode copy = new QuadLineGarageNode(this.getIPos(), this.getJPos(), this.isLocked, this.segmentTypeAccepted);
+		if (this.getCurrentContent() != null) {
+			copy.setContent((Segment) this.getCurrentContent().clone());
+		}
+		return copy;
+	}
+
 }

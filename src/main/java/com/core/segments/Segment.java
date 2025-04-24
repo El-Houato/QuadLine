@@ -27,11 +27,11 @@ public class Segment implements Cloneable{
 	}
 
 	@Override
-	public Object clone() {
-		try {
-			return super.clone();
-		} catch (CloneNotSupportedException e) {
-			throw new AssertionError("Clonage impossible", e);
-		}
+	public Segment clone() {
+	    try {
+	        return (Segment) super.clone();
+	    } catch (CloneNotSupportedException e) {
+	        throw new AssertionError();
+	    }
 	}
 }
