@@ -1,6 +1,7 @@
 package com.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Image;
 import java.util.ArrayList;
@@ -19,6 +20,8 @@ import com.view.ui.LevelView;
 public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
 	private InGameMenuBarView menuBar;
+	private JButton undo;
+	private JButton redo;
 	
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -37,18 +40,18 @@ public class LevelDisplay extends JPanel implements Observable {
 		buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
 		ImageIcon iconUndo = new ImageIcon("assets/image/in-game-buttons/undo.png");
-		JButton undo = new JButton(resizedIcon(iconUndo));
+		this.undo = new JButton(resizedIcon(iconUndo));
 		ImageIcon iconRedo = new ImageIcon("assets/image/in-game-buttons/redo.png");
-		JButton redo = new JButton(resizedIcon(iconRedo));
+		this.redo = new JButton(resizedIcon(iconRedo));
 
-		undo.putClientProperty("action", "UNDO");
-		undo.addActionListener(e -> notifyObservers(this, undo, "UPDATE_MOVE"));
+		this.undo.putClientProperty("action", "UNDO");
+		this.undo.addActionListener(e -> notifyObservers(this, this.undo, "UPDATE_MOVE"));
 
-		redo.putClientProperty("action", "REDO");
-		redo.addActionListener(e -> notifyObservers(this, redo, "UPDATE_MOVE"));
+		this.redo.putClientProperty("action", "REDO");
+		this.redo.addActionListener(e -> notifyObservers(this, this.redo, "UPDATE_MOVE"));
 
-		buttonPanel.add(undo);
-		buttonPanel.add(redo);
+		buttonPanel.add(this.undo);
+		buttonPanel.add(this.redo);
 
 		return buttonPanel;
 	}
@@ -66,6 +69,20 @@ public class LevelDisplay extends JPanel implements Observable {
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
+	}
+
+	public void updateUndoRedoButtons() {
+		Level level = levelView.getLevel();
+		if (level.getUndo().isEmpty()) {
+			undo.setEnabled(false);
+		} else {
+			undo.setEnabled(true);
+		}
+		if (level.getRedo().isEmpty()) {
+			redo.setEnabled(false);
+		} else {
+			redo.setEnabled(true);
+		}
 	}
 
 }

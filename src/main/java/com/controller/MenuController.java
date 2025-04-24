@@ -252,6 +252,7 @@ public class MenuController implements Observer {
                 if (buttonAction.equals("REDO")) {
                     this.gameEngine.getLevel().redoAction();
                 }
+                this.gameEngine.getLevelDisplay().updateUndoRedoButtons();
                 this.gameEngine.getLevelDisplay().repaint();
             }
         }

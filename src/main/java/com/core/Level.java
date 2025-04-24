@@ -19,7 +19,6 @@ import com.core.tiles.Tile.DirectionType;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
 
 import javax.swing.Timer;
 
@@ -37,8 +36,6 @@ public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
 	private int levelNumber;
-	// private Stack<GraphLabel> undo = new Stack<>();
-	// private Stack<GraphLabel> redo = new Stack<>();
 	private final Deque<LevelState> undo = new ArrayDeque<>();
 	private final Deque<LevelState> redo = new ArrayDeque<>();
 
@@ -69,21 +66,13 @@ public class Level implements Observable, Verbose {
 		return tiles[i][j];
 	}
 
-	// public Stack<GraphLabel> getUndo() {
-	// 	return this.undo;
-	// }
+	public Deque<LevelState> getUndo() {
+		return this.undo;
+	}
 
-	// public void setUndo(Stack<GraphLabel> undo) {
-	// 	this.undo = undo;
-	// }
-
-	// public Stack<GraphLabel> getRedo() {
-	// 	return this.redo;
-	// }
-
-	// public void setRedo(Stack<GraphLabel> redo) {
-	// 	this.redo = redo;
-	// }
+	public Deque<LevelState> getRedo() {
+		return this.redo;
+	}
 
 	public int getLevelNumber() {
 		return this.levelNumber;
