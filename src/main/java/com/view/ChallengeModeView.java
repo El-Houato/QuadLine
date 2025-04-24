@@ -35,9 +35,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         // Create the center panel with level buttons
         BufferedImage background = null;
         try {
-            background = ImageIO.read(new File("assets/image/blackCubeBackground.jpg"));
+            background = ImageIO.read(new File("assets/image/DefaultBackground.png"));
         } catch (Exception e) {
-            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+            throw new RuntimeException("Chargement de l'image de fond du mode Challenge : echec");
         }
         ImagePanel mainPanel = new ImagePanel(background);
         mainPanel.setLayout(new BorderLayout());
@@ -176,10 +176,12 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         int endLevel = Math.min(startLevel + LEVELS_PER_PAGE, NUMBER_OF_LEVELS);
 
         for (int i = startLevel; i < endLevel; i++) {
-            CustomButton button = new CustomButton("" + (i + 1));
+            int levelNumber = i+1;
+            CustomButton button = new CustomButton("" + (levelNumber));
             button.setPreferredSize(new Dimension(80, 80));
-            button.putClientProperty("action", "LEVEL_" + (i + 1));
-            button.addActionListener(e -> notifyObservers(this, button, "CHANGE_LEVEL"));
+            button.putClientProperty("action", (levelNumber));
+            button.addActionListener(e -> notifyObservers(this, button, "LOAD_LEVEL"));
+
             gbc.gridx = (i - startLevel) % LEVELS_PER_ROW;
             gbc.gridy = (i - startLevel) / LEVELS_PER_ROW;
             centerPanel.add(button, gbc);

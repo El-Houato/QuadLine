@@ -13,7 +13,7 @@ public class TileComponent {
 			g2d.fillRect(coordX, coordY, tileSize, tileSize);
 		}
 
-		g2d.setColor(Color.BLACK);
+		g2d.setColor(Color.WHITE);
 		g2d.setStroke(new BasicStroke(2));
 		g2d.drawRect(
 			coordX,
