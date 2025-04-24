@@ -31,7 +31,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
     public HomeView() {
         setLayout(new BorderLayout());
 
-        String backgroundPath = "assets/image/HomeBackground.gif";
+        String backgroundPath = "assets/image/DefaultHomeBackground.gif";
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
@@ -196,7 +196,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
     @Override
     public void onThemeChanged(Theme theme) {
         if (gifPanel != null) {
-            gifPanel.setImage("assets/image/HomeBackground.gif");
+            gifPanel.setImage(theme.getHomeBackgroundImage());
         }
         revalidate();
         repaint();

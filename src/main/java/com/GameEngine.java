@@ -72,7 +72,7 @@ public class GameEngine {
 
         // * UTIL
         this.sceneManager = new SceneManager();
-        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
+        this.chapterManager = new ChapterManager(); 
         // * MODEL
         this.model = new GameModel();
 
@@ -173,7 +173,6 @@ public class GameEngine {
         this.themeManager.addObserver(challengeModeView);
         this.themeManager.addObserver(navigationView);
         this.themeManager.addObserver(homeView);
-        // this.menuBarView.addObserver(this.menuController);
     }
 
     public ChapterManager getChapterManager() {
