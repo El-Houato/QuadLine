@@ -47,6 +47,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public void execute(GraphLabel label) {
+		this.level.saveState();
+
 		if (isLevelSolved()) {
 			return;
 		}
@@ -70,23 +72,23 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				teleportNode.checkForTeleportation();
 			}
 
-			GraphLabel reverse = label.getReversedAction();
-			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
-			//Undo Redo logic:
-			if (!label.getIsReversedAction()) {
-				if (!label.getIsRedoneAction()) {
-					this.level.registerAction(label);
-				}
-			}
+			// GraphLabel reverse = label.getReversedAction();
+			// QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
+			// //Undo Redo logic:
+			// if (!label.getIsReversedAction()) {
+			// 	if (!label.getIsRedoneAction()) {
+			// 		this.level.saveState();
+			// 	}
+			// }
 
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
 			}
 
-			if (previousNode != null &&
-					previousNode.getNextContent() == currentNode.getCurrentContent())
-				currentNode.moveSeg(label);
+			// if (previousNode != null &&
+			// 		previousNode.getNextContent() == currentNode.getCurrentContent())
+			// 	currentNode.moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {

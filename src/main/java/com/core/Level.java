@@ -7,7 +7,9 @@ import com.util.Verbose;
 
 import com.core.segments.*;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 
 import com.util.graph.*;
 import com.core.graph.*;
@@ -35,8 +37,10 @@ public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
 	private int levelNumber;
-	private Stack<GraphLabel> undo = new Stack<>();
-	private Stack<GraphLabel> redo = new Stack<>();
+	// private Stack<GraphLabel> undo = new Stack<>();
+	// private Stack<GraphLabel> redo = new Stack<>();
+	private final Deque<LevelState> undo = new ArrayDeque<>();
+	private final Deque<LevelState> redo = new ArrayDeque<>();
 
 	// Timer properties
 	private long elapsedTime;
@@ -65,21 +69,21 @@ public class Level implements Observable, Verbose {
 		return tiles[i][j];
 	}
 
-	public Stack<GraphLabel> getUndo() {
-		return this.undo;
-	}
+	// public Stack<GraphLabel> getUndo() {
+	// 	return this.undo;
+	// }
 
-	public void setUndo(Stack<GraphLabel> undo) {
-		this.undo = undo;
-	}
+	// public void setUndo(Stack<GraphLabel> undo) {
+	// 	this.undo = undo;
+	// }
 
-	public Stack<GraphLabel> getRedo() {
-		return this.redo;
-	}
+	// public Stack<GraphLabel> getRedo() {
+	// 	return this.redo;
+	// }
 
-	public void setRedo(Stack<GraphLabel> redo) {
-		this.redo = redo;
-	}
+	// public void setRedo(Stack<GraphLabel> redo) {
+	// 	this.redo = redo;
+	// }
 
 	public int getLevelNumber() {
 		return this.levelNumber;
@@ -496,26 +500,25 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void undoAction() {
-		System.out.println("on est dans le undoAction");
 		if (!undo.isEmpty()) {
-			GraphLabel lastAction = this.undo.pop();
-			this.graph.execute(lastAction.getReversedAction());
-			this.redo.push(lastAction);
+			LevelState previousState = undo.pop();
+            redo.push(new LevelState(this.graph.getNodes()));
+            previousState.applyTo(this.graph.getNodes());
 		}
 	}
 
 	public void redoAction() {
 		if (!redo.isEmpty()) {
-			GraphLabel lastAction = this.redo.pop();
-			lastAction.setIsRedoneAction(true);
-			this.graph.execute(lastAction);
-			this.undo.push(lastAction);
+			LevelState nextState = redo.pop();
+            undo.push(new LevelState(this.graph.getNodes()));
+            nextState.applyTo(this.graph.getNodes());
 
 		}
 	}
 
-	public void registerAction(GraphLabel label) {
-		undo.push(label);
+	public void saveState() {
+		LevelState state = new LevelState(graph.getNodes());
+    	undo.push(state);
 		redo.clear();
 	}
 
