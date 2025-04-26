@@ -4,6 +4,7 @@ import com.core.segments.SegmentType;
 import com.core.graph.QuadLineNode;
 
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 
 public class GarageComponent {
 
@@ -19,91 +20,73 @@ public class GarageComponent {
 		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
 		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;
 
-		final int gap = 8;
+		final int gap = 6;
+
+		// Center calculus
+		final int centerX = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize + tileSize / 2;
+		final int centerY = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize + tileSize / 2;
+
+		AffineTransform old = g2d.getTransform();
+
+		int drawX = centerX - tileSize/2 - SegmentComponent.segHeight/2;
+		int drawY = centerY - tileSize/2 - SegmentComponent.segHeight/2;
 
 		switch (k) {
-			case 0:
-			case 2: {
-				// TOP & BOTTOM
-				g2d.setColor(Color.WHITE);
-
-				int start, end;
-
-				start = x + gap + 5;
-				end = x + tileSize - gap - 5;
-
-				g2d.drawLine(start, y + gap, end, y + gap); // Top line
-				g2d.drawLine(start, y - gap, end, y - gap); // Bottom line
-
-				GarageComponent.paintDots(g2d, (start + end)/2, y + gap, false, type); // Top dots
-				GarageComponent.paintDots(g2d, (start + end)/2, y - gap, false, type); // Bottom dots
-				return;
+			default:
+			case 0: { // TOP
+				g2d.rotate(0, centerX, centerY);
+				break;
 			}
-			case 1:
-			case 3: {
-				// LEFT & RIGHT
-				g2d.setColor(Color.WHITE);
+			case 1: { // LEFT
+				g2d.rotate(-Math.PI / 2, centerX, centerY);
+				break;
+			}
+			case 2: { // BOTTOM
+				g2d.rotate(Math.PI, centerX, centerY);
+				drawY += tileSize;
 
-				int start, end;
+				break;
+			}
+			case 3: { // RIGHT
+				g2d.rotate(Math.PI / 2, centerX, centerY);
+				drawY += tileSize;
 
-				start = y + gap + 5;
-				end = y + tileSize - gap - 5;
-
-				g2d.drawLine(x - gap, start, x - gap, end); // Left line
-				g2d.drawLine(x + gap, start, x + gap, end); // Right line
-
-				GarageComponent.paintDots(g2d, x - gap, (end + start)/2, true, type); // Left dots
-				GarageComponent.paintDots(g2d, x + gap, (end + start)/2, true, type); // Right dots
-				return;
+				break;
 			}
 		}
+
+		g2d.setColor(Color.BLACK);
+		g2d.drawLine(drawX + 2 * gap, drawY - gap + 2, drawX + tileSize - gap, drawY - gap + 2);
+		g2d.drawLine(drawX + 2 * gap, drawY + 2 * gap + 3, drawX + tileSize - gap, drawY + 2 * gap + 3);
+
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY - gap + 2, type);
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY + 2 * gap + 3, type);
+
+		// Restore transform
+		g2d.setTransform(old);
 	}
 
-	private static void paintSquare(Graphics2D g2d, int x, int y, boolean isVertical) {
+	private static void paintSquare(Graphics2D g2d, int x, int y) {
 		g2d.setColor(Color.WHITE);
 
-		if (!isVertical) {
-			g2d.drawLine(x - 2, y, x + 2, y);
-
-			g2d.setColor(Color.BLACK);
-			g2d.drawLine(x, y, x, y);
-		} 
-
-		if (isVertical) {
-			g2d.drawLine(x, y - 2, x, y + 2);
-
-			g2d.setColor(Color.BLACK);
-			g2d.drawLine(x, y, x, y);
-		}
+		g2d.drawLine(x - 2, y, x + 2, y);
+		g2d.setColor(Color.BLACK);
+		g2d.drawLine(x, y, x, y);
 	}
 
-	private static void paintDots(Graphics2D g2d, int x, int y, boolean isVertical, SegmentType type) {
-		g2d.setColor(Color.WHITE);
+	private static void paintDots(Graphics2D g2d, int x, int y, SegmentType type) {
 		switch (type) {
-			case ONE: {
-				GarageComponent.paintSquare(g2d, x, y, isVertical);
-				return;
-			}
 			case TWO: {
-				if (!isVertical) {
-					GarageComponent.paintSquare(g2d, x - 2, y, false);
-					GarageComponent.paintSquare(g2d, x + 2, y, false);
-				} else {
-					GarageComponent.paintSquare(g2d, x, y - 2, true);
-					GarageComponent.paintSquare(g2d, x, y + 2, true);
-				}
+				GarageComponent.paintSquare(g2d, x - 2, y);
+				GarageComponent.paintSquare(g2d, x + 2, y);
 				return;
 			}
 			case THREE: {
-				if (!isVertical) {
-					GarageComponent.paintSquare(g2d, x - 4, y, false);
-					GarageComponent.paintSquare(g2d, x, y, false);
-					GarageComponent.paintSquare(g2d, x + 4, y, false);
-				} else {
-					GarageComponent.paintSquare(g2d, x, y - 4, true);
-					GarageComponent.paintSquare(g2d, x, y, true);
-					GarageComponent.paintSquare(g2d, x, y + 4, true);
-				}
+				GarageComponent.paintSquare(g2d, x - 4, y);
+				GarageComponent.paintSquare(g2d, x + 4, y);
+			}
+			case ONE: {
+				GarageComponent.paintSquare(g2d, x, y);
 				return;
 			}
 
