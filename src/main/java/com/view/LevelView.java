@@ -113,8 +113,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 				if (tile == null) continue;
 
-				System.out.println("Displaying tile");
-
 				g2d.setColor(Color.BLACK);
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 			}
