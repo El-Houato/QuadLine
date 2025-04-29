@@ -11,7 +11,6 @@ public class TileComponent {
 		g2d.setColor(Color.BLACK);
 		g2d.setStroke(new BasicStroke(2));
 
-
 		if (tile instanceof TriangleTile) {  // Par exemple, tile.isTriangle() vérifie si c'est une tuile triangulaire
 			// Dessiner le triangle en fonction de l'orientation
 			drawTriangle(g2d, coordX, coordY, tileSize, (TriangleTile)tile);
