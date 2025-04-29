@@ -65,16 +65,20 @@ public class TileComponent {
 		if (orientation == TriangleTile.Orientation.UP) {
 			xPoints[0] = coordX + tileSize / 2;
 			yPoints[0] = coordY;
+
 			xPoints[1] = coordX;
 			yPoints[1] = coordY + tileSize;
+
 			xPoints[2] = coordX + tileSize;
 			yPoints[2] = coordY + tileSize;
 		} else if (orientation == TriangleTile.Orientation.DOWN) {
 			// Si l'orientation est vers le bas
 			xPoints[0] = coordX + tileSize / 2;
 			yPoints[0] = coordY + tileSize;
+
 			xPoints[1] = coordX;
 			yPoints[1] = coordY;
+			
 			xPoints[2] = coordX + tileSize;
 			yPoints[2] = coordY;
 		}

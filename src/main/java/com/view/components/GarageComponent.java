@@ -113,6 +113,7 @@ public class GarageComponent {
 	}
 
 	public static void paintTriangleGarageComponent(Graphics2D g2d, int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation, SegmentType type) {
+		/*
 		Point[] points = SegmentComponent.getTriangleSegmentPoints(k, baseX, baseY, tileSize, orientation);
 		Point p1 = points[0];
 		Point p2 = points[1];
@@ -136,6 +137,7 @@ public class GarageComponent {
 		paintTriangleGarageDots(gCopy, p1, p2, type);
 
 		gCopy.dispose();
+		*/
 	}
 
 	private static void paintTriangleGarageDots(Graphics2D g2d, Point p1, Point p2, SegmentType type) {

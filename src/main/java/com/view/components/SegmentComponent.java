@@ -150,42 +150,50 @@ public class SegmentComponent {
 
 		if (orientation == TriangleTile.Orientation.UP) {
 			switch (k) {
-				case 0: // bas-gauche
+				case 0: // gauche
 					x1 = baseX;
 					y1 = baseY + tileSize;
 					x2 = baseX + tileSize / 2;
 					y2 = baseY;
 					break;
-				case 1: // bas-droit
-					x1 = baseX + tileSize;
-					y1 = baseY + tileSize;
-					x2 = baseX + tileSize / 2;
-					y2 = baseY;
-					break;
-				case 2: // base
+				case 1: // base
 					x1 = baseX;
 					y1 = baseY + tileSize;
 					x2 = baseX + tileSize;
 					y2 = baseY + tileSize;
+					break;
+				case 2: // droit
+					x1 = baseX + tileSize;
+					y1 = baseY + tileSize;
+					x2 = baseX + tileSize / 2;
+					y2 = baseY;
 					break;
 				default:
 					return;
 			}
 		} else {
 			switch (k) {
-				case 0: // base
-					x1 = baseX + tileSize / 2;
-					y1 = baseY + tileSize;
+				// case 0: // gauche
+				// 	x1 = baseX + tileSize / 2;
+				// 	y1 = baseY + tileSize;
+				// 	x2 = baseX;
+				// 	y2 = baseY;
+				// 	break;
+				case 0: // gauche
+					x1 = baseX - tileSize / 2;
+					y1 = baseY + 2 * tileSize;
+
+					x2 = baseX - tileSize;
+					y2 = baseY + tileSize;
+					break;
+				case 1: // droit
+					x1 = baseX - tileSize / 2;
+					y1 = baseY + 2 * tileSize;
+
 					x2 = baseX;
-					y2 = baseY;
+					y2 = baseY + tileSize;
 					break;
-				case 1: // haut-droit
-					x1 = baseX + tileSize / 2;
-					y1 = baseY + tileSize;
-					x2 = baseX + tileSize;
-					y2 = baseY;
-					break;
-				case 2: // haut
+				case 2: // base
 					x1 = baseX;
 					y1 = baseY;
 					x2 = baseX + tileSize;
