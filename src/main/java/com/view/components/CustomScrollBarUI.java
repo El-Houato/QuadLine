@@ -4,6 +4,33 @@ import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 
+/**
+ * <h1>CustomScrollBarUI</h1>
+ * <p>
+ * The <b>CustomScrollBarUI</b> class provides a custom look and feel for
+ * scrollbars.
+ * It extends the <code>BasicScrollBarUI</code> class and customizes the
+ * appearance
+ * of the scrollbar thumb, track, and buttons.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Custom gradient thumb with rounded corners.</li>
+ * <li>Light gray track for a clean and modern look.</li>
+ * <li>Hidden increase and decrease buttons for a minimalist design.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * JScrollPane scrollPane = new JScrollPane();
+ * scrollPane.getVerticalScrollBar().setUI(new CustomScrollBarUI());
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class CustomScrollBarUI extends BasicScrollBarUI {
 
     // Define colors for thumb and track
@@ -11,16 +38,33 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
     private final Color thumbColorEnd = new Color(22, 75, 124); // Dark blue
     private final Color trackColor = new Color(240, 240, 240); // Light gray track
 
+    /**
+     * Creates a hidden decrease button for the scrollbar.
+     * 
+     * @param orientation The orientation of the button.
+     * @return A hidden button with no size or border.
+     */
     @Override
     protected JButton createDecreaseButton(int orientation) {
         return createHiddenButton();
     }
 
+    /**
+     * Creates a hidden increase button for the scrollbar.
+     * 
+     * @param orientation The orientation of the button.
+     * @return A hidden button with no size or border.
+     */
     @Override
     protected JButton createIncreaseButton(int orientation) {
         return createHiddenButton();
     }
 
+    /**
+     * Creates a hidden button with no size or border.
+     * 
+     * @return A hidden button.
+     */
     private JButton createHiddenButton() {
         JButton button = new JButton();
         button.setPreferredSize(new Dimension(0, 0)); // Hide the button
@@ -29,6 +73,13 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         return button;
     }
 
+    /**
+     * Paints the scrollbar thumb with a gradient and rounded corners.
+     * 
+     * @param g           The <code>Graphics</code> object used for painting.
+     * @param c           The component on which the thumb is painted.
+     * @param thumbBounds The bounds of the thumb.
+     */
     @Override
     protected void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
         Graphics2D g2 = (Graphics2D) g.create();
@@ -44,6 +95,13 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         g2.dispose();
     }
 
+    /**
+     * Paints the scrollbar track with a solid light gray color.
+     * 
+     * @param g           The <code>Graphics</code> object used for painting.
+     * @param c           The component on which the track is painted.
+     * @param trackBounds The bounds of the track.
+     */
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
         Graphics2D g2 = (Graphics2D) g.create();
