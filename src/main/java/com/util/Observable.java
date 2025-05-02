@@ -31,6 +31,9 @@ import java.util.List;
  * 	}
  * }
  * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
  */
 public interface Observable {
 

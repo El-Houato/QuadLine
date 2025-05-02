@@ -4,17 +4,21 @@ package com.model;
  * <h1>ChapterModel</h1>
  * <p>
  * The <b>ChapterModel</b> class represents a chapter in a game or application.
- * Each chapter has a unique ID, a title, a description, and a completion status.
+ * Each chapter has a unique ID, a title, a description, and a completion
+ * status.
  * This class provides methods to manage and retrieve chapter information.
  * </p>
  * 
  * <h2>Features:</h2>
  * <ul>
- *   <li>Automatic unique ID generation for each chapter.</li>
- *   <li>Ability to mark chapters as completed.</li>
- *   <li>Customizable title and description.</li>
- *   <li>Readable string representation of the chapter's state.</li>
+ * <li>Automatic unique ID generation for each chapter.</li>
+ * <li>Ability to mark chapters as completed.</li>
+ * <li>Customizable title and description.</li>
+ * <li>Readable string representation of the chapter's state.</li>
  * </ul>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
  */
 public class ChapterModel {
     private final int id;
@@ -24,8 +28,10 @@ public class ChapterModel {
     private boolean isCompleted;
 
     /**
-     * Constructs a new <b>ChapterModel</b> with the specified title and description.
-     * The chapter is assigned a unique ID and is marked as not completed by default.
+     * Constructs a new <b>ChapterModel</b> with the specified title and
+     * description.
+     * The chapter is assigned a unique ID and is marked as not completed by
+     * default.
      * 
      * @param title       The title of the chapter.
      * @param description A brief description of the chapter.
@@ -67,7 +73,8 @@ public class ChapterModel {
     /**
      * Checks whether the chapter is completed.
      * 
-     * @return <code>true</code> if the chapter is completed, <code>false</code> otherwise.
+     * @return <code>true</code> if the chapter is completed, <code>false</code>
+     *         otherwise.
      */
     public boolean isCompleted() {
         return isCompleted;

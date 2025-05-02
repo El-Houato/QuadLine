@@ -38,6 +38,9 @@ import com.view.ui.ImageLoader;
  * @see RotationTile
  * @see WeakTranslationTile
  * @see StrongTranslationTile
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
  */
 public class ChameleonTile extends Tile {
 
