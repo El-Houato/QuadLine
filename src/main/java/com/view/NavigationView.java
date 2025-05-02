@@ -43,7 +43,7 @@ import com.view.components.SVGButton;
  * frame.setVisible(true);
  * </pre>
  * 
- * @author
+ * @author Ouahid HOUAT
  * @version 1.0
  */
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
