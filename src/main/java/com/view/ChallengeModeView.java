@@ -18,6 +18,36 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h1>ChallengeModeView</h1>
+ * <p>
+ * The <b>ChallengeModeView</b> class represents the UI for the challenge mode
+ * of the game.
+ * It displays a paginated list of levels, allowing users to navigate between
+ * pages
+ * and select levels to play.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Displays levels in a grid format with pagination.</li>
+ * <li>Customizable navigation buttons for switching pages.</li>
+ * <li>Supports dynamic theme changes.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * ChallengeModeView challengeModeView = new ChallengeModeView();
+ * JFrame frame = new JFrame();
+ * frame.add(challengeModeView);
+ * frame.setSize(800, 600);
+ * frame.setVisible(true);
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class ChallengeModeView extends JPanel implements Observable, ThemeObserver {
     private final int NUMBER_OF_LEVELS = 100; // Total number of levels
     private final int LEVELS_PER_PAGE = 20; // Levels per page
@@ -29,6 +59,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
 
     private final List<Observer> observers = new ArrayList<>();
 
+    /**
+     * Constructs a new <b>ChallengeModeView</b> and initializes its components.
+     */
     public ChallengeModeView() {
         setLayout(new BorderLayout());
 
@@ -37,7 +70,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         try {
             background = ImageIO.read(new File("assets/image/blackCubeBackground.jpg"));
         } catch (Exception e) {
-            throw new RuntimeException("Chargement de l'image de fond de la NavigationView a échoué.");
+            throw new RuntimeException("Failed to load the background image for ChallengeModeView.");
         }
         ImagePanel mainPanel = new ImagePanel(background);
         mainPanel.setLayout(new BorderLayout());
@@ -104,6 +137,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         updateNavigationButtons();
     }
 
+    /**
+     * Displays the previous page of levels.
+     */
     public void showPreviousPage() {
         if (currentPage > 0) {
             currentPage--;
@@ -112,6 +148,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         }
     }
 
+    /**
+     * Displays the next page of levels.
+     */
     public void showNextPage() {
         int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
         if (currentPage < totalPages - 1) {
@@ -121,14 +160,20 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         }
     }
 
+    /**
+     * Animates the transition between pages.
+     * 
+     * @param direction The direction of the transition (-1 for previous, 1 for
+     *                  next).
+     */
     private void animatePageTransition(int direction) {
-        int animationDuration = 500; // Augmentez cette valeur pour ralentir l'animation (en millisecondes)
-        int framesPerSecond = 60; // Frames par seconde pour l'animation
+        int animationDuration = 500; // Animation duration in milliseconds
+        int framesPerSecond = 60; // Frames per second for the animation
         int totalFrames = animationDuration * framesPerSecond / 1000;
-        int frameDelay = 1000 / framesPerSecond; // Délai entre chaque frame en millisecondes
+        int frameDelay = 1000 / framesPerSecond; // Delay between frames in milliseconds
 
         int startX = centerPanel.getX();
-        int targetX = direction == 1 ? -getWidth() : getWidth(); // Inverser le sens de la transition
+        int targetX = direction == 1 ? -getWidth() : getWidth(); // Transition direction
 
         Timer timer = new Timer(frameDelay, new ActionListener() {
             int frame = 0;
@@ -136,16 +181,15 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (frame < totalFrames) {
-                    // Utilisation d'une fonction d'easing pour une transition fluide
                     double progress = (double) frame / totalFrames;
-                    double easedProgress = easeInOutQuad(progress); // Appliquer la fonction d'easing
+                    double easedProgress = easeInOutQuad(progress); // Apply easing function
                     int newX = startX + (int) (easedProgress * (targetX - startX));
                     centerPanel.setLocation(newX, centerPanel.getY());
                     frame++;
                 } else {
                     ((Timer) e.getSource()).stop();
-                    centerPanel.setLocation(0, 0); // Réinitialiser la position après l'animation
-                    updateLevelButtons(); // Mettre à jour les boutons après la transition
+                    centerPanel.setLocation(0, 0); // Reset position after animation
+                    updateLevelButtons(); // Update buttons after transition
                 }
             }
         });
@@ -154,7 +198,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
 
     /**
      * Easing function for smooth transitions (quadratic easing in and out).
-     *
+     * 
      * @param t Progress (0 to 1).
      * @return Eased progress.
      */
@@ -166,6 +210,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         }
     }
 
+    /**
+     * Updates the level buttons displayed on the current page.
+     */
     private void updateLevelButtons() {
         centerPanel.removeAll(); // Clear existing buttons
 
@@ -188,6 +235,9 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         centerPanel.repaint();
     }
 
+    /**
+     * Updates the visibility of the navigation buttons based on the current page.
+     */
     private void updateNavigationButtons() {
         int totalPages = (int) Math.ceil((double) NUMBER_OF_LEVELS / LEVELS_PER_PAGE);
         prevButton.setVisible(currentPage > 0);
@@ -207,7 +257,6 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
             imagePanel.setBackgroundImage(newTheme.getBackgroundImage());
         }
 
-
         Component northComponent = ((BorderLayout) getLayout()).getLayoutComponent(BorderLayout.NORTH);
         if (northComponent instanceof JLabel) {
             JLabel titleJLabel = (JLabel) northComponent;
@@ -221,5 +270,4 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         revalidate();
         repaint();
     }
-
 }
