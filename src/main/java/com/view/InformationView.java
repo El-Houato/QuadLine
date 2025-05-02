@@ -11,6 +11,34 @@ import com.util.Observable;
 import com.util.Observer;
 import com.view.components.CustomScrollBarUI;
 
+/**
+ * <h1>InformationView</h1>
+ * <p>
+ * The <b>InformationView</b> class is a custom JPanel that displays detailed
+ * information about tiles, segments, and garages in a tabbed interface. It
+ * provides a visually enhanced UI with custom styles and dynamic resizing.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Tabbed interface for organizing information.</li>
+ * <li>Custom styling for panels, tabs, and scrollbars.</li>
+ * <li>Dynamic resizing of content based on the panel's dimensions.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * InformationView infoView = new InformationView();
+ * JFrame frame = new JFrame();
+ * frame.add(infoView);
+ * frame.setSize(800, 600);
+ * frame.setVisible(true);
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class InformationView extends JPanel implements Observable {
 
         private final List<Observer> observers = new ArrayList<>();
@@ -28,6 +56,10 @@ public class InformationView extends JPanel implements Observable {
         private JPanel segmentsPanel;
         private JPanel garagesPanel;
 
+        /**
+         * Constructs a new <b>InformationView</b> and initializes its components.
+         * Adds a listener to dynamically adjust row widths when resized.
+         */
         public InformationView() {
                 setLayout(new BorderLayout());
                 instanciateAllComponents();
@@ -36,7 +68,6 @@ public class InformationView extends JPanel implements Observable {
                 add(northPanel, BorderLayout.NORTH);
                 fillTabs();
 
-                // Ajouter un ComponentListener pour ajuster dynamiquement les tailles
                 this.addComponentListener(new java.awt.event.ComponentAdapter() {
                         @Override
                         public void componentResized(java.awt.event.ComponentEvent e) {
@@ -45,6 +76,10 @@ public class InformationView extends JPanel implements Observable {
                 });
         }
 
+        /**
+         * Dynamically adjusts the widths of rows in the tiles panel based on the
+         * available width.
+         */
         private void adjustRowWidths() {
                 int availableWidth = this.getWidth() - 100;
                 for (Component component : tilesPanel.getComponents()) {
@@ -69,6 +104,13 @@ public class InformationView extends JPanel implements Observable {
                 tilesPanel.repaint();
         }
 
+        /**
+         * Calculates the height of a JTextArea based on its content and a given width.
+         * 
+         * @param textArea The JTextArea whose height needs to be calculated.
+         * @param width    The width to fit the text within.
+         * @return The calculated height of the JTextArea.
+         */
         private int calculateTextAreaHeight(JTextArea textArea, int width) {
                 FontMetrics metrics = textArea.getFontMetrics(textArea.getFont());
                 int lineHeight = metrics.getHeight();
@@ -77,6 +119,10 @@ public class InformationView extends JPanel implements Observable {
                 return lines * lineHeight;
         }
 
+        /**
+         * Instantiates and styles all components of the InformationView.
+         * Includes custom styles for panels, tabbed panes, and scrollbars.
+         */
         private void instanciateAllComponents() {
                 // =========================
                 // North Panel - Style amélioré
@@ -191,7 +237,7 @@ public class InformationView extends JPanel implements Observable {
 
                         @Override
                         protected void paintContentBorder(Graphics g, int tabPlacement, int selectedIndex) {
-                                // Pas de bordure autour du contenu
+
                         }
                 });
 
@@ -257,6 +303,9 @@ public class InformationView extends JPanel implements Observable {
                 this.mainPanel.add(tabbedPane, BorderLayout.CENTER);
         }
 
+        /**
+         * Fills the tabs with content for tiles, segments, and garages.
+         */
         private void fillTabs() {
                 fillTilesPanelContent();
                 fillSegmentsPanelContent();
@@ -272,6 +321,9 @@ public class InformationView extends JPanel implements Observable {
                 this.tabbedPane.setOpaque(false);
         }
 
+        /**
+         * Fills the garages tab with content.
+         */
         private void fillGaragesPanelContent() {
                 this.garagesPanel.add(createRow(
                                 "assets/image/garages/basicGarage.png",
@@ -284,6 +336,9 @@ public class InformationView extends JPanel implements Observable {
                                 "A special Garage that remains closed until a KeySegment is used. Once unlocked, it behaves like a regular Garage and can store a Segment. The level cannot be completed unless all LockedGarages are unlocked."));
         }
 
+        /**
+         * Fills the segments tab with content.
+         */
         private void fillSegmentsPanelContent() {
                 this.segmentsPanel.add(createRow(
                                 "assets/image/segments/basicSegment.png",
@@ -296,6 +351,9 @@ public class InformationView extends JPanel implements Observable {
                                 "A special key used to unlock a LockedGarage. Once the key is used, it disappears from play, preventing repeated access."));
         }
 
+        /**
+         * Fills the tiles tab with content.
+         */
         private void fillTilesPanelContent() {
                 this.tilesPanel.add(createRow(
                                 "assets/image/tiles/ROTATION.png",
@@ -323,6 +381,14 @@ public class InformationView extends JPanel implements Observable {
                                 "A shape-shifting tile that takes on the properties of the RotationTile, StrongTile, or WeakTile depending on how it's used. Each interaction changes its behavior, making it unpredictable and versatile."));
         }
 
+        /**
+         * Creates a row with an image, name, and description for display in a tab.
+         * 
+         * @param imagePath   The path to the image to display.
+         * @param name        The name of the item.
+         * @param description The description of the item.
+         * @return A JPanel representing the row.
+         */
         private JPanel createRow(String imagePath, String name, String description) {
                 JPanel row = new JPanel(new GridBagLayout()) {
                         @Override
@@ -402,6 +468,11 @@ public class InformationView extends JPanel implements Observable {
                 return row;
         }
 
+        /**
+         * Returns the list of observers registered to this observable object.
+         * 
+         * @return A list of observers.
+         */
         @Override
         public List<Observer> getObservers() {
                 return observers;
