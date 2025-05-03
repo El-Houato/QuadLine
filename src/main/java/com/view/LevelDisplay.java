@@ -14,7 +14,6 @@ import com.GameEngine;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
-import com.view.LevelView;
 
 public class LevelDisplay extends JPanel implements Observable {
 	private LevelView levelView;
