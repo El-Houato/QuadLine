@@ -18,7 +18,8 @@ public class ImageLoader {
         images.put("STRONG-TRANSLATION-DOWN", new ImageIcon("assets/image/tiles/STRONG_DOWN.png"));
         images.put("STRONG-TRANSLATION-LEFT", new ImageIcon("assets/image/tiles/STRONG_LEFT.png"));
         images.put("STRONG-TRANSLATION-RIGHT", new ImageIcon("assets/image/tiles/STRONG_RIGHT.png"));
-        
+        images.put("TRIANGLE", new ImageIcon("assets/image/tiles/TRIANGLE.png"));
+        images.put("HEX", new ImageIcon("assets/image/tiles/HEX.png"));
         images.put("LINKED_ROTATION", new ImageIcon("assets/image/tiles/LINKED_ROTATION.png"));
     }
     
