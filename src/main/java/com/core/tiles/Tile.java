@@ -198,4 +198,5 @@ public class Tile implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
+	
 }

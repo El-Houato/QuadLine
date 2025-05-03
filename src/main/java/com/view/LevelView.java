@@ -12,23 +12,26 @@ import com.core.tiles.TriangleTile;
 import com.view.components.TileComponent;
 import com.view.components.SegmentComponent;
 import com.view.components.GarageComponent;
-
 // Debug
 import com.view.components.NodeComponent;
 
 import com.core.segments.*;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import java.awt.*;
 
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.awt.event.MouseAdapter;
 
 import java.util.ArrayList;
 
 public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
+	private BufferedImage backgroundImage;
 
 	public LevelView(Level level) {
 		System.out.println("levelview initilized");
@@ -42,7 +45,11 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 		this.setPreferredSize(new Dimension(size * 100 * 2, size * 100 * 2));
 
-		this.setBackground(Color.WHITE);
+		try {
+			backgroundImage = ImageIO.read(new File("assets/image/LevelImage.png"));
+		} catch (Exception e) {
+			System.err.println("Warning: Could not load background image.");
+		}
 
 		this.clickListeners();
 	}
@@ -59,6 +66,9 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
+		if (backgroundImage != null) {
+			g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+		}
 		final Graphics2D g2d = (Graphics2D) g;
 
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -133,7 +143,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 								);
 							}
 						}
-					//}
+					}
 
 					if (edges[k] instanceof QuadLineGarageNode){
 						QuadLineGarageNode edge = (QuadLineGarageNode) edges[k];
@@ -174,7 +184,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 						if (edges[k].getCurrentContent() == null) continue;
 						Segment segment = (Segment) edges[k].getCurrentContent();
 						if (tile instanceof TriangleTile triangle) {
-							System.out.println("C'est un triangle");
 							SegmentComponent.paintTriangleSegmentComponent(
 								g2d, k,
 								coordX, coordY,
@@ -209,7 +218,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				}
 			}
 		}
-	}
 	}
 
 	private void clickListeners() {

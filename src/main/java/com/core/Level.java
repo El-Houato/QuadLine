@@ -147,7 +147,13 @@ public class Level implements Observable, Verbose {
 
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
+		System.out.println("Checking node at (" + i + ", " + j + ")");
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
+		if (node != null) {
+			System.out.println("Found existing node!");
+		} else {
+			System.out.println("No node found, creating new one.");
+		}
 
 		if (isGarage && node instanceof QuadLineGarageNode)
 			return node;
@@ -342,7 +348,6 @@ public class Level implements Observable, Verbose {
 			this.stopTimer();
 			notifyObservers(this, null, "GAME_FINISHED");
 		}
-		// this.log("\n");
 	}
 
 	/**
@@ -436,8 +441,6 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void display() {
-		// this.log("Displaying current level in console :");
-
 		for (int i = 0; i < this.tiles.length; i++) {
 			for (int j = 0; j < this.tiles.length; j++) {
 				if (this.tiles[i][j] == null)
