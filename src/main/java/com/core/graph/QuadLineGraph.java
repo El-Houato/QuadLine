@@ -46,8 +46,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22
 	 */
-	public void execute(GraphLabel label) {
-		this.level.saveState();
+	public void execute(GraphLabel label, boolean saveState) {
+		if (saveState) {
+			level.saveState();
+		}
 
 		if (isLevelSolved()) {
 			return;
@@ -72,23 +74,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				teleportNode.checkForTeleportation();
 			}
 
-			// GraphLabel reverse = label.getReversedAction();
-			// QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
-			// //Undo Redo logic:
-			// if (!label.getIsReversedAction()) {
-			// 	if (!label.getIsRedoneAction()) {
-			// 		this.level.saveState();
-			// 	}
-			// }
-
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
 			}
-
-			// if (previousNode != null &&
-			// 		previousNode.getNextContent() == currentNode.getCurrentContent())
-			// 	currentNode.moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
@@ -149,13 +138,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
-			this.execute(paths.get(i));
+			this.execute(paths.get(i), true);
 		}
 
 		final boolean isValidSolution = this.isValid();
 
 		for (int i = paths.size() - 1; i >= 0; i--) {
-			this.execute(paths.get(i).getReversedAction());
+			this.execute(paths.get(i).getReversedAction(), true);
 		}
 
 		return isValidSolution;

@@ -46,7 +46,7 @@ public class RotationTile extends Tile {
 
 	@Override
 	public void execute(QuadLineGraph g) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), true);
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}
 }

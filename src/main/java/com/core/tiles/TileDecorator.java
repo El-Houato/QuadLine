@@ -20,7 +20,6 @@ public abstract class TileDecorator extends Tile {
     @Override
     public ImageIcon getIcon() {
         ImageIcon icon = decoratedTile.getIcon();
-        System.out.println("Icône renvoyée par le décorateur : " + icon.toString());
         return icon;
     }
 

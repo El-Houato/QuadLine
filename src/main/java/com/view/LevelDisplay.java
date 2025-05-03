@@ -71,18 +71,4 @@ public class LevelDisplay extends JPanel implements Observable {
 		return observers;
 	}
 
-	public void updateUndoRedoButtons() {
-		Level level = levelView.getLevel();
-		if (level.getUndo().isEmpty()) {
-			undo.setEnabled(false);
-		} else {
-			undo.setEnabled(true);
-		}
-		if (level.getRedo().isEmpty()) {
-			redo.setEnabled(false);
-		} else {
-			redo.setEnabled(true);
-		}
-	}
-
 }

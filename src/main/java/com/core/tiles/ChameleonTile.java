@@ -81,4 +81,14 @@ public class ChameleonTile extends Tile {
     public ImageIcon getIcon() {
         return ImageLoader.getImage(getType());
     }
+
+    @Override
+    public void copyFrom(Tile other) {
+        if (other instanceof ChameleonTile) {
+            ChameleonTile otherChameleonTile = (ChameleonTile) other;
+            this.currentState = otherChameleonTile.currentState;
+            this.currentTile = otherChameleonTile.currentTile;
+            
+        }
+    }
 }

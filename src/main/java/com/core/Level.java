@@ -338,7 +338,7 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION), true);
 	}
 
 	/**
@@ -491,16 +491,16 @@ public class Level implements Observable, Verbose {
 	public void undoAction() {
 		if (!undo.isEmpty()) {
 			LevelState previousState = undo.pop();
-            redo.push(new LevelState(this.graph.getNodes()));
-            previousState.applyTo(this.graph.getNodes());
+            redo.push(new LevelState(this.graph.getNodes(), this.tiles));
+            previousState.applyTo(this.graph.getNodes(), this.tiles);
 		}
 	}
 
 	public void redoAction() {
 		if (!redo.isEmpty()) {
 			LevelState nextState = redo.pop();
-            undo.push(new LevelState(this.graph.getNodes()));
-            nextState.applyTo(this.graph.getNodes());
+            undo.push(new LevelState(this.graph.getNodes(), this.tiles));
+            nextState.applyTo(this.graph.getNodes(), this.tiles);
 
 		}
 	}
@@ -518,7 +518,7 @@ public class Level implements Observable, Verbose {
 			}
 		}
 
-		undo.push(new LevelState(copiedNodes));
+		undo.push(new LevelState(copiedNodes, this.tiles));
 		redo.clear();
 	}
 
