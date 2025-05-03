@@ -8,12 +8,43 @@ import com.util.Observable;
 import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h1>ChapterView</h1>
+ * <p>
+ * The <b>ChapterView</b> class represents the UI for displaying a specific
+ * chapter
+ * in the game. It includes navigation buttons to switch between chapters, a
+ * dynamic
+ * background, and buttons to select levels within the chapter.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Dynamic chapter title and background.</li>
+ * <li>Navigation buttons for switching between chapters.</li>
+ * <li>Level selection buttons for the current chapter.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * ChapterView chapterView = new ChapterView(0);
+ * JFrame frame = new JFrame();
+ * frame.add(chapterView);
+ * frame.setSize(800, 600);
+ * frame.setVisible(true);
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class ChapterView extends JPanel implements Observable {
     private JLabel title;
     private GifPanel gifPanel;
@@ -25,22 +56,27 @@ public class ChapterView extends JPanel implements Observable {
 
     private final List<Observer> observers = new ArrayList<>();
 
+    /**
+     * Constructs a new <b>ChapterView</b> for the specified chapter ID.
+     * 
+     * @param chapterId The ID of the chapter to display.
+     */
     public ChapterView(int chapterId) {
-
         this.chapterId = chapterId;
 
         setLayout(new BorderLayout());
 
-        // Définir le titre dynamique
+        // Set dynamic title
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
         title.setForeground(Color.WHITE);
 
-        // Définir le background dynamique
+        // Set dynamic background
         String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
+        // Load navigation button images
         BufferedImage rightBtnImg = null;
         BufferedImage leftBtnImg = null;
         BufferedImage rigthBtnHoverImg = null;
@@ -51,65 +87,22 @@ public class ChapterView extends JPanel implements Observable {
             rigthBtnHoverImg = ImageIO.read(new File("assets/image/buttons/GreenRightArrow.png"));
             leftBtnHoverImg = ImageIO.read(new File("assets/image/buttons/GreenLeftArrow.png"));
         } catch (Exception e) {
-            throw new RuntimeException("Erreur de chargement des images des boutons du Mode histoire " + e);
+            throw new RuntimeException("Error loading navigation button images: " + e);
         }
 
+        // Resize images and create icons
         int width = 50;
         int height = 50;
+        Icon rightIcon = new ImageIcon(rightBtnImg.getScaledInstance(width, height, Image.SCALE_SMOOTH));
+        Icon leftIcon = new ImageIcon(leftBtnImg.getScaledInstance(width, height, Image.SCALE_SMOOTH));
+        Icon rightHoverIcon = new ImageIcon(rigthBtnHoverImg.getScaledInstance(width, height, Image.SCALE_SMOOTH));
+        Icon leftHoverIcon = new ImageIcon(leftBtnHoverImg.getScaledInstance(width, height, Image.SCALE_SMOOTH));
 
-        // Redimensionner les images
-        Image rightScaledImg = rightBtnImg.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        Image leftScaledImg = leftBtnImg.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        Image rightHoverScaledImg = rigthBtnHoverImg.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        Image leftHoverScaledImg = leftBtnHoverImg.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        // Create navigation buttons
+        rightButton = createNavigationButton(rightIcon, rightHoverIcon, "NEXT_CHAPTER");
+        leftButton = createNavigationButton(leftIcon, leftHoverIcon, "PREVIOUS_CHAPTER");
 
-        // Créer des icônes avec les images redimensionnées
-        Icon rightIcon = new ImageIcon(rightScaledImg);
-        Icon leftIcon = new ImageIcon(leftScaledImg);
-        Icon rightHoverIcon = new ImageIcon(rightHoverScaledImg);
-        Icon leftHoverIcon = new ImageIcon(leftHoverScaledImg);
-
-        rightButton = new JButton(rightIcon);
-        rightButton.setContentAreaFilled(false);
-        rightButton.setBorderPainted(false);
-        rightButton.setFocusPainted(false);
-        rightButton.setOpaque(false);
-        rightButton.putClientProperty("action", "NEXT_CHAPTER");
-        rightButton.addActionListener(e -> notifyObservers(this, rightButton, "CHANGE_CHAPTER"));
-
-        leftButton = new JButton(leftIcon);
-        leftButton.setContentAreaFilled(false);
-        leftButton.setBorderPainted(false);
-        leftButton.setFocusPainted(false);
-        leftButton.setOpaque(false);
-        leftButton.putClientProperty("action", "PREVIOUS_CHAPTER");
-        leftButton.addActionListener(e -> notifyObservers(this, leftButton, "CHANGE_CHAPTER"));
-
-        rightButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                rightButton.setIcon(rightHoverIcon);
-                rightButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            }
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                rightButton.setIcon(rightIcon);
-                rightButton.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-            }
-        });
-        leftButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                leftButton.setIcon(leftHoverIcon);
-                leftButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-            }
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                leftButton.setIcon(leftIcon);
-                leftButton.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-            }
-        });
-
-        // Panneau nord (titre)
+        // Add navigation buttons to the north panel
         JPanel northPanel = new JPanel(new FlowLayout());
         northPanel.setOpaque(false);
         northPanel.add(leftButton);
@@ -117,17 +110,50 @@ public class ChapterView extends JPanel implements Observable {
         northPanel.add(rightButton);
         gifPanel.add(northPanel, BorderLayout.NORTH);
 
-        // Panneau sud (bouton retour)
-        JPanel southPanel = new JPanel(new FlowLayout());
-        southPanel.setOpaque(false);
-        gifPanel.add(southPanel, BorderLayout.SOUTH);
-
-        // Panneau central (boutons des niveaux)
+        // Add level buttons to the center panel
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.setOpaque(false);
+        addLevelButtons(centerPanel);
+        gifPanel.add(centerPanel, BorderLayout.CENTER);
 
+        add(gifPanel);
+
+        // Initial update of navigation buttons
+        updateNavigationButtons();
+    }
+
+    /**
+     * Updates the chapter view to display a new chapter.
+     * 
+     * @param chapterId The ID of the new chapter to display.
+     */
+    public void updateChapter(int chapterId) {
+        this.chapterId = chapterId;
+        title.setText("Chapter " + (chapterId + 1));
+        String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
+        gifPanel.setImage(backgroundPath);
+        revalidate();
+        repaint();
+        updateNavigationButtons();
+    }
+
+    /**
+     * Updates the visibility of the navigation buttons based on the current
+     * chapter.
+     */
+    private void updateNavigationButtons() {
+        leftButton.setVisible(chapterId > 0);
+        rightButton.setVisible(chapterId < 5); // TODO: Generalize this logic
+    }
+
+    /**
+     * Adds level buttons to the specified panel.
+     * 
+     * @param centerPanel The panel to which the level buttons will be added.
+     */
+    private void addLevelButtons(JPanel centerPanel) {
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10); // Espacement entre les boutons
+        gbc.insets = new Insets(10, 10, 10, 10); // Spacing between buttons
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.gridx = 0;
 
@@ -142,27 +168,38 @@ public class ChapterView extends JPanel implements Observable {
             gbc.gridy = i - 1;
             centerPanel.add(levelButton, gbc);
         }
-        gifPanel.add(centerPanel, BorderLayout.CENTER);
-
-        add(gifPanel);
-
-        // Initial update of navigation buttons
-        updateNavigationButtons();
     }
 
-    public void updateChapter(int chapterId) {
-        this.chapterId = chapterId;
-        title.setText("Chapter " + (chapterId + 1));
-        String backgroundPath = "assets/image/Chapter" + chapterId + "Background.gif";
-        gifPanel.setImage(backgroundPath);
-        revalidate();
-        repaint();
-        updateNavigationButtons();
-    }
+    /**
+     * Creates a navigation button with hover effects.
+     * 
+     * @param icon      The default icon for the button.
+     * @param hoverIcon The icon to display when the button is hovered.
+     * @param action    The action associated with the button.
+     * @return The created navigation button.
+     */
+    private JButton createNavigationButton(Icon icon, Icon hoverIcon, String action) {
+        JButton button = new JButton(icon);
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setOpaque(false);
+        button.putClientProperty("action", action);
+        button.addActionListener(e -> notifyObservers(this, button, "CHANGE_CHAPTER"));
 
-    private void updateNavigationButtons() {
-        leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < 5); // TODO: Généraliser cette partie du code
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setIcon(hoverIcon);
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setIcon(icon);
+                button.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+            }
+        });
+
+        return button;
     }
 
     @Override
