@@ -31,6 +31,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
 
 	public LevelView(Level level) {
+		System.out.println("levelview initilized");
 		this.level = level;
 		int size = level.getSize();
 
@@ -74,6 +75,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 
+		this.log("Je rentre dans paint component");
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
@@ -84,6 +86,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				if (tile == null) continue;
 
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
+				this.log("Tile componenet a ete dessiner");
 			}
 		}
 
@@ -103,7 +106,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					if (visitedNodes.contains(edges[k])) continue;
 					visitedNodes.add(edges[k]);
 
-					//if (HitboxDebug.HITBOX_DEBUG_MODE) {
+					if (HitboxDebug.HITBOX_DEBUG_MODE) {
 						if(edges[k] instanceof QuadLineNode) {
 							if (tile instanceof TriangleTile){
 								TriangleTile triangle = (TriangleTile) tile;
@@ -174,6 +177,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 						if (edges[k].getCurrentContent() == null) continue;
 						Segment segment = (Segment) edges[k].getCurrentContent();
 						if (tile instanceof TriangleTile triangle) {
+							System.out.println("C'est un triangle");
 							SegmentComponent.paintTriangleSegmentComponent(
 								g2d, k,
 								coordX, coordY,
@@ -208,6 +212,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				}
 			}
 		}
+	}
 	}
 
 	private void clickListeners() {
