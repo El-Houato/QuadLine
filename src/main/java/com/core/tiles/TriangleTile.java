@@ -68,7 +68,6 @@ public class TriangleTile extends Tile {
 
     @Override
     public void execute(QuadLineGraph g) {
-        System.out.println("execution triangle");
         g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
         SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
     }
