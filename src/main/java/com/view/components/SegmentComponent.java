@@ -214,12 +214,12 @@ public class SegmentComponent {
 		} else {
 			switch (k) {
 				case 0: // base
-					p1.setLocation(baseX + tileSize / 2, baseY + tileSize);
-					p2.setLocation(baseX, baseY);
+					p1.setLocation(baseX - tileSize / 2,  baseY + 2 * tileSize);
+					p2.setLocation(baseX - tileSize, baseY + tileSize);
 					break;
 				case 1: // haut-droit
-					p1.setLocation(baseX + tileSize, baseY);
-					p2.setLocation(baseX + tileSize / 2, baseY + tileSize);
+					p1.setLocation(baseX - tileSize /2, baseY + 2 * tileSize);
+					p2.setLocation(baseX, baseY + tileSize);
 					break;
 				case 2: // haut-gauche
 					p1.setLocation(baseX, baseY);
