@@ -74,8 +74,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
-
-		this.log("Je rentre dans paint component");
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
 				final Tile tile = this.level.getTile(j, i);
@@ -86,7 +84,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 				if (tile == null) continue;
 
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
-				this.log("Tile componenet a ete dessiner");
 			}
 		}
 

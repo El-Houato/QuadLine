@@ -88,7 +88,6 @@ public class SegmentComponent {
 	}
 
 	private static void paintSquare(Graphics2D g2d, int x, int y) {
-		System.out.println("Paint segment for square");
 		g2d.setColor(Color.BLACK);
 		g2d.fillRect(
 			x,
@@ -127,7 +126,6 @@ public class SegmentComponent {
 	}
 
 	public static void paintTriangleSegmentComponent(Graphics2D g2d, int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation, Segment segment) {
-		System.out.println("PAint segment for triangle");
 		g2d.setColor(Color.BLACK);
 		int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
 
