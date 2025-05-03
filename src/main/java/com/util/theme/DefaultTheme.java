@@ -6,8 +6,19 @@ import javax.swing.*;
 public class DefaultTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Default";
+    }
+
+    @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/blackCubeBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/DefaultBackground.png");
+    }
+
+    
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/DefaultHomeBackground.gif";
     }
 
     @Override
@@ -90,5 +101,10 @@ public class DefaultTheme implements Theme {
     @Override
     public Color getButtonHoverGradientEnd() {
         return new Color(255, 89, 50);
+    }
+
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/DefaultnavBar.png";
     }
 }

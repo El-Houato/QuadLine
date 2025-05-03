@@ -10,10 +10,12 @@ import java.awt.event.MouseEvent;
 
 public class CustomButton extends JButton implements ThemeObserver {
 
-    private Color color1 = new Color(255, 140, 0);
-    private Color color2 = new Color(255, 69, 0);
-    private Color hoverColor1 = new Color(255, 160, 50);
-    private Color hoverColor2 = new Color(255, 89, 50);
+    private Color color1 = new Color(175, 115, 85);    
+    private Color color2 = new Color(110, 70, 50);     
+    
+    private Color hoverColor1 = new Color(200, 140, 100); 
+    private Color hoverColor2 = new Color(130, 85, 60);   
+
     private boolean hovered = false;
 
     public CustomButton(String text) {

@@ -8,7 +8,6 @@ import java.awt.*;
 
 public class TileComponent {
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
-		g2d.setColor(Color.BLACK);
 		g2d.setStroke(new BasicStroke(2));
 
 		if (tile instanceof TriangleTile) {  // Par exemple, tile.isTriangle() vérifie si c'est une tuile triangulaire

@@ -31,7 +31,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
     public HomeView() {
         setLayout(new BorderLayout());
 
-        String backgroundPath = "assets/image/HomeBackground.gif";
+        String backgroundPath = "assets/image/DefaultHomeBackground.gif";
         gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
@@ -119,6 +119,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
                 int coordX = gifPanel.getWidth() / 2 - tileSize / 2;
                 int coordY = gifPanel.getHeight() / 2 - tileSize / 2;
 
+                g2d.setColor(Color.WHITE);
                 TileComponent.paintComponent(
                         g2d,
                         coordX,
@@ -147,6 +148,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
                     }
 
                     if (node.getCurrentContent() instanceof Segment) {
+                        g2d.setColor(Color.WHITE);
                         Segment segment = node.getCurrentContent();
                         SegmentComponent.paintComponent(
                                 g2d,
@@ -196,7 +198,7 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
     @Override
     public void onThemeChanged(Theme theme) {
         if (gifPanel != null) {
-            gifPanel.setImage("assets/image/HomeBackground.gif");
+            gifPanel.setImage(theme.getHomeBackgroundImage());
         }
         revalidate();
         repaint();

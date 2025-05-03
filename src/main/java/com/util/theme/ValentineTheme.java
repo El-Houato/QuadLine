@@ -6,13 +6,23 @@ import javax.swing.*;
 public class ValentineTheme implements Theme {
 
     @Override
+    public String getThemeName(){
+        return "Valentine";
+    }
+
+    @Override
     public Image getBackgroundImage() {
-        return Toolkit.getDefaultToolkit().createImage("assets/image/valentineBackground.jpg");
+        return Toolkit.getDefaultToolkit().createImage("assets/image/ValentineBackground.png");
+    }
+
+    @Override
+    public String getHomeBackgroundImage(){
+        return "assets/image/ValentineHomeBackground.gif";
     }
 
     @Override
     public Color getTitleColor() {
-        return new Color(255, 105, 180);
+        return new Color(255, 255, 255);
     }
 
     @Override
@@ -46,7 +56,7 @@ public class ValentineTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Verdana", Font.PLAIN, 20);
     }
-    // TODO : ajouter les images specifique a chaque
+    
     @Override
     public String getHomeButtonIconPath() {
         return "assets/image/buttons/HomeButton.svg";
@@ -90,5 +100,10 @@ public class ValentineTheme implements Theme {
     @Override
     public Color getButtonHoverGradientEnd() {
         return new Color(255, 192, 203);
+    }
+
+    @Override 
+    public String getNavbarBackgroundPath(){
+        return "assets/image/ValentinenavBar.png";
     }
 }
