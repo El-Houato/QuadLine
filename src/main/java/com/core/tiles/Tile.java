@@ -185,17 +185,18 @@ public class Tile implements Observable, Verbose {
 		}
 	}
 
-	public int getSideForNode(QuadLineNode node) {
-		for (int i = 0; i < this.nodes.size(); i++) {
-			if (this.nodes.get(i).equals(node)) {
-				return i;
-			}
-		}
-		return -1;
+	public List<int[]> getNodeOffsets() {
+		List<int[]> offsets = new ArrayList<>();
+		offsets.add(new int[]{-1, 0}); // left
+		offsets.add(new int[]{0, -1}); // up
+		offsets.add(new int[]{1, 0});  // right
+		offsets.add(new int[]{0, 1});  // down
+		return offsets;
 	}
 
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
 	}
+	
 }

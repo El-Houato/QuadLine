@@ -6,10 +6,10 @@ import java.util.Map;
 
 public class ImageLoader {
     private static final Map<String, ImageIcon> images = new HashMap<>();
-
+    private static final String path = "assets/image/tiles/";
     static {
         images.put("INERT", new ImageIcon("assets/tiles/inert.png"));
-        images.put("ROTATION", new ImageIcon("assets/image/tiles/ROTATION.png"));
+        images.put("ROTATION", new ImageIcon(path + "ROTATION.png"));
         images.put("WEAK-TRANSLATION-UP", new ImageIcon("assets/image/tiles/UP.png"));
         images.put("WEAK-TRANSLATION-DOWN", new ImageIcon("assets/image/tiles/DOWN.png"));
         images.put("WEAK-TRANSLATION-LEFT", new ImageIcon("assets/image/tiles/LEFT.png"));
@@ -18,7 +18,8 @@ public class ImageLoader {
         images.put("STRONG-TRANSLATION-DOWN", new ImageIcon("assets/image/tiles/STRONG_DOWN.png"));
         images.put("STRONG-TRANSLATION-LEFT", new ImageIcon("assets/image/tiles/STRONG_LEFT.png"));
         images.put("STRONG-TRANSLATION-RIGHT", new ImageIcon("assets/image/tiles/STRONG_RIGHT.png"));
-        
+        images.put("TRIANGLE", new ImageIcon("assets/image/tiles/TRIANGLE.png"));
+        images.put("HEX", new ImageIcon("assets/image/tiles/HEX.png"));
         images.put("LINKED_ROTATION", new ImageIcon("assets/image/tiles/LINKED_ROTATION.png"));
     }
     
