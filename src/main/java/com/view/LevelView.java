@@ -146,7 +146,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 					if (edges[k] instanceof QuadLineGarageNode){
 						QuadLineGarageNode edge = (QuadLineGarageNode) edges[k];
-						if (tile instanceof TriangleTile triangle) {
+						if (tile instanceof TriangleTile ) {
+							TriangleTile triangle = (TriangleTile) tile;
 							GarageComponent.paintTriangleGarageComponent(
 								g2d, k,
 								coordX, coordY,
@@ -182,7 +183,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 					if (edges[k].getCurrentContent() instanceof Segment) {
 						if (edges[k].getCurrentContent() == null) continue;
 						Segment segment = (Segment) edges[k].getCurrentContent();
-						if (tile instanceof TriangleTile triangle) {
+						if (tile instanceof TriangleTile) {
+							TriangleTile triangle = (TriangleTile) tile;
 							g2d.setColor(new Color(0, 0, 0, currentOpacity));
 							SegmentComponent.paintTriangleSegmentComponent(
 								g2d, k,
