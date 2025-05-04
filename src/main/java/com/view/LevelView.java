@@ -33,6 +33,10 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private Level level;
 	private BufferedImage backgroundImage;
 
+	private Timer animationTimer;
+	private int currentOpacity = 0;
+	private boolean isAnimating = false;
+
 	public LevelView(Level level) {
 		System.out.println("levelview initilized");
 		this.level = level;
@@ -117,7 +121,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 						if(edges[k] instanceof QuadLineNode) {
 							if (tile instanceof TriangleTile){
 								TriangleTile triangle = (TriangleTile) tile;
-								System.out.println("Triangle tile at: " + i + "," + j);
 								NodeComponent.paintTriangleNodeComponent(
 									g2d,
 									k,
@@ -126,11 +129,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 									tileSize, 
 									triangle.getOrientation()
 								);
-								System.out.println("Tile (" + i + "," + j + "), orientation=" + triangle.getOrientation());
-								System.out.println("Coordonnes (" + coordX + "," + coordY + ")");
-								System.out.println("edge[0] = " + edges[0]);
-								System.out.println("edge[1] = " + edges[1]);
-								System.out.println("edge[2] = " + edges[2]);
 
 							} else {
 								NodeComponent.paintComponent(
@@ -167,7 +165,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 							);
 						}else{
-							g2d.setColor(Color.BLACK);
+							g2d.setColor(new Color(0, 0, 0, currentOpacity));
 							GarageComponent.paintComponent(
 							g2d,
 							k,
@@ -203,7 +201,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 							edges[k].getCurrentContent()
 						);
 						}else{
-							g2d.setColor(Color.BLACK);
+							g2d.setColor(new Color(0, 0, 0, currentOpacity));
 							SegmentComponent.paintComponent(
 							g2d,
 							k,
@@ -220,6 +218,27 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		}
 	}
 
+	public void animate() {
+		if (isAnimating) return;
+
+		isAnimating = true;
+		currentOpacity = 0;
+
+		animationTimer = new Timer(5, e -> {
+			currentOpacity += 50;
+
+			if (currentOpacity >= 255) {
+				((Timer) e.getSource()).stop();
+				currentOpacity = 255;
+				isAnimating = false;
+			}
+
+			repaint();
+		});
+		animationTimer.start();
+	}
+
+
 	private void clickListeners() {
 		final int size = this.level.getSize();
 
@@ -234,6 +253,8 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				if (isAnimating) return;
+
 				Point clickCoords = e.getPoint();
 
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
@@ -243,6 +264,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();
+				LevelView.this.animate();
 			}
 		});
 	}
