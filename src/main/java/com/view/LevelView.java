@@ -56,6 +56,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		}
 
 		this.clickListeners();
+		this.animate();
 	}
 
 	// Getters
@@ -182,6 +183,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 						if (edges[k].getCurrentContent() == null) continue;
 						Segment segment = (Segment) edges[k].getCurrentContent();
 						if (tile instanceof TriangleTile triangle) {
+							g2d.setColor(new Color(0, 0, 0, currentOpacity));
 							SegmentComponent.paintTriangleSegmentComponent(
 								g2d, k,
 								coordX, coordY,
