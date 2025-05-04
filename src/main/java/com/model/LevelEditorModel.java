@@ -43,7 +43,8 @@ public class LevelEditorModel implements Observable {
 		try {
 			this.level.addTile(
 				currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size),
-				new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}}
+				new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
+				new int[]{0, 0, 0, 0}
 			);
 			
 			notifyObservers(this, null, "tile-updated");

@@ -15,7 +15,7 @@ public class WeakTranslationTile extends Tile implements Rotatable {
     private Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 
-	public WeakTranslationTile(int i, int j, int sides, Tile.Direction dir) {
+	public WeakTranslationTile(int i, int j, int sides, Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
@@ -29,30 +29,30 @@ public class WeakTranslationTile extends Tile implements Rotatable {
 		return this.direction;
 	}
 
-    @Override
+	@Override
 	public String getType() {
 		String res = "";
 		switch (this.direction) {
 			case UP:
-				res = "TRANSLATION-UP";
+				res = "WEAK-TRANSLATION-UP";
 				break;
 			case DOWN:
-				res = "TRANSLATION-DOWN";
+				res = "WEAK-TRANSLATION-DOWN";
 				break;
 			case LEFT:
-				res = "TRANSLATION-LEFT";
+				res = "WEAK-TRANSLATION-LEFT";
 				break;
 			case RIGHT:
-				res = "TRANSLATION-RIGHT";
+				res = "WEAK-TRANSLATION-RIGHT";
 				break;
 		}
 		return res;
 	}
 
-    @Override
-    public ImageIcon getIcon() {
-        return ImageLoader.getImage(getType());
-    }
+	@Override
+	public ImageIcon getIcon() {
+		return ImageLoader.getImage(getType());
+	}
 
     // Setters
 	public void setDirection(Tile.Direction dir) {
@@ -62,10 +62,10 @@ public class WeakTranslationTile extends Tile implements Rotatable {
     @Override
 	public void bind(QuadLineGraph g) {
 
-        final int i = this.pos[0] * 2;
+		final int i = this.pos[0] * 2;
 		final int j = this.pos[1] * 2;
 
-        ArrayList<QuadLineNode> nodes = null;
+		ArrayList<QuadLineNode> nodes = null;
 
 		switch (this.direction) {
 			case UP: {
@@ -91,27 +91,28 @@ public class WeakTranslationTile extends Tile implements Rotatable {
 			}
 		}
 
-        int size = nodes.size();
+		int size = nodes.size();
 
-        for (int k = 0; k < size; k++) {
+		for (int k = 0; k < size; k++) {
 			QuadLineNode first = nodes.get(k % size);
 			QuadLineNode second = nodes.get((k + 1) % size);
 
 			g.bindNodes(
 					first,
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.DIRECT_WEAK_TRANSLATION),
 					second);
 
 			g.bindNodes(
 					second,
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_TRANSLATION),
+					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_WEAK_TRANSLATION),
 					first);
 		}
-    }
+	}
 
-    @Override
-    public void execute(QuadLineGraph g) {
-        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_TRANSLATION));
-    }
+	@Override
+	public void execute(QuadLineGraph g) {
+		System.out.println("WEAKING !!!");
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION));
+	}
 
 }

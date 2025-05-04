@@ -3,14 +3,18 @@ package com.core.tiles;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.Level;
 import com.core.graph.*;
 
 public class RotationTile extends Tile {
-	private Tile.DirectionType directionType = null;
+	private DirectionType directionType;
+
+	public RotationTile(int i, int j, int sides, DirectionType directionType) {
+		super(i, j, sides);
+		this.directionType = directionType;
+	}
 
 	public RotationTile(int i, int j, int sides) {
-		super(i, j, sides);
+		this(i, j, sides, null);
 	}
 
 	// Getters:
@@ -30,15 +34,17 @@ public class RotationTile extends Tile {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			// DirectionType : INDIRECT
 			g.bindNodes(
-					this.nodes.get(k % this.sides),
-					new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
-					this.nodes.get((k + 1) % this.sides));
+				this.nodes.get(k % this.sides),
+				new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+				this.nodes.get((k + 1) % this.sides)
+			);
 
 			// DirectionType : DIRECT
 			g.bindNodes(
-					this.nodes.get((k + 1) % this.sides),
-					new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
-					this.nodes.get(k % this.sides));
+				this.nodes.get((k + 1) % this.sides),
+				new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+				this.nodes.get(k % this.sides)
+			);
 		}
 	}
 

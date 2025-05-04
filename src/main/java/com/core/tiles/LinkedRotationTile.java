@@ -1,6 +1,5 @@
 package com.core.tiles;
 
-import com.core.Level;
 import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
 

@@ -1,15 +1,15 @@
 {
     "Segment1": {
-      "x": 3,
-      "y": 2,
-      "isHeavy": false,
-      "segmenttype": 0
-  	},
+        "x": 3,
+        "y": 2,
+        "isHeavy": false,
+        "segmenttype": 0
+    },
     "tile1": {
         "i": 2,
         "j": 1,
         "tiletype": "inert",
-        "direction": "DIRECT",
+        "directionType": "DIRECT",
         "sides": [
             {
                 "type": 0,
@@ -65,8 +65,8 @@
         "i": 2,
         "j": 3,
         "tiletype": "linked_rotation",
-        "direction": "INDIRECT",
-        "linkedTo" : 1,
+        "directionType": "INDIRECT",
+        "linkedTo": 1,
         "sides": [
             {
                 "type": 0,
@@ -90,4 +90,4 @@
             }
         ]
     }
-  }
+}

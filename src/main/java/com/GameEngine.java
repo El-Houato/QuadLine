@@ -2,6 +2,7 @@ package com;
 
 import javax.swing.SwingUtilities;
 
+import com.util.theme.*;
 import com.core.Level;
 import com.model.*;
 import com.view.*;
@@ -21,7 +22,9 @@ public class GameEngine {
         CHAPTER_3,
         CHAPTER_4,
         CHAPTER_5,
+        LOADING_SCREEN,
         SETTINGS_STATE,
+        INFORMATION_STATE,
         LEVEL_EDITOR_MODE;
     }
 
@@ -45,11 +48,14 @@ public class GameEngine {
     private LevelDisplay levelDisplay;
     private SettingsView settingsView;
     private LevelEditorView levelEditorView;
+    private InformationView informationView;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
     private LevelEditorController levelEditorController;
+
+    private ThemeManager themeManager;
 
     private Level level;
     private int currentLevelNumber;
@@ -58,10 +64,13 @@ public class GameEngine {
 
         // * UTIL
         this.sceneManager = new SceneManager();
-        this.chapterManager = new ChapterManager(); // Initialiser chapterManager avant storyModeView
+        this.chapterManager = new ChapterManager(); 
         // * MODEL
         this.model = new GameModel();
         this.levelEditorModel = new LevelEditorModel();
+
+        // * THEME
+        this.themeManager = new ThemeManager(new DefaultTheme());
 
         // * VIEW
         instanciateAllViews();
@@ -117,8 +126,9 @@ public class GameEngine {
         this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
         this.survivalModeView = new SurvivalModeView();
-        this.settingsView = new SettingsView(this.sceneManager);
+        this.settingsView = new SettingsView(this.sceneManager, this.themeManager);
         this.homeView = this.sceneManager.getHomeView();
+        this.informationView = new InformationView();
         this.levelDisplay = null;
         this.menuBarView = null;
         this.levelEditorView = new LevelEditorView(this.levelEditorModel);
@@ -134,7 +144,8 @@ public class GameEngine {
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.levelEditorView, GameState.LEVEL_EDITOR_MODE.toString());
-
+        this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
+        
         // Forcer la mise à jour des composants
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
@@ -150,6 +161,7 @@ public class GameEngine {
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
+        this.informationView.addObserver(this.menuController);
 
         this.navigationView.addObserver(this.menuController);
 
@@ -157,6 +169,9 @@ public class GameEngine {
         this.storyModeView.getChapterView().addObserver(this.menuController);
         this.levelEditorView.addObserver(this.menuController);
 
+        this.themeManager.addObserver(challengeModeView);
+        this.themeManager.addObserver(navigationView);
+        this.themeManager.addObserver(homeView);
     }
 
     public ChapterManager getChapterManager() {
@@ -213,12 +228,11 @@ public class GameEngine {
         return menuBarView;
     }
 
-    public void setMenuBarView(InGameMenuBarView menuBarView) {
-        this.menuBarView = menuBarView;
-    }
-
     public NavigationView getNavigationView() {
         return this.navigationView;
     }
 
+    public void setMenuBarView(InGameMenuBarView menuBarView) {
+        this.menuBarView = menuBarView;
+    }
 }

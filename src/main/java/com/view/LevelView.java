@@ -89,10 +89,6 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 	@Override
 	protected void paintComponent(Graphics g) {
-		// System.out.println("\n\n" + this.animationTimer + "\n\n");
-
-		System.out.println("paintComponent called");
-
 		super.paintComponent(g);
 		final Graphics2D g2d = (Graphics2D) g;
 
@@ -103,7 +99,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 		final int WINDOW_WIDTH = (int) (1920 * 0.6);
 		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
 
-		final int tileSize = 75;
+		final int tileSize = 74;
 
 		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
 		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
@@ -117,6 +113,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 
 				if (tile == null) continue;
 
+				g2d.setColor(Color.BLACK);
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 			}
 		}

@@ -3,12 +3,11 @@ package com.view.components;
 import com.core.segments.*;
 import com.core.graph.QuadLineNode;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 public class SegmentComponent {
-	public static int segHeight = 12;
+	public static final int segHeight = 12;
 
 	public static void paintComponent(
 		Graphics2D g2d, 
@@ -88,6 +87,7 @@ public class SegmentComponent {
 	}
 
 	private static void paintSquare(Graphics2D g2d, int x, int y) {
+		g2d.setColor(Color.BLACK);
 		g2d.fillRect(
 			x,
 			y,
@@ -97,8 +97,8 @@ public class SegmentComponent {
 
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(
-			x + segHeight/4 + 1,
-			y + segHeight/4 + 1,
+			x + segHeight/4,
+			y + segHeight/4,
 			segHeight/2,
 			segHeight/2
 		);

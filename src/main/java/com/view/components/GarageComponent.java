@@ -3,12 +3,10 @@ package com.view.components;
 import com.core.segments.SegmentType;
 import com.core.graph.QuadLineNode;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 public class GarageComponent {
-	private static int segHeight = 10;
 
 	public static void paintComponent(
 		Graphics2D g2d, 
@@ -30,8 +28,8 @@ public class GarageComponent {
 
 		AffineTransform old = g2d.getTransform();
 
-		int drawX = centerX - tileSize/2 - segHeight/2;
-		int drawY = centerY - tileSize/2 - segHeight/2;
+		int drawX = centerX - tileSize/2 - SegmentComponent.segHeight/2;
+		int drawY = centerY - tileSize/2 - SegmentComponent.segHeight/2;
 
 		switch (k) {
 			default:
@@ -61,8 +59,8 @@ public class GarageComponent {
 		g2d.drawLine(drawX + 2 * gap, drawY - gap + 2, drawX + tileSize - gap, drawY - gap + 2);
 		g2d.drawLine(drawX + 2 * gap, drawY + 2 * gap + 3, drawX + tileSize - gap, drawY + 2 * gap + 3);
 
-		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY - gap + 2, SegmentType.THREE);
-		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY + 2 * gap + 3, SegmentType.THREE);
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY - gap + 2, type);
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY + 2 * gap + 3, type);
 
 		// Restore transform
 		g2d.setTransform(old);
