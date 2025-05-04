@@ -19,12 +19,12 @@
             },
             { 
                 "type": 0, 
-                "isGarage": true, 
+                "isGarage": false, 
                 "isLocked": false 
             },
             {   
                 "type": 0, 
-                "isGarage": true, 
+                "isGarage": false, 
                 "isLocked": false 
             }
         ]
@@ -48,7 +48,7 @@
             },
             {
                 "type": 0,
-                "isGarage": false,
+                "isGarage": true,
                 "isLocked": false
             }
         ]

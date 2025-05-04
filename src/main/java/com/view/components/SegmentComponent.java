@@ -184,9 +184,8 @@ public class SegmentComponent {
 		gCopy.setStroke(new BasicStroke(segHeight));
 		gCopy.drawLine(x1, y1, x2, y2);
 
-		// Dessiner les points comme dans paintDots si besoin
 		if (segment.getType() != SegmentType.ZERO) {
-			// (facultatif) on peut adapter `paintDots` à une version diagonale
+			//TODO adapter au differnts type de segments
 		}
 
 		gCopy.dispose();
@@ -202,26 +201,26 @@ public class SegmentComponent {
 					p1.setLocation(baseX, baseY + tileSize);
 					p2.setLocation(baseX + tileSize / 2, baseY);
 					break;
-				case 1: // bas-droit
+				case 2: // bas-droit
 					p1.setLocation(baseX + tileSize, baseY + tileSize);
 					p2.setLocation(baseX + tileSize / 2, baseY);
 					break;
-				case 2: // base
+				case 1: // base
 					p1.setLocation(baseX, baseY + tileSize);
 					p2.setLocation(baseX + tileSize, baseY + tileSize);
 					break;
 			}
 		} else {
 			switch (k) {
-				case 0: // base
+				case 0: 
 					p1.setLocation(baseX - tileSize / 2,  baseY + 2 * tileSize);
 					p2.setLocation(baseX - tileSize, baseY + tileSize);
 					break;
-				case 1: // haut-droit
+				case 1: 
 					p1.setLocation(baseX - tileSize /2, baseY + 2 * tileSize);
 					p2.setLocation(baseX, baseY + tileSize);
 					break;
-				case 2: // haut-gauche
+				case 2: 
 					p1.setLocation(baseX, baseY);
 					p2.setLocation(baseX + tileSize, baseY);
 					break;
