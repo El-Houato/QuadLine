@@ -282,6 +282,8 @@ public class MenuController implements Observer {
                         popup.dispose();
                     });
                     popup.setVisible(true);
+                    this.gameEngine.getLevel().emptyRedo();
+                    this.gameEngine.getLevel().emptyUndo();
                 });
             }
         }

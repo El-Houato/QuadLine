@@ -54,6 +54,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		if (isLevelSolved()) {
 			return;
 		}
+		System.out.println("execution graph");
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
@@ -204,7 +205,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
 				if (!garage.isValid()) {
-					return false;  // Un garage n'est pas rempli correctement
+					return false;  
 				}
 			}
 		}

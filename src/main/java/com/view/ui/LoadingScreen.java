@@ -19,6 +19,33 @@ import javax.swing.plaf.basic.BasicProgressBarUI;
 
 import com.view.components.GifPanel;
 
+/**
+ * <h1>LoadingScreen</h1>
+ * <p>
+ * The <b>LoadingScreen</b> class is a custom JPanel that displays a loading
+ * screen
+ * with an animated GIF, a progress bar, and optional messages. It is designed
+ * to provide a visually appealing and functional loading interface.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Displays an animated GIF as the central element.</li>
+ * <li>Includes a customizable progress bar with gradient styling.</li>
+ * <li>Supports dynamic updates to progress and messages.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * LoadingScreen loadingScreen = new LoadingScreen();
+ * loadingScreen.setProgress(50);
+ * loadingScreen.setMessage("Loading assets...");
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class LoadingScreen extends JPanel {
 
     private JPanel southPanel;
@@ -26,6 +53,10 @@ public class LoadingScreen extends JPanel {
     private GifPanel gifPanel;
     private JLabel progressLabel;
 
+    /**
+     * Constructs a new <b>LoadingScreen</b> with default settings.
+     * Initializes the components and applies custom styling.
+     */
     public LoadingScreen() {
         super();
         setLayout(new BorderLayout());
@@ -35,26 +66,30 @@ public class LoadingScreen extends JPanel {
         setupStyling();
     }
 
+    /**
+     * Initializes the components of the loading screen, including the GIF panel,
+     * progress bar, and progress label.
+     */
     private void initComponents() {
-        // Panel central avec GIF animé
+        // Central panel with animated GIF
         this.gifPanel = new GifPanel("assets/image/loading.gif");
 
-        // Panel inférieur avec barre de progression
+        // Bottom panel with progress bar
         this.southPanel = new JPanel(new BorderLayout());
         southPanel.setBackground(new Color(40, 40, 50));
         southPanel.setBorder(BorderFactory.createEmptyBorder(20, 50, 30, 50));
 
-        // Barre de progression
+        // Progress bar
         this.progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
         progressBar.setStringPainted(false);
 
-        // Label pour le pourcentage
+        // Label for percentage
         this.progressLabel = new JLabel("0%", SwingConstants.CENTER);
         progressLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
         progressLabel.setForeground(Color.WHITE);
 
-        // Assemblage des composants
+        // Assemble components
         JPanel progressContainer = new JPanel(new BorderLayout());
         progressContainer.setBackground(new Color(40, 40, 50));
         progressContainer.add(progressBar, BorderLayout.CENTER);
@@ -67,19 +102,22 @@ public class LoadingScreen extends JPanel {
         add(southPanel, BorderLayout.SOUTH);
     }
 
+    /**
+     * Applies custom styling to the progress bar, including gradient colors and
+     * rounded corners.
+     */
     private void setupStyling() {
-        // Style personnalisé pour la progress bar
         progressBar.setUI(new BasicProgressBarUI() {
             @Override
             protected void paintDeterminate(Graphics g, JComponent c) {
                 Graphics2D g2d = (Graphics2D) g.create();
                 g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-                // Fond
+                // Background
                 g2d.setColor(new Color(60, 60, 70));
                 g2d.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 10, 10);
 
-                // Progression
+                // Progress
                 int width = (int) (c.getWidth() * getProgress() / 100f);
                 GradientPaint gp = new GradientPaint(
                         0, 0, new Color(80, 160, 255),
@@ -87,7 +125,7 @@ public class LoadingScreen extends JPanel {
                 g2d.setPaint(gp);
                 g2d.fillRoundRect(0, 0, width, c.getHeight(), 10, 10);
 
-                // Bordure
+                // Border
                 g2d.setColor(new Color(100, 100, 120));
                 g2d.drawRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, 10, 10);
 
@@ -99,17 +137,33 @@ public class LoadingScreen extends JPanel {
         progressBar.setPreferredSize(new Dimension(0, 20));
     }
 
-    // Méthodes pour contrôler la progression
+    /**
+     * Updates the progress value of the progress bar and the associated label.
+     * 
+     * @param value The new progress value (0-100).
+     */
     public void setProgress(int value) {
         progressBar.setValue(value);
         progressLabel.setText(value + "%");
     }
 
+    /**
+     * Sets the progress bar to indeterminate mode and updates the label
+     * accordingly.
+     * 
+     * @param indeterminate <code>true</code> to enable indeterminate mode,
+     *                      <code>false</code> otherwise.
+     */
     public void setIndeterminate(boolean indeterminate) {
         progressBar.setIndeterminate(indeterminate);
         progressLabel.setText(indeterminate ? "Loading..." : progressBar.getValue() + "%");
     }
 
+    /**
+     * Displays a custom message above the progress bar.
+     * 
+     * @param message The message to display.
+     */
     public void setMessage(String message) {
         if (message != null) {
             JLabel messageLabel = new JLabel(message, SwingConstants.CENTER);
@@ -119,8 +173,12 @@ public class LoadingScreen extends JPanel {
         }
     }
 
+    /**
+     * Retrieves the current progress value of the progress bar.
+     * 
+     * @return The current progress value (0-100).
+     */
     public int getProgress() {
         return this.progressBar.getValue();
     }
-
 }
