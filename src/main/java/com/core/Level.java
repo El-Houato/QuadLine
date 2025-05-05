@@ -539,4 +539,7 @@ public class Level implements Observable, Verbose {
 		this.bindTiles();
 	}
 
+	public void save(String fileName) {
+		throw new RuntimeException("save() method for level not implemented already.");
+	}
 }

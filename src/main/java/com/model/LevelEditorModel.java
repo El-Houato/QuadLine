@@ -136,6 +136,10 @@ public class LevelEditorModel implements Observable {
 		notifyObservers(this, null, "tile-updated");
 	}
 
+	public void saveLevel(String fileName) {
+		this.level.save(fileName);
+	}
+
 	// Observable interface
 	@Override
 	public List<Observer> getObservers() { return observers; }

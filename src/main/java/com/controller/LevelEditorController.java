@@ -9,6 +9,8 @@ import com.view.LevelEditorView;
 
 import com.core.tiles.*;
 
+import javax.swing.JOptionPane;
+
 public class LevelEditorController implements Observer {
 	private LevelEditorModel model;
 	private LevelEditorView view;
@@ -29,6 +31,14 @@ public class LevelEditorController implements Observer {
 						this.model.setCurrentTile((Class<? extends Tile>) clazz);
 					}
 				}
+			}
+
+			if (action.equals("level-saved")) {
+				String fileName = JOptionPane.showInputDialog(null, "Level name:");
+
+				if (fileName == null) return; // If no names, abort
+
+				this.model.saveLevel(fileName);
 			}
 
 			if (arg instanceof int[]) {

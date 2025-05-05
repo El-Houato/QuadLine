@@ -49,8 +49,19 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		this.initLevelComponent();
 		this.initInventory();
 
-		this.add(this.levelSection, BorderLayout.NORTH);
+		final JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+		buttonPanel.setPreferredSize(new Dimension(200, 40));
+
+		final JButton saveButton = new JButton("Save");
+		saveButton.setBounds(10, 10, 100, 20);
+		saveButton.addActionListener(e -> notifyObservers(this, null, "level-saved"));
+
+		buttonPanel.add(saveButton);
+
+		this.add(buttonPanel, BorderLayout.NORTH);
+		this.add(this.levelSection, BorderLayout.CENTER);
 		this.add(this.inventorySection, BorderLayout.SOUTH);
+
 
 		// setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
