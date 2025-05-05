@@ -69,7 +69,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 	@Override
 	public void copyFrom(QuadLineNode other) {
 		super.copyFrom(other);
-		if (other instanceof QuadLineGarageNode garageOther) {
+		if (other instanceof QuadLineGarageNode) {
+			QuadLineGarageNode garageOther = (QuadLineGarageNode)other ;
 			this.isLocked = garageOther.isLocked;
 			this.segmentTypeAccepted = garageOther.segmentTypeAccepted;
 		}
