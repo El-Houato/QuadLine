@@ -8,6 +8,37 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+/**
+ * <h1>CustomSpinner</h1>
+ * <p>
+ * The <b>CustomSpinner</b> class is a custom component that allows users to
+ * cycle
+ * through a list of values using increment and decrement buttons. It supports
+ * customizable actions and value formatting.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Customizable value formatting.</li>
+ * <li>Callback support for value changes.</li>
+ * <li>Stylized buttons and labels for a modern UI.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * List<String> values = Arrays.asList("Option 1", "Option 2", "Option 3");
+ * CustomSpinner<String> spinner = new CustomSpinner<>(
+ *         values,
+ *         value -> System.out.println("Selected value: " + value),
+ *         String::toUpperCase);
+ * </pre>
+ * 
+ * @param <T> The type of values displayed in the spinner.
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class CustomSpinner<T> extends JPanel {
     private final List<T> values;
     private JLabel valueLabel;
@@ -21,7 +52,7 @@ public class CustomSpinner<T> extends JPanel {
     // Constructeur général avec action personnalisée et formatage
     public CustomSpinner(List<T> values,T defaultValue, Consumer<T> valueChangedCallback, Function<T, String> valueFormatter) {
         if (values == null || values.isEmpty()) {
-            throw new IllegalArgumentException("La liste des valeurs ne peut pas être vide.");
+            throw new IllegalArgumentException("The values list cannot be empty.");
         }
         this.values = values;
         this.valueChangedCallback = valueChangedCallback;
@@ -41,17 +72,17 @@ public class CustomSpinner<T> extends JPanel {
         valueLabel.setBackground(new Color(50, 50, 50));
         valueLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
-        // Création des boutons stylisés
+        // Create and style the buttons
         decrementButton = createStyledButton("<");
         incrementButton = createStyledButton(">");
 
-        // Ajout des actions aux boutons
+        // Add actions to the buttons
         decrementButton.addActionListener(e -> updateValueAndNotify(-1));
         incrementButton.addActionListener(e -> updateValueAndNotify(1));
 
-        // Mise en page avec BoxLayout horizontal et espaces
+        // Layout with horizontal BoxLayout and spacing
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
-        setOpaque(false); // Transparent pour laisser transparaître le fond du parent
+        setOpaque(false);
         add(decrementButton);
         add(Box.createRigidArea(new Dimension(10, 0)));
         add(valueLabel);
@@ -59,6 +90,12 @@ public class CustomSpinner<T> extends JPanel {
         add(incrementButton);
     }
 
+    /**
+     * Updates the current value based on the direction and notifies the callback.
+     * 
+     * @param changeDirection The direction of the change (-1 for decrement, 1 for
+     *                        increment).
+     */
     private void updateValueAndNotify(int changeDirection) {
         currentValueIndex += changeDirection;
         if (currentValueIndex < 0) {
@@ -73,6 +110,12 @@ public class CustomSpinner<T> extends JPanel {
         }
     }
 
+    /**
+     * Creates a stylized button with custom colors and hover effects.
+     * 
+     * @param text The text to display on the button.
+     * @return A stylized <code>JButton</code>.
+     */
     private JButton createStyledButton(String text) {
         JButton button = new JButton(text);
         Dimension size = new Dimension(50, 50);
@@ -91,6 +134,7 @@ public class CustomSpinner<T> extends JPanel {
             public void mouseEntered(MouseEvent evt) {
                 button.setBackground(new Color(70, 130, 180));
             }
+
             @Override
             public void mouseExited(MouseEvent evt) {
                 button.setBackground(new Color(135, 206, 250));
@@ -99,15 +143,29 @@ public class CustomSpinner<T> extends JPanel {
         return button;
     }
 
-    // Accesseurs pour récupérer les composants
+    /**
+     * Returns the label displaying the current value.
+     * 
+     * @return The <code>JLabel</code> displaying the current value.
+     */
     public JLabel getValueLabel() {
         return valueLabel;
     }
 
+    /**
+     * Returns the decrement button.
+     * 
+     * @return The <code>JButton</code> for decrementing the value.
+     */
     public JButton getDecrementButton() {
         return decrementButton;
     }
 
+    /**
+     * Returns the increment button.
+     * 
+     * @return The <code>JButton</code> for incrementing the value.
+     */
     public JButton getIncrementButton() {
         return incrementButton;
     }
