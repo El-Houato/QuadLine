@@ -15,9 +15,11 @@ public class LevelManager {
     public static Level reloadCurrentLevel() {
         if (currentLevel != null) {
             currentLevel.reloadLevel();
-        } else {
-            System.out.println("No level loaded to reload.");
-        }
+        } 
+
+        // else {
+        //     System.out.println("No level loaded to reload.");
+        // }
         return currentLevel;
     }
     

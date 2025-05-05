@@ -38,7 +38,7 @@ public class LevelView extends JPanel implements Verbose, HitboxDebug {
 	private boolean isAnimating = false;
 
 	public LevelView(Level level) {
-		System.out.println("levelview initilized");
+		// System.out.println("levelview initilized");
 		this.level = level;
 		int size = level.getSize();
 

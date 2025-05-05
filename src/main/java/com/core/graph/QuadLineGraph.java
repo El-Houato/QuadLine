@@ -47,10 +47,9 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public void execute(GraphLabel label) {
-		if (isLevelSolved()) {
+		if (this.isValid()) {
 			return;
 		}
-		System.out.println("execution graph");
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
@@ -71,11 +70,9 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				teleportNode.checkForTeleportation();
 			}
 
-			GraphLabel reverse = label.getReversedAction();
-			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
 			//Undo Redo logic:
-			if (!label.getIsReversedAction()) {
-				if (!label.getIsRedoneAction()) {
+			if (!label.isReversedAction()) {
+				if (!label.isRedoneAction()) {
 					this.level.registerAction(label);
 				}
 			}
@@ -85,9 +82,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				continue;
 			}
 
-			if (previousNode != null &&
-					previousNode.getNextContent() == currentNode.getCurrentContent())
-				currentNode.moveSeg(label);
+			GraphLabel reverse = label.getReversedAction();
+			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
+
+			if (previousNode == null) continue;
+
+			if (previousNode.getNextContent() != currentNode.getCurrentContent()) continue;
+			
+			currentNode.moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
@@ -129,8 +131,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 */
 	public boolean isValid() {
 		for (QuadLineNode node : this.nodes) {
-			if (!node.isValid())
-				return false;
+
+			if (!node.isValid()) return false;
 		}
 
 		return true;
@@ -147,16 +149,22 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
+		System.out.println("START: isValidSolution");
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i));
+
+			System.out.println(paths.get(i));
 		}
 
 		final boolean isValidSolution = this.isValid();
 
 		for (int i = paths.size() - 1; i >= 0; i--) {
 			this.execute(paths.get(i).getReversedAction());
+
+			System.out.println(paths.get(i).getReversedAction());
 		}
 
+		System.out.println("END: isValidSolution");
 		return isValidSolution;
 	}
 
@@ -173,22 +181,21 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		Set<GraphLabel> paths = new HashSet<GraphLabel>();
 
 		for (QuadLineNode node : this.nodes) {
-			if (node.isEmpty())
-				continue;
+			// if (node.isEmpty())
+			// 	continue;
 
 			for (GraphLabel label : node.getPathKeys()) {
-				paths.add(label.copy());
+				if (label.isDirectAction()) {
+					paths.add(label.copy());
+				}
 			}
 		}
 
-		return new GraphLabel[] {
-				new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
-		};
+		// for (GraphLabel label : paths.toArray(GraphLabel[]::new)) {
+		// 	System.out.println(label);
+		// }
 
-		// return paths.toArray(GraphLabel[]::new);
+		return paths.toArray(GraphLabel[]::new);
 	}
 
 	public void display() {
@@ -207,19 +214,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 				);
 			}			
 		}
-	}
-
-	public boolean isLevelSolved() {
-		for (QuadLineNode node : this.nodes) {
-			if (node instanceof QuadLineGarageNode) {
-				QuadLineGarageNode garage = (QuadLineGarageNode) node;
-				if (!garage.isValid()) {
-					return false;  
-				}
-			}
-		}
-		
-		return true;  
 	}
 
     public void clear() {

@@ -36,10 +36,10 @@ public class GraphLabel {
 	 * @author Sarah El MAHBOUB
  	 * @since 2025-03-26
 	 */
-	public boolean getIsRedoneAction() {
+	public boolean isRedoneAction() {
 		return this.isRedoneAction;
 	}
-	public boolean getIsReversedAction() {
+	public boolean isReversedAction() {
 		return this.isReversedAction;
 	}
 	//Setters:

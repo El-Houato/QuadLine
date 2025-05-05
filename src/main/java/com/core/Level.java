@@ -39,6 +39,8 @@ public class Level implements Observable, Verbose {
 	private Stack<GraphLabel> undo = new Stack<>();
 	private Stack<GraphLabel> redo = new Stack<>();
 
+	private boolean isBacktrackingRunning = false;
+
 	// Timer properties
 	private long elapsedTime;
 	private Timer timer;
@@ -147,13 +149,13 @@ public class Level implements Observable, Verbose {
 
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
-		System.out.println("Checking node at (" + i + ", " + j + ")");
+		// System.out.println("Checking node at (" + i + ", " + j + ")");
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
-		if (node != null) {
-			System.out.println("Found existing node!");
-		} else {
-			System.out.println("No node found, creating new one.");
-		}
+		// if (node != null) {
+		// 	System.out.println("Found existing node!");
+		// } else {
+		// 	System.out.println("No node found, creating new one.");
+		// }
 
 		if (isGarage && node instanceof QuadLineGarageNode)
 			return node;
@@ -189,6 +191,10 @@ public class Level implements Observable, Verbose {
 		loadSegments(reader);
 
 		this.bindTiles();
+
+		System.out.println("Level created");
+
+		this.displaySolution(this.solve(3));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -325,8 +331,8 @@ public class Level implements Observable, Verbose {
 
 	private void placeSegment(int x, int y, int segmenttype) {
 		Node targetNode = this.graph.getNodeByCoords(x, y);
-		System.out.println("placeSegment");
-		System.out.println("targeted node : " + targetNode + " " + x + " " + y);
+		// System.out.println("placeSegment");
+		// System.out.println("targeted node : " + targetNode + " " + x + " " + y);
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
@@ -344,10 +350,19 @@ public class Level implements Observable, Verbose {
 	 */
 	public void execute(int y, int x) {
 		this.tiles[y][x].execute(this.graph);
-		if (graph.isLevelSolved()) {
+
+		if (this.isBacktrackingRunning) return; // Avoind finishing game by the backtracking
+
+		if (this.graph.isValid()) {
 			this.stopTimer();
+			System.out.println("Game finished");
 			notifyObservers(this, null, "GAME_FINISHED");
 		}
+	}
+
+	public boolean isCompleted() {
+		if (this.isBacktrackingRunning) return false; // Avoind finishing game by the backtracking
+		return this.graph.isValid();
 	}
 
 	/**
@@ -384,11 +399,9 @@ public class Level implements Observable, Verbose {
 	 * @see QuadLineGraph#getPossibleMoves()
 	 */
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
-		if (depth < 0)
-			return null;
+		if (depth < 0) return null;
 
-		if (this.graph.isValidSolution(currentPath))
-			return currentPath;
+		if (this.graph.isValidSolution(currentPath)) return currentPath;
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
@@ -417,12 +430,16 @@ public class Level implements Observable, Verbose {
 	 * @see Level#backtrack()
 	 */
 	public GraphLabel[] solve(int depth) {
-		if (this.graph.isValid())
-			return new GraphLabel[0];
-		if (depth < 1)
-			return new GraphLabel[0];
+		this.isBacktrackingRunning = true;
+
+		if (this.graph.isValid()) return new GraphLabel[0];
+
+		if (depth < 1) return new GraphLabel[0];
 
 		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
+
+		this.isBacktrackingRunning = false;
+		
 		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
 	}
 
