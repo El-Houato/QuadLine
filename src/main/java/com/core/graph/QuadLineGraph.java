@@ -47,7 +47,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public void execute(GraphLabel label) {
-		if (this.isValid()) {
+		if (this.isValid() && label.isDirectAction()) { // For the now, next, when the smallest path will be searched, this is statement might be deleted
 			return;
 		}
 
@@ -149,11 +149,11 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
-		System.out.println("START: isValidSolution");
+		// System.out.println("START: isValidSolution");
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i));
 
-			System.out.println(paths.get(i));
+			// System.out.println(paths.get(i));
 		}
 
 		final boolean isValidSolution = this.isValid();
@@ -161,10 +161,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (int i = paths.size() - 1; i >= 0; i--) {
 			this.execute(paths.get(i).getReversedAction());
 
-			System.out.println(paths.get(i).getReversedAction());
+			// System.out.println(paths.get(i).getReversedAction());
 		}
 
-		System.out.println("END: isValidSolution");
+		// System.out.println("END: isValidSolution");
 		return isValidSolution;
 	}
 
