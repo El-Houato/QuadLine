@@ -137,7 +137,7 @@ public class LevelEditorModel implements Observable {
 	}
 
 	public void saveLevel(String fileName) {
-		this.level.save(fileName);
+		this.level.save(fileName, this.level.getTiles());
 	}
 
 	// Observable interface
