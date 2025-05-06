@@ -59,6 +59,10 @@ public class Level implements Observable, Verbose {
 		return this.graph;
 	}
 
+	public Tile[][] getTiles() {
+		return this.tiles;
+	}
+
 	public int getSize() {
 		return this.tiles.length;
 	}
@@ -540,89 +544,80 @@ public class Level implements Observable, Verbose {
 		this.bindTiles();
 	}
 
-	public void save(String fileName) {
-		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/"+ fileName +".json");
+	public void save(String fileName, Tile[][] tiles) {
+		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/" + fileName + ".json");
 
-        // Création du fichier vide
-        manager.create();
+		manager.create();
+		int tileindex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null) continue;
 
-        // Segments
-        int[][] segmentData = {
-                { 2, 5, 1 },
-                { 1, 4, 2 },
-                { 7, 4, 4 },
-                { 4, 7, 4 }
-        };
+				Map<String, Object> tileData = new HashMap<>();
+				tileData.put("i", i);
+				tileData.put("j", j);
 
-        for (int i = 0; i < segmentData.length; i++) {
-            Map<String, Object> segment = new HashMap<>();
-            segment.put("x", segmentData[i][0]);
-            segment.put("y", segmentData[i][1]);
-            segment.put("isHeavy", false);
-            segment.put("segmenttype", segmentData[i][2]);
-            manager.writeLine("Segment" + (i + 1), segment);
-        }
+				if (tile instanceof RotationTile) {
+					tileData.put("tiletype", "rotation");
+					tileData.put("directionType", ((RotationTile) tile).getDirectionTypeString());
+				}
+				if(tile instanceof ChameleonTile) {
+					tileData.put("tiletype", "chameleon");
+					tileData.put("direction", ((ChameleonTile) tile).getDirection().toString());
+					tileData.put("directionType", ((ChameleonTile) tile).getDirectionType().toString());
+				}
+				else if (tile instanceof WeakTranslationTile) {
+					tileData.put("tiletype", "weaktranslation");
+					tileData.put("direction", ((WeakTranslationTile) tile).getDirection().toString());
+				}
+				else if (tile instanceof StrongTranslationTile) {
+					tileData.put("tiletype", "strongtranslation");
+					tileData.put("direction", ((StrongTranslationTile) tile).getDirection().toString());
+				}
 
-        // Tiles
-        for (int i = 1; i <= 5; i++) {
-            Map<String, Object> tile = new HashMap<>();
+				List<Map<String, Object>> sides = new ArrayList<>();
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if(edge == null) continue;
+					Map<String, Object> sideData = new HashMap<>();
+					if (edge instanceof QuadLineGarageNode) {
+						QuadLineGarageNode garageNode = (QuadLineGarageNode) edge;
+						sideData.put("isGarage", true);
+						sideData.put("isLocked", garageNode.getIsLocked());
+						sideData.put("type", garageNode.getSegmentTypeAccepted());
+					} else {
+						sideData.put("isGarage", false);
+						sideData.put("isLocked", false);
+						sideData.put("type", 0);
+					}
+					sides.add(sideData);
+				}
+				tileData.put("sides", sides);
 
-            int tileI = switch (i) {
-                case 1 -> 1;
-                case 2, 3, 4 -> 2;
-                case 5 -> 3;
-                default -> 0;
-            };
-
-            int tileJ = switch (i) {
-                case 1 -> 2;
-                case 2 -> 1;
-                case 3, 5 -> 2;
-                case 4 -> 3;
-                default -> 0;
-            };
-
-            tile.put("i", tileI);
-            tile.put("j", tileJ);
-            tile.put("tiletype", (i == 3) ? "rotation" : "strongtranslation");
-
-			if (i != 3) {
-                String direction = switch (i) {
-                    case 1 -> "DOWN";
-                    case 2 -> "RIGHT";
-                    case 4 -> "LEFT";
-                    case 5 -> "UP";
-                    default -> "";
-                };
-                tile.put("direction", direction);
-            }
-
-            if (i == 1 || i == 3) {
-                tile.put("directionType", "DIRECT");
-            }
-
-            // Sides
-            List<Map<String, Object>> sides = new ArrayList<>();
-            for (int j = 0; j < 4; j++) {
-                Map<String, Object> side = new HashMap<>();
-                if (i == 3 && j == 1) {
-                    side.put("type", 2);
-                    side.put("isGarage", true);
-                    side.put("isLocked", true);
-                } else if (i == 1 && j == 3) {
-                    side.put("type", 1);
-                    side.put("isGarage", true);
-                    side.put("isLocked", true);
-                } else {
-                    side.put("type", 0);
-                    side.put("isGarage", false);
-                    side.put("isLocked", false);
-                }
-                sides.add(side);
-            }
-
-            tile.put("sides", sides);
-            manager.writeLine("tile" + i, tile);
-        }
-    }
+				manager.writeLine("tile" + tileindex, tileData);
+				tileindex++;
+			}
+		}
+		int segmentIndex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null) continue;
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if (edge == null) continue;
+					if (edge.getCurrentContent() != null) {
+						Segment segment = (Segment) edge.getCurrentContent();
+						Map<String, Object> segmentData = new HashMap<>();
+						segmentData.put("x", edge.getIPos());
+						segmentData.put("y", edge.getJPos());
+						segmentData.put("segmenttype", segment.getValue());
+						segmentData.put("isHeavy", segment.isHeavy());
+						manager.writeLine("Segment" + segmentIndex++, segmentData);
+					}
+				}
+			}
+		}
+	}
 }
