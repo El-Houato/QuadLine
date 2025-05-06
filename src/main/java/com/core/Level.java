@@ -194,7 +194,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(10));
+		this.displaySolution(this.solve(7));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -383,7 +383,9 @@ public class Level implements Observable, Verbose {
 	}
 
 	/**
-	 * Implements backtracking algorithm to solve any level.
+	 * Implements backtracking algorithm to solve any level with the best solution.
+	 * The best solution is defined by its size. A shorter solution is better than 
+	 * a longer one.
 	 * It also uses memoisation making research lighter in terms of calculus and
 	 * getPossibleMoves() method to search all the moves having an impact on the
 	 * game.
@@ -398,23 +400,32 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, ArrayList<GraphLabel> bestSolution, int depth) {
 		if (depth < 0) return null;
 
-		if (this.graph.isValidSolution(currentPath)) return currentPath;
+		if (this.graph.isValidSolution(currentPath)) {
+			// Check if it's not the best solution
+			if (bestSolution == null || currentPath.size() < bestSolution.size()) {
+				return new ArrayList<>(currentPath);
+			}
+
+			return bestSolution;
+		}
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
 
-			final ArrayList<GraphLabel> result = this.backtrack(currentPath, depth - 1);
-			if (result != null) {
-				return result;
+			ArrayList<GraphLabel> result = backtrack(currentPath, bestSolution, depth - 1);
+
+			// Check if it's the best solution
+			if (result != null && (bestSolution == null || result.size() < bestSolution.size())) {
+				bestSolution = result;
 			}
 
 			currentPath.remove(currentPath.size() - 1);
 		}
 
-		return null;
+		return bestSolution; // WARNING: Can be null
 	}
 
 	/**
@@ -436,7 +447,7 @@ public class Level implements Observable, Verbose {
 
 		if (depth < 1) return new GraphLabel[0];
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), null, depth);
 
 		this.isBacktrackingRunning = false;
 		

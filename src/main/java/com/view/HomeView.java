@@ -64,7 +64,6 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
                 publish(100);
                 level.addObserver((observable, o, event) -> {
                     if (level.isCompleted()) {
-                        System.out.println("Level solved");
                         notifyObservers(HomeView.this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE");
                     }
                 });

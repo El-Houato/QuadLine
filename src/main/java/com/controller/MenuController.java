@@ -256,6 +256,8 @@ public class MenuController implements Observer {
             }
         }
         if (action.equals("TIME_UPDATED")) {
+            if (this.gameEngine.getLevelDisplay() == null) return;
+            
             if (this.gameEngine.getLevelDisplay().getMenuBar() != null) {
                 this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
             }
