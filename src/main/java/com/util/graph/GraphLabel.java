@@ -9,6 +9,8 @@ import java.util.Objects;
  * @since 2025-03-22
 */
 public class GraphLabel {
+	private static int labelsCount = 0;
+	private final int id;
 	/**
 	 * Defines the possible actions associated with a graph label.
 	 */
@@ -64,7 +66,11 @@ public class GraphLabel {
 		this.i = i;
 		this.j = j;
 		this.action = action;
+
+		this.id = GraphLabel.labelsCount++;
 	}
+
+	public int getId() { return this.id; }
 
 	/**
 	 * Checks if this GraphLabel is equal to another object.

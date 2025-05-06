@@ -19,6 +19,7 @@ import com.core.tiles.TriangleTile.Orientation;
 import java.util.List;
 import java.util.Map;
 import java.util.Stack;
+import java.util.HashMap;
 
 import javax.swing.Timer;
 
@@ -382,6 +383,9 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
+	// Memoisation var
+	private final Map<String, ArrayList<GraphLabel>> memo = new HashMap<>();
+
 	/**
 	 * Implements backtracking algorithm to solve any level with the best solution.
 	 * The best solution is defined by its size. A shorter solution is better than 
@@ -400,32 +404,47 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, ArrayList<GraphLabel> bestSolution, int depth) {
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
 		if (depth < 0) return null;
+
+		final String key = generateKey(currentPath);
+
+		if (memo.containsKey(key)) return memo.get(key); // Avoid any redundant calculus
 
 		if (this.graph.isValidSolution(currentPath)) {
 			// Check if it's not the best solution
-			if (bestSolution == null || currentPath.size() < bestSolution.size()) {
-				return new ArrayList<>(currentPath);
-			}
+			memo.put(key, new ArrayList<>(currentPath)); // Save in memo
 
-			return bestSolution;
+			return new ArrayList<>(currentPath);
 		}
+
+		ArrayList<GraphLabel> best = null;
 
 		for (GraphLabel path : this.graph.getPossibleMoves()) {
 			currentPath.add(path);
 
-			ArrayList<GraphLabel> result = backtrack(currentPath, bestSolution, depth - 1);
+			ArrayList<GraphLabel> result = backtrack(currentPath, depth - 1);
 
 			// Check if it's the best solution
-			if (result != null && (bestSolution == null || result.size() < bestSolution.size())) {
-				bestSolution = result;
+			if (result != null && (best == null || result.size() < best.size())) {
+				best = result;
 			}
 
 			currentPath.remove(currentPath.size() - 1);
 		}
 
-		return bestSolution; // WARNING: Can be null
+		memo.put(key, best);
+		return best; // WARNING: Can be null
+	}
+
+	private String generateKey(ArrayList<GraphLabel> path) {
+		StringBuilder sb = new StringBuilder();
+
+		for (GraphLabel label : path) {
+			sb.append(label.getId()).append("-");
+		}
+
+		return sb.toString();
 	}
 
 	/**
@@ -447,9 +466,11 @@ public class Level implements Observable, Verbose {
 
 		if (depth < 1) return new GraphLabel[0];
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), null, depth);
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
 
 		this.isBacktrackingRunning = false;
+
+		System.out.println("Memo size : " + memo.size());
 		
 		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
 	}
