@@ -21,6 +21,10 @@ public class Segment {
 		return this.type;
 	}
 
+	public int getValue(){
+		return this.type.getType();
+	}
+
 	// Getters
 	public boolean isHeavy() {
 		return this.isHeavy;
