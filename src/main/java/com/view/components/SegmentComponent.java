@@ -37,7 +37,7 @@ public class SegmentComponent {
 				break;
 			}
 			case 1: { // LEFT
-				g2d.rotate(-Math.PI / 2, centerX, centerY);
+				g2d.rotate(-Math.PI / 2, centerX - 1, centerY);
 				break;
 			}
 			case 2: { // BOTTOM
@@ -47,7 +47,7 @@ public class SegmentComponent {
 				break;
 			}
 			case 3: { // RIGHT
-				g2d.rotate(Math.PI / 2, centerX, centerY);
+				g2d.rotate(Math.PI / 2, centerX + 1, centerY);
 				drawY += tileSize;
 
 				break;
