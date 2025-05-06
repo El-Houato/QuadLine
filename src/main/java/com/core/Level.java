@@ -195,7 +195,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(7));
+		this.displaySolution(this.solve(8));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -420,7 +420,7 @@ public class Level implements Observable, Verbose {
 
 		ArrayList<GraphLabel> best = null;
 
-		for (GraphLabel path : this.graph.getPossibleMoves()) {
+		for (GraphLabel path : this.graph.getPossibleMoves(currentPath)) {
 			currentPath.add(path);
 
 			ArrayList<GraphLabel> result = backtrack(currentPath, depth - 1);

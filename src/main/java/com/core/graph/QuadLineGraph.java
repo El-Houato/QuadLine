@@ -172,28 +172,54 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * [FOR BACKTRACKING]
 	 * Returns all move having an influence on segments.
 	 * 
+	 * The influence is defined as below:
+	 * Each segment can be move with a certain action :
+	 * - Translation
+	 * - Rotation
+	 * - ...
+	 * 
+	 * So, by getting the indirects movement of each segments,
+	 * we obtain all the move they possibly went influenced by
+	 * and so all the moves they can now still be influenced.
+	 * 
+	 * Do by making the indirect ones direct, we should obtain a 
+	 * minimal complete list of all movements influencing the game.
+	 * 
 	 * @return GraphLabel[]
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
-	public GraphLabel[] getPossibleMoves() {
+	public GraphLabel[] getPossibleMoves(ArrayList<GraphLabel> currentPath) {
+		// Go to the same state as the backtracking
+		for (int i = 0; i < currentPath.size(); i++) {
+			this.execute(currentPath.get(i));
+		}
+
 		Set<GraphLabel> paths = new HashSet<GraphLabel>();
 
 		for (QuadLineNode node : this.nodes) {
-			// if (node.isEmpty())
-			// 	continue;
+
+			// Excludes all nodes with no segments
+			if (!node.hasContent()) continue;
 
 			for (GraphLabel label : node.getPathKeys()) {
-				if (label.isDirectAction()) {
-					paths.add(label.copy());
-				}
+				if (!label.isDirectAction())
+					paths.add(label.getReversedAction());
+					
 			}
 		}
 
 		// for (GraphLabel label : paths.toArray(GraphLabel[]::new)) {
 		// 	System.out.println(label);
 		// }
+
+		// System.out.println("\n\n");
+
+		// Go back to initial state
+		for (int i = currentPath.size() - 1; i >= 0; i--) {
+			this.execute(currentPath.get(i).getReversedAction());
+		}
 
 		return paths.toArray(GraphLabel[]::new);
 	}
