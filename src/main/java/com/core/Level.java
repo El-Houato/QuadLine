@@ -8,6 +8,7 @@ import com.util.Verbose;
 import com.core.segments.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import com.util.graph.*;
 import com.core.graph.*;
@@ -540,6 +541,88 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void save(String fileName) {
-		throw new RuntimeException("save() method for level not implemented already.");
-	}
+		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/"+ fileName +".json");
+
+        // Création du fichier vide
+        manager.create();
+
+        // Segments
+        int[][] segmentData = {
+                { 2, 5, 1 },
+                { 1, 4, 2 },
+                { 7, 4, 4 },
+                { 4, 7, 4 }
+        };
+
+        for (int i = 0; i < segmentData.length; i++) {
+            Map<String, Object> segment = new HashMap<>();
+            segment.put("x", segmentData[i][0]);
+            segment.put("y", segmentData[i][1]);
+            segment.put("isHeavy", false);
+            segment.put("segmenttype", segmentData[i][2]);
+            manager.writeLine("Segment" + (i + 1), segment);
+        }
+
+        // Tiles
+        for (int i = 1; i <= 5; i++) {
+            Map<String, Object> tile = new HashMap<>();
+
+            int tileI = switch (i) {
+                case 1 -> 1;
+                case 2, 3, 4 -> 2;
+                case 5 -> 3;
+                default -> 0;
+            };
+
+            int tileJ = switch (i) {
+                case 1 -> 2;
+                case 2 -> 1;
+                case 3, 5 -> 2;
+                case 4 -> 3;
+                default -> 0;
+            };
+
+            tile.put("i", tileI);
+            tile.put("j", tileJ);
+            tile.put("tiletype", (i == 3) ? "rotation" : "strongtranslation");
+
+			if (i != 3) {
+                String direction = switch (i) {
+                    case 1 -> "DOWN";
+                    case 2 -> "RIGHT";
+                    case 4 -> "LEFT";
+                    case 5 -> "UP";
+                    default -> "";
+                };
+                tile.put("direction", direction);
+            }
+
+            if (i == 1 || i == 3) {
+                tile.put("directionType", "DIRECT");
+            }
+
+            // Sides
+            List<Map<String, Object>> sides = new ArrayList<>();
+            for (int j = 0; j < 4; j++) {
+                Map<String, Object> side = new HashMap<>();
+                if (i == 3 && j == 1) {
+                    side.put("type", 2);
+                    side.put("isGarage", true);
+                    side.put("isLocked", true);
+                } else if (i == 1 && j == 3) {
+                    side.put("type", 1);
+                    side.put("isGarage", true);
+                    side.put("isLocked", true);
+                } else {
+                    side.put("type", 0);
+                    side.put("isGarage", false);
+                    side.put("isLocked", false);
+                }
+                sides.add(side);
+            }
+
+            tile.put("sides", sides);
+            manager.writeLine("tile" + i, tile);
+        }
+    }
 }
