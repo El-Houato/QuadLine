@@ -17,6 +17,14 @@ public class RotationTile extends Tile {
 		this(i, j, sides, null);
 	}
 
+	public DirectionType getDirectionType() {
+		return this.directionType;
+	}
+
+	public String getDirectionTypeString() {
+		return this.directionType.getValue();
+	}
+
 	// Getters:
 	@Override
 	public String getType() {
