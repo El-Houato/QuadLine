@@ -135,6 +135,7 @@ public final class QuadLineBacktracking {
 	 * It also uses memoisation making research lighter in terms of calculus and
 	 * getPossibleMoves() method to search all the moves having an impact on the
 	 * game.
+	 * Moreover, it uses synchronous and asynchronous searching for more efficiency.
 	 * 
 	 * @param currentPath ArrayList<GraphLabel>
 	 * @param depth       int (maximum recursion depth)
@@ -142,7 +143,7 @@ public final class QuadLineBacktracking {
 	 * @return ArrayList<GraphLabel> (solution, can be null)
 	 * 
 	 * @author Maxence ABRILE
-	 * @since 2025-03-22
+	 * @since 2025-05-07
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	*/
@@ -225,7 +226,7 @@ public final class QuadLineBacktracking {
 	 * @return GraphLabel[] (solution, sometimes empty but never null)
 	 * 
 	 * @author Maxence ABRILE
-	 * @since 2025-03-22
+	 * @since 2025-05-07
 	 * 
 	 * @see Level#backtrack()
 	*/
