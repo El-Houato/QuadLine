@@ -21,7 +21,7 @@ public final class QuadLineBacktracking {
 	// Memoisation var
 	private final Map<String, ArrayList<GraphLabel>> memo = new ConcurrentHashMap<>();
 
-	private final ExecutorService executor;
+	private final ExecutorService executor; // Used to execute eahc thread
 	private ArrayList<GraphLabel> bestSolution;
 	private final Object lock = new Object();
 
@@ -128,6 +128,24 @@ public final class QuadLineBacktracking {
 		return this.bestSolution;
 	}
 
+	/**
+	 * Implements backtracking algorithm to solve any level with the best solution.
+	 * The best solution is defined by its size. A shorter solution is better than 
+	 * a longer one.
+	 * It also uses memoisation making research lighter in terms of calculus and
+	 * getPossibleMoves() method to search all the moves having an impact on the
+	 * game.
+	 * 
+	 * @param currentPath ArrayList<GraphLabel>
+	 * @param depth       int (maximum recursion depth)
+	 * 
+	 * @return ArrayList<GraphLabel> (solution, can be null)
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 * 
+	 * @see QuadLineGraph#getPossibleMoves()
+	*/
 	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
 		// Checks if the maximum depth recursion is reached
 		if (depth < 0) return null;
@@ -199,6 +217,18 @@ public final class QuadLineBacktracking {
 		return sb.toString();
 	}
 
+	/**
+	 * Solves any level with backtracking using the above method.
+	 * 
+	 * @param depth int (maximum recursion depth)
+	 * 
+	 * @return GraphLabel[] (solution, sometimes empty but never null)
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 * 
+	 * @see Level#backtrack()
+	*/
 	public GraphLabel[] solve(int depth) {
 		// this.isBacktrackingRunning = true;
 
@@ -209,7 +239,7 @@ public final class QuadLineBacktracking {
 		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
 
 		// this.isBacktrackingRunning = false;
-		this.shutdown();
+		this.shutdown(); // DO NOT REMOVE: avoid memory leaks
 		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
 	}
 
