@@ -7,7 +7,6 @@ import com.controller.GameController;
 import com.controller.MenuController;
 import com.core.Level;
 import com.model.GameModel;
-import com.util.theme.DefaultTheme;
 import com.util.theme.ThemeManager;
 import com.view.ChallengeModeView;
 import com.view.HomeView;
@@ -77,7 +76,7 @@ public class GameEngine {
         this.model = new GameModel();
 
         // * THEME
-        this.themeManager = new ThemeManager(new DefaultTheme());
+        this.themeManager = new ThemeManager();
 
         // * VIEW
         instanciateAllViews();

@@ -116,14 +116,6 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         // Exit button
         JPanel exitPanel = createExitButtonPanel();
         add(exitPanel);
-
-        // Set default theme on startup
-        String defaultThemeName = "Default";
-        themeComboBox.setSelectedItem(defaultThemeName);
-        Theme defaultTheme = availableThemes.get(defaultThemeName);
-        if (defaultTheme != null) {
-            this.themeManager.setTheme(defaultTheme);
-        }
     }
 
     /**
@@ -223,12 +215,15 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         themeLabel.setAlignmentX(CENTER_ALIGNMENT);
         themePanel.add(themeLabel);
         themePanel.add(Box.createRigidArea(new Dimension(0, 10)));
-
+        
         themeComboBox = new JComboBox<>(
                 availableThemes.keySet().toArray(new String[0]));
         themeComboBox.setMaximumSize(new Dimension(200, 30));
         themeComboBox.setAlignmentX(CENTER_ALIGNMENT);
+        Theme currentTheme = themeManager.getCurrentTheme();
+        themeComboBox.setSelectedItem(currentTheme);
         themeComboBox.addActionListener(e -> {
+            System.out.println((String) themeComboBox.getSelectedItem());
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);
@@ -271,41 +266,6 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         exitPanel.add(exitButton);
         add(exitPanel);
 
-        // !THEME
-        JPanel themePanel = new JPanel();
-        themePanel.setOpaque(false);
-        themePanel.setLayout(new BoxLayout(themePanel, BoxLayout.Y_AXIS));
-        themePanel.setBorder(new EmptyBorder(10, 0, 20, 0));
-
-        JLabel themeLabel = new JLabel("Select Theme", JLabel.CENTER);
-        themeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 18));
-        themeLabel.setForeground(Color.WHITE);
-        themeLabel.setAlignmentX(CENTER_ALIGNMENT);
-        themePanel.add(themeLabel);
-        themePanel.add(Box.createRigidArea(new Dimension(0, 10)));
-
-        themeComboBox = new JComboBox<>(
-                availableThemes.keySet().toArray(new String[0]));
-        themeComboBox.setMaximumSize(new Dimension(200, 30));
-        themeComboBox.setAlignmentX(CENTER_ALIGNMENT);
-        themePanel.add(themeComboBox);
-        themePanel.add(Box.createRigidArea(new Dimension(0, 10)));
-
-        themeComboBox.addActionListener(e -> {
-            String selected = (String) themeComboBox.getSelectedItem();
-            SaveTheme(selected);
-            Theme selectedTheme = availableThemes.get(selected);
-            this.themeManager.setTheme(selectedTheme);
-        });
-        add(themePanel);
-
-        // -- Définir le thème par défaut au démarrage
-        String defaultThemeName = readTheme(); // adapte si nécessaire
-        themeComboBox.setSelectedItem(defaultThemeName);
-        Theme defaultTheme = availableThemes.get(defaultThemeName);
-        if (defaultTheme != null) {
-            this.themeManager.setTheme(defaultTheme);
-        }
         return exitPanel;
     }
 

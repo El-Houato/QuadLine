@@ -36,6 +36,10 @@ import java.awt.*;
 public class GifPanel extends JPanel {
     private ImageIcon backgroundGif;
 
+    public GifPanel(){
+
+    }
+
     /**
      * Constructs a new <b>GifPanel</b> with the specified GIF or image as the
      * background.
