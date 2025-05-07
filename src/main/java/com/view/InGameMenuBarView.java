@@ -18,6 +18,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 	private JButton homeButton;
 	private JButton settingsButton;
 	private JButton infoButton;
+	private JButton hintButton;
 	private final List<Observer> observers = new ArrayList<>();
 
 	private GameEngine gameEngine;
@@ -42,6 +43,11 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.infoButton = createStyledButton(infIcon);
 		this.infoButton.addActionListener(e -> notifyObservers(this, GameState.INFORMATION_STATE, "CHANGE_GAMESTATE"));
 
+		// Bouton Information
+		ImageIcon hintIcon = new ImageIcon("assets/image/in-game-buttons/hint.png");
+		this.hintButton = createStyledButton(hintIcon);
+		this.hintButton.addActionListener(e -> notifyObservers(this, null, "HINT"));
+
 		// Bouton "Settings"
 		ImageIcon settingsIcon = new ImageIcon("assets/image/in-game-buttons/settings.png");
 		this.settingsButton = createStyledButton(settingsIcon);
@@ -57,6 +63,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		add(this.timeLabel);
 		add(this.settingsButton);
 		add(this.infoButton);
+		add(this.hintButton);
 	}
 
 	private JButton createStyledButton(ImageIcon originalIcon) {

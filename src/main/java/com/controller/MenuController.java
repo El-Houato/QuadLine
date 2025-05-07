@@ -128,6 +128,10 @@ public class MenuController implements Observer {
             }
         }
 
+        if (action.equals("HINT")) {
+            
+        }
+
         if (action.equals("CHANGE_LEVEL")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
