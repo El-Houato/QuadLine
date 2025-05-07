@@ -195,7 +195,7 @@ public final class QuadLineBacktracking {
 		}
 
 		ArrayList<GraphLabel> best;
-		if (depth < 5) {
+		if (depth < 5) { // 5 is an arbitrary empirically choosen value
 			// Synchronized backtrack
 			best = this.synchronizedBacktrack(currentPath, depth);
 		} else {

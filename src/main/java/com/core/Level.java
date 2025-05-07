@@ -351,6 +351,9 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execute(int y, int x) {
+		if (x >= this.tiles.length || y >= this.tiles.length) return;
+		if (x < 0 || y < 0) return;
+
 		this.tiles[y][x].execute(this.graph);
 
 		if (this.isBacktrackingRunning) return; // Avoind finishing game by the backtracking
@@ -385,8 +388,13 @@ public class Level implements Observable, Verbose {
 	}
 
 	public GraphLabel[] solve(int depth) {
+		this.isBacktrackingRunning = true;
+
 		QuadLineBacktracking backtracker = new QuadLineBacktracking(this.graph);
-		return backtracker.solve(6);
+		final GraphLabel[] solution = backtracker.solve(6);
+
+		this.isBacktrackingRunning = false;
+		return solution;
 	} 
 
 	// Displaying methods
