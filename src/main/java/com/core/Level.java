@@ -6,6 +6,7 @@ import com.util.json.JSONFileManager;
 import com.util.Verbose;
 
 import com.core.segments.*;
+import com.core.QuadLineBacktracking;
 
 import java.util.ArrayList;
 
@@ -384,7 +385,7 @@ public class Level implements Observable, Verbose {
 	}
 
 	// Memoisation var
-	private final Map<String, ArrayList<GraphLabel>> memo = new HashMap<>();
+	// private final Map<String, ArrayList<GraphLabel>> memo = new HashMap<>();
 
 	/**
 	 * Implements backtracking algorithm to solve any level with the best solution.
@@ -404,50 +405,50 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth, int bestDepthSoFar) {
-		if (depth < 0 || currentPath.size() >= bestDepthSoFar) return null;
+	// private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth, int bestDepthSoFar) {
+	// 	if (depth < 0 || currentPath.size() >= bestDepthSoFar) return null;
 
-		final String key = generateKey(currentPath);
-		if (memo.containsKey(key)) return memo.get(key); // Skip redundant work
+	// 	final String key = generateKey(currentPath);
+	// 	if (memo.containsKey(key)) return memo.get(key); // Skip redundant work
 
-		if (this.graph.isValidSolution(currentPath)) {
-			ArrayList<GraphLabel> solution = new ArrayList<>(currentPath);
-			memo.put(key, solution);
-			return solution;
-		}
+	// 	if (this.graph.isValidSolution(currentPath)) {
+	// 		ArrayList<GraphLabel> solution = new ArrayList<>(currentPath);
+	// 		memo.put(key, solution);
+	// 		return solution;
+	// 	}
 
-		ArrayList<GraphLabel> best = null;
+	// 	ArrayList<GraphLabel> best = null;
 
-		for (GraphLabel move : this.graph.getPossibleMoves(currentPath)) {
-			currentPath.add(move);
+	// 	for (GraphLabel move : this.graph.getPossibleMoves(currentPath)) {
+	// 		currentPath.add(move);
 
-			ArrayList<GraphLabel> candidate = backtrack(currentPath, depth - 1, bestDepthSoFar);
+	// 		ArrayList<GraphLabel> candidate = backtrack(currentPath, depth - 1, bestDepthSoFar);
 
-			if (candidate != null) {
-				if (best == null || candidate.size() < best.size()) {
-					best = candidate;
-					// Mise à jour de bestDepthSoFar : raccourcir les futures branches
-					bestDepthSoFar = best.size();
-				}
-			}
+	// 		if (candidate != null) {
+	// 			if (best == null || candidate.size() < best.size()) {
+	// 				best = candidate;
+	// 				// Mise à jour de bestDepthSoFar : raccourcir les futures branches
+	// 				bestDepthSoFar = best.size();
+	// 			}
+	// 		}
 
-			currentPath.remove(currentPath.size() - 1);
-		}
+	// 		currentPath.remove(currentPath.size() - 1);
+	// 	}
 
-		memo.put(key, best);
-		return best;
-	}
+	// 	memo.put(key, best);
+	// 	return best;
+	// }
 
 
-	private String generateKey(ArrayList<GraphLabel> path) {
-		StringBuilder sb = new StringBuilder();
+	// private String generateKey(ArrayList<GraphLabel> path) {
+	// 	StringBuilder sb = new StringBuilder();
 
-		for (GraphLabel label : path) {
-			sb.append(label.getId()).append("-");
-		}
+	// 	for (GraphLabel label : path) {
+	// 		sb.append(label.getId()).append("-");
+	// 	}
 
-		return sb.toString();
-	}
+	// 	return sb.toString();
+	// }
 
 	/**
 	 * Solves any level with backtracking using the above method.
@@ -461,21 +462,26 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @see Level#backtrack()
 	 */
-	public GraphLabel[] solve(int depth) {
-		this.isBacktrackingRunning = true;
+	// public GraphLabel[] solve(int depth) {
+	// 	this.isBacktrackingRunning = true;
 
-		if (this.graph.isValid()) return new GraphLabel[0];
+	// 	if (this.graph.isValid()) return new GraphLabel[0];
 
-		if (depth < 1) return new GraphLabel[0];
+	// 	if (depth < 1) return new GraphLabel[0];
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth, depth + 1);
+	// 	ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth, depth + 1);
 
-		this.isBacktrackingRunning = false;
+	// 	this.isBacktrackingRunning = false;
 
-		System.out.println("Memo size : " + memo.size());
+	// 	System.out.println("Memo size : " + memo.size());
 		
-		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
-	}
+	// 	return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
+	// }
+
+	public GraphLabel[] solve(int depth) {
+		QuadLineBacktracking backtracker = new QuadLineBacktracking(this.graph);
+		return backtracker.solve(6);
+	} 
 
 	// Displaying methods
 	public void displaySolution(GraphLabel[] solution) {
