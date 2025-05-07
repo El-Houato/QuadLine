@@ -97,26 +97,26 @@ public class Level implements Observable, Verbose {
 	 * @return void
 	 * 
 	 @implNote Node coordinates are twice the tile ones.
-     *           Each node is positioned relative to the center of the tile, and since tiles use integer
-     *           coordinates, node positions are scaled by 2 to avoid fractional values.
-     *           This ensures all node coordinates remain integers (e.g., tile (1, 0) leads to node (2, 0)).
-     *           <p>
-     *           The tile provides its node layout via {@code getNodeOffsets()}, specifying the relative
-     *           positions of the nodes it connects to. For each offset, this method creates or retrieves
-     *           the corresponding {@code QuadLineNode}, and configures it based on the optional
-     *           {@code sides} and {@code types} arrays:
-     *           <ul>
-     *             <li>{@code sides[k][0]} → whether the node is a garage</li>
-     *             <li>{@code sides[k][1]} → whether the node is locked</li>
-     *             <li>{@code types[k]} → the segment type to initialize at the node (if any)</li>
-     *           </ul>
-     *           These arrays must follow the same order and length as the node offsets defined by the tile.
-     *           <p><strong>WARNING:</strong> Do not add, remove, or reorder nodes arbitrarily.
-     *           The node list must remain consistent to preserve graph integrity.
-     *
-     * @param tile   The tile to be added to the grid.
-     * @param sides  Per-node flags: [isGarage, isLocked].
-     * @param types  Segment types for each node.
+	 *           Each node is positioned relative to the center of the tile, and since tiles use integer
+	 *           coordinates, node positions are scaled by 2 to avoid fractional values.
+	 *           This ensures all node coordinates remain integers (e.g., tile (1, 0) leads to node (2, 0)).
+	 *           <p>
+	 *           The tile provides its node layout via {@code getNodeOffsets()}, specifying the relative
+	 *           positions of the nodes it connects to. For each offset, this method creates or retrieves
+	 *           the corresponding {@code QuadLineNode}, and configures it based on the optional
+	 *           {@code sides} and {@code types} arrays:
+	 *           <ul>
+	 *             <li>{@code sides[k][0]} → whether the node is a garage</li>
+	 *             <li>{@code sides[k][1]} → whether the node is locked</li>
+	 *             <li>{@code types[k]} → the segment type to initialize at the node (if any)</li>
+	 *           </ul>
+	 *           These arrays must follow the same order and length as the node offsets defined by the tile.
+	 *           <p><strong>WARNING:</strong> Do not add, remove, or reorder nodes arbitrarily.
+	 *           The node list must remain consistent to preserve graph integrity.
+	 *
+	 * @param tile   The tile to be added to the grid.
+	 * @param sides  Per-node flags: [isGarage, isLocked].
+	 * @param types  Segment types for each node.
 	 * 
 	 * 
 	 * @author Marc YOUNAN
@@ -195,7 +195,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(8));
+		this.displaySolution(this.solve(15));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -404,38 +404,40 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
-		if (depth < 0) return null;
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth, int bestDepthSoFar) {
+		if (depth < 0 || currentPath.size() >= bestDepthSoFar) return null;
 
 		final String key = generateKey(currentPath);
-
-		if (memo.containsKey(key)) return memo.get(key); // Avoid any redundant calculus
+		if (memo.containsKey(key)) return memo.get(key); // Skip redundant work
 
 		if (this.graph.isValidSolution(currentPath)) {
-			// Check if it's not the best solution
-			memo.put(key, new ArrayList<>(currentPath)); // Save in memo
-
-			return new ArrayList<>(currentPath);
+			ArrayList<GraphLabel> solution = new ArrayList<>(currentPath);
+			memo.put(key, solution);
+			return solution;
 		}
 
 		ArrayList<GraphLabel> best = null;
 
-		for (GraphLabel path : this.graph.getPossibleMoves(currentPath)) {
-			currentPath.add(path);
+		for (GraphLabel move : this.graph.getPossibleMoves(currentPath)) {
+			currentPath.add(move);
 
-			ArrayList<GraphLabel> result = backtrack(currentPath, depth - 1);
+			ArrayList<GraphLabel> candidate = backtrack(currentPath, depth - 1, bestDepthSoFar);
 
-			// Check if it's the best solution
-			if (result != null && (best == null || result.size() < best.size())) {
-				best = result;
+			if (candidate != null) {
+				if (best == null || candidate.size() < best.size()) {
+					best = candidate;
+					// Mise à jour de bestDepthSoFar : raccourcir les futures branches
+					bestDepthSoFar = best.size();
+				}
 			}
 
 			currentPath.remove(currentPath.size() - 1);
 		}
 
 		memo.put(key, best);
-		return best; // WARNING: Can be null
+		return best;
 	}
+
 
 	private String generateKey(ArrayList<GraphLabel> path) {
 		StringBuilder sb = new StringBuilder();
@@ -466,7 +468,7 @@ public class Level implements Observable, Verbose {
 
 		if (depth < 1) return new GraphLabel[0];
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth, depth + 1);
 
 		this.isBacktrackingRunning = false;
 
