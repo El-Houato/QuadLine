@@ -196,7 +196,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(15));
+		this.displaySolution(this.solve(25));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -391,7 +391,7 @@ public class Level implements Observable, Verbose {
 		this.isBacktrackingRunning = true;
 
 		QuadLineBacktracking backtracker = new QuadLineBacktracking(this.graph);
-		final GraphLabel[] solution = backtracker.solve(6);
+		final GraphLabel[] solution = backtracker.solve(depth);
 
 		this.isBacktrackingRunning = false;
 		return solution;

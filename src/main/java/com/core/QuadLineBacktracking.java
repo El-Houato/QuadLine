@@ -17,6 +17,15 @@ import java.util.Map; // Interface
 import java.lang.InterruptedException;
 import java.util.concurrent.ExecutionException;
 
+// JTree
+import javax.swing.JTree;
+import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.DefaultMutableTreeNode;
+
+// For JTree
+import javax.swing.*;
+
+
 public final class QuadLineBacktracking {
 	// Memoisation var
 	private final Map<String, ArrayList<GraphLabel>> memo = new ConcurrentHashMap<>();
@@ -25,10 +34,17 @@ public final class QuadLineBacktracking {
 	private ArrayList<GraphLabel> bestSolution;
 	private final Object lock = new Object();
 
+	private AtomicInteger paths;
+
 	// To synchronisly elagate recursion tree
 	private final AtomicInteger bestDepthSoFar;
 
 	private final QuadLineGraph graph;
+
+	// JTree Components
+	private final DefaultMutableTreeNode rootNode;
+	private final DefaultTreeModel treeModel;
+	private final JTree tree;
 
 	public QuadLineBacktracking(QuadLineGraph graph) {
 		this.graph = graph;
@@ -36,10 +52,27 @@ public final class QuadLineBacktracking {
 		this.executor = Executors.newCachedThreadPool();
 		this.bestDepthSoFar = new AtomicInteger(Integer.MAX_VALUE);
 		this.bestSolution = null;
+
+		this.paths = new AtomicInteger(0);
+
+		this.rootNode = new DefaultMutableTreeNode("Start (DOWN-LEFT on RIGHT side)");
+		this.treeModel = new DefaultTreeModel(rootNode);
+		this.tree = new JTree(treeModel);
+		// showTreeWindow();
+	}
+
+	private void showTreeWindow() {
+		SwingUtilities.invokeLater(() -> {
+			JFrame frame = new JFrame("Backtracking Tree");
+			frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+			frame.setSize(400, 600);
+			frame.add(new JScrollPane(tree));
+			frame.setVisible(true);
+		});
 	}
 
 	// Synchronized
-	private ArrayList<GraphLabel> synchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth) {
+	private ArrayList<GraphLabel> synchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
 		ArrayList<GraphLabel> best = null;
 
 		final GraphLabel[] paths;
@@ -50,27 +83,40 @@ public final class QuadLineBacktracking {
 			paths = this.graph.getPossibleMoves(currentPath);
 		}
 
-		for (GraphLabel move : paths) {
-			currentPath.add(move);
+		for (GraphLabel path : paths) {
+			// Creates new path node
+			DefaultMutableTreeNode subRoot = new DefaultMutableTreeNode(path.toString());
 
-			ArrayList<GraphLabel> candidate = this.backtrack(currentPath, depth - 1);
+			currentPath.add(path);
+
+			this.paths.addAndGet(1);
+
+			ArrayList<GraphLabel> candidate = this.backtrack(currentPath, depth - 1, subRoot);
 
 			if (candidate != null) {
-				if (best == null || candidate.size() < best.size()) {
-					best = candidate;
+				try {
+					if (best == null || candidate.size() < best.size()) {
+						best = candidate;
 
-					this.bestDepthSoFar.set(best.size());
+						this.bestDepthSoFar.set(best.size());
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+
 				}
 			}
 
 			currentPath.remove(currentPath.size() - 1);
+
+			// Add node to parent node
+			parentNode.add(subRoot);
 		}
 
 		return best;
 	}
 
 	// Asynchronized
-	private ArrayList<GraphLabel> asynchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth) {
+	private ArrayList<GraphLabel> asynchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
 		ArrayList<Callable<ArrayList<GraphLabel>>> tasks = new ArrayList<>();
 
 		final GraphLabel[] paths;
@@ -87,11 +133,17 @@ public final class QuadLineBacktracking {
 		}
 
 		for (GraphLabel path : paths) {
+			// Creates new path node
+			DefaultMutableTreeNode subRoot = new DefaultMutableTreeNode(path.toString());
+
 			final ArrayList<GraphLabel> newPath = new ArrayList<>(currentPath);
 			newPath.add(path);
 
+			this.paths.addAndGet(1);
+
 			// Stores a new task (tree branch) to explore
-			tasks.add(() -> this.backtrack(newPath, depth - 1));
+			tasks.add(() -> this.backtrack(newPath, depth - 1, subRoot));
+			parentNode.add(subRoot);
 		}
 
 		try {
@@ -147,15 +199,21 @@ public final class QuadLineBacktracking {
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
 	*/
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
 		// Checks if the maximum depth recursion is reached
-		if (depth < 0) return null;
+		if (depth < 0) {
+			return null;
+		}
 
 		// Checks if the current recursion is greater than the best solution found
-		if (currentPath.size() >= this.bestDepthSoFar.get()) return null;
+		if (currentPath.size() >= this.bestDepthSoFar.get()) {
+			return null;
+		}
 
 		if (this.bestDepthSoFar.get() != Integer.MAX_VALUE) {
-			if (depth + currentPath.size() < this.bestDepthSoFar.get()) return null;
+			if (depth + currentPath.size() < this.bestDepthSoFar.get()) {
+				return null;
+			}
 		}
 
 		// MEMOISATION: Store the current solution
@@ -197,10 +255,10 @@ public final class QuadLineBacktracking {
 		ArrayList<GraphLabel> best;
 		if (depth < 5) { // 5 is an arbitrary empirically choosen value
 			// Synchronized backtrack
-			best = this.synchronizedBacktrack(currentPath, depth);
+			best = this.synchronizedBacktrack(currentPath, depth, parentNode);
 		} else {
 			// Asynchronized backtrack
-			best = this.asynchronizedBacktrack(currentPath, depth);
+			best = this.asynchronizedBacktrack(currentPath, depth, parentNode);
 		}
 
 		// memo.put(key, best);
@@ -237,7 +295,10 @@ public final class QuadLineBacktracking {
 
 		if (depth < 1) return new GraphLabel[0];
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
+		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth, this.rootNode);
+
+		System.out.println("Paths explored: " + this.paths.get());
+		System.out.println(solution.size());
 
 		// this.isBacktrackingRunning = false;
 		this.shutdown(); // DO NOT REMOVE: avoid memory leaks

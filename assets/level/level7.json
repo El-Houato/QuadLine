@@ -220,7 +220,7 @@
 			}
 		],
 		"j": 4,
-		"tiletype": "weaktranslation",
+		"tiletype": "strongtranslation",
 		"direction": "LEFT"
 	},
 	"tile1": {

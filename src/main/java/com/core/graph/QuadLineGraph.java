@@ -206,6 +206,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			for (GraphLabel label : node.getPathKeys()) {
 				if (label.isDirectAction())
 					paths.add(label);
+
 				// if (!label.isDirectAction())
 				//	paths.add(label.getReversedAction());
 					
