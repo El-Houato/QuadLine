@@ -196,7 +196,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(25));
+		this.displaySolution(this.solve(20));
 	}
 
 	private void loadTiles(JSONFileManager reader) {

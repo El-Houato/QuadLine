@@ -253,7 +253,12 @@ public final class QuadLineBacktracking {
 		}
 
 		ArrayList<GraphLabel> best;
-		if (depth < 5) { // 5 is an arbitrary empirically choosen value
+		/* 7 is an arbitrary empirically choosen value (20 secs for level 7).
+		 * At 8 we reach more than 2 minutes and 30 secs and from 6 to 2 we reach:
+		 * 30, 40, 50 and more than 2 minutes 30 secs...
+		 * So... 7 is the best !
+		*/
+		if (depth < 7) { 
 			// Synchronized backtrack
 			best = this.synchronizedBacktrack(currentPath, depth, parentNode);
 		} else {

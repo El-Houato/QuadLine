@@ -193,7 +193,7 @@
 		],
 		"j": 3,
 		"tiletype": "strongtranslation",
-		"direction": "DOWN"
+		"direction": "LEFT"
 	},
 	"tile5": {
 		"i": 0,
