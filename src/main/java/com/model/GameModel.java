@@ -11,26 +11,20 @@ import java.util.List;
 import com.core.Level;
 
 public class GameModel implements Observer, Observable, Verbose {
-	private String state;
-	private Level currentLevel = null;
+	private Level currentLevel;
 
 	private final List<Observer> observers = new ArrayList<>();
 
 	public GameModel() {
-
+		this.currentLevel = null;
 	}
 
 	public void setState(String newState) {
-		this.state = newState;
 		this.notifyObservers(this, newState, "state_changed");
 	}
 
 	public void update(float deltaTime) {
 		this.notifyObservers(this, null, "update");
-	}
-
-	public String getState() {
-		return this.state;
 	}
 
 	// Observer interface
@@ -40,6 +34,14 @@ public class GameModel implements Observer, Observable, Verbose {
 
 			// this.log("Update from {Level}");
 		}
+	}
+
+	public void setLevel(Level level) {
+		this.currentLevel = level;
+	}
+
+	public Level getLevel() {
+		return currentLevel;
 	}
 
 	@Override

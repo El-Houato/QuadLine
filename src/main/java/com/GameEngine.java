@@ -4,14 +4,13 @@ import javax.swing.SwingUtilities;
 
 import com.controller.ChapterController;
 import com.controller.GameController;
+import com.controller.LevelController;
 import com.controller.MenuController;
-import com.core.Level;
 import com.model.GameModel;
 import com.util.theme.DefaultTheme;
 import com.util.theme.ThemeManager;
 import com.view.ChallengeModeView;
 import com.view.HomeView;
-import com.view.InGameMenuBarView;
 import com.view.InformationView;
 import com.view.LevelDisplay;
 import com.view.SettingsView;
@@ -53,26 +52,23 @@ public class GameEngine {
     private ChallengeModeView challengeModeView;
     private SurvivalModeView survivalModeView;
     private NavigationView navigationView;
-
-    private LevelDisplay levelDisplay;
-    private InGameMenuBarView menuBarView;
     private SettingsView settingsView;
     private InformationView informationView;
+    private LevelDisplay levelDisplay;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
+    private LevelController levelController;
 
     private ThemeManager themeManager;
-
-    private Level level;
     private int currentLevelNumber;
 
     public GameEngine() {
 
         // * UTIL
         this.sceneManager = new SceneManager();
-        this.chapterManager = new ChapterManager(); 
+        this.chapterManager = new ChapterManager();
         // * MODEL
         this.model = new GameModel();
 
@@ -86,9 +82,9 @@ public class GameEngine {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.gameController = new GameController(this.model, this);
+        this.levelController = new LevelController(null, model);
 
         // * CORE
-        this.level = null;
 
         // * OBSERVERS
         addAllObservers();
@@ -135,10 +131,10 @@ public class GameEngine {
         this.settingsView = new SettingsView(this.sceneManager, this.themeManager);
         this.homeView = this.sceneManager.getHomeView();
         this.informationView = new InformationView();
-        this.levelDisplay = null;
-        this.menuBarView = null;
         this.navigationView = new NavigationView();
         this.navigationView.setVisible(false);
+
+        this.levelDisplay = null;
     }
 
     private void addAllPanels() {
@@ -154,25 +150,29 @@ public class GameEngine {
     }
 
     private void addAllObservers() {
+
+        // * MODEL
+        this.model.addObserver(this.levelController);
+
+        // * VIEW
         this.sceneManager.addObserver(this.menuController);
         this.sceneManager.addObserver(this.chapterController);
         this.sceneManager.addObserver(this.gameController);
 
         this.homeView.addObserver(this.menuController);
         this.storyModeView.addObserver(this.menuController);
+        this.storyModeView.getChapterView().addObserver(this.chapterController);
+        this.storyModeView.getChapterView().addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
         this.survivalModeView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
         this.informationView.addObserver(this.menuController);
-
         this.navigationView.addObserver(this.menuController);
-
-        this.storyModeView.getChapterView().addObserver(this.chapterController);
-        this.storyModeView.getChapterView().addObserver(this.menuController);
 
         this.themeManager.addObserver(challengeModeView);
         this.themeManager.addObserver(navigationView);
         this.themeManager.addObserver(homeView);
+
     }
 
     public ChapterManager getChapterManager() {
@@ -195,26 +195,8 @@ public class GameEngine {
         return survivalModeView;
     }
 
-    public LevelDisplay getLevelDisplay() {
-        return levelDisplay;
-    }
-
-    public void setLevelDisplay(LevelDisplay levelDisplay) {
-        this.levelDisplay = levelDisplay;
-    }
-
     public MenuController getMenuController() {
         return menuController;
-    }
-
-    public Level getLevel() {
-        return level;
-    }
-
-    public void setLevel(Level level) {
-        this.level = level;
-        this.level.addObserver(this.gameController);
-        this.level.addObserver(this.menuController);
     }
 
     public void setCurrentLevelNumber(int levelNumber) {
@@ -225,15 +207,19 @@ public class GameEngine {
         return currentLevelNumber;
     }
 
-    public InGameMenuBarView getMenuBarView() {
-        return menuBarView;
-    }
-
     public NavigationView getNavigationView() {
         return this.navigationView;
     }
 
-    public void setMenuBarView(InGameMenuBarView menuBarView) {
-        this.menuBarView = menuBarView;
+    public GameModel getGameModel() {
+        return this.model;
+    }
+
+    public void setLevelDisplay(LevelDisplay levelDisplay) {
+
+    }
+
+    public LevelDisplay getLevelDisplay() {
+        return this.levelDisplay;
     }
 }

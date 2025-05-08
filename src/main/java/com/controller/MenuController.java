@@ -10,7 +10,7 @@ import javax.swing.SwingWorker;
 import com.GameEngine;
 import com.LevelManager;
 import com.SceneManager;
-import com.core.Level;
+import com.model.GameModel;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
@@ -55,6 +55,7 @@ public class MenuController implements Observer {
 
     private GameEngine gameEngine;
     private SceneManager manager;
+    private GameModel gameModel;
 
     /**
      * <h3>Constructor</h3>
@@ -75,6 +76,7 @@ public class MenuController implements Observer {
     public MenuController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.manager = this.gameEngine.getSceneManager();
+        this.gameModel = this.gameEngine.getGameModel();
     }
 
     /**
@@ -102,46 +104,7 @@ public class MenuController implements Observer {
         if (action.equals("CHANGE_GAMESTATE")) {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
-                if (this.manager.gameState != mode) {
-                    if (this.manager.gameState == GameState.SETTINGS_STATE) {
-                        SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
-                        SoundManager.resume();
-                    }
-
-                    this.manager.showScene(mode);
-                    this.manager.prevGameState = this.manager.gameState;
-                    this.manager.gameState = mode;
-                    SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
-                    SoundManager.playMusic(SoundManager.GameStateToMusicScene(mode)); // Jouer la musique pour le mode
-                                                                                      // de jeu
-                }
-                if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
-                        && this.manager.gameState != GameState.SETTINGS_STATE
-                        && this.manager.gameState != GameState.INFORMATION_STATE
-                        && this.manager.gameState != GameState.LOADING_SCREEN) {
-                    this.gameEngine.getNavigationView().setVisible(true);
-                }
-                if (mode == GameState.SETTINGS_STATE) {
-                    SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
-                    this.gameEngine.getNavigationView().setVisible(false);
-                }
-            }
-        }
-
-        if (action.equals("CHANGE_LEVEL")) {
-            if (arg instanceof JButton) {
-                JButton button = (JButton) arg;
-                String level = (String) button.getClientProperty("action");
-                if (level != null) {
-                    String[] parts = level.split("_");// Permet de séparer le mot LEVEL_ et le numéro du niveau
-                    if (parts.length == 2) {
-                        // int levelId = Integer.parseInt(parts[1]);
-                        // this.manager.showScene(GameState.CHALLENGE_MODE, levelId); //TODO: Créer la
-                        // méthode nécessaire
-                        // this.manager.gameState = GameState.CHALLENGE_MODE;
-                    }
-                }
-
+                changeGameState(mode);
             }
         }
 
@@ -159,134 +122,173 @@ public class MenuController implements Observer {
 
             }
         }
+
         if (action.equals("LOAD_LEVEL")) {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-
-                // Création et affichage de l'écran de chargement
-                LoadingScreen loadingScreen = new LoadingScreen();
-                loadingScreen.setMessage("Initialisation...");
-                this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
-                this.manager.showScene(GameState.LOADING_SCREEN);
-
-                // Chargement asynchrone
-                new SwingWorker<Void, Integer>() {
-                    @Override
-                    protected Void doInBackground() throws Exception {
-                        // Étape 1: Préparation (10%)
-                        publish(10);
-                        loadingScreen.setMessage("Arrêt des sons...");
-                        SoundManager.stop();
-                        SoundManager.playSoundEffect(SoundEffect.GAME_START_SOUND_EFFECT);
-                        gameEngine.getNavigationView().setVisible(false);
-
-                        // Étape 2: Chargement du niveau (30%)
-                        loadingScreen.setMessage("Chargement du niveau " + levelNumber + "...");
-                        publish(30);
-                        gameEngine.setCurrentLevelNumber(levelNumber);
-                        Level level = LevelManager.loadLevel(levelNumber); // Charge le niveau (étape longue)
-                        gameEngine.setLevel(level);
-
-                        // Étape 3: Initialisation de l'affichage (20%)
-                        loadingScreen.setMessage("Préparation de l'interface...");
-                        publish(50);
-                        gameEngine.getLevel().addObserver(gameEngine.getMenuController());
-                        LevelDisplay levelDisplay = new LevelDisplay(gameEngine);
-                        gameEngine.setLevelDisplay(levelDisplay);
-
-                        // Étape 4: Configuration des observateurs (10%)
-                        loadingScreen.setMessage("Finalisation...");
-                        publish(60);
-                        levelDisplay.getMenuBar().addObserver(gameEngine.getMenuController());
-                        levelDisplay.addObserver(gameEngine.getMenuController());
-
-                        // Étape 5: Ajout à l'interface (10%)
-                        publish(70);
-                        manager.addToMainPanel(levelDisplay, GameState.IN_GAME.toString());
-
-                        // Étape 6: Mise à jour de l'état (10%)
-                        publish(90);
-                        manager.prevGameState = manager.gameState;
-                        manager.gameState = GameState.IN_GAME;
-
-                        // Terminé !
-                        publish(100);
-                        return null;
-                    }
-
-                    @Override
-                    protected void process(List<Integer> chunks) {
-                        // Met à jour la progression avec la dernière valeur
-                        int progress = chunks.get(chunks.size() - 1);
-                        loadingScreen.setProgress(progress);
-                    }
-
-                    @Override
-                    protected void done() {
-                        try {
-                            get(); // Vérifie les erreurs
-                            manager.showScene(GameState.IN_GAME);
-                            SoundManager.playMusic();
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(
-                                    null,
-                                    "Erreur de chargement du niveau : " + e.getMessage(),
-                                    "Erreur",
-                                    JOptionPane.ERROR_MESSAGE);
-                            manager.showScene(GameState.TITLE_SCREEN);
-                            gameEngine.getNavigationView().setVisible(true); // Réaffiche la navigation
-                        }
-                    }
-                }.execute();
+                loadLevel(levelNumber);
             }
         }
-        if (action.equals("UPDATE_MOVE")) {
-            if (arg instanceof JButton) {
-                JButton button = (JButton) arg;
-                String buttonAction = (String) button.getClientProperty("action");
-                if (buttonAction.equals("UNDO")) {
-                    this.gameEngine.getLevel().undoAction();
-                }
-                if (buttonAction.equals("REDO")) {
-                    this.gameEngine.getLevel().redoAction();
-                }
-                this.gameEngine.getLevelDisplay().repaint();
-            }
-        }
-        if (action.equals("TIME_UPDATED")) {
-            if (this.gameEngine.getLevelDisplay().getMenuBar() != null) {
-                this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
-            }
-        }
+
+        // ! REVOIR
+        // TODO: Refaire fonctionner les boutons undo Redo
+        // if (action.equals("UPDATE_MOVE")) {
+        // if (arg instanceof JButton) {
+        // JButton button = (JButton) arg;
+        // String buttonAction = (String) button.getClientProperty("action");
+        // if (buttonAction.equals("UNDO")) {
+        // this.gameEngine.getLevel().undoAction();
+        // }
+        // if (buttonAction.equals("REDO")) {
+        // this.gameEngine.getLevel().redoAction();
+        // }
+        // this.gameEngine.getLevelDisplay().repaint();
+        // }
+        // }
+        // ! REVOIR
+        // TODO: Refaire fonctionner l'affichage du temps
+        // if (action.equals("TIME_UPDATED")) {
+        // if (this.gameEngine.getLevelDisplay().getMenuBar() != null) {
+        // this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
+        // }
+        // }
+
         if (action.equals("GAME_FINISHED")) {
             if (manager.getGameState() == GameState.IN_GAME) {
-                SwingUtilities.invokeLater(() -> {
-                    VictoryPopup popup = new VictoryPopup(manager);
-                    SoundManager.stop();
-                    SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
-                    popup.setRetryAction(e -> {
-
-                        LevelManager.reloadCurrentLevel();
-                        SoundManager.playMusic();
-                        this.gameEngine.getLevelDisplay().repaint();
-                        popup.dispose();
-                    });
-                    popup.setMenuAction(e -> {
-                        manager.showScene(GameState.TITLE_SCREEN);
-                        manager.gameState = GameState.TITLE_SCREEN;
-                        if (!gameEngine.getNavigationView().isVisible()) {
-                            gameEngine.getNavigationView().setVisible(true);
-                        }
-                        popup.dispose();
-                    });
-                    popup.setVisible(true);
-                    this.gameEngine.getLevel().emptyRedo();
-                    this.gameEngine.getLevel().emptyUndo();
-                });
+                winPopUp();
             }
         }
     }
 
+    private void changeGameState(GameState arg) {
+        if (this.manager.gameState != arg) {
+            if (this.manager.gameState == GameState.SETTINGS_STATE) {
+                SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
+                SoundManager.resume();
+            }
+
+            this.manager.showScene(arg);
+            this.manager.prevGameState = this.manager.gameState;
+            this.manager.gameState = arg;
+            SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
+            SoundManager.playMusic(SoundManager.GameStateToMusicScene(arg)); // Jouer la musique pour le mode
+                                                                             // de jeu
+        }
+        if (!this.gameEngine.getNavigationView().isVisible() && this.manager.gameState != GameState.IN_GAME
+                && this.manager.gameState != GameState.SETTINGS_STATE
+                && this.manager.gameState != GameState.INFORMATION_STATE
+                && this.manager.gameState != GameState.LOADING_SCREEN) {
+            this.gameEngine.getNavigationView().setVisible(true);
+        }
+        if (arg == GameState.SETTINGS_STATE) {
+            SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
+            this.gameEngine.getNavigationView().setVisible(false);
+        }
+    }
+
+    private void winPopUp() {
+        SwingUtilities.invokeLater(() -> {
+            VictoryPopup popup = new VictoryPopup(manager);
+            SoundManager.stop();
+            SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
+            popup.setRetryAction(e -> {
+
+                LevelManager.reloadCurrentLevel();
+                SoundManager.playMusic();
+                this.gameEngine.getLevelDisplay().repaint();
+                popup.dispose();
+            });
+            popup.setMenuAction(e -> {
+                manager.showScene(GameState.TITLE_SCREEN);
+                manager.gameState = GameState.TITLE_SCREEN;
+                if (!gameEngine.getNavigationView().isVisible()) {
+                    gameEngine.getNavigationView().setVisible(true);
+                }
+                popup.dispose();
+            });
+            popup.setVisible(true);
+
+            // TODO : Vider les piles de l'UndoRedo
+            // this.gameEngine.getLevel().emptyRedo();
+            // this.gameEngine.getLevel().emptyUndo();
+        });
+    }
+
+    private void loadLevel(int levelNumber) {
+        // Création et affichage de l'écran de chargement
+        LoadingScreen loadingScreen = new LoadingScreen();
+        this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
+        this.manager.showScene(GameState.LOADING_SCREEN);
+
+        new SwingWorker<Void, Integer>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                // Étape 1: Préparation (10%)
+                publish(10);
+                SoundManager.stop();
+                SoundManager.playSoundEffect(SoundEffect.GAME_START_SOUND_EFFECT);
+                gameEngine.getNavigationView().setVisible(false);
+
+                // Étape 2: Chargement du niveau (30%)
+                publish(30);
+                gameEngine.setCurrentLevelNumber(levelNumber); // ! A QUOI CA SERT?
+
+                gameModel.setLevel(LevelManager.loadLevel(levelNumber));
+
+
+                // Étape 3: Initialisation de l'affichage (20%)
+                publish(50);
+
+                gameModel.getLevel().addObserver(gameEngine.getMenuController()); // ! Même chose si je mets this?
+                LevelDisplay levelDisplay = new LevelDisplay(gameModel.getLevel());
+                gameEngine.setLevelDisplay(levelDisplay);
+                
+
+                // Étape 4: Configuration des observateurs (10%)
+                publish(60);
+                levelDisplay.getMenuBar().addObserver(gameEngine.getMenuController());
+                levelDisplay.addObserver(gameEngine.getMenuController());
+                levelDisplay.getLevelView().addObserver(gameModel);
+
+                // Étape 5: Ajout à l'interface (10%)
+                publish(70);
+                manager.addToMainPanel(levelDisplay, GameState.IN_GAME.toString());
+
+                // Étape 6: Mise à jour de l'état (10%)
+                publish(90);
+                manager.prevGameState = manager.gameState;
+                manager.gameState = GameState.IN_GAME;
+
+                // Terminé !
+                publish(100);
+                return null;
+            }
+
+            @Override
+            protected void process(List<Integer> chunks) {
+                // Met à jour la progression avec la dernière valeur
+                int progress = chunks.get(chunks.size() - 1);
+                loadingScreen.setProgress(progress);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get(); // Vérifie les erreurs
+                    manager.showScene(GameState.IN_GAME);
+                    SoundManager.playMusic();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Erreur de chargement du niveau : " + e.getMessage(),
+                            "Erreur",
+                            JOptionPane.ERROR_MESSAGE);
+                    manager.showScene(GameState.TITLE_SCREEN);
+                    gameEngine.getNavigationView().setVisible(true); // Réaffiche la navigation
+                }
+            }
+        }.execute();
+    }
 }

@@ -20,7 +20,6 @@ public class LevelManager {
         }
         return currentLevel;
     }
-    
 
     public static Level getCurrentLevel() {
         return currentLevel;

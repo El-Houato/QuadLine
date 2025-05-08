@@ -6,27 +6,20 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-import com.GameEngine;
 import com.GameEngine.GameState;
-import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
 public class InGameMenuBarView extends JPanel implements Observable {
 
-	private JLabel timeLabel;
+	// private JLabel timeLabel;
+
 	private JButton homeButton;
 	private JButton settingsButton;
 	private JButton infoButton;
 	private final List<Observer> observers = new ArrayList<>();
 
-	private GameEngine gameEngine;
-	private Level level;
-
-	public InGameMenuBarView(GameEngine gameEngine) {
-		// Configuration de la barre de menu
-		this.gameEngine = gameEngine;
-		this.level = gameEngine.getLevel();
+	public InGameMenuBarView() {
 
 		this.setLayout(new FlowLayout());
 		this.setPreferredSize(new Dimension(400, 70));
@@ -47,14 +40,16 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		this.settingsButton = createStyledButton(settingsIcon);
 		this.settingsButton.addActionListener(e -> notifyObservers(this, GameState.SETTINGS_STATE, "CHANGE_GAMESTATE"));
 
-		// Label pour le temps écoulé
-		this.timeLabel = new JLabel("Temps écoulé : 0:00", JLabel.CENTER);
-		this.timeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-		this.timeLabel.setForeground(Color.WHITE);
+		// ! Label pour le temps écoulé
 
+		// this.timeLabel = new JLabel("Temps écoulé : 0:00", JLabel.CENTER);
+		// this.timeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+		// this.timeLabel.setForeground(Color.WHITE);
+		//add(this.timeLabel);
+		
 		// Ajout des composants
 		add(this.homeButton);
-		add(this.timeLabel);
+		
 		add(this.settingsButton);
 		add(this.infoButton);
 	}
@@ -108,11 +103,13 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		return button;
 	}
 
-	public void updateTimeLabel() {
-		this.timeLabel.setText("Temps écoulé : " + this.level.getFormattedElapsedTime());
-		this.timeLabel.revalidate();
-		repaint();
-	}
+	// ! CHECKER POUR LE REMETTRE PLUS TARD
+	// public void updateTimeLabel() {
+	// this.timeLabel.setText("Temps écoulé : " +
+	// this.level.getFormattedElapsedTime());
+	// this.timeLabel.revalidate();
+	// repaint();
+	// }
 
 	@Override
 	protected void paintComponent(Graphics g) {
