@@ -10,7 +10,7 @@ import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
 
-public class InGameMenuBarView extends JPanel implements Observable {
+public class MenuBarComponent extends JPanel implements Observable {
 
 	// private JLabel timeLabel;
 
@@ -19,7 +19,7 @@ public class InGameMenuBarView extends JPanel implements Observable {
 	private JButton infoButton;
 	private final List<Observer> observers = new ArrayList<>();
 
-	public InGameMenuBarView() {
+	public MenuBarComponent() {
 
 		this.setLayout(new FlowLayout());
 		this.setPreferredSize(new Dimension(400, 70));
@@ -45,11 +45,11 @@ public class InGameMenuBarView extends JPanel implements Observable {
 		// this.timeLabel = new JLabel("Temps écoulé : 0:00", JLabel.CENTER);
 		// this.timeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		// this.timeLabel.setForeground(Color.WHITE);
-		//add(this.timeLabel);
-		
+		// add(this.timeLabel);
+
 		// Ajout des composants
 		add(this.homeButton);
-		
+
 		add(this.settingsButton);
 		add(this.infoButton);
 	}

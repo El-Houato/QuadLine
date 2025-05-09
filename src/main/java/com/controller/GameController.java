@@ -1,24 +1,26 @@
 package com.controller;
 
 import com.util.Observer;
-import com.view.LevelView;
-
+import com.view.GameView;
 import java.awt.Point;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.model.GameModel;
 import com.util.Observable;
 
-public class GameController implements Observer {
+public class GameController implements Observer, Observable {
 
-    private LevelView levelView;
+    private GameView gameView;
     private GameModel gameModel;
 
-    public GameController(GameModel gameModel, LevelView levelView) {
-        this.levelView = levelView;
-        if (levelView != null) {
-            this.levelView.addObserver(this);
-        }
-        this.gameModel = gameModel;
+    private final List<Observer> observers = new ArrayList<>();
 
+    public GameController(GameModel gameModel, GameView gameView) {
+        this.gameView = gameView;
+        this.gameView.addObserver(this);
+
+        this.gameModel = gameModel;
     }
 
     @Override
@@ -31,11 +33,16 @@ public class GameController implements Observer {
 
             // Exécute l'action sur le modèle
             System.out.println("OK" + y + x);
-            gameModel.getLevel().execute(y, x);
+            this.gameModel.execute(y, x);
 
             // Notifie la vue pour qu'elle se mette à jour
-            levelView.repaint();
+            this.gameView.repaint();
         }
 
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return this.observers;
     }
 }

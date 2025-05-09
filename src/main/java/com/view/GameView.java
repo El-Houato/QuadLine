@@ -6,24 +6,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
-public class LevelDisplay extends JPanel implements Observable {
-	private LevelView levelView;
-	private InGameMenuBarView menuBar;
-	private JButton undo;
-	private JButton redo;
+public class GameView extends JPanel implements Observable {
+	private LevelViewComponent levelView;
+	private MenuBarComponent menuBar;
+	// !private JButton undo;
+	// !private JButton redo;
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	public LevelDisplay(Level level) {
-		this.levelView = new LevelView(level);
-		this.menuBar = new InGameMenuBarView();
+	public GameView() {
+		this.levelView = new LevelViewComponent();
+		this.menuBar = new MenuBarComponent();
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
@@ -57,18 +55,6 @@ public class LevelDisplay extends JPanel implements Observable {
 		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
 		ImageIcon newIcon = new ImageIcon(imageRedim);
 		return newIcon;
-	}
-
-	public InGameMenuBarView getMenuBar() {
-		return this.menuBar;
-	}
-
-	public LevelView getLevelView() {
-		return this.levelView;
-	}
-
-	public void setLevelView(LevelView levelView) {
-		this.levelView = levelView;
 	}
 
 	@Override

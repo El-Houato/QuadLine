@@ -6,18 +6,22 @@ import com.controller.ChapterController;
 import com.controller.GameController;
 import com.controller.MenuController;
 import com.model.GameModel;
+import com.util.Observable;
+import com.util.Observer;
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import com.util.theme.DefaultTheme;
 import com.util.theme.ThemeManager;
 import com.view.ChallengeModeView;
+import com.view.GameView;
 import com.view.HomeView;
 import com.view.InformationView;
-import com.view.LevelDisplay;
 import com.view.SettingsView;
 import com.view.NavigationView;
 import com.view.StoryModeView;
 import com.view.SurvivalModeView;
 
-public class GameEngine {
+public class GameEngine implements Observer {
 
     public enum GameState {
         HOME_PAGE,
@@ -50,7 +54,7 @@ public class GameEngine {
     private NavigationView navigationView;
     private SettingsView settingsView;
     private InformationView informationView;
-    private LevelDisplay levelDisplay;
+    private GameView gameView;
 
     private MenuController menuController;
     private ChapterController chapterController;
@@ -65,7 +69,7 @@ public class GameEngine {
         this.sceneManager = new SceneManager();
         this.chapterManager = new ChapterManager();
         // * MODEL
-        this.model = new GameModel();
+        this.model = new GameModel(this);
 
         // * THEME
         this.themeManager = new ThemeManager(new DefaultTheme());
@@ -76,7 +80,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.gameController = new GameController(this.model, null);
+        this.gameController = new GameController(this.model, this.gameView);
 
         // * CORE
 
@@ -101,7 +105,6 @@ public class GameEngine {
         this.navigationView = new NavigationView();
         this.navigationView.setVisible(false);
 
-        this.levelDisplay = null;
     }
 
     private void addAllPanels() {
@@ -111,7 +114,7 @@ public class GameEngine {
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
-        
+
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
     }
@@ -135,10 +138,38 @@ public class GameEngine {
         this.informationView.addObserver(this.menuController);
         this.navigationView.addObserver(this.menuController);
 
-        this.themeManager.addObserver(challengeModeView);
-        this.themeManager.addObserver(navigationView);
-        this.themeManager.addObserver(homeView);
+        this.themeManager.addObserver(this.challengeModeView);
+        this.themeManager.addObserver(this.navigationView);
+        this.themeManager.addObserver(this.homeView);
 
+        this.menuController.addObserver(this);
+        this.chapterController.addObserver(this);
+        this.gameController.addObserver(this);
+    }
+
+    public void changeGameState(GameState arg) {
+        if (this.sceneManager.gameState != arg) {
+            if (this.sceneManager.gameState == GameState.SETTINGS_STATE) {
+                SoundManager.playSoundEffect(SoundEffect.CLOSE_SETTINGS_SOUND_EFFECT);
+                SoundManager.resume();
+            }
+            this.sceneManager.showScene(arg);
+            this.sceneManager.prevGameState = this.sceneManager.gameState;
+            this.sceneManager.gameState = arg;
+            SoundManager.playSoundEffect(SoundEffect.CLICK_SOUND_EFFECT);
+            SoundManager.playMusic(SoundManager.GameStateToMusicScene(arg)); // Jouer la musique pour le mode
+                                                                             // de jeu
+        }
+        if (!this.navigationView.isVisible() && this.sceneManager.gameState != GameState.IN_GAME
+                && this.sceneManager.gameState != GameState.SETTINGS_STATE
+                && this.sceneManager.gameState != GameState.INFORMATION_STATE
+                && this.sceneManager.gameState != GameState.LOADING_SCREEN) {
+            this.navigationView.setVisible(true);
+        }
+        if (arg == GameState.SETTINGS_STATE) {
+            SoundManager.playSoundEffect(SoundEffect.OPEN_SETTINGS_SOUND_EFFECT);
+            this.navigationView.setVisible(false);
+        }
     }
 
     public ChapterManager getChapterManager() {
@@ -181,11 +212,14 @@ public class GameEngine {
         return this.model;
     }
 
-    public void setLevelDisplay(LevelDisplay levelDisplay) {
+    @Override
+    public void update(Observable o, Object arg, String action) {
 
     }
 
-    public LevelDisplay getLevelDisplay() {
-        return this.levelDisplay;
+    public void loadLevel(int levelNumber) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'loadLevel'");
     }
+
 }

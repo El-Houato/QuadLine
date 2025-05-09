@@ -31,8 +31,9 @@ import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LevelView extends JPanel implements Observable, Verbose, HitboxDebug {
+public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
+	
 	private BufferedImage backgroundImage;
 
 	private Timer animationTimer;
@@ -41,8 +42,7 @@ public class LevelView extends JPanel implements Observable, Verbose, HitboxDebu
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	public LevelView(Level level) {
-		this.level = level;
+	public LevelViewComponent() {
 		int size = level.getSize();
 
 		this.setLayout(new GridLayout(size, size));
@@ -60,11 +60,6 @@ public class LevelView extends JPanel implements Observable, Verbose, HitboxDebu
 
 		this.clickListeners();
 		this.animate();
-	}
-
-	// Getters
-	public Level getLevel() {
-		return this.level;
 	}
 
 	public void setLevel(Level level) {
@@ -271,11 +266,11 @@ public class LevelView extends JPanel implements Observable, Verbose, HitboxDebu
 
 				// LevelView.this.level.execute(y, x); // Passer en observer/observable
 
-				LevelView.this.notifyObservers(LevelView.this, new Point(x, y), "EXECUTE");
+				LevelViewComponent.this.notifyObservers(LevelViewComponent.this, new Point(x, y), "EXECUTE");
 
-				LevelView.this.revalidate();
-				LevelView.this.repaint();
-				LevelView.this.animate();
+				LevelViewComponent.this.revalidate();
+				LevelViewComponent.this.repaint();
+				LevelViewComponent.this.animate();
 			}
 		});
 	}
