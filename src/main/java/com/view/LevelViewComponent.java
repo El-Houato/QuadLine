@@ -42,7 +42,8 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	public LevelViewComponent() {
+	public LevelViewComponent(Level level) {
+		this.level = level;
 		int size = level.getSize();
 
 		this.setLayout(new GridLayout(size, size));
@@ -60,6 +61,12 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 		this.clickListeners();
 		this.animate();
+	}
+
+	public LevelViewComponent() {
+		this.setLayout(new BorderLayout());
+		JLabel placeholder = new JLabel("No level loaded", JLabel.CENTER);
+		this.add(placeholder, BorderLayout.CENTER);
 	}
 
 	public void setLevel(Level level) {

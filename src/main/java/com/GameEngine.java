@@ -104,6 +104,7 @@ public class GameEngine implements Observer {
         this.informationView = new InformationView();
         this.navigationView = new NavigationView();
         this.navigationView.setVisible(false);
+        this.gameView = new GameView(this.gameController);
 
     }
 
@@ -114,6 +115,7 @@ public class GameEngine implements Observer {
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
+        this.sceneManager.addToMainPanel(this.gameView, GameState.IN_GAME.toString());
 
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
@@ -122,6 +124,7 @@ public class GameEngine implements Observer {
     private void addAllObservers() {
 
         // * MODEL
+        this.model.addObserver(this.gameController);
 
         // * VIEW
         this.sceneManager.addObserver(this.menuController);

@@ -6,6 +6,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.GameEngine.GameState;
 import com.core.Level;
 import com.model.GameModel;
 import com.util.Observable;
@@ -31,7 +32,7 @@ public class GameController implements Observer, Observable {
     @Override
     public void update(Observable o, Object arg, String action) {
         System.out.println("YOLOOOOOOOOO");
-        if (action.equals("EXECUTE") && arg instanceof Point) {
+        if (action.equals("EXECUTE")) {
             Point coords = (Point) arg;
             int x = coords.x;
             int y = coords.y;
@@ -44,6 +45,10 @@ public class GameController implements Observer, Observable {
             this.gameView.repaint();
         }
         if (action.equals("LOAD_LEVEL") && arg instanceof Level) {
+            Level level = (Level) arg;
+            this.gameView.setLevelView(level);
+            this.gameView.repaint();
+            this.menuController.showScene(GameState.IN_GAME);
 
         }
 

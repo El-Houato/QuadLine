@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 
 import com.GameEngine;
 import com.SceneManager;
+import com.core.Level;
 import com.model.GameModel;
 import com.GameEngine.GameState;
 import com.LevelManager;
@@ -192,6 +193,28 @@ public class MenuController implements Observer, Observable {
                 popup.dispose();
             });
             popup.setVisible(true);
+        });
+    }
+
+    public void showLevel(Level arg) {
+        SwingUtilities.invokeLater(() -> {
+
+            this.manager.removeFromMainPanel(loadingScreen);
+            this.manager.showScene(GameState.IN_GAME);
+            this.manager.gameState = GameState.IN_GAME;
+            if (this.gameEngine.getNavigationView().isVisible()) {
+                this.gameEngine.getNavigationView().setVisible(false);
+            }
+        });
+    }
+
+    public void showScene(GameState arg) {
+        SwingUtilities.invokeLater(() -> {
+            this.manager.showScene(arg);
+            this.manager.gameState = arg;
+            if (arg == GameState.TITLE_SCREEN) {
+                this.gameEngine.getNavigationView().setVisible(true);
+            }
         });
     }
 }

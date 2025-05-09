@@ -6,9 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.controller.GameController;
+import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
 
@@ -24,14 +26,19 @@ public class GameView extends JPanel implements Observer, Observable {
 	private final List<Observer> observers = new ArrayList<>();
 
 	public GameView(GameController gameController) {
-		this.levelView = new LevelViewComponent();
 		this.menuBar = new MenuBarComponent();
 
 		this.gameController = gameController;
 
+		this.levelView = new LevelViewComponent();
+		this.levelView.setLayout(new BorderLayout());
+		JLabel placeholder = new JLabel("No level loaded", JLabel.CENTER);
+		this.levelView.add(placeholder, BorderLayout.CENTER);
+
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
 		this.add(this.levelView, BorderLayout.CENTER);
+
 		// ! this.add(undoRedoPanel(gameEngine.getLevel()), BorderLayout.SOUTH);
 	}
 
@@ -78,6 +85,14 @@ public class GameView extends JPanel implements Observer, Observable {
 	public void addObserver(Observer observer) {
 		this.observers.add(observer);
 		this.levelView.addObserver(observer);
+	}
+
+	public void setLevelView(Level level) {
+		this.remove(this.levelView); // Supprimez le panneau par défaut
+		this.levelView = new LevelViewComponent(level); // Créez une nouvelle instance avec le niveau
+		this.add(this.levelView, BorderLayout.CENTER); // Ajoutez-la au conteneur
+		this.revalidate();
+		this.repaint();
 	}
 
 }
