@@ -33,7 +33,7 @@ import java.util.List;
 
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
-	
+
 	private BufferedImage backgroundImage;
 
 	private Timer animationTimer;
@@ -279,4 +279,5 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	public List<Observer> getObservers() {
 		return this.observers;
 	}
+
 }

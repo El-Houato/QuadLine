@@ -1,6 +1,10 @@
 package com.view.ui;
 
 import javax.swing.*;
+
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.Random;
@@ -15,7 +19,8 @@ public class VictoryPopup extends JDialog {
 
     public VictoryPopup(JFrame parent) {
         super(parent, "Victoire !", true);
-        
+        SoundManager.stop();
+                SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
         setUndecorated(true);
         setBackground(new Color(0, 0, 0, 0)); 
         setLayout(new BorderLayout());

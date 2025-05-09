@@ -8,25 +8,37 @@ import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
+import com.controller.GameController;
 import com.util.Observable;
 import com.util.Observer;
 
-public class GameView extends JPanel implements Observable {
+public class GameView extends JPanel implements Observer, Observable {
+
 	private LevelViewComponent levelView;
 	private MenuBarComponent menuBar;
+
+	private GameController gameController;
 	// !private JButton undo;
 	// !private JButton redo;
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	public GameView() {
+	public GameView(GameController gameController) {
 		this.levelView = new LevelViewComponent();
 		this.menuBar = new MenuBarComponent();
+
+		this.gameController = gameController;
 
 		this.setLayout(new BorderLayout());
 		this.add(this.menuBar, BorderLayout.NORTH);
 		this.add(this.levelView, BorderLayout.CENTER);
 		// ! this.add(undoRedoPanel(gameEngine.getLevel()), BorderLayout.SOUTH);
+	}
+
+	@Override
+	public void update(Observable o, Object arg, String action) {
+		this.gameController.update(o, arg, action);
+
 	}
 
 	// private JPanel undoRedoPanel(Level level) {
@@ -60,6 +72,12 @@ public class GameView extends JPanel implements Observable {
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
+	}
+
+	@Override
+	public void addObserver(Observer observer) {
+		this.observers.add(observer);
+		this.levelView.addObserver(observer);
 	}
 
 }

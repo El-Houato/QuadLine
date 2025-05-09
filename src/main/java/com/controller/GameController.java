@@ -6,6 +6,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.core.Level;
 import com.model.GameModel;
 import com.util.Observable;
 
@@ -14,13 +15,17 @@ public class GameController implements Observer, Observable {
     private GameView gameView;
     private GameModel gameModel;
 
+    private MenuController menuController;
+
     private final List<Observer> observers = new ArrayList<>();
 
-    public GameController(GameModel gameModel, GameView gameView) {
+    public GameController(GameModel gameModel, GameView gameView, MenuController menuController) {
         this.gameView = gameView;
         this.gameView.addObserver(this);
 
         this.gameModel = gameModel;
+
+        this.menuController = menuController;
     }
 
     @Override
@@ -37,6 +42,18 @@ public class GameController implements Observer, Observable {
 
             // Notifie la vue pour qu'elle se mette à jour
             this.gameView.repaint();
+        }
+        if (action.equals("LOAD_LEVEL") && arg instanceof Level) {
+
+        }
+
+        if (action.equals("GAME_WON")) {
+
+            this.menuController.showVictoryPopup();
+
+            // TODO : Vider les piles de l'UndoRedo
+            // this.gameEngine.getLevel().emptyRedo();
+            // this.gameEngine.getLevel().emptyUndo();
         }
 
     }

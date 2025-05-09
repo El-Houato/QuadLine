@@ -69,7 +69,7 @@ public class GameEngine implements Observer {
         this.sceneManager = new SceneManager();
         this.chapterManager = new ChapterManager();
         // * MODEL
-        this.model = new GameModel(this);
+        this.model = new GameModel();
 
         // * THEME
         this.themeManager = new ThemeManager(new DefaultTheme());
@@ -80,7 +80,7 @@ public class GameEngine implements Observer {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.gameController = new GameController(this.model, this.gameView);
+        this.gameController = new GameController(this.model, this.gameView, this.menuController);
 
         // * CORE
 
@@ -215,11 +215,6 @@ public class GameEngine implements Observer {
     @Override
     public void update(Observable o, Object arg, String action) {
 
-    }
-
-    public void loadLevel(int levelNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadLevel'");
     }
 
 }

@@ -4,13 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JButton;
+import javax.swing.SwingUtilities;
+
 import com.GameEngine;
 import com.SceneManager;
 import com.model.GameModel;
 import com.GameEngine.GameState;
+import com.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.view.ChallengeModeView;
+import com.view.ui.LoadingScreen;
+import com.view.ui.VictoryPopup;
 
 /**
  * <h1>MenuController</h1>
@@ -49,6 +54,8 @@ public class MenuController implements Observer, Observable {
     private SceneManager manager;
     private GameModel gameModel;
 
+    LoadingScreen loadingScreen;
+
     private ChallengeModeView challengeModeView;
 
     private final List<Observer> observers = new ArrayList<>();
@@ -76,6 +83,8 @@ public class MenuController implements Observer, Observable {
 
         this.challengeModeView = this.gameEngine.getChallengeModeView();
 
+        loadingScreen = new LoadingScreen();
+        this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
     }
 
     /**
@@ -129,6 +138,12 @@ public class MenuController implements Observer, Observable {
             }
         }
 
+        if (action.equals("GAME_FINISHED")) {
+            if (manager.getGameState() == GameState.IN_GAME) {
+                this.gameModel.notifyWin();
+            }
+        }
+
         // ! REVOIR
         // TODO: Refaire fonctionner les boutons undo Redo
         // if (action.equals("UPDATE_MOVE")) {
@@ -151,16 +166,32 @@ public class MenuController implements Observer, Observable {
         // this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
         // }
         // }
-
-        if (action.equals("GAME_FINISHED")) {
-            if (manager.getGameState() == GameState.IN_GAME) {
-                this.gameModel.winPopUp();
-            }
-        }
     }
 
     @Override
     public List<Observer> getObservers() {
         return this.observers;
+    }
+
+    public void showVictoryPopup() {
+        SwingUtilities.invokeLater(() -> {
+            VictoryPopup popup = new VictoryPopup(manager);
+
+            popup.setRetryAction(e -> {
+                LevelManager.reloadCurrentLevel();
+
+                // this.gameView.getLevelDisplay().repaint(); //! Il faut repaint le niveau
+                popup.dispose();
+            });
+            popup.setMenuAction(e -> {
+                this.manager.showScene(GameState.TITLE_SCREEN);
+                this.manager.gameState = GameState.TITLE_SCREEN;
+                if (!gameEngine.getNavigationView().isVisible()) {
+                    this.gameEngine.getNavigationView().setVisible(true);
+                }
+                popup.dispose();
+            });
+            popup.setVisible(true);
+        });
     }
 }
