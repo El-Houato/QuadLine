@@ -1,7 +1,6 @@
-package com.view;
+package com.view.components;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
@@ -23,7 +22,8 @@ public class MenuBarComponent extends JPanel implements Observable {
 
 		this.setLayout(new FlowLayout());
 		this.setPreferredSize(new Dimension(400, 70));
-		this.setOpaque(false);
+		this.setOpaque(true);
+		this.setBackground(new Color(20, 20, 40));
 
 		// Bouton "Home"
 		ImageIcon homeIcon = new ImageIcon("assets/image/in-game-buttons/home.png");
@@ -55,50 +55,32 @@ public class MenuBarComponent extends JPanel implements Observable {
 	}
 
 	private JButton createStyledButton(ImageIcon originalIcon) {
-		// 1. Création du bouton avec des dimensions optimales
-		JButton button = new JButton();
-		final int BUTTON_SIZE = 64; // Correspond à la taille de vos images sources
-		final int ICON_SIZE = 56; // Taille légèrement réduite pour la marge
+		final int BUTTON_SIZE = 64;
+		final int ICON_SIZE = 56;
+
+		// Redimensionnement de l'icône
+		Image scaledImage = originalIcon.getImage().getScaledInstance(ICON_SIZE, ICON_SIZE, Image.SCALE_SMOOTH);
+		ImageIcon scaledIcon = new ImageIcon(scaledImage);
+
+		// Création du bouton avec peinture personnalisée
+		JButton button = new JButton(scaledIcon) {
+			@Override
+			protected void paintComponent(Graphics g) {
+				Graphics2D g2d = (Graphics2D) g.create();
+				g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				g2d.setColor(new Color(50, 50, 50, 200));
+				g2d.fillRoundRect(0, 0, getWidth(), getHeight(), 16, 16);
+				g2d.dispose();
+				super.paintComponent(g);
+			}
+		};
 
 		button.setPreferredSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
-		button.setMinimumSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
-		button.setMaximumSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
-
-		// 2. Configuration visuelle du bouton
-		button.setBackground(new Color(50, 50, 50, 200)); // Arrière-plan semi-transparent
-		button.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(new Color(70, 130, 180, 150), 2),
-				BorderFactory.createEmptyBorder(4, 4, 4, 4) // Marge interne
-		));
+		button.setContentAreaFilled(false);
+		button.setBorderPainted(false);
 		button.setFocusPainted(false);
-		button.setContentAreaFilled(true);
-		button.setOpaque(true);
-
-		// 3. Redimensionnement haute qualité de l'icône
-		BufferedImage resizedIcon = new BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB_PRE);
-		Graphics2D g2d = resizedIcon.createGraphics();
-
-		// Configuration du rendu haute qualité
-		g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-
-		// Redimensionnement proportionnel
-		Image originalImage = originalIcon.getImage();
-		g2d.drawImage(originalImage, 0, 0, ICON_SIZE, ICON_SIZE, null);
-		g2d.dispose();
-
-		// 4. Application de l'icône avec surclassement pour le rendu
-		button.setIcon(new ImageIcon(resizedIcon) {
-			@Override
-			public synchronized void paintIcon(Component c, Graphics g, int x, int y) {
-				Graphics2D g2d = (Graphics2D) g.create();
-				g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
-						RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-				g2d.drawImage(getImage(), x, y, getIconWidth(), getIconHeight(), null);
-				g2d.dispose();
-			}
-		});
+		button.setOpaque(false);
+		button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Curseur main
 
 		return button;
 	}

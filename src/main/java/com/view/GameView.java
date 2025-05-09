@@ -13,6 +13,8 @@ import com.controller.GameController;
 import com.core.Level;
 import com.util.Observable;
 import com.util.Observer;
+import com.view.components.LevelViewComponent;
+import com.view.components.MenuBarComponent;
 
 public class GameView extends JPanel implements Observer, Observable {
 
@@ -45,7 +47,6 @@ public class GameView extends JPanel implements Observer, Observable {
 	@Override
 	public void update(Observable o, Object arg, String action) {
 		this.gameController.update(o, arg, action);
-
 	}
 
 	// private JPanel undoRedoPanel(Level level) {
@@ -93,6 +94,10 @@ public class GameView extends JPanel implements Observer, Observable {
 		this.add(this.levelView, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
+	}
+
+	public MenuBarComponent getMenuBar() {
+		return this.menuBar;
 	}
 
 }

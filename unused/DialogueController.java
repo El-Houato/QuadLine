@@ -1,9 +1,5 @@
-package com.controller;
-
 import com.util.Verbose;
 
-import com.model.CharacterModel;
-import com.model.DialogueModel;
 import com.util.Observable;
 
 import java.util.Arrays;

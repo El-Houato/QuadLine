@@ -26,6 +26,7 @@ public class GameController implements Observer, Observable {
         this.gameModel = gameModel;
 
         this.menuController = menuController;
+        this.gameView.getMenuBar().addObserver(this.menuController);
     }
 
     @Override

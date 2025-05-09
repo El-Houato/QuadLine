@@ -1,4 +1,4 @@
-package com.view;
+package com.view.components;
 
 import com.util.Verbose;
 import com.util.HitboxDebug;
@@ -10,12 +10,6 @@ import com.core.graph.QuadLineNode;
 
 import com.core.tiles.Tile;
 import com.core.tiles.TriangleTile;
-import com.view.components.TileComponent;
-import com.view.components.SegmentComponent;
-import com.view.components.GarageComponent;
-// Debug
-import com.view.components.NodeComponent;
-
 import com.core.segments.*;
 
 import javax.imageio.ImageIO;
