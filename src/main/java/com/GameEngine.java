@@ -4,7 +4,6 @@ import javax.swing.SwingUtilities;
 
 import com.controller.ChapterController;
 import com.controller.GameController;
-import com.controller.LevelController;
 import com.controller.MenuController;
 import com.model.GameModel;
 import com.util.theme.DefaultTheme;
@@ -39,9 +38,6 @@ public class GameEngine {
 
     }
 
-    private boolean isGameRunning = true;
-    private final float fps = 60f;
-
     private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
@@ -59,7 +55,6 @@ public class GameEngine {
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
-    private LevelController levelController;
 
     private ThemeManager themeManager;
     private int currentLevelNumber;
@@ -81,8 +76,7 @@ public class GameEngine {
         // * CONTROLLER
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
-        this.gameController = new GameController(this.model, this);
-        this.levelController = new LevelController(null, model);
+        this.gameController = new GameController(this.model, null);
 
         // * CORE
 
@@ -94,34 +88,7 @@ public class GameEngine {
         // ? A quoi cela sert-t-il?
         SwingUtilities.invokeLater(() -> {
             addAllPanels();
-            this.gameController.setState("Running");
         });
-
-        this.gameLoop();
-    }
-
-    public void gameLoop() {
-        long lastTime = System.nanoTime();
-        final double nsPerUpdate = 1_000_000_000.0 / this.fps;
-        double delta = 0.0;
-
-        while (this.isGameRunning) {
-            long now = System.nanoTime();
-            delta += (now - lastTime) / nsPerUpdate;
-            lastTime = now;
-
-            while (delta >= 1) {
-                this.gameController.updateGame(1f / this.fps);
-                delta -= 1;
-            }
-
-            try {
-                // Avoid a 100% CPU using rate
-                Thread.sleep(1);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }
     }
 
     private void instanciateAllViews() {
@@ -144,7 +111,7 @@ public class GameEngine {
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
-        // Forcer la mise à jour des composants
+        
         this.sceneManager.revalidate();
         this.sceneManager.repaint();
     }
@@ -152,7 +119,6 @@ public class GameEngine {
     private void addAllObservers() {
 
         // * MODEL
-        this.model.addObserver(this.levelController);
 
         // * VIEW
         this.sceneManager.addObserver(this.menuController);

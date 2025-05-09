@@ -331,7 +331,7 @@ public class Level implements Observable, Verbose {
 	}
 
 	private void placeSegment(int x, int y, int segmenttype) {
-		Node targetNode = this.graph.getNodeByCoords(x, y);
+		QuadLineNode targetNode = this.graph.getNodeByCoords(x, y);
 		System.out.println("placeSegment");
 		System.out.println("targeted node : " + targetNode + " " + x + " " + y);
 		if (targetNode != null) {

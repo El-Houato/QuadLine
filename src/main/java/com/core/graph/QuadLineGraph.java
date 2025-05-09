@@ -185,7 +185,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
-			Node node = this.nodes.get(i);
+			QuadLineNode node = this.nodes.get(i);
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
 				System.out.println(

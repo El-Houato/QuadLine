@@ -271,7 +271,7 @@ public class LevelView extends JPanel implements Observable, Verbose, HitboxDebu
 
 				// LevelView.this.level.execute(y, x); // Passer en observer/observable
 
-				notifyObservers(LevelView.this, new Point(x, y), "EXECUTE");
+				LevelView.this.notifyObservers(LevelView.this, new Point(x, y), "EXECUTE");
 
 				LevelView.this.revalidate();
 				LevelView.this.repaint();
