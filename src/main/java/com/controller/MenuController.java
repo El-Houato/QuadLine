@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 
 import com.GameEngine;
 import com.SceneManager;
@@ -14,6 +16,7 @@ import com.GameEngine.GameState;
 import com.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.sound.SoundManager;
 import com.view.ChallengeModeView;
 import com.view.ui.LoadingScreen;
 import com.view.ui.VictoryPopup;
@@ -85,7 +88,6 @@ public class MenuController implements Observer, Observable {
         this.challengeModeView = this.gameEngine.getChallengeModeView();
 
         loadingScreen = new LoadingScreen();
-        this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
     }
 
     /**
@@ -135,7 +137,61 @@ public class MenuController implements Observer, Observable {
             if (arg instanceof JButton) {
                 JButton button = (JButton) arg;
                 int levelNumber = (int) button.getClientProperty("action");
-                this.gameModel.loadLevel(levelNumber);
+
+                // Configurez et affichez l'écran de chargement
+                setupLoadingScreen("Loading level...");
+                this.manager.addToMainPanel(loadingScreen, "LOADING_SCREEN");
+                this.manager.showScene(GameState.LOADING_SCREEN);
+                this.manager.gameState = GameState.LOADING_SCREEN;
+                this.gameEngine.getNavigationView().setVisible(false);
+
+                // Utilisez un SwingWorker pour charger le niveau en arrière-plan
+                new SwingWorker<Void, Integer>() {
+                    @Override
+                    protected Void doInBackground() throws Exception {
+                        // Étape 1 : Préparation (10%)
+                        publish(10);
+                        Thread.sleep(200); // Simule une étape longue
+
+                        // Étape 2 : Chargement du niveau (50%)
+                        publish(50);
+                        gameModel.loadLevel(levelNumber);
+
+                        // Étape 3 : Initialisation de l'affichage (80%)
+                        publish(80);
+                        Thread.sleep(200); // Simule une étape longue
+
+                        // Étape 4 : Finalisation (100%)
+                        publish(100);
+                        Thread.sleep(100); // Simule une étape longue
+
+                        return null;
+                    }
+
+                    @Override
+                    protected void process(List<Integer> chunks) {
+                        // Met à jour la progression avec la dernière valeur
+                        int progress = chunks.get(chunks.size() - 1);
+                        loadingScreen.setProgress(progress);
+                    }
+
+                    @Override
+                    protected void done() {
+                        try {
+                            get(); // Vérifie les erreurs
+                            manager.removeFromMainPanel(loadingScreen); // Retire l'écran de chargement
+                            manager.showScene(GameState.IN_GAME); // Passe à la scène IN_GAME
+                            manager.gameState = GameState.IN_GAME;
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Erreur lors du chargement du niveau : " + e.getMessage(),
+                                    "Erreur",
+                                    JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }.execute();
             }
         }
 
@@ -208,13 +264,19 @@ public class MenuController implements Observer, Observable {
         });
     }
 
-    public void showScene(GameState arg) {
+    public void showInGame() {
         SwingUtilities.invokeLater(() -> {
-            this.manager.showScene(arg);
-            this.manager.gameState = arg;
-            if (arg == GameState.TITLE_SCREEN) {
-                this.gameEngine.getNavigationView().setVisible(true);
-            }
+            this.manager.showScene(GameState.IN_GAME);
+            this.manager.removeFromMainPanel(loadingScreen);
+            this.manager.gameState = GameState.IN_GAME;
+            SoundManager.playMusic();
+            this.gameEngine.getNavigationView().setVisible(false);
+
         });
+    }
+
+    private void setupLoadingScreen(String message) {
+        loadingScreen.setMessage(message);
+        loadingScreen.setProgress(0);
     }
 }

@@ -6,7 +6,6 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.GameEngine.GameState;
 import com.core.Level;
 import com.model.GameModel;
 import com.util.Observable;
@@ -48,7 +47,7 @@ public class GameController implements Observer, Observable {
             Level level = (Level) arg;
             this.gameView.setLevelView(level);
             this.gameView.repaint();
-            this.menuController.showScene(GameState.IN_GAME);
+            this.menuController.showInGame();
 
         }
 

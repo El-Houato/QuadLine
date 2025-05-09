@@ -88,9 +88,9 @@ public class GameView extends JPanel implements Observer, Observable {
 	}
 
 	public void setLevelView(Level level) {
-		this.remove(this.levelView); // Supprimez le panneau par défaut
-		this.levelView = new LevelViewComponent(level); // Créez une nouvelle instance avec le niveau
-		this.add(this.levelView, BorderLayout.CENTER); // Ajoutez-la au conteneur
+		this.remove(this.levelView);
+		this.levelView = new LevelViewComponent(level);
+		this.add(this.levelView, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();
 	}
