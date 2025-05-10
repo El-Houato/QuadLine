@@ -16,21 +16,18 @@ import com.util.Observer;
 import com.view.components.LevelViewComponent;
 import com.view.components.MenuBarComponent;
 
-public class GameView extends JPanel implements Observer, Observable {
+public class GameView extends JPanel implements Observable {
 
 	private LevelViewComponent levelView;
 	private MenuBarComponent menuBar;
 
-	private GameController gameController;
 	// !private JButton undo;
 	// !private JButton redo;
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	public GameView(GameController gameController) {
+	public GameView() {
 		this.menuBar = new MenuBarComponent();
-
-		this.gameController = gameController;
 
 		this.levelView = new LevelViewComponent();
 		this.levelView.setLayout(new BorderLayout());
@@ -42,11 +39,6 @@ public class GameView extends JPanel implements Observer, Observable {
 		this.add(this.levelView, BorderLayout.CENTER);
 
 		// ! this.add(undoRedoPanel(gameEngine.getLevel()), BorderLayout.SOUTH);
-	}
-
-	@Override
-	public void update(Observable o, Object arg, String action) {
-		this.gameController.update(o, arg, action);
 	}
 
 	// private JPanel undoRedoPanel(Level level) {
@@ -82,15 +74,19 @@ public class GameView extends JPanel implements Observer, Observable {
 		return observers;
 	}
 
-	@Override
-	public void addObserver(Observer observer) {
-		this.observers.add(observer);
-		this.levelView.addObserver(observer);
-	}
+	public void setLevelView(Level level, GameController gameController) {
+		if (this.levelView != null) {
+			this.remove(this.levelView);
+			if (gameController != null) {
+				this.levelView.removeObserver(gameController);
+			}
+			this.levelView = null;
+		}
 
-	public void setLevelView(Level level) {
-		this.remove(this.levelView);
 		this.levelView = new LevelViewComponent(level);
+		if (gameController != null) {
+			this.levelView.addObserver(gameController);
+		}
 		this.add(this.levelView, BorderLayout.CENTER);
 		this.revalidate();
 		this.repaint();

@@ -265,8 +265,6 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 				final int x = (int) (clickCoords.getX() - horizontalLevelGap) / tileSize;
 				final int y = (int) (clickCoords.getY() - verticalLevelGap) / tileSize;
 
-				// LevelView.this.level.execute(y, x); // Passer en observer/observable
-
 				LevelViewComponent.this.notifyObservers(LevelViewComponent.this, new Point(x, y), "EXECUTE");
 
 				LevelViewComponent.this.revalidate();

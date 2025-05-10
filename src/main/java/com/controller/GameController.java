@@ -21,7 +21,6 @@ public class GameController implements Observer, Observable {
 
     public GameController(GameModel gameModel, GameView gameView, MenuController menuController) {
         this.gameView = gameView;
-        this.gameView.addObserver(this);
 
         this.gameModel = gameModel;
 
@@ -31,14 +30,11 @@ public class GameController implements Observer, Observable {
 
     @Override
     public void update(Observable o, Object arg, String action) {
-        System.out.println("YOLOOOOOOOOO");
         if (action.equals("EXECUTE")) {
             Point coords = (Point) arg;
             int x = coords.x;
             int y = coords.y;
 
-            // Exécute l'action sur le modèle
-            System.out.println("OK" + y + x);
             this.gameModel.execute(y, x);
 
             // Notifie la vue pour qu'elle se mette à jour
@@ -46,14 +42,12 @@ public class GameController implements Observer, Observable {
         }
         if (action.equals("LOAD_LEVEL") && arg instanceof Level) {
             Level level = (Level) arg;
-            this.gameView.setLevelView(level);
+            this.gameView.setLevelView(level, this);
             this.gameView.repaint();
             this.menuController.showInGame();
-
         }
 
         if (action.equals("GAME_WON")) {
-
             this.menuController.showVictoryPopup();
 
             // TODO : Vider les piles de l'UndoRedo

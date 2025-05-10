@@ -12,7 +12,7 @@ import java.util.List;
 import com.LevelManager;
 import com.core.Level;
 
-public class GameModel implements Observable, Verbose {
+public class GameModel implements Observer, Observable, Verbose {
 	private Level currentLevel;
 
 	private final List<Observer> observers = new ArrayList<>();
@@ -27,6 +27,9 @@ public class GameModel implements Observable, Verbose {
 
 	public void loadLevel(int levelNumber) {
 		this.currentLevel = LevelManager.loadLevel(levelNumber);
+		if (this.currentLevel != null) {
+			this.currentLevel.addObserver(this); // GameModel observe le niveau
+		}
 		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
 
 	}
@@ -37,10 +40,6 @@ public class GameModel implements Observable, Verbose {
 		notifyObservers(this, null, "GAME_WON");
 	}
 
-	public void setLevel(Level level) {
-		this.currentLevel = level;
-	}
-
 	public Level getLevel() {
 		return currentLevel;
 	}
@@ -48,5 +47,21 @@ public class GameModel implements Observable, Verbose {
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
+	}
+
+	@Override
+	public void update(Observable o, Object arg, String action) {
+		System.out.println("UN TRUC");
+		if (action.equals("GAME_WON")) {
+			this.notifyWin();
+			System.out.println("ON GAngE");
+		}
+		
+		// if (action.equals("UPDATE_MOVE")) {
+		// this.notifyObservers(this, null, "UPDATE_MOVE");
+		// }
+		// if (action.equals("UNDO_REDO")) {
+		// this.notifyObservers(this, null, "UNDO_REDO");
+		// }
 	}
 }

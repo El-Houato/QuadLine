@@ -82,8 +82,6 @@ public class GameEngine implements Observer {
         this.chapterController = new ChapterController(this);
         this.gameController = new GameController(this.model, this.gameView, this.menuController);
 
-        // * CORE
-
         // * OBSERVERS
         addAllObservers();
     }
@@ -104,8 +102,7 @@ public class GameEngine implements Observer {
         this.informationView = new InformationView();
         this.navigationView = new NavigationView();
         this.navigationView.setVisible(false);
-        this.gameView = new GameView(this.gameController);
-
+        this.gameView = new GameView();
     }
 
     private void addAllPanels() {

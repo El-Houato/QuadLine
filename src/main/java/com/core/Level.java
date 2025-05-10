@@ -353,7 +353,7 @@ public class Level implements Observable, Verbose {
 		this.tiles[y][x].execute(this.graph);
 		if (graph.isLevelSolved()) {
 			this.stopTimer();
-			notifyObservers(this, null, "GAME_FINISHED");
+			notifyObservers(this, null, "GAME_WON");
 		}
 	}
 
