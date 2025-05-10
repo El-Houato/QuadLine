@@ -58,7 +58,8 @@ public final class QuadLineBacktracking {
 		this.rootNode = new DefaultMutableTreeNode("Start (DOWN-LEFT on RIGHT side)");
 		this.treeModel = new DefaultTreeModel(rootNode);
 		this.tree = new JTree(treeModel);
-		// showTreeWindow();
+		
+		showTreeWindow();
 	}
 
 	private void showTreeWindow() {

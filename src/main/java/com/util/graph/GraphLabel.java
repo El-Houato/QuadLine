@@ -71,6 +71,7 @@ public class GraphLabel {
 	}
 
 	public int getId() { return this.id; }
+	public int[] getCoords() { return new int[]{this.i, this.j}; }
 
 	/**
 	 * Checks if this GraphLabel is equal to another object.
@@ -179,6 +180,38 @@ public class GraphLabel {
 			case DIRECT_ROTATION: 
 			case DIRECT_WEAK_TRANSLATION:
 			case DIRECT_STRONG_TRANSLATION: return true;
+			default: return false;
+		}
+	}
+
+	/**
+	 * Determines if the action is a strong translation.
+	 * 
+	 * @return boolean
+	 * 
+	 * @author ABRILE Maxence
+ 	 * @since 2025-05-10
+	 */
+	public boolean isStrongTranslation() {
+		switch (this.action) {
+			case DIRECT_STRONG_TRANSLATION:
+			case INDIRECT_STRONG_TRANSLATION: return true;
+			default: return false;
+		}
+	}
+
+	/**
+	 * Determines if the action is a strong translation.
+	 * 
+	 * @return boolean
+	 * 
+	 * @author ABRILE Maxence
+ 	 * @since 2025-05-10
+	 */
+	public boolean isWeakTranslation() {
+		switch (this.action) {
+			case DIRECT_WEAK_TRANSLATION:
+			case INDIRECT_WEAK_TRANSLATION: return true;
 			default: return false;
 		}
 	}

@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 import com.core.Level;
 import com.core.segments.*;
+import com.core.tiles.Tile;
 
 /**
  * QuadLineGraph class extends a Graph with QuadLineNodes
@@ -178,12 +179,12 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * - Rotation
 	 * - ...
 	 * 
-	 * So, by getting the indirects movement of each segments,
-	 * we obtain all the move they possibly went influenced by
-	 * and so all the moves they can now still be influenced.
-	 * 
-	 * Do by making the indirect ones direct, we should obtain a 
-	 * minimal complete list of all movements influencing the game.
+	 * So, we'll get every move a segment can do or more 
+	 * precisley, every position where a segment can be
+	 * thrown by its node.
+	 * Moreover, for some Duplicate State Pruning optimisation
+	 * reasons, we'll delete every translation already exists
+	 * with the same direction.
 	 * 
 	 * @return GraphLabel[]
 	 * 
@@ -191,41 +192,70 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public GraphLabel[] getPossibleMoves(ArrayList<GraphLabel> currentPath) {
-		// Go to the same state as the backtracking
-		for (int i = 0; i < currentPath.size(); i++) {
-			this.execute(currentPath.get(i));
+		boolean[][] isTranslationDirectionPresent = new boolean[][]{
+			{false, false, false, false}, 	// Weak (TOP, RIGHT, BOTTOM, LEFT)
+			{false, false, false, false}  	// Strong (TOP, RIGHT, BOTTOM, LEFT)
+		};
+
+		for (GraphLabel action : currentPath) {
+			this.execute(action);
 		}
 
-		Set<GraphLabel> paths = new HashSet<GraphLabel>();
+		Set<GraphLabel> paths = new HashSet<>();
 
 		for (QuadLineNode node : this.nodes) {
-
-			// Excludes all nodes with no segments
 			if (!node.hasContent()) continue;
 
 			for (GraphLabel label : node.getPathKeys()) {
-				if (label.isDirectAction())
-					paths.add(label);
+				if (!label.isDirectAction()) continue;
 
-				// if (!label.isDirectAction())
-				//	paths.add(label.getReversedAction());
-					
+				if (label.isStrongTranslation() || label.isWeakTranslation()) {
+					int strongWeakIndex = label.isStrongTranslation() ? 1 : 0;
+
+					int tabIndex = switch (processTranslationDirection(node.getIPos(), node.getJPos(), label)) {
+						case UP    -> 0;
+						case RIGHT -> 1;
+						case DOWN  -> 2;
+						case LEFT  -> 3;
+						default    -> -1;
+					};
+
+					if (tabIndex != -1 && !isTranslationDirectionPresent[strongWeakIndex][tabIndex]) {
+						paths.add(label);
+						isTranslationDirectionPresent[strongWeakIndex][tabIndex] = true;
+					}
+
+					continue;
+				}
+
+				paths.add(label);
 			}
 		}
 
-		// for (GraphLabel label : paths.toArray(GraphLabel[]::new)) {
-		// 	System.out.println(label);
-		// }
-
-		// System.out.println("\n\n");
-
-		// Go back to initial state
 		for (int i = currentPath.size() - 1; i >= 0; i--) {
 			this.execute(currentPath.get(i).getReversedAction());
 		}
 
 		return paths.toArray(GraphLabel[]::new);
 	}
+
+
+	public Tile.Direction processTranslationDirection(final int startI, final int startJ, final GraphLabel label) {
+		// i = line = Y ; j = column = X
+		final int x0 = startJ;
+		final int y0 = startI;
+
+		final int x1 = label.getCoords()[0]; // column
+		final int y1 = label.getCoords()[1]; // line
+
+		if (x0 < x1) return Tile.Direction.RIGHT;
+		if (x0 > x1) return Tile.Direction.LEFT;
+		if (y0 < y1) return Tile.Direction.DOWN;
+		if (y0 > y1) return Tile.Direction.UP;
+
+		return null;
+	}
+
 
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");
@@ -245,8 +275,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 	}
 
-    public void clear() {
-        for (QuadLineNode node : this.nodes) {
+	public void clear() {
+		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				((QuadLineGarageNode) node).clear();
 			}
@@ -254,5 +284,5 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (QuadLineNode node : this.nodes) {
 			node.clear();
 		}
-    }
+	}
 }
