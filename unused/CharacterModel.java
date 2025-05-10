@@ -1,5 +1,3 @@
-package com.model;
-
 import java.util.Map;
 
 public class CharacterModel {

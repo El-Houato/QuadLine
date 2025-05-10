@@ -192,10 +192,10 @@ public class Tile implements Observable, Verbose, Cloneable {
 
 	public List<int[]> getNodeOffsets() {
 		List<int[]> offsets = new ArrayList<>();
-		offsets.add(new int[]{-1, 0}); // left
-		offsets.add(new int[]{0, -1}); // up
-		offsets.add(new int[]{1, 0});  // right
-		offsets.add(new int[]{0, 1});  // down
+		offsets.add(new int[] { -1, 0 }); // left
+		offsets.add(new int[] { 0, -1 }); // up
+		offsets.add(new int[] { 1, 0 }); // right
+		offsets.add(new int[] { 0, 1 }); // down
 		return offsets;
 	}
 
@@ -205,14 +205,16 @@ public class Tile implements Observable, Verbose, Cloneable {
 	}
 
 	@Override
-    public Tile clone() {
-        try {
-            return (Tile) super.clone();
-        } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-	public void copyFrom(Tile other) {}
-	
+	public Tile clone() {
+		try {
+			return (Tile) super.clone();
+		} catch (CloneNotSupportedException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public void copyFrom(Tile other) {
+	}
+
 }

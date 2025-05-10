@@ -1,9 +1,6 @@
 package com.core.graph;
 
 import com.util.graph.*;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SoundEffect;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -60,11 +57,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-			if (segment == null) continue;
+			if (segment == null)
+				continue;
 
-			if(currentNode instanceof QuadLineGarageNode){
+			if (currentNode instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garageNode = (QuadLineGarageNode) currentNode;
-				if (garageNode.getCurrentContent() != null && garageNode.getIsLocked() && garageNode.getCurrentContent().getType() == SegmentType.KEY) {
+				if (garageNode.getCurrentContent() != null && garageNode.getIsLocked()
+						&& garageNode.getCurrentContent().getType() == SegmentType.KEY) {
 					garageNode.unLock();
 				}
 			}
@@ -95,12 +94,12 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	@Override
 	public QuadLineNode getNodeByCoords(int i, int j) {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			final QuadLineNode node = this.nodes.get(k);
-			
+
 			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
 				return node;
 			}
@@ -185,18 +184,16 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
-			Node node = this.nodes.get(i);
+			QuadLineNode node = this.nodes.get(i);
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
 				System.out.println(
-					((QuadLineGarageNode) node).toString()
-				);
+						((QuadLineGarageNode) node).toString());
 			}
 			if (this.nodes.get(i) instanceof QuadLineNode) {
 				System.out.println(
-					((QuadLineNode) node).toString()
-				);
-			}			
+						((QuadLineNode) node).toString());
+			}
 		}
 	}
 
@@ -205,22 +202,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
 				if (!garage.isValid()) {
-					return false;  
+					return false;
 				}
 			}
 		}
-		
-		return true;  
+
+		return true;
 	}
 
-    public void clear() {
-        for (QuadLineNode node : this.nodes) {
-			if (node instanceof QuadLineGarageNode) {
-				((QuadLineGarageNode) node).clear();
-			}
-		}
-		for (QuadLineNode node : this.nodes) {
-			node.clear();
-		}
-    }
+	
 }

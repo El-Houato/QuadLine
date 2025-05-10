@@ -1,5 +1,8 @@
 package com.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JButton;
 
 import com.ChapterManager;
@@ -54,10 +57,11 @@ import com.view.ChapterView;
  * @author Ouahid HOUAT
  * @version 1.0
  */
-public class ChapterController implements Observer {
+public class ChapterController implements Observer, Observable {
     private GameEngine gameEngine;
     private ChapterManager manager;
     private ChapterView chapterView;
+    private final List<Observer> observers = new ArrayList<>();
 
     public ChapterController(GameEngine gameEngine) {
         this.gameEngine = gameEngine; // Initialize the game engine
@@ -93,5 +97,10 @@ public class ChapterController implements Observer {
                 this.chapterView.updateChapter(this.manager.getCurrentChapterIndex());
             }
         }
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return this.observers;
     }
 }
