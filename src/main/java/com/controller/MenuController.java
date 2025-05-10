@@ -235,9 +235,9 @@ public class MenuController implements Observer, Observable {
             VictoryPopup popup = new VictoryPopup(manager);
 
             popup.setRetryAction(e -> {
-                LevelManager.reloadCurrentLevel();
-
-                // this.gameView.getLevelDisplay().repaint(); //! Il faut repaint le niveau
+                this.gameModel.resetLevel();
+                // this.gameView.getLeveViewComponent().repaint(); 
+                
                 popup.dispose();
             });
             popup.setMenuAction(e -> {

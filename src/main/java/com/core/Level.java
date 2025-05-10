@@ -77,7 +77,7 @@ public class Level implements Observable, Verbose {
 	public void emptyUndo() {
 		this.undo.clear();
 	}
-	
+
 	public void emptyRedo() {
 		this.redo.clear();
 	}
@@ -94,27 +94,37 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * @return void
 	 * 
-	 @implNote Node coordinates are twice the tile ones.
-     *           Each node is positioned relative to the center of the tile, and since tiles use integer
-     *           coordinates, node positions are scaled by 2 to avoid fractional values.
-     *           This ensures all node coordinates remain integers (e.g., tile (1, 0) leads to node (2, 0)).
-     *           <p>
-     *           The tile provides its node layout via {@code getNodeOffsets()}, specifying the relative
-     *           positions of the nodes it connects to. For each offset, this method creates or retrieves
-     *           the corresponding {@code QuadLineNode}, and configures it based on the optional
-     *           {@code sides} and {@code types} arrays:
-     *           <ul>
-     *             <li>{@code sides[k][0]} → whether the node is a garage</li>
-     *             <li>{@code sides[k][1]} → whether the node is locked</li>
-     *             <li>{@code types[k]} → the segment type to initialize at the node (if any)</li>
-     *           </ul>
-     *           These arrays must follow the same order and length as the node offsets defined by the tile.
-     *           <p><strong>WARNING:</strong> Do not add, remove, or reorder nodes arbitrarily.
-     *           The node list must remain consistent to preserve graph integrity.
-     *
-     * @param tile   The tile to be added to the grid.
-     * @param sides  Per-node flags: [isGarage, isLocked].
-     * @param types  Segment types for each node.
+	 * @implNote Node coordinates are twice the tile ones.
+	 *           Each node is positioned relative to the center of the tile, and
+	 *           since tiles use integer
+	 *           coordinates, node positions are scaled by 2 to avoid fractional
+	 *           values.
+	 *           This ensures all node coordinates remain integers (e.g., tile (1,
+	 *           0) leads to node (2, 0)).
+	 *           <p>
+	 *           The tile provides its node layout via {@code getNodeOffsets()},
+	 *           specifying the relative
+	 *           positions of the nodes it connects to. For each offset, this method
+	 *           creates or retrieves
+	 *           the corresponding {@code QuadLineNode}, and configures it based on
+	 *           the optional
+	 *           {@code sides} and {@code types} arrays:
+	 *           <ul>
+	 *           <li>{@code sides[k][0]} → whether the node is a garage</li>
+	 *           <li>{@code sides[k][1]} → whether the node is locked</li>
+	 *           <li>{@code types[k]} → the segment type to initialize at the node
+	 *           (if any)</li>
+	 *           </ul>
+	 *           These arrays must follow the same order and length as the node
+	 *           offsets defined by the tile.
+	 *           <p>
+	 *           <strong>WARNING:</strong> Do not add, remove, or reorder nodes
+	 *           arbitrarily.
+	 *           The node list must remain consistent to preserve graph integrity.
+	 *
+	 * @param tile  The tile to be added to the grid.
+	 * @param sides Per-node flags: [isGarage, isLocked].
+	 * @param types Segment types for each node.
 	 * 
 	 * 
 	 * @author Marc YOUNAN
@@ -123,25 +133,25 @@ public class Level implements Observable, Verbose {
 	private void addTile(Tile tile, boolean sides[][], int[] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
-	
+
 		this.tiles[i / 2][j / 2] = tile;
-	
-		List<int[]> offsets = tile.getNodeOffsets(); 
+
+		List<int[]> offsets = tile.getNodeOffsets();
 		List<QuadLineNode> createdNodes = new ArrayList<>();
-	
+
 		for (int k = 0; k < offsets.size(); k++) {
 			int[] offset = offsets.get(k);
 			int ni = i + offset[0];
 			int nj = j + offset[1];
-	
+
 			boolean isGarage = k < sides.length && sides[k][0];
 			boolean isLocked = k < sides.length && sides[k][1];
 			int segmentType = k < types.length ? types[k] : 0;
-	
+
 			QuadLineNode node = getOrCreateNode(ni, nj, isGarage, isLocked, segmentType);
 			createdNodes.add(node);
 		}
-	
+
 		this.graph.addNodes(createdNodes.toArray(new QuadLineNode[0]));
 		tile.addEdges(createdNodes.toArray(new QuadLineNode[0]));
 	}
@@ -182,8 +192,8 @@ public class Level implements Observable, Verbose {
 	}
 
 	public void createLevel(int levelNumber) {
-		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 		this.levelNumber = levelNumber;
+		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
@@ -203,7 +213,7 @@ public class Level implements Observable, Verbose {
 			int j = (int) reader.read(baseKey + ".j");
 			String tileType = (String) reader.read(baseKey + ".tiletype");
 			String direction = (String) reader.read(baseKey + ".direction");
-			String orientation = (String) reader.read(baseKey +".orientation");
+			String orientation = (String) reader.read(baseKey + ".orientation");
 			String directionType = (String) reader.read(baseKey + ".directionType");
 
 			if (tileType == null) {
@@ -219,12 +229,11 @@ public class Level implements Observable, Verbose {
 				boolean isGarage = checkSideProperty(reader, baseKey, k, "isGarage");
 				boolean isLocked = checkSideProperty(reader, baseKey, k, "isLocked");
 				int type = GarageType(reader, baseKey, k);
-			
+
 				sides[k][0] = isGarage;
 				sides[k][1] = isLocked;
 				types[k] = type;
 			}
-
 
 			Tile newTile = createTile(tileType, i, j, direction, directionType, orientation);
 
@@ -488,16 +497,16 @@ public class Level implements Observable, Verbose {
 	public void undoAction() {
 		if (!undo.isEmpty()) {
 			LevelState previousState = undo.pop();
-            redo.push(new LevelState(this.graph.getNodes(), this.tiles));
-            previousState.applyTo(this.graph.getNodes(), this.tiles);
+			redo.push(new LevelState(this.graph.getNodes(), this.tiles));
+			previousState.applyTo(this.graph.getNodes(), this.tiles);
 		}
 	}
 
 	public void redoAction() {
 		if (!redo.isEmpty()) {
 			LevelState nextState = redo.pop();
-            undo.push(new LevelState(this.graph.getNodes(), this.tiles));
-            nextState.applyTo(this.graph.getNodes(), this.tiles);
+			undo.push(new LevelState(this.graph.getNodes(), this.tiles));
+			nextState.applyTo(this.graph.getNodes(), this.tiles);
 
 		}
 	}
@@ -524,19 +533,15 @@ public class Level implements Observable, Verbose {
 		return observers;
 	}
 
-	public void reloadLevel() {
-		// Clear the graph and tiles
-		this.graph.clear();
+	public void resetLevel() {
 		this.tiles = new Tile[getSize()][getSize()];
-
-		// Reload the level
-		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
-
-		loadTiles(reader);
-		linkRotationTiles(reader);
-		loadSegments(reader);
-
-		this.bindTiles();
+		this.graph = new QuadLineGraph(this);
+		// this.undo.clear();
+		// this.redo.clear();
+		this.elapsedTime = 0;
+		this.timer.restart();
+		createLevel(this.levelNumber);
+		notifyObservers(this, null, "LEVEL_RESET");
 	}
 
 }

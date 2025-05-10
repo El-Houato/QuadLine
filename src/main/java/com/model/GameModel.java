@@ -25,13 +25,17 @@ public class GameModel implements Observer, Observable, Verbose {
 		this.currentLevel.execute(y, x);
 	}
 
+	public void resetLevel() {
+		this.currentLevel.resetLevel();
+		notifyObservers(this, this.currentLevel, "LEVEL_RESET");
+	}
+
 	public void loadLevel(int levelNumber) {
 		this.currentLevel = LevelManager.loadLevel(levelNumber);
 		if (this.currentLevel != null) {
 			this.currentLevel.addObserver(this); // GameModel observe le niveau
 		}
 		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
-
 	}
 
 	public void notifyWin() {
@@ -51,12 +55,15 @@ public class GameModel implements Observer, Observable, Verbose {
 
 	@Override
 	public void update(Observable o, Object arg, String action) {
-		System.out.println("UN TRUC");
 		if (action.equals("GAME_WON")) {
 			this.notifyWin();
-			System.out.println("ON GAngE");
 		}
-		
+
+		if (action.equals("LEVEL_RESET")) {
+			this.currentLevel = LevelManager.reloadCurrentLevel();
+			this.notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
+		}
+
 		// if (action.equals("UPDATE_MOVE")) {
 		// this.notifyObservers(this, null, "UPDATE_MOVE");
 		// }
@@ -64,4 +71,6 @@ public class GameModel implements Observer, Observable, Verbose {
 		// this.notifyObservers(this, null, "UNDO_REDO");
 		// }
 	}
+
+
 }

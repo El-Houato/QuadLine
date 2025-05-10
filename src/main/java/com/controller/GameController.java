@@ -55,6 +55,10 @@ public class GameController implements Observer, Observable {
             // this.gameEngine.getLevel().emptyUndo();
         }
 
+        if (action.equals("LEVEL_RESET")) {
+            this.gameView.repaint();
+        }
+
     }
 
     @Override
