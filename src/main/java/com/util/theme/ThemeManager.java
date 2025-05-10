@@ -1,11 +1,13 @@
 package com.util.theme;
 
 import com.util.ThemeObserver;
+import com.util.json.JSONFileManager;
 
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class ThemeManager {
     private Theme currentTheme;
@@ -13,25 +15,38 @@ public class ThemeManager {
     private boolean manualOverride = false;
 
     public ThemeManager() {
-        initializeDefaultTheme(); 
+        initializeDefaultTheme();
     }
 
+    private static final Map<String, Theme> availableThemes = Map.of(
+            "Default", new DefaultTheme(),
+            "Christmas", new ChristmasTheme(),
+            "Halloween", new HalloweenTheme(),
+            "Valentine", new ValentineTheme()
+    );
+
     private void initializeDefaultTheme() {
-        if (manualOverride) return; // ne pas écraser un choix utilisateur
-        Month currentMonth = LocalDate.now().getMonth();
-        switch (currentMonth) {
-            case FEBRUARY:
-                currentTheme = new ValentineTheme();
-                break;
-            case OCTOBER:
-                currentTheme = new HalloweenTheme();
-                break;
-            case DECEMBER:
-                currentTheme = new ChristmasTheme();
-                break;
-            default:
-                currentTheme = new DefaultTheme();
-                break;
+        String savedThemeName = readTheme();
+        if (savedThemeName != null && availableThemes.containsKey(savedThemeName)) {
+            currentTheme = availableThemes.get(savedThemeName);
+            manualOverride = true;
+        } else {
+            Month currentMonth = LocalDate.now().getMonth();
+            switch (currentMonth) {
+                case FEBRUARY:
+                    currentTheme = new ValentineTheme();
+                    break;
+                case OCTOBER:
+                    currentTheme = new HalloweenTheme();
+                    break;
+                case DECEMBER:
+                    currentTheme = new ChristmasTheme();
+                    break;
+                default:
+                    currentTheme = new DefaultTheme();
+                    break;
+            }
+            manualOverride = false;
         }
         notifyObservers();
     }
@@ -63,5 +78,21 @@ public class ThemeManager {
 
     public boolean isManualOverride() {
         return manualOverride;
+    }
+
+    private static String readTheme() {
+        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
+        String theme = (String) reader.read("settings.theme");
+        return theme;
+    }
+
+    public void SaveTheme(String theme) {
+        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+        writer.loadFile();
+        writer.writeLine("settings.theme", theme);
+    }
+
+    public Map<String, Theme> getAvailableThemes() {
+        return availableThemes;
     }
 }

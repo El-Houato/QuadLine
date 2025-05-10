@@ -65,6 +65,7 @@ public class GifPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        if (backgroundGif == null) return;
         g.drawImage(backgroundGif.getImage(), 0, 0, getWidth(), getHeight(), this);
     }
 

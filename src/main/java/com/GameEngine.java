@@ -10,7 +10,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.util.theme.DefaultTheme;
 import com.util.theme.ThemeManager;
 import com.view.ChallengeModeView;
 import com.view.GameView;
