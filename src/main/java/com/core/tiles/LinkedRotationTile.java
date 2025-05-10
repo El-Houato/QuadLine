@@ -61,11 +61,13 @@ public class LinkedRotationTile extends Tile {
 
     @Override
     public void execute(QuadLineGraph g) {
+        System.out.println("[LinkedRotationTile] Executing on tile at (" + this.pos[0] + ", " + this.pos[1] + ")");
         GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
-        g.execute(actionLabel);
+        g.execute(actionLabel, true);
 
         if (linkedTile != null) {
-            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+            System.out.println("[LinkedRotationTile] Executing on linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), false);
             
         }
     }

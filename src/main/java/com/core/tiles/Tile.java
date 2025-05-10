@@ -11,7 +11,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-public class Tile implements Observable, Verbose {
+public class Tile implements Observable, Verbose, Cloneable {
 	public enum Direction {
 		UP("UP"), DOWN("DOWN"), LEFT("LEFT"), RIGHT("RIGHT");
 
@@ -192,10 +192,10 @@ public class Tile implements Observable, Verbose {
 
 	public List<int[]> getNodeOffsets() {
 		List<int[]> offsets = new ArrayList<>();
-		offsets.add(new int[]{-1, 0}); // left
-		offsets.add(new int[]{0, -1}); // up
-		offsets.add(new int[]{1, 0});  // right
-		offsets.add(new int[]{0, 1});  // down
+		offsets.add(new int[] { -1, 0 }); // left
+		offsets.add(new int[] { 0, -1 }); // up
+		offsets.add(new int[] { 1, 0 }); // right
+		offsets.add(new int[] { 0, 1 }); // down
 		return offsets;
 	}
 
@@ -203,5 +203,18 @@ public class Tile implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
-	
+
+	@Override
+	public Tile clone() {
+		try {
+			return (Tile) super.clone();
+		} catch (CloneNotSupportedException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public void copyFrom(Tile other) {
+	}
+
 }

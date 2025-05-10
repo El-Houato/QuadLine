@@ -101,7 +101,7 @@ public class WeakTranslationTile extends Tile {
 	@Override
 	public void execute(QuadLineGraph g) {
 		System.out.println("WEAKING !!!");
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION));
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION), true);
 	}
 
 }

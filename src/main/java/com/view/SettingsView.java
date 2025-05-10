@@ -116,6 +116,14 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         // Exit button
         JPanel exitPanel = createExitButtonPanel();
         add(exitPanel);
+
+        // Set default theme on startup
+        String defaultThemeName = readTheme();
+        themeComboBox.setSelectedItem(defaultThemeName);
+        Theme defaultTheme = availableThemes.get(defaultThemeName);
+        if (defaultTheme != null) {
+            this.themeManager.setTheme(defaultTheme);
+        }
     }
 
     /**
@@ -227,6 +235,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);
+            SaveTheme(selected);
         });
         themePanel.add(themeComboBox);
 

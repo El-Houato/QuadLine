@@ -1,6 +1,7 @@
 package com;
 
 import com.core.Level;
+import com.util.sound.SoundManager;
 
 public class LevelManager {
     private static Level currentLevel;
@@ -14,13 +15,14 @@ public class LevelManager {
 
     public static Level reloadCurrentLevel() {
         if (currentLevel != null) {
-            currentLevel.reloadLevel();
+            int id = currentLevel.getLevelNumber();
+            currentLevel.createLevel(id);
+            SoundManager.playMusic();
         } else {
             System.out.println("No level loaded to reload.");
         }
         return currentLevel;
     }
-    
 
     public static Level getCurrentLevel() {
         return currentLevel;

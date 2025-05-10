@@ -40,4 +40,12 @@ public class FragileTile extends TileDecorator {
         super.setType(t);
     }
 
+    @Override
+    public void copyFrom(Tile other) {
+        if (other instanceof FragileTile) {
+            FragileTile otherFragileTile = (FragileTile)other;
+            this.usesLeft = otherFragileTile.usesLeft;
+        }
+    }
+
 }
