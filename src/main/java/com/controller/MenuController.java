@@ -13,7 +13,6 @@ import com.SceneManager;
 import com.core.Level;
 import com.model.GameModel;
 import com.GameEngine.GameState;
-import com.LevelManager;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.sound.SoundManager;
@@ -236,10 +235,9 @@ public class MenuController implements Observer, Observable {
 
             popup.setRetryAction(e -> {
                 this.gameModel.resetLevel();
-                // this.gameView.getLeveViewComponent().repaint(); 
-                
                 popup.dispose();
             });
+            
             popup.setMenuAction(e -> {
                 this.manager.showScene(GameState.TITLE_SCREEN);
                 this.manager.gameState = GameState.TITLE_SCREEN;
