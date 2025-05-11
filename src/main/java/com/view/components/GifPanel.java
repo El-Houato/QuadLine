@@ -36,10 +36,6 @@ import java.awt.*;
 public class GifPanel extends JPanel {
     private ImageIcon backgroundGif;
 
-    public GifPanel(){
-
-    }
-
     /**
      * Constructs a new <b>GifPanel</b> with the specified GIF or image as the
      * background.
@@ -77,6 +73,16 @@ public class GifPanel extends JPanel {
      */
     public void setImage(String backgroundPath) {
         backgroundGif = new ImageIcon(backgroundPath);
+
+        Image img = backgroundGif.getImage();
+        MediaTracker tracker = new MediaTracker(this);
+        tracker.addImage(img, 0);
+        try {
+            tracker.waitForID(0);
+        } catch (InterruptedException e){
+            e.printStackTrace();
+        }
+        
         repaint();
     }
 }

@@ -80,7 +80,7 @@ public class ThemeManager {
         return manualOverride;
     }
 
-    private static String readTheme() {
+    public static String readTheme() {
         JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
         String theme = (String) reader.read("settings.theme");
         return theme;

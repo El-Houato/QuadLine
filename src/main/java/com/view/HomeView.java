@@ -13,6 +13,7 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
+import com.util.theme.ThemeManager;
 import com.view.components.*;
 import com.view.ui.LoadingScreen;
 import com.core.segments.*;
@@ -30,7 +31,9 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
 
     public HomeView() {
         setLayout(new BorderLayout());
-        gifPanel = new GifPanel();
+        
+        String backgroundPath = "assets/image/"+ThemeManager.readTheme()+".gif";
+        gifPanel = new GifPanel(backgroundPath);
         gifPanel.setLayout(new BorderLayout());
 
         // Création et affichage de l'écran de chargement
