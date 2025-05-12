@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 public class ThemeManager {
-    private Theme currentTheme;
+    public static Theme  currentTheme;
     private final List<ThemeObserver> observers = new ArrayList<>();
     private boolean manualOverride = false;
 
@@ -26,11 +26,6 @@ public class ThemeManager {
     );
 
     private void initializeDefaultTheme() {
-        String savedThemeName = readTheme();
-        if (savedThemeName != null && availableThemes.containsKey(savedThemeName)) {
-            currentTheme = availableThemes.get(savedThemeName);
-            manualOverride = true;
-        } else {
             Month currentMonth = LocalDate.now().getMonth();
             switch (currentMonth) {
                 case FEBRUARY:
@@ -47,7 +42,6 @@ public class ThemeManager {
                     break;
             }
             manualOverride = false;
-        }
         notifyObservers();
     }
 
@@ -78,12 +72,6 @@ public class ThemeManager {
 
     public boolean isManualOverride() {
         return manualOverride;
-    }
-
-    public static String readTheme() {
-        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
-        String theme = (String) reader.read("settings.theme");
-        return theme;
     }
 
     public void SaveTheme(String theme) {
