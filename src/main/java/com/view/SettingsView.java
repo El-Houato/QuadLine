@@ -13,12 +13,8 @@ import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.json.JSONFileManager;
 import com.util.sound.SoundManager;
-import com.util.theme.ChristmasTheme;
-import com.util.theme.DefaultTheme;
-import com.util.theme.HalloweenTheme;
 import com.util.theme.Theme;
 import com.util.theme.ThemeManager;
-import com.util.theme.ValentineTheme;
 import com.view.components.CustomSpinner;
 
 /**
@@ -62,12 +58,8 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     private JComboBox<String> themeComboBox;
     private CustomSpinner<Dimension> dimensionSpinner;
     private final List<Observer> observers = new ArrayList<>();
+    private Map<String, Theme> availableThemes;
 
-    private final Map<String, Theme> availableThemes = Map.of(
-            "Default", new DefaultTheme(),
-            "Christmas", new ChristmasTheme(),
-            "Halloween", new HalloweenTheme(),
-            "Valentine", new ValentineTheme());
 
     // List of screen sizes
     private final ArrayList<Dimension> screenSizes = new ArrayList<>(
@@ -87,6 +79,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     public SettingsView(SceneManager sceneManager, ThemeManager themeManager) {
         this.sceneManager = sceneManager;
         this.themeManager = themeManager;
+        this.availableThemes = themeManager.getAvailableThemes();
 
         // Fond dégradé, marges et layout vertical
         setOpaque(false);
@@ -118,12 +111,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         add(exitPanel);
 
         // Set default theme on startup
-        String defaultThemeName = readTheme();
-        themeComboBox.setSelectedItem(defaultThemeName);
-        Theme defaultTheme = availableThemes.get(defaultThemeName);
-        if (defaultTheme != null) {
-            this.themeManager.setTheme(defaultTheme);
-        }
+        themeComboBox.setSelectedItem(getThemeName(themeManager.getCurrentTheme()));
     }
 
     /**
@@ -229,10 +217,10 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         themeComboBox.setMaximumSize(new Dimension(200, 30));
         themeComboBox.setAlignmentX(CENTER_ALIGNMENT);
         themeComboBox.addActionListener(e -> {
+            System.out.println((String) themeComboBox.getSelectedItem());
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);
-            SaveTheme(selected);
         });
         themePanel.add(themeComboBox);
 
@@ -271,6 +259,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         exitPanel.setOpaque(false);
         exitPanel.add(exitButton);
         add(exitPanel);
+
         return exitPanel;
     }
 
@@ -353,6 +342,15 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         repaint();
     }
 
+    private String getThemeName(Theme theme) {
+        return availableThemes.entrySet()
+                .stream()
+                .filter(e -> e.getValue().getClass().equals(theme.getClass()))
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse("Default");
+    }
+
     private Dimension getMatchingDimensionFromList() {
         Dimension current = new Dimension(readWidth(), readHeight());
         for (Dimension dim : screenSizes) {
@@ -363,23 +361,11 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         return screenSizes.get(0); // fallback
     }
 
-    private static String readTheme() {
-        JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
-        String theme = (String) reader.read("settings.theme");
-        return theme;
-    }
-
     private void SaveDimension(int width, int height) {
         JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
         writer.loadFile();
         writer.writeLine("settings.dimension.width", width);
         writer.writeLine("settings.dimension.height", height);
-    }
-
-    private void SaveTheme(String theme) {
-        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
-        writer.loadFile();
-        writer.writeLine("settings.theme", theme);
     }
 
     private static int readHeight() {
