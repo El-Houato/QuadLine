@@ -221,7 +221,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);
-            this.themeManager.SaveTheme(selected);
+            //!this.themeManager.SaveTheme(selected);
         });
         themePanel.add(themeComboBox);
 

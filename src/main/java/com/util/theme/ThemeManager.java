@@ -74,11 +74,12 @@ public class ThemeManager {
         return manualOverride;
     }
 
-    public void SaveTheme(String theme) {
-        JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
-        writer.loadFile();
-        writer.writeLine("settings.theme", theme);
-    }
+    //! Inutile si on ne se sert pas du chargement de thème du fichier JSON.
+    // public void SaveTheme(String theme) {
+    //     JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
+    //     writer.loadFile();
+    //     writer.writeLine("settings.theme", theme);
+    // }
 
     public Map<String, Theme> getAvailableThemes() {
         return availableThemes;
