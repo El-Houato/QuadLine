@@ -13,7 +13,6 @@ import com.util.Observable;
 import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
-import com.util.theme.ThemeManager;
 import com.view.components.*;
 import com.view.ui.LoadingScreen;
 import com.core.segments.*;

@@ -1,7 +1,6 @@
 package com.util.theme;
 
 import com.util.ThemeObserver;
-import com.util.json.JSONFileManager;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public class ThemeManager {
-    public static Theme  currentTheme;
+    public Theme  currentTheme;
     private final List<ThemeObserver> observers = new ArrayList<>();
     private boolean manualOverride = false;
 
