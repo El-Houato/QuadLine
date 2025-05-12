@@ -1,9 +1,6 @@
 package com.core.graph;
 
 import com.util.graph.*;
-import com.util.sound.SoundManager;
-import com.util.sound.SoundManager.SoundEffect;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,6 +16,7 @@ import com.core.segments.*;
  * 
  * @author Maxence ABRILE
  * @author Sarah El MAHBOUB
+ * @author Mohamed IBRIR
  * @since 2025-03-22
  */
 public class QuadLineGraph extends Graph<QuadLineNode> {
@@ -45,55 +43,66 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @author Sarah El MAHBOUB
 	 * @since 2025-03-22
 	 */
-	public void execute(GraphLabel label) {
+	public void execute(GraphLabel label, boolean saveState) {
+		if (saveState) {
+			level.saveState();
+		}
+
 		if (isLevelSolved()) {
-			System.out.println("Level Solved");
-			SoundManager.stop();
-			SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
 			return;
 		}
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();
 
-			if (segment != null) {
-				System.out.println("[DEBUG] Segment trouvé à la position : " + currentNode.getCoords()[0] + ", " + currentNode.getCoords()[1]);
-			}
-
 			if (segment == null)
 				continue;
 
-			// System.out.println("[DEBUG] un segment a ete trouve (" +
-			// currentNode.getIPos() + ", " + currentNode.getJPos() + ")");
+			if (currentNode instanceof QuadLineGarageNode) {
+				QuadLineGarageNode garageNode = (QuadLineGarageNode) currentNode;
+				if (garageNode.getCurrentContent() != null && garageNode.getIsLocked()
+						&& garageNode.getCurrentContent().getType() == SegmentType.KEY) {
+					garageNode.unLock();
+				}
+			}
 
 			// Teleportation logic
 			if (currentNode instanceof QuadLineTeleportationNode) {
 				QuadLineTeleportationNode teleportNode = (QuadLineTeleportationNode) currentNode;
 				teleportNode.checkForTeleportation();
 			}
-			GraphLabel reverse = label.getReversedAction();
-			QuadLineNode previousNode = (QuadLineNode) currentNode.getPaths().get(reverse); 
-			//Undo Redo logic:
-			if (!label.getIsReversedAction()) {
-				if (!label.getIsRedoneAction()) {
-					this.level.registerAction(label);
-				}
-			}
 
 			if (!segment.isHeavy()) {
 				currentNode.moveSeg(label);
 				continue;
 			}
-
-			if (previousNode != null &&
-					previousNode.getNextContent() == currentNode.getCurrentContent())
-				currentNode.moveSeg(label);
 		}
 
 		for (int k = 0; k < this.nodes.size(); k++) {
-			System.out.println("appel sur node " + k);
 			this.nodes.get(k).update();
 		}
+	}
+
+	/**
+	 * Retrieves a node by its coordinates.
+	 *
+	 * @param i X-coordinate
+	 * @param j Y-coordinate
+	 * @return The node at the specified coordinates, or null if not found
+	 * 
+	 * @author Maxence ABRILE
+	 * @since 2025-03-22
+	 */
+	@Override
+	public QuadLineNode getNodeByCoords(int i, int j) {
+		for (int k = 0; k < this.nodes.size(); k++) {
+			final QuadLineNode node = this.nodes.get(k);
+
+			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
+				return node;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -127,14 +136,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
 		for (int i = 0; i < paths.size(); i++) {
-			this.execute(paths.get(i));
-			this.display();
+			this.execute(paths.get(i), true);
 		}
 
 		final boolean isValidSolution = this.isValid();
 
 		for (int i = paths.size() - 1; i >= 0; i--) {
-			this.execute(paths.get(i).getReversedAction());
+			this.execute(paths.get(i).getReversedAction(), true);
 		}
 
 		return isValidSolution;
@@ -174,13 +182,16 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
-			Node node = this.nodes.get(i);
+			QuadLineNode node = this.nodes.get(i);
 
 			if (this.nodes.get(i) instanceof QuadLineGarageNode) {
-				node = (QuadLineGarageNode) node;
+				System.out.println(
+						((QuadLineGarageNode) node).toString());
 			}
-
-			System.out.println(node.toString());
+			if (this.nodes.get(i) instanceof QuadLineNode) {
+				System.out.println(
+						((QuadLineNode) node).toString());
+			}
 		}
 	}
 
@@ -188,15 +199,14 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
 				QuadLineGarageNode garage = (QuadLineGarageNode) node;
-				System.out.println("Garage trouvé : " + garage);
-        		System.out.println("Son contenu : " + garage.getCurrentContent());
-        		System.out.println("isValid() renvoie : " + garage.isValid());
 				if (!garage.isValid()) {
-					return false; // Un garage n'est pas rempli correctement
+					return false;
 				}
 			}
 		}
-		return true; // Tous les garages sont bien remplis
+
+		return true;
 	}
 
+	
 }

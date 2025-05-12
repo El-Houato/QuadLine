@@ -4,44 +4,104 @@ import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 
+/**
+ * <h1>CustomScrollBarUI</h1>
+ * <p>
+ * The <b>CustomScrollBarUI</b> class provides a custom look and feel for
+ * scrollbars.
+ * It extends the <code>BasicScrollBarUI</code> class and customizes the
+ * appearance
+ * of the scrollbar thumb, track, and buttons.
+ * </p>
+ * 
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Custom gradient thumb with rounded corners.</li>
+ * <li>Light gray track for a clean and modern look.</li>
+ * <li>Hidden increase and decrease buttons for a minimalist design.</li>
+ * </ul>
+ * 
+ * <h2>Usage Example:</h2>
+ * 
+ * <pre>
+ * JScrollPane scrollPane = new JScrollPane();
+ * scrollPane.getVerticalScrollBar().setUI(new CustomScrollBarUI());
+ * </pre>
+ * 
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class CustomScrollBarUI extends BasicScrollBarUI {
-    @Override
-    protected void configureScrollBarColors() {
-        this.thumbColor = new Color(255, 140, 0); // Orange
-        this.trackColor = new Color(245, 245, 245); // Gris clair
-    }
 
+    // Define colors for thumb and track
+    private final Color thumbColorStart = new Color(44, 130, 201); // Light blue
+    private final Color thumbColorEnd = new Color(22, 75, 124); // Dark blue
+    private final Color trackColor = new Color(240, 240, 240); // Light gray track
+
+    /**
+     * Creates a hidden decrease button for the scrollbar.
+     * 
+     * @param orientation The orientation of the button.
+     * @return A hidden button with no size or border.
+     */
     @Override
     protected JButton createDecreaseButton(int orientation) {
-        return new JButton() {
-            @Override
-            public Dimension getPreferredSize() {
-                return new Dimension(0, 0); // Cacher le bouton
-            }
-        };
+        return createHiddenButton();
     }
 
+    /**
+     * Creates a hidden increase button for the scrollbar.
+     * 
+     * @param orientation The orientation of the button.
+     * @return A hidden button with no size or border.
+     */
     @Override
     protected JButton createIncreaseButton(int orientation) {
-        return new JButton() {
-            @Override
-            public Dimension getPreferredSize() {
-                return new Dimension(0, 0); // Cacher le bouton
-            }
-        };
+        return createHiddenButton();
     }
 
+    /**
+     * Creates a hidden button with no size or border.
+     * 
+     * @return A hidden button.
+     */
+    private JButton createHiddenButton() {
+        JButton button = new JButton();
+        button.setPreferredSize(new Dimension(0, 0)); // Hide the button
+        button.setOpaque(false);
+        button.setBorderPainted(false);
+        return button;
+    }
+
+    /**
+     * Paints the scrollbar thumb with a gradient and rounded corners.
+     * 
+     * @param g           The <code>Graphics</code> object used for painting.
+     * @param c           The component on which the thumb is painted.
+     * @param thumbBounds The bounds of the thumb.
+     */
     @Override
     protected void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        g2.setColor(thumbColor);
+        // Create gradient for the thumb
+        GradientPaint gradient = new GradientPaint(
+                thumbBounds.x, thumbBounds.y, thumbColorStart,
+                thumbBounds.x, thumbBounds.y + thumbBounds.height, thumbColorEnd);
+        g2.setPaint(gradient);
         g2.fillRoundRect(thumbBounds.x, thumbBounds.y, thumbBounds.width, thumbBounds.height, 10, 10);
 
         g2.dispose();
     }
 
+    /**
+     * Paints the scrollbar track with a solid light gray color.
+     * 
+     * @param g           The <code>Graphics</code> object used for painting.
+     * @param c           The component on which the track is painted.
+     * @param trackBounds The bounds of the track.
+     */
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
         Graphics2D g2 = (Graphics2D) g.create();

@@ -4,46 +4,73 @@ import com.util.Observer;
 import com.util.Observable;
 
 import com.util.Verbose;
-
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.SoundEffect;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.LevelManager;
 import com.core.Level;
 
 public class GameModel implements Observer, Observable, Verbose {
-	private String state;
-	private Level currentLevel = null;
+	private Level currentLevel;
 
 	private final List<Observer> observers = new ArrayList<>();
 
 	public GameModel() {
-
+		this.currentLevel = null;
 	}
 
-	public void setState(String newState) {
-		this.state = newState;
-		this.notifyObservers(this, newState, "state_changed");
+	public void execute(int y, int x) {
+		this.currentLevel.execute(y, x);
 	}
 
-	public void update(float deltaTime) {
-		this.notifyObservers(this, null, "update");
+	public void resetLevel() {
+		this.currentLevel.resetLevel();
+		notifyObservers(this, this.currentLevel, "LEVEL_RESET");
 	}
 
-	public String getState() {
-		return this.state;
-	}
-
-	// Observer interface
-	public void update(Observable o, Object arg, String action) {
-		if (o instanceof Level) {
-			Level model = (Level) o;
-
-			this.log("Update from {Level}");
+	public void loadLevel(int levelNumber) {
+		this.currentLevel = LevelManager.loadLevel(levelNumber);
+		if (this.currentLevel != null) {
+			this.currentLevel.addObserver(this); // GameModel observe le niveau
 		}
+		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
+	}
+
+	public void notifyWin() {
+		SoundManager.stop();
+		SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
+		notifyObservers(this, null, "GAME_WON");
+	}
+
+	public Level getLevel() {
+		return currentLevel;
 	}
 
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
 	}
+
+	@Override
+	public void update(Observable o, Object arg, String action) {
+		if (action.equals("GAME_WON")) {
+			this.notifyWin();
+		}
+
+		if (action.equals("LEVEL_RESET")) {
+			this.currentLevel = LevelManager.reloadCurrentLevel();
+			this.notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
+		}
+
+		// if (action.equals("UPDATE_MOVE")) {
+		// this.notifyObservers(this, null, "UPDATE_MOVE");
+		// }
+		// if (action.equals("UNDO_REDO")) {
+		// this.notifyObservers(this, null, "UNDO_REDO");
+		// }
+	}
+
+
 }

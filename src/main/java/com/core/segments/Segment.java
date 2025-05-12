@@ -5,9 +5,10 @@ package com.core.segments;
  * (Remember, an heavy segment has different properties)
  * 
  * @author Maxence ABRILE
+ * @author Mohamed IBRIR
  * @since 2025-03-22 
 */
-public class Segment {
+public class Segment implements Cloneable{
 	private final SegmentType type;
 	private final boolean isHeavy;
 
@@ -23,5 +24,14 @@ public class Segment {
 	// Getters
 	public boolean isHeavy() {
 		return this.isHeavy;
+	}
+
+	@Override
+	public Segment clone() {
+	    try {
+	        return (Segment) super.clone();
+	    } catch (CloneNotSupportedException e) {
+	        throw new AssertionError();
+	    }
 	}
 }

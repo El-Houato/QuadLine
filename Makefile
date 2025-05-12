@@ -37,6 +37,7 @@ compile.test:
 		$(wildcard $(SOURCE_PATH)/util/graph/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/theme/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
@@ -70,6 +71,7 @@ compile.main:
 		$(wildcard $(SOURCE_PATH)/util/graph/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/sound/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/json/*.java) \
+		$(wildcard $(SOURCE_PATH)/util/theme/*.java) \
 		$(wildcard $(SOURCE_PATH)/util/*.java) \
 		\
 		$(wildcard $(SOURCE_PATH)/model/*.java) \
