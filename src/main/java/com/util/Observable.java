@@ -64,6 +64,10 @@ public interface Observable {
 		getObservers().remove(observer);
 	}
 
+	default void removeAllObservers() {
+		getObservers().clear();
+	}
+
 	/**
 	 * Notifies all registered observers of a change or action.
 	 * 

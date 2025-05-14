@@ -1,6 +1,7 @@
 package com.controller;
 
 import com.util.Observer;
+import com.util.sound.SoundManager;
 import com.view.GameView;
 import java.awt.Point;
 import java.util.ArrayList;
@@ -45,6 +46,7 @@ public class GameController implements Observer, Observable {
             this.gameView.setLevelView(level, this);
             this.gameView.repaint();
             this.menuController.showInGame();
+            SoundManager.playMusic();
         }
 
         if (action.equals("GAME_WON")) {
