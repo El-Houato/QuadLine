@@ -16,12 +16,10 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import java.awt.*;
-
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.awt.event.MouseAdapter;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +33,8 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	private boolean isAnimating = false;
 
 	private final List<Observer> observers = new ArrayList<>();
+
+	private static final int GRID_VERTICAL_OFFSET = 100;
 
 	public LevelViewComponent(Level level) {
 		this.level = level;
@@ -83,14 +83,13 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
-
-		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
-
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
+		final int gridWidth = size * tileSize + (size + 1);
+		final int gridHeight = size * tileSize + (size + 1);
+
+		final int horizontalLevelGap = (getWidth() - gridWidth) / 2;
+		final int verticalLevelGap = (getHeight() - gridHeight) / 2 + GRID_VERTICAL_OFFSET;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 		for (int i = 0; i < size; i++) {
@@ -117,7 +116,6 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 				final int coordX = horizontalLevelGap + j * tileSize;
 				final int coordY = verticalLevelGap + i * tileSize;
 
-				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
@@ -245,20 +243,19 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private void clickListeners() {
 		final int size = this.level.getSize();
-
-		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
-
 		final int tileSize = 75;
-
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (isAnimating)
 					return;
+
+				final int gridWidth = size * tileSize + (size + 1);
+				final int gridHeight = size * tileSize + (size + 1);
+
+				final int horizontalLevelGap = (getWidth() - gridWidth) / 2;
+				final int verticalLevelGap = (getHeight() - gridHeight) / 2 + GRID_VERTICAL_OFFSET;
 
 				Point clickCoords = e.getPoint();
 
@@ -278,5 +275,4 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	public List<Observer> getObservers() {
 		return this.observers;
 	}
-
 }

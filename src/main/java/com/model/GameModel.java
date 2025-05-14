@@ -33,7 +33,7 @@ public class GameModel implements Observer, Observable, Verbose {
 	public void loadLevel(int levelNumber) {
 		this.currentLevel = LevelManager.loadLevel(levelNumber);
 		if (this.currentLevel != null) {
-			this.currentLevel.addObserver(this); // GameModel observe le niveau
+			this.currentLevel.addObserver(this);
 		}
 		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
 	}
@@ -71,6 +71,5 @@ public class GameModel implements Observer, Observable, Verbose {
 		// this.notifyObservers(this, null, "UNDO_REDO");
 		// }
 	}
-
 
 }
