@@ -15,6 +15,8 @@ import com.model.GameModel;
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
+import com.util.sound.SoundManager;
+import com.util.sound.SoundManager.MusicScene;
 import com.view.ChallengeModeView;
 import com.view.ui.LoadingScreen;
 import com.view.ui.VictoryPopup;
@@ -240,6 +242,7 @@ public class MenuController implements Observer, Observable {
             popup.setMenuAction(e -> {
                 this.manager.showScene(GameState.TITLE_SCREEN);
                 this.manager.gameState = GameState.TITLE_SCREEN;
+                SoundManager.playMusic(MusicScene.TITLE_SCREEN);
                 if (!gameEngine.getNavigationView().isVisible()) {
                     this.gameEngine.getNavigationView().setVisible(true);
                 }

@@ -65,19 +65,6 @@ public class HomeView extends JPanel implements Observable, ThemeObserver {
                 level.addObserver((observable, o, event) -> {
                     if (level.getGraph().isLevelSolved()) {
                         notifyObservers(HomeView.this, GameState.TITLE_SCREEN, "CHANGE_GAMESTATE");
-                        if (gifPanel != null) {
-                            gifPanel.removeAll(); // removes all the children
-                            if (gifPanel instanceof GifPanel) {
-                                ((GifPanel) gifPanel).disposeGif(); // dispose of the gif
-                            }
-                            Container parent = gifPanel.getParent();
-                            if (parent != null)
-                                parent.remove(gifPanel);
-                            gifPanel = null;
-                        }
-
-                        // free the level
-                        level = null;
                     }
                 });
 
