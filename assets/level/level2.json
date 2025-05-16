@@ -28,7 +28,7 @@
 		"j": 2,
 		"tiletype": "strongtranslation",
 		"direction": "DOWN",
-		"directionType": "DIRECT",
+		"directionType": "INDIRECT",
 		"sides": [
 			{
 				"type": 0,
@@ -84,7 +84,7 @@
 		"i": 2,
 		"j": 2,
 		"tiletype": "rotation",
-		"directionType": "DIRECT",
+		"directionType": "INDIRECT",
 		"sides": [
 			{
 				"type": 0,
