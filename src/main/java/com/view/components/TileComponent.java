@@ -1,6 +1,7 @@
 package com.view.components;
 
 import com.core.tiles.Tile;
+import com.core.tiles.RotationTile;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +16,13 @@ public class TileComponent {
 			tileSize
 		);
 
-		ImageIcon tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
+		ImageIcon tileIcon;
+		if(tile instanceof RotationTile) {
+			RotationTile rotationTile = (RotationTile) tile;
+			tileIcon = TileComponent.resizeImageIcon(rotationTile.getIcon(), tileSize, tileSize);
+		}else{
+			tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
+		}
 
 		g2d.drawImage(
 			tileIcon.getImage(),
