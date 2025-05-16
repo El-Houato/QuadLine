@@ -256,10 +256,20 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 	private void initInventory() {
 		this.inventorySection.setLayout(new FlowLayout());
 
-		final JLabel rotTile = new JLabel(
-			this.resizeIcon(new RotationTile(0, 0, 4).getIcon(), 50, 50)
+		final JLabel rotTile1 = new JLabel(
+			this.resizeIcon(new RotationTile(0, 0, 4, Tile.DirectionType.DIRECT).getIcon(), 50, 50)
 		);
-		rotTile.addMouseListener(new MouseAdapter() {
+		rotTile1.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				notifyObservers(LevelEditorView.this, RotationTile.class, "item-selected");
+			}
+		});
+
+		final JLabel rotTile2 = new JLabel(
+			this.resizeIcon(new RotationTile(0, 0, 4, Tile.DirectionType.INDIRECT).getIcon(), 50, 50)
+		);
+		rotTile2.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				notifyObservers(LevelEditorView.this, RotationTile.class, "item-selected");
@@ -296,7 +306,8 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			}
 		});
 
-		this.inventorySection.add(rotTile);
+		this.inventorySection.add(rotTile1);
+		this.inventorySection.add(rotTile2);
 		this.inventorySection.add(weakTransTile);
 		this.inventorySection.add(strongTransTile);
 		this.inventorySection.add(linkedTile);
