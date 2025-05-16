@@ -18,7 +18,7 @@ public class LevelEditorModel implements Observable {
 	private final List<Observer> observers = new ArrayList<>();
 
 	private Level level;
-	private final int size = 7;
+	private final int size = 5;
 
 	private Class<? extends Tile> currentTile;
 	private Tile.DirectionType currentDirectionType = null;
@@ -115,21 +115,31 @@ public class LevelEditorModel implements Observable {
 
 		if (tile == null) return;
 
+		int size = this.level.getSize();
+
 		// Up
-		adjascentTile = this.level.getTile(j - 1, i);
-		if (adjascentTile == null) tile.getEdge(0).setContent(null);
+		if (j - 1 >= 0) {
+			adjascentTile = this.level.getTile(j - 1, i);
+			if (adjascentTile == null) tile.getEdge(0).setContent(null);
+		}
 
 		// Right
-		adjascentTile = this.level.getTile(j, i + 1);
-		if (adjascentTile == null) tile.getEdge(3).setContent(null);
+		if (i + 1 < size) {
+			adjascentTile = this.level.getTile(j, i + 1);
+			if (adjascentTile == null) tile.getEdge(3).setContent(null);
+		}
 
 		// Down
-		adjascentTile = this.level.getTile(j + 1, i);
-		if (adjascentTile == null) tile.getEdge(2).setContent(null);
+		if (j + 1 < size) {
+			adjascentTile = this.level.getTile(j + 1, i);
+			if (adjascentTile == null) tile.getEdge(2).setContent(null);
+		}
 
-		// // Left
-		adjascentTile = this.level.getTile(j, i - 1);
-		if (adjascentTile == null) tile.getEdge(1).setContent(null);
+		// Left
+		if (i - 1 >= 0) {
+			adjascentTile = this.level.getTile(j, i - 1);
+			if (adjascentTile == null) tile.getEdge(1).setContent(null);
+		}
 	}
 
 	public void deleteTile(int i, int j) {
