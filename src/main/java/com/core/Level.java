@@ -282,7 +282,7 @@ public class Level implements Observable, Verbose {
 			case "weaktranslation":
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "chameleon":
-				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
+				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.fromInt(directionType));
 
 			default:
 				return null;
