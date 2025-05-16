@@ -14,14 +14,14 @@ public class GraphLabel {
 	 */
 	public enum Action {
 		// DIRECT ACTIONS
-		DIRECT_ROTATION,
-		DIRECT_INDIRECT_ROTATION,
+		DIRECT_CLOCKWISE_ROTATION,
+		DIRECT_COUNTER_CLOCKWISE_ROTATION,
 		DIRECT_WEAK_TRANSLATION,
 		DIRECT_STRONG_TRANSLATION,
 
 		// INDIRECT ACTIONS
-		INDIRECT_ROTATION,
-		INDIRECT_INDIRECT_ROTATION,
+		INDIRECT_CLOCKWISE_ROTATION,
+		INDIRECT_COUNTER_CLOCKWISE_ROTATION,
 		INDIRECT_WEAK_TRANSLATION,
 		INDIRECT_STRONG_TRANSLATION;
 	}
@@ -138,8 +138,8 @@ public class GraphLabel {
 	 */
 	public GraphLabel getReversedAction() {
 		switch (this.action) {
-			case DIRECT_ROTATION: 
-				return new GraphLabel(this.i, this.j, Action.INDIRECT_ROTATION);
+			case DIRECT_CLOCKWISE_ROTATION: 
+				return new GraphLabel(this.i, this.j, Action.INDIRECT_CLOCKWISE_ROTATION);
 
 			case DIRECT_WEAK_TRANSLATION:
 				return new GraphLabel(this.i, this.j, Action.INDIRECT_WEAK_TRANSLATION);
@@ -147,8 +147,8 @@ public class GraphLabel {
 			case DIRECT_STRONG_TRANSLATION:
 				return new GraphLabel(this.i, this.j, Action.INDIRECT_STRONG_TRANSLATION);
 
-			case INDIRECT_ROTATION: 
-				return new GraphLabel(this.i, this.j, Action.DIRECT_ROTATION);
+			case INDIRECT_CLOCKWISE_ROTATION: 
+				return new GraphLabel(this.i, this.j, Action.DIRECT_CLOCKWISE_ROTATION);
 
 			case INDIRECT_WEAK_TRANSLATION:
 				return new GraphLabel(this.i, this.j, Action.DIRECT_WEAK_TRANSLATION);
@@ -172,7 +172,7 @@ public class GraphLabel {
 	 */
 	public boolean isDirectAction() {
 		switch (this.action) {
-			case DIRECT_ROTATION: 
+			case DIRECT_CLOCKWISE_ROTATION: 
 			case DIRECT_WEAK_TRANSLATION:
 			case DIRECT_STRONG_TRANSLATION: return true;
 			default: return false;

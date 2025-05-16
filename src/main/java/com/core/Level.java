@@ -350,7 +350,7 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execTest() {
-		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_ROTATION));
+		this.graph.execute(new GraphLabel(2 * 2, 2 * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION));
 	}
 
 	/**

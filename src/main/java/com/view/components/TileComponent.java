@@ -17,10 +17,10 @@ public class TileComponent {
 		);
 
 		ImageIcon tileIcon;
-		if(tile instanceof RotationTile) {
+		if (tile instanceof RotationTile) {
 			RotationTile rotationTile = (RotationTile) tile;
 			tileIcon = TileComponent.resizeImageIcon(rotationTile.getIcon(), tileSize, tileSize);
-		}else{
+		} else{
 			tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
 		}
 

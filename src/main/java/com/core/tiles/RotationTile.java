@@ -56,14 +56,22 @@ public class RotationTile extends Tile {
 			// DirectionType : INDIRECT
 			g.bindNodes(
 				this.nodes.get(k % this.sides),
-				new GraphLabel(i, j, this.directionType == DirectionType.INDIRECT ? GraphLabel.Action.INDIRECT_ROTATION : GraphLabel.Action.INDIRECT_INDIRECT_ROTATION),
+				new GraphLabel(i, j,
+					this.directionType == DirectionType.DIRECT 
+					? GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION
+					: GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION
+				),
 				this.nodes.get((k + 1) % this.sides)
 			);
 
 			// DirectionType : DIRECT
 			g.bindNodes(
 				this.nodes.get((k + 1) % this.sides),
-				new GraphLabel(i, j, this.directionType == DirectionType.DIRECT ? GraphLabel.Action.DIRECT_ROTATION : GraphLabel.Action.DIRECT_INDIRECT_ROTATION),
+				new GraphLabel(i, j,
+					this.directionType == DirectionType.DIRECT
+					? GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION
+					: GraphLabel.Action.INDIRECT_COUNTER_CLOCKWISE_ROTATION
+				),
 				this.nodes.get(k % this.sides)
 			);
 		}
@@ -72,9 +80,9 @@ public class RotationTile extends Tile {
 	@Override
 	public void execute(QuadLineGraph g) {
 		if(this.directionType == DirectionType.DIRECT) {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION));
 		} else {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_INDIRECT_ROTATION));
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION));
 		}
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}

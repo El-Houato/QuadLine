@@ -181,10 +181,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 
 		return new GraphLabel[] {
-				new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
+				new GraphLabel(6, 4, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(4, 4, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION)
 		};
 
 		// return paths.toArray(GraphLabel[]::new);

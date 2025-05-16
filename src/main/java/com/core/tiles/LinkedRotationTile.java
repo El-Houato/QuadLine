@@ -32,13 +32,13 @@ public class LinkedRotationTile extends Tile {
         for (int k = 0; k < this.nodes.size(); k++) {
             g.bindNodes(
                 this.nodes.get(k % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
                 this.nodes.get((k + 1) % this.sides)
             );
 
             g.bindNodes(
                 this.nodes.get((k + 1) % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
                 this.nodes.get(k % this.sides)
             );
         }
@@ -54,13 +54,13 @@ public class LinkedRotationTile extends Tile {
         for (int k = 0; k < linkedTile.nodes.size(); k++) {
             g.bindNodes(
                 linkedTile.nodes.get(k % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
                 linkedTile.nodes.get((k + 1) % linkedTile.sides)
             );
 
             g.bindNodes(
                 linkedTile.nodes.get((k + 1) % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
                 linkedTile.nodes.get(k % linkedTile.sides)
             );
         }
@@ -69,11 +69,11 @@ public class LinkedRotationTile extends Tile {
 
     @Override
     public void execute(QuadLineGraph g) {
-        GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
+        GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION);
         g.execute(actionLabel);
 
         if (linkedTile != null) {
-            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION));
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION));
             
         }
     }
