@@ -20,8 +20,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.SwingUtilities;
-
 // Java utils
 import java.util.ArrayList;
 import java.util.List;
@@ -262,6 +260,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		rotTile1.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				 model.setCurrentTile(RotationTile.class, Tile.DirectionType.DIRECT);
 				notifyObservers(LevelEditorView.this, RotationTile.class, "item-selected");
 			}
 		});
@@ -272,6 +271,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		rotTile2.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				 model.setCurrentTile(RotationTile.class, Tile.DirectionType.INDIRECT);
 				notifyObservers(LevelEditorView.this, RotationTile.class, "item-selected");
 			}
 		});

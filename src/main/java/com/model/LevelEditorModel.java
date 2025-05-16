@@ -21,6 +21,7 @@ public class LevelEditorModel implements Observable {
 	private final int size = 7;
 
 	private Class<? extends Tile> currentTile;
+	private Tile.DirectionType currentDirectionType = null;
 
 	public LevelEditorModel() {
 		this.level = new Level(this.size);
@@ -41,21 +42,17 @@ public class LevelEditorModel implements Observable {
 		if (currentTile == null) return;
 
 		try {
+			Tile tile;
 			if (currentTile == RotationTile.class) {
-				Tile tile = new RotationTile(j, i, this.size, Tile.DirectionType.INDIRECT);
-				this.level.addTile(
-					tile,
-					new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
-					new int[]{0, 0, 0, 0}
-				);
+				tile = new RotationTile(j, i, this.size, this.currentDirectionType);
 			} else {
-				this.level.addTile(
-					currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size),
-					new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
-					new int[]{0, 0, 0, 0}
-				);
+				tile = currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size);
 			}
-			
+			this.level.addTile(
+				tile,
+				new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
+				new int[]{0, 0, 0, 0}
+			);
 			notifyObservers(this, null, "tile-updated");
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -147,6 +144,12 @@ public class LevelEditorModel implements Observable {
 
 	public void saveLevel(String fileName) {
 		this.level.save(fileName, this.level.getTiles());
+	}
+
+	public void setCurrentTile(Class<? extends Tile> tile, Tile.DirectionType dirType) {
+		this.currentTile = tile;
+		this.currentDirectionType = dirType;
+		notifyObservers(this, null, "current-tile-updated");
 	}
 
 	// Observable interface
