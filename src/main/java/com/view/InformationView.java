@@ -334,7 +334,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A fixed location where Segments must be placed. Nothing happens when a Segment enters a Garage, but the level is only completed once all Segments are stored in Garages."));
 
                 this.garagesPanel.add(createRow(
-                                "assets/image/garages/.png",
+                                "assets/image/garages/lockedGarage.png",
                                 "Locked Garage",
                                 "A special Garage that remains closed until a KeySegment is used. Once unlocked, it behaves like a regular Garage and can store a Segment. The level cannot be completed unless all LockedGarages are unlocked."));
         }
@@ -349,7 +349,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A movable bar that must be guided into a Garage to complete the puzzle. It slides across the grid and relies entirely on the surrounding Tiles to change its path and reach the correct destination."));
 
                 this.segmentsPanel.add(createRow(
-                                "assets/image/segments/.png",
+                                "assets/image/segments/keySegment.png",
                                 "Key Segment",
                                 "A special key used to unlock a LockedGarage. Once the key is used, it disappears from play, preventing repeated access."));
         }
