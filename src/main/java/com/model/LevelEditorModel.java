@@ -41,11 +41,20 @@ public class LevelEditorModel implements Observable {
 		if (currentTile == null) return;
 
 		try {
-			this.level.addTile(
-				currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size),
-				new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
-				new int[]{0, 0, 0, 0}
-			);
+			if (currentTile == RotationTile.class) {
+				Tile tile = new RotationTile(j, i, this.size, Tile.DirectionType.INDIRECT);
+				this.level.addTile(
+					tile,
+					new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
+					new int[]{0, 0, 0, 0}
+				);
+			} else {
+				this.level.addTile(
+					currentTile.getConstructor(int.class, int.class, int.class).newInstance(j, i, this.size),
+					new boolean[][]{{false, false}, {false, false}, {false, false}, {false, false}},
+					new int[]{0, 0, 0, 0}
+				);
+			}
 			
 			notifyObservers(this, null, "tile-updated");
 		} catch (Exception e) {
