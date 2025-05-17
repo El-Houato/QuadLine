@@ -6,6 +6,7 @@ import com.util.Observable;
 
 // Own packages core
 import com.core.Level;
+import com.core.graph.QuadLineNode;
 import com.core.tiles.*;
 import com.core.tiles.behaviour.Rotatable;
 import com.core.segments.*;
@@ -79,7 +80,7 @@ public class LevelEditorModel implements Observable {
 		}
 	}
 
-	private void toogleSegment(int i, int j, int segPos) {
+	private void toggleSegment(int i, int j, int segPos) {
 		final Tile tile = this.level.getTile(j, i);
 
 		// if (tile == null || tile.getEdge(segPos) == null) return; // In case of
@@ -91,20 +92,40 @@ public class LevelEditorModel implements Observable {
 		notifyObservers(this, null, "tile-updated");
 	}
 
-	public void toogleSegmentUp(int i, int j) {
-		this.toogleSegment(i, j, 0);
+	public void toggleSegmentUp(int i, int j) {
+		this.toggleSegment(i, j, 0);
 	}
 
-	public void toogleSegmentRight(int i, int j) {
-		this.toogleSegment(i, j, 3);
+	public void toggleSegmentRight(int i, int j) {
+		this.toggleSegment(i, j, 3);
 	}
 
-	public void toogleSegmentBottom(int i, int j) {
-		this.toogleSegment(i, j, 2);
+	public void toggleSegmentBottom(int i, int j) {
+		this.toggleSegment(i, j, 2);
 	}
 
-	public void toogleSegmentLeft(int i, int j) {
-		this.toogleSegment(i, j, 1);
+	public void toggleSegmentLeft(int i, int j) {
+		this.toggleSegment(i, j, 1);
+	}
+
+	//TODO: Implement garage toggle
+	public void toggleGarageUp(int i, int j) {
+		System.out.println("Garage toggled up");
+	}
+
+	//TODO: Implement garage toggle
+	public void toggleGarageBottom(int i, int j) {
+		System.out.println("Garage toggled bottom");
+	}
+
+	//TODO: Implement garage toggle
+	public void toggleGarageRight(int i, int j) {
+		System.out.println("Garage toggled right");
+	}
+
+	//TODO: Implement garage toggle
+	public void toggleGarageLeft(int i, int j) {
+		System.out.println("Garage toggled left");
 	}
 
 	public void deleteAdjascentSegments(int i, int j) {
