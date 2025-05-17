@@ -187,6 +187,41 @@ public class LevelEditorModel implements Observable {
 		this.toggleGarage(i, j, 1);
 	}
 
+	public void deleteAdjascentGarages(int i, int j) {
+		// Delete all garages around the tile if there is no tile around
+
+		final Tile tile = this.level.getTile(j, i);
+		Tile adjascentTile = null;
+
+		if (tile == null) return;
+
+		int size = this.level.getSize();
+
+		// Up
+		if (j - 1 >= 0) {
+			adjascentTile = this.level.getTile(j - 1, i);
+			if (adjascentTile == null) this.level.replaceNode(new QuadLineNode(j*2 - 1, i*2));
+		}
+
+		// Right
+		if (i + 1 < size) {
+			adjascentTile = this.level.getTile(j, i - 1);
+			if (adjascentTile == null) this.level.replaceNode(new QuadLineNode(j*2, i*2 - 1));
+		}
+
+		// Down
+		if (j + 1 < size) {
+			adjascentTile = this.level.getTile(j + 1, i);
+			if (adjascentTile == null) this.level.replaceNode(new QuadLineNode(j*2 + 1, i*2));
+		}
+
+		// Left
+		if (i - 1 >= 0) {
+			adjascentTile = this.level.getTile(j, i + 1);
+			if (adjascentTile == null) this.level.replaceNode(new QuadLineNode(j*2, i*2 + 1));
+		}
+	}
+
 	public void deleteAdjascentSegments(int i, int j) {
 		// Delete all segments around the tile if there is no tile around
 
@@ -227,6 +262,7 @@ public class LevelEditorModel implements Observable {
 		// SECOND: Delete tile
 
 		this.deleteAdjascentSegments(i, j);
+		this.deleteAdjascentGarages(i, j);
 		this.level.setTile(null, j, i);
 
 		notifyObservers(this, null, "tile-updated");
