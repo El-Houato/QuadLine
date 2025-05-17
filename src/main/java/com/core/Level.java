@@ -562,11 +562,6 @@ public class Level implements Observable, Verbose {
 					tileData.put("tiletype", "rotation");	
 					tileData.put("directionType", ((RotationTile) tile).getDirectionTypeString());
 				}
-				if(tile instanceof ChameleonTile) {
-					tileData.put("tiletype", "chameleon");
-					tileData.put("direction", ((ChameleonTile) tile).getDirection().toString());
-					tileData.put("directionType", ((ChameleonTile) tile).getDirectionType().toString());
-				}
 				else if (tile instanceof WeakTranslationTile) {
 					tileData.put("tiletype", "weaktranslation");
 					tileData.put("direction", ((WeakTranslationTile) tile).getDirection().toString());
