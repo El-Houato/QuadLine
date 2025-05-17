@@ -105,20 +105,44 @@ public class LevelEditorModel implements Observable {
 
 		if (!(tile.getEdge(segPos) instanceof QuadLineGarageNode)) {
 			switch (segPos) {
-				case 0 -> newNode = new QuadLineGarageNode(j - 1, i, false, SegmentType.ZERO);
-				case 1 -> newNode = new QuadLineGarageNode(j, i - 1, false, SegmentType.ZERO);
-				case 2 -> newNode = new QuadLineGarageNode(j + 1, i, false, SegmentType.ZERO);
-				case 3 -> newNode = new QuadLineGarageNode(j, i + 1, false, SegmentType.ZERO);
-			}
+				case 0: {
+					newNode = new QuadLineGarageNode(j - 1, i, false, SegmentType.ZERO);
+					break;
+				}
+				case 1: {
+					newNode = new QuadLineGarageNode(j, i - 1, false, SegmentType.ZERO);
+					break;
+				}
+				case 2: {
+					newNode = new QuadLineGarageNode(j + 1, i, false, SegmentType.ZERO);
+					break;
+				}
+				case 3: {
+					newNode = new QuadLineGarageNode(j, i + 1, false, SegmentType.ZERO);
+					break;
+				}
+			};
 		}
 
 		if (tile.getEdge(segPos) instanceof QuadLineGarageNode) {
 			switch (segPos) {
-				case 0 -> newNode = new QuadLineNode(j - 1, i);
-				case 1 -> newNode = new QuadLineNode(j, i - 1);
-				case 2 -> newNode = new QuadLineNode(j + 1, i);
-				case 3 -> newNode = new QuadLineNode(j, i + 1);
-			}
+				case 0: {
+					newNode = new QuadLineNode(j - 1, i);
+					break;
+				}
+				case 1: {
+					newNode = new QuadLineNode(j, i - 1);
+					break;
+				}
+				case 2: {
+					newNode = new QuadLineNode(j + 1, i);
+					break;
+				}
+				case 3: {
+					newNode = new QuadLineNode(j, i + 1);
+					break;
+				}
+			};
 		} 
 
 		this.level.replaceNode(newNode);

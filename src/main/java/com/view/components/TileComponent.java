@@ -67,16 +67,16 @@ public class TileComponent {
 	}
 
 	private static Color getFragileTileColor(FragileTile tile) {
-		return switch (tile.getUsesLeft()) {
-			case 1 -> Color.RED;
-			case 2 -> Color.ORANGE;
-			case 3 -> Color.YELLOW;
-			case 4 -> Color.GREEN;
-			case 5 -> Color.CYAN;
-			case 6 -> Color.BLUE;
-			case 7 -> Color.MAGENTA;
-			default -> Color.WHITE;
-		};
+		switch (tile.getUsesLeft()) {
+			case 1: return Color.RED;
+			case 2: return Color.ORANGE;
+			case 3: return Color.YELLOW;
+			case 4: return Color.GREEN;
+			case 5: return Color.CYAN;
+			case 6: return Color.BLUE;
+			case 7: return Color.MAGENTA;
+			default: return Color.WHITE;
+		}
 	}
 
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {
