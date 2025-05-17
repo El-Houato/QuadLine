@@ -580,7 +580,17 @@ public class Level implements Observable, Verbose {
 						QuadLineGarageNode garageNode = (QuadLineGarageNode) edge;
 						sideData.put("isGarage", true);
 						sideData.put("isLocked", garageNode.getIsLocked());
-						sideData.put("type", garageNode.getSegmentTypeAccepted());
+						if(garageNode.getSegmentTypeAccepted() == SegmentType.ZERO) {
+							sideData.put("type", 0);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.ONE) {
+							sideData.put("type", 1);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.TWO) {
+							sideData.put("type", 2);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.THREE) {
+							sideData.put("type", 3);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.KEY) {
+							sideData.put("type", 4);
+						}
 					} else {
 						sideData.put("isGarage", false);
 						sideData.put("isLocked", false);
