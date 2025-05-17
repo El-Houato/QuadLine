@@ -58,20 +58,36 @@ public class LevelEditorController implements Observer {
 				}
 
 				// Add ans delete segment
-				if (action.equals("toogle-segment-up")) {
-					this.model.toogleSegmentUp(pos[0], pos[1]);
+				if (action.equals("toggle-segment-up")) {
+					this.model.toggleSegmentUp(pos[0], pos[1]);
 				}
 
-				if (action.equals("toogle-segment-right")) {
-					this.model.toogleSegmentRight(pos[0], pos[1]);
+				if (action.equals("toggle-segment-right")) {
+					this.model.toggleSegmentRight(pos[0], pos[1]);
 				}
 
-				if (action.equals("toogle-segment-bottom")) {
-					this.model.toogleSegmentBottom(pos[0], pos[1]);
+				if (action.equals("toggle-segment-bottom")) {
+					this.model.toggleSegmentBottom(pos[0], pos[1]);
 				}
 
-				if (action.equals("toogle-segment-left")) {
-					this.model.toogleSegmentLeft(pos[0], pos[1]);
+				if (action.equals("toggle-segment-left")) {
+					this.model.toggleSegmentLeft(pos[0], pos[1]);
+				}
+
+				if(action.equals("toggle-garage-up")) {
+					this.model.toggleGarageUp(pos[0], pos[1]);
+				}
+
+				if(action.equals("toggle-garage-right")) {
+					this.model.toggleGarageRight(pos[0], pos[1]);
+				}
+
+				if(action.equals("toggle-garage-bottom")) {
+					this.model.toggleGarageBottom(pos[0], pos[1]);
+				}
+
+				if(action.equals("toggle-garage-left")) {
+					this.model.toggleGarageLeft(pos[0], pos[1]);
 				}
 
 				if (action.equals("tile-deleted")) {
