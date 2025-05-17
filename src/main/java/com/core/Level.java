@@ -156,7 +156,7 @@ public class Level implements Observable, Verbose {
 		return res;
 	}
 
-	private void replaceNode(QuadLineNode newNode) {
+	public void replaceNode(QuadLineNode newNode) {
 		for (Tile[] tileRow : this.tiles) {
 			for (Tile tile : tileRow) {
 				if (tile == null)

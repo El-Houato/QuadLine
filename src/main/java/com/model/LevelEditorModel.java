@@ -7,6 +7,7 @@ import com.util.Observable;
 // Own packages core
 import com.core.Level;
 import com.core.graph.QuadLineNode;
+import com.core.graph.QuadLineGarageNode;
 import com.core.tiles.*;
 import com.core.tiles.behaviour.Rotatable;
 import com.core.segments.*;
@@ -92,6 +93,40 @@ public class LevelEditorModel implements Observable {
 		notifyObservers(this, null, "tile-updated");
 	}
 
+	private void toggleGarage(int i, int j, int segPos) {
+		final Tile tile = this.level.getTile(j, i);
+
+		// if (tile == null || tile.getEdge(segPos) == null) return; // In case of
+		if (tile == null) return;
+
+		QuadLineNode newNode = null;
+
+		i *= 2; j *= 2;
+
+		if (!(tile.getEdge(segPos) instanceof QuadLineGarageNode)) {
+			switch (segPos) {
+				case 0 -> newNode = new QuadLineGarageNode(j - 1, i, false, SegmentType.ZERO);
+				case 1 -> newNode = new QuadLineGarageNode(j, i - 1, false, SegmentType.ZERO);
+				case 2 -> newNode = new QuadLineGarageNode(j + 1, i, false, SegmentType.ZERO);
+				case 3 -> newNode = new QuadLineGarageNode(j, i + 1, false, SegmentType.ZERO);
+			}
+		}
+
+		if (tile.getEdge(segPos) instanceof QuadLineGarageNode) {
+			switch (segPos) {
+				case 0 -> newNode = new QuadLineNode(j - 1, i);
+				case 1 -> newNode = new QuadLineNode(j, i - 1);
+				case 2 -> newNode = new QuadLineNode(j + 1, i);
+				case 3 -> newNode = new QuadLineNode(j, i + 1);
+			}
+		} 
+
+		this.level.replaceNode(newNode);
+		tile.setEdge(segPos, newNode);
+
+		notifyObservers(this, null, "tile-updated");
+	}
+
 	public void toggleSegmentUp(int i, int j) {
 		this.toggleSegment(i, j, 0);
 	}
@@ -110,22 +145,22 @@ public class LevelEditorModel implements Observable {
 
 	//TODO: Implement garage toggle
 	public void toggleGarageUp(int i, int j) {
-		System.out.println("Garage toggled up");
+		this.toggleGarage(i, j, 0);
 	}
 
 	//TODO: Implement garage toggle
 	public void toggleGarageBottom(int i, int j) {
-		System.out.println("Garage toggled bottom");
+		this.toggleGarage(i, j, 2);
 	}
 
 	//TODO: Implement garage toggle
 	public void toggleGarageRight(int i, int j) {
-		System.out.println("Garage toggled right");
+		this.toggleGarage(i, j, 3);
 	}
 
 	//TODO: Implement garage toggle
 	public void toggleGarageLeft(int i, int j) {
-		System.out.println("Garage toggled left");
+		this.toggleGarage(i, j, 1);
 	}
 
 	public void deleteAdjascentSegments(int i, int j) {

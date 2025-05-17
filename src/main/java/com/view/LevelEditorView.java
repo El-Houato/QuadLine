@@ -33,7 +33,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 	private JPanel levelComponent;
 	private JPanel inventorySection;
 
-	private final int tileSize = 70;
+	private final int tileSize = 74;
 
 	public LevelEditorView(LevelEditorModel model) {
 		this.model = model;
@@ -122,6 +122,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 						// Display empty tiles
 						if (LevelEditorView.this.model.getTile(i, j) == null) continue;
 
+						g2d.setColor(Color.BLACK);
 						TileComponent.paintComponent(g2d, coordX + offsetX, coordY + 5, LevelEditorView.this.tileSize, LevelEditorView.this.model.getTile(i, j));
 					}
 				}
@@ -144,7 +145,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 							if (visitedNodes.contains(edges[k])) continue;
 							visitedNodes.add(edges[k]);
 
-							if (edges[k] == null || edges[k].getCurrentContent() == null) continue;
+							if (edges[k] == null) continue;
 
 							//! Préparation de l'affichage des garages
 							if (edges[k] instanceof QuadLineGarageNode){
@@ -153,23 +154,25 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 										g2d,
 										k,
 										offsetX,
-										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80,
+										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80 + 8,
 										edges[k],
 										tileSize,
 										((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
 									);
 							}
 
-							g2d.setColor(new Color(0, 0, 0));
-							SegmentComponent.paintComponent(
-								g2d,
-								k,
-								offsetX,
-								(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80,
-								edges[k],
-								LevelEditorView.this.tileSize,
-								edges[k].getCurrentContent()
-							);
+							if (edges[k].getCurrentContent() != null) {
+								g2d.setColor(new Color(0, 0, 0));
+								SegmentComponent.paintComponent(
+									g2d,
+									k,
+									offsetX,
+									(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80 + 8,
+									edges[k],
+									LevelEditorView.this.tileSize,
+									edges[k].getCurrentContent()
+								);
+							}
 						}
 					}
 				}
