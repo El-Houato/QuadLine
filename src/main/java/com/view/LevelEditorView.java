@@ -146,6 +146,20 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 							if (edges[k] == null || edges[k].getCurrentContent() == null) continue;
 
+							//! Préparation de l'affichage des garages
+							if (edges[k] instanceof QuadLineGarageNode){
+									g2d.setColor(new Color(0, 0, 0));
+									GarageComponent.paintComponent(
+										g2d,
+										k,
+										offsetX,
+										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80,
+										edges[k],
+										tileSize,
+										((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
+									);
+							}
+
 							g2d.setColor(new Color(0, 0, 0));
 							SegmentComponent.paintComponent(
 								g2d,
