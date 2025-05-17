@@ -94,13 +94,13 @@ public class Graph<T extends Node> {
 			final T oldNode = this.nodes.get(k);
 
 			if (oldNode.equals(newNode)) {
-				System.out.println("Match found: " + newNode + " = " + oldNode);
+				// System.out.println("Match found: " + newNode + " = " + oldNode);
 
 				HashMap<GraphLabel, T> paths = oldNode.getPaths();
 
 				System.out.println(paths);
 
-				paths.forEach((key, value) -> System.out.println(key + " : " + value));
+				// paths.forEach((key, value) -> System.out.println(key + " : " + value));
 
 				// Set old bindings to new node
 				newNode.setPaths(paths);
@@ -115,7 +115,7 @@ public class Graph<T extends Node> {
 
 				// Update references in connected nodes
 				for (GraphLabel path : paths.keySet()) {
-					System.out.println(path.toString());
+					// System.out.println(path.toString());
 					
 					if (!path.isDirectAction()) {
 						T back_cell = paths.get(path);

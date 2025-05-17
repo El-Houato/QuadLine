@@ -52,6 +52,10 @@ public class Node<T> implements Verbose {
 		return this.currentContent;
 	}
 
+	public boolean hasContent() {
+		return this.currentContent != null;
+	}
+
 	public T getNextContent() {
 		return this.nextContent;
 	}

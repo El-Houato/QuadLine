@@ -9,6 +9,8 @@ import java.util.Objects;
  * @since 2025-03-22
 */
 public class GraphLabel {
+	private static int labelsCount = 0;
+	private final int id;
 	/**
 	 * Defines the possible actions associated with a graph label.
 	 */
@@ -38,10 +40,10 @@ public class GraphLabel {
 	 * @author Sarah El MAHBOUB
  	 * @since 2025-03-26
 	 */
-	public boolean getIsRedoneAction() {
+	public boolean isRedoneAction() {
 		return this.isRedoneAction;
 	}
-	public boolean getIsReversedAction() {
+	public boolean isReversedAction() {
 		return this.isReversedAction;
 	}
 	//Setters:
@@ -66,7 +68,12 @@ public class GraphLabel {
 		this.i = i;
 		this.j = j;
 		this.action = action;
+
+		this.id = GraphLabel.labelsCount++;
 	}
+
+	public int getId() { return this.id; }
+	public int[] getCoords() { return new int[]{this.i, this.j}; }
 
 	/**
 	 * Checks if this GraphLabel is equal to another object.
@@ -175,6 +182,38 @@ public class GraphLabel {
 			case DIRECT_CLOCKWISE_ROTATION: 
 			case DIRECT_WEAK_TRANSLATION:
 			case DIRECT_STRONG_TRANSLATION: return true;
+			default: return false;
+		}
+	}
+
+	/**
+	 * Determines if the action is a strong translation.
+	 * 
+	 * @return boolean
+	 * 
+	 * @author ABRILE Maxence
+ 	 * @since 2025-05-10
+	 */
+	public boolean isStrongTranslation() {
+		switch (this.action) {
+			case DIRECT_STRONG_TRANSLATION:
+			case INDIRECT_STRONG_TRANSLATION: return true;
+			default: return false;
+		}
+	}
+
+	/**
+	 * Determines if the action is a strong translation.
+	 * 
+	 * @return boolean
+	 * 
+	 * @author ABRILE Maxence
+ 	 * @since 2025-05-10
+	 */
+	public boolean isWeakTranslation() {
+		switch (this.action) {
+			case DIRECT_WEAK_TRANSLATION:
+			case INDIRECT_WEAK_TRANSLATION: return true;
 			default: return false;
 		}
 	}

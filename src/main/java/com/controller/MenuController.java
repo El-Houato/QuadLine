@@ -121,6 +121,10 @@ public class MenuController implements Observer, Observable {
                 if (mode == GameState.LEVEL_EDITOR_MODE) {
                     // TODO (Ouahid) this.gameEngine.getNavigationView().setVisible(false);
                 }
+
+                if (action.equals("HINT")) {
+                    
+                }
             }
         }
 
@@ -198,7 +202,7 @@ public class MenuController implements Observer, Observable {
                 }.execute();
             }
         }
-
+        
         if (action.equals("GAME_FINISHED")) {
             if (manager.getGameState() == GameState.IN_GAME) {
                 this.gameModel.notifyWin();

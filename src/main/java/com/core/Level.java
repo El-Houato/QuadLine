@@ -6,6 +6,7 @@ import com.util.json.JSONFileManager;
 import com.util.Verbose;
 
 import com.core.segments.*;
+import com.core.QuadLineBacktracking;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import com.core.tiles.TriangleTile.Orientation;
 import java.util.List;
 import java.util.Map;
 import java.util.Stack;
+import java.util.HashMap;
 
 import javax.swing.Timer;
 
@@ -41,6 +43,8 @@ public class Level implements Observable, Verbose {
 	private int levelNumber;
 	private final Deque<LevelState> undo = new ArrayDeque<>();
 	private final Deque<LevelState> redo = new ArrayDeque<>();
+
+	private boolean isBacktrackingRunning = false;
 
 	// Timer properties
 	private long elapsedTime;
@@ -176,13 +180,13 @@ public class Level implements Observable, Verbose {
 
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
-		System.out.println("Checking node at (" + i + ", " + j + ")");
+		// System.out.println("Checking node at (" + i + ", " + j + ")");
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
-		if (node != null) {
-			System.out.println("Found existing node!");
-		} else {
-			System.out.println("No node found, creating new one.");
-		}
+		// if (node != null) {
+		// 	System.out.println("Found existing node!");
+		// } else {
+		// 	System.out.println("No node found, creating new one.");
+		// }
 
 		if (isGarage && node instanceof QuadLineGarageNode)
 			return node;
@@ -218,6 +222,10 @@ public class Level implements Observable, Verbose {
 		loadSegments(reader);
 
 		this.bindTiles();
+
+		System.out.println("Level created");
+
+		this.displaySolution(this.solve(20));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -357,8 +365,6 @@ public class Level implements Observable, Verbose {
 
 	private void placeSegment(int x, int y, int segmenttype) {
 		QuadLineNode targetNode = this.graph.getNodeByCoords(x, y);
-		System.out.println("placeSegment");
-		System.out.println("targeted node : " + targetNode + " " + x + " " + y);
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
@@ -375,11 +381,22 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execute(int y, int x) {
+		if (x >= this.tiles.length || y >= this.tiles.length) return;
+		if (x < 0 || y < 0) return;
+
 		this.tiles[y][x].execute(this.graph);
-		if (graph.isLevelSolved()) {
+
+		if (this.isBacktrackingRunning) return; // Avoind finishing game by the backtracking
+
+		if (this.graph.isValid()) {
 			this.stopTimer();
 			notifyObservers(this, null, "GAME_WON");
 		}
+	}
+
+	public boolean isCompleted() {
+		if (this.isBacktrackingRunning) return false; // Avoind finishing game by the backtracking
+		return this.graph.isValid();
 	}
 
 	/**
@@ -399,64 +416,15 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	/**
-	 * Implements backtracking algorithm to solve any level.
-	 * It also uses memoisation making research lighter in terms of calculus and
-	 * getPossibleMoves() method to search all the moves having an impact on the
-	 * game.
-	 * 
-	 * @param currentPath ArrayList<GraphLabel>
-	 * @param depth       int (maximum recursion depth)
-	 * 
-	 * @return ArrayList<GraphLabel> (solution, can be null)
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 * 
-	 * @see QuadLineGraph#getPossibleMoves()
-	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
-		if (depth < 0)
-			return null;
-
-		if (this.graph.isValidSolution(currentPath))
-			return currentPath;
-
-		for (GraphLabel path : this.graph.getPossibleMoves()) {
-			currentPath.add(path);
-
-			final ArrayList<GraphLabel> result = this.backtrack(currentPath, depth - 1);
-			if (result != null) {
-				return result;
-			}
-
-			currentPath.remove(currentPath.size() - 1);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Solves any level with backtracking using the above method.
-	 * 
-	 * @param depth int (maximum recursion depth)
-	 * 
-	 * @return GraphLabel[] (solution, sometimes empty but never null)
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 * 
-	 * @see Level#backtrack()
-	 */
 	public GraphLabel[] solve(int depth) {
-		if (this.graph.isValid())
-			return new GraphLabel[0];
-		if (depth < 1)
-			return new GraphLabel[0];
+		this.isBacktrackingRunning = true;
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
-		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
-	}
+		QuadLineBacktracking backtracker = new QuadLineBacktracking(this.graph);
+		final GraphLabel[] solution = backtracker.solve(depth);
+
+		this.isBacktrackingRunning = false;
+		return solution;
+	} 
 
 	// Displaying methods
 	public void displaySolution(GraphLabel[] solution) {

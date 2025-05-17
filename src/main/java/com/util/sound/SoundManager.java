@@ -254,7 +254,7 @@ public class SoundManager {
                 break;
 
             default:
-                System.out.println("Il manque un cas pour gérer la musique : " + scene);
+                // System.out.println("Il manque un cas pour gérer la musique : " + scene);
                 break;
         }
     }
