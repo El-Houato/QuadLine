@@ -40,6 +40,10 @@ public class LinkedRotationTile extends Tile {
         this.type = "LINKED_ROTATION";
     }
 
+    public LinkedRotationTile(int i, int j, int sides) {
+        this(i, j, sides, null);
+    }
+
     /**
      * Sets or updates the tile that should be linked for simultaneous rotation.
      *
@@ -64,13 +68,13 @@ public class LinkedRotationTile extends Tile {
         for (int k = 0; k < this.nodes.size(); k++) {
             g.bindNodes(
                 this.nodes.get(k % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
                 this.nodes.get((k + 1) % this.sides)
             );
 
             g.bindNodes(
                 this.nodes.get((k + 1) % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
                 this.nodes.get(k % this.sides)
             );
         }
@@ -91,13 +95,13 @@ public class LinkedRotationTile extends Tile {
         for (int k = 0; k < linkedTile.nodes.size(); k++) {
             g.bindNodes(
                 linkedTile.nodes.get(k % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
                 linkedTile.nodes.get((k + 1) % linkedTile.sides)
             );
 
             g.bindNodes(
                 linkedTile.nodes.get((k + 1) % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION),
+                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
                 linkedTile.nodes.get(k % linkedTile.sides)
             );
         }
@@ -111,13 +115,12 @@ public class LinkedRotationTile extends Tile {
      */
     @Override
     public void execute(QuadLineGraph g) {
-        System.out.println("[LinkedRotationTile] Executing on tile at (" + this.pos[0] + ", " + this.pos[1] + ")");
-        GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION);
+        final GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION);
         g.execute(actionLabel, true);
 
         if (linkedTile != null) {
-            System.out.println("[LinkedRotationTile] Executing on linked tile at (" + linkedTile.getIPos() + ", " + linkedTile.getJPos() + ")");
-            g.execute(new GraphLabel(linkedTile.pos[0] * 2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), false);
+            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
+            
         }
     }
 }

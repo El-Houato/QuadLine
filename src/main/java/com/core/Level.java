@@ -10,6 +10,7 @@ import com.core.segments.*;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 
 import com.util.graph.*;
 import com.core.graph.*;
@@ -20,6 +21,7 @@ import com.core.tiles.TriangleTile.Orientation;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Stack;
 
 import javax.swing.Timer;
 
@@ -54,33 +56,47 @@ public class Level implements Observable, Verbose {
 		timer.start();
 	}
 
+	// Getters
 	public QuadLineGraph getGraph() {
 		return this.graph;
 	}
 
+	public Tile[][] getTiles() {
+		return this.tiles;
+	}
+
 	public int getSize() {
-		return tiles.length;
+		return this.tiles.length;
 	}
 
 	public Tile getTile(int i, int j) {
-		return tiles[i][j];
+		return this.tiles[i][j];
 	}
 
-	public Deque<LevelState> getUndo() {
-		return this.undo;
+	// public Deque<LevelState> getUndo() {
+	// 	return this.undo;
+	// }
+
+	// public Deque<LevelState> getRedo() {
+	// 	return this.redo;
+	// }
+
+	// public void emptyUndo() {
+	// 	this.undo.clear();
+	// }
+
+	// public void emptyRedo() {
+	// 	this.redo.clear();
+	// }
+
+	// Setters
+	public void setTile(Tile tile, int i, int j) {
+		this.tiles[i][j] = tile;
 	}
 
-	public Deque<LevelState> getRedo() {
-		return this.redo;
-	}
-
-	public void emptyUndo() {
-		this.undo.clear();
-	}
-
-	public void emptyRedo() {
-		this.redo.clear();
-	}
+	// public void setRedo(Stack<GraphLabel> redo) {
+	// 	this.redo = redo;
+	// }
 
 	public int getLevelNumber() {
 		return this.levelNumber;
@@ -128,9 +144,11 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * 
 	 * @author Marc YOUNAN
-	 * @since 2025-05-3
-	 */
-	private void addTile(Tile tile, boolean sides[][], int[] types) {
+	 * @author Ouahid HOUAT
+	 * @author Sarah El MAHBOUB
+	 * @since 2025-05-03
+ 	*/
+	public void addTile(Tile tile, boolean sides[][], int[] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
@@ -178,7 +196,7 @@ public class Level implements Observable, Verbose {
 		return res;
 	}
 
-	private void replaceNode(QuadLineNode newNode) {
+	public void replaceNode(QuadLineNode newNode) {
 		for (Tile[] tileRow : this.tiles) {
 			for (Tile tile : tileRow) {
 				if (tile == null)
@@ -288,11 +306,9 @@ public class Level implements Observable, Verbose {
 			case "weaktranslation":
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "chameleon":
-				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
+				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.fromInt(directionType));
 			case "triangle":
-				if (orientation != null) {
-					return new TriangleTile(i, j, Orientation.fromInt(orientation));
-				}
+				if (orientation != null) return new TriangleTile(i, j, Orientation.fromInt(orientation));
 			default:
 				return null;
 		}
@@ -544,4 +560,85 @@ public class Level implements Observable, Verbose {
 		notifyObservers(this, null, "LEVEL_RESET");
 	}
 
+	public void save(String fileName, Tile[][] tiles) {
+		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/" + fileName + ".json");
+
+		manager.create();
+		int tileindex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null) continue;
+
+				Map<String, Object> tileData = new HashMap<>();
+				tileData.put("i", i);
+				tileData.put("j", j);
+
+				if (tile instanceof RotationTile) {
+					tileData.put("tiletype", "rotation");	
+					tileData.put("directionType", ((RotationTile) tile).getDirectionTypeString());
+				}
+				else if (tile instanceof WeakTranslationTile) {
+					tileData.put("tiletype", "weaktranslation");
+					tileData.put("direction", ((WeakTranslationTile) tile).getDirection().toString());
+				}
+				else if (tile instanceof StrongTranslationTile) {
+					tileData.put("tiletype", "strongtranslation");
+					tileData.put("direction", ((StrongTranslationTile) tile).getDirection().toString());
+				}
+
+				List<Map<String, Object>> sides = new ArrayList<>();
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if(edge == null) continue;
+					Map<String, Object> sideData = new HashMap<>();
+					if (edge instanceof QuadLineGarageNode) {
+						QuadLineGarageNode garageNode = (QuadLineGarageNode) edge;
+						sideData.put("isGarage", true);
+						sideData.put("isLocked", garageNode.getIsLocked());
+						if(garageNode.getSegmentTypeAccepted() == SegmentType.ZERO) {
+							sideData.put("type", 0);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.ONE) {
+							sideData.put("type", 1);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.TWO) {
+							sideData.put("type", 2);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.THREE) {
+							sideData.put("type", 3);
+						} else if(garageNode.getSegmentTypeAccepted() == SegmentType.KEY) {
+							sideData.put("type", 4);
+						}
+					} else {
+						sideData.put("isGarage", false);
+						sideData.put("isLocked", false);
+						sideData.put("type", 0);
+					}
+					sides.add(sideData);
+				}
+				tileData.put("sides", sides);
+
+				manager.writeLine("tile" + tileindex, tileData);
+				tileindex++;
+			}
+		}
+		int segmentIndex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null) continue;
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if (edge == null) continue;
+					if (edge.getCurrentContent() != null) {
+						Segment segment = (Segment) edge.getCurrentContent();
+						Map<String, Object> segmentData = new HashMap<>();
+						segmentData.put("x", edge.getIPos());
+						segmentData.put("y", edge.getJPos());
+						segmentData.put("segmenttype", segment.getValue());
+						segmentData.put("isHeavy", segment.isHeavy());
+						manager.writeLine("Segment" + segmentIndex++, segmentData);
+					}
+				}
+			}
+		}
+	}
 }

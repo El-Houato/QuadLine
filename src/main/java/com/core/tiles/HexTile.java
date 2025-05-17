@@ -64,8 +64,8 @@ public class HexTile extends Tile {
             QuadLineNode toCW = this.nodes.get((k + 1) % 6);
             QuadLineNode toACW = this.nodes.get((k + 5) % 6);
 
-            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION), toCW);  // CW
-            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION), toACW);   // ACW
+            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION), toCW);  // CW
+            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), toACW);   // ACW
         }
     }
 
@@ -74,7 +74,7 @@ public class HexTile extends Tile {
      */
     @Override
     public void execute(QuadLineGraph g) {
-        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), true);
+        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
         SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
     }
 }

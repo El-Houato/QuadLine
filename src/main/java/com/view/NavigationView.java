@@ -65,6 +65,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
     private SVGButton challengeModeButton;
     private SVGButton survivalModeButton;
     private SVGButton settingsButton;
+    private SVGButton levelEditorButton;
 
     private BufferedImage navBarBackground;
 
@@ -110,14 +111,37 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         };
 
         // Initialize buttons
-        homeButton = createButton("assets/image/buttons/HomeButton.svg", GameState.TITLE_SCREEN, handCursorAdapter);
-        storyModeButton = createButton("assets/image/buttons/StoryButton.svg", GameState.STORY_MODE, handCursorAdapter);
-        challengeModeButton = createButton("assets/image/buttons/TrialButton.svg", GameState.CHALLENGE_MODE,
-                handCursorAdapter);
-        survivalModeButton = createButton("assets/image/buttons/RushButton.svg", GameState.SURVIVAL_MODE,
-                handCursorAdapter);
-        settingsButton = createButton("assets/image/buttons/SettingsButton.svg", GameState.SETTINGS_STATE,
-                handCursorAdapter);
+        homeButton = createButton(
+            "assets/image/buttons/HomeButton.svg",
+            GameState.TITLE_SCREEN,
+            handCursorAdapter
+        );
+        storyModeButton = createButton(
+            "assets/image/buttons/StoryButton.svg",
+            GameState.STORY_MODE,
+            handCursorAdapter
+        );
+        challengeModeButton = createButton(
+            "assets/image/buttons/TrialButton.svg",
+            GameState.CHALLENGE_MODE,
+            handCursorAdapter
+        );
+        survivalModeButton = createButton(
+            "assets/image/buttons/RushButton.svg",
+            GameState.SURVIVAL_MODE,
+            handCursorAdapter
+        );
+        settingsButton = createButton(
+            "assets/image/buttons/SettingsButton.svg",
+            GameState.SETTINGS_STATE,
+            handCursorAdapter
+        );
+
+        levelEditorButton = createButton(
+            "assets/image/buttons/CreativeButton.svg",
+            GameState.LEVEL_EDITOR_MODE,
+            handCursorAdapter
+        );
 
         // Button panel
         JPanel buttonPanel = new JPanel(new GridBagLayout());
@@ -142,6 +166,9 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
         gbc.gridx = 4;
         buttonPanel.add(new HoverWrapper(settingsButton), gbc);
+
+        gbc.gridx = 5;
+        buttonPanel.add(new HoverWrapper(levelEditorButton), gbc);
 
         navigationBar.add(buttonPanel);
         this.add(navContainer, BorderLayout.SOUTH);

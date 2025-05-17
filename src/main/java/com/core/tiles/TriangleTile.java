@@ -16,11 +16,11 @@ import com.view.ui.ImageLoader;
  * The tile has 3 nodes and an orientation (either UP or DOWN), which affects
  * how its node offsets are calculated and positioned.
  *
- * <p>When executed, it triggers a {@code DIRECT_ROTATION} action on the associated
+ * <p>When executed, it triggers a {@code DIRECT_CLOCKWISE_ROTATION} action on the associated
  * {@link QuadLineGraph} and plays a rotation sound.</p>
  * 
- * <p>The triangle can bind its nodes with both {@code INDIRECT_ROTATION} and
- * {@code DIRECT_ROTATION} links to simulate a rotational behavior in the graph.</p>
+ * <p>The triangle can bind its nodes with both {@code INDIRECT_CLOCKWISE_ROTATION} and
+ * {@code DIRECT_CLOCKWISE_ROTATION} links to simulate a rotational behavior in the graph.</p>
  * 
  * @author YourName
  */
@@ -90,8 +90,8 @@ public class TriangleTile extends Tile {
             QuadLineNode from = this.nodes.get(k);
             QuadLineNode to = this.nodes.get((k + 1) % 3);
 
-            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_ROTATION), to);
-            g.bindNodes(to, new GraphLabel(i, j, GraphLabel.Action.DIRECT_ROTATION), from);
+            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION), to);
+            g.bindNodes(to, new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), from);
         }
     }
 
@@ -102,7 +102,7 @@ public class TriangleTile extends Tile {
      */
     @Override
     public void execute(QuadLineGraph g) {
-        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_ROTATION), true);
+        g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
         SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
     }
 

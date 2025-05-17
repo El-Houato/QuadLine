@@ -7,17 +7,24 @@ import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
 
+import com.core.tiles.behaviour.Rotatable;
+
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 
-public class StrongTranslationTile extends Tile {
-	private final Tile.Direction direction;
+public class StrongTranslationTile extends Tile implements Rotatable {
+	private Tile.Direction direction;
+	private Tile.DirectionType directionType = null;
 
 	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
+	}
+
+	public StrongTranslationTile(int i, int j, int sides) {
+		this(i, j, sides, Tile.Direction.RIGHT);
 	}
 
 	// Getters
@@ -51,6 +58,12 @@ public class StrongTranslationTile extends Tile {
 		return ImageLoader.getImage(getType());
 	}
 
+	// Setters
+	public void setDirection(Tile.Direction dir) {
+		this.direction = dir;
+	}
+
+	// Strong translation tile logic
 	@Override
 	public void bind(QuadLineGraph g) {
 		final int i = this.pos[0] * 2;

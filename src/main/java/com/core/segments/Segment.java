@@ -21,6 +21,10 @@ public class Segment implements Cloneable{
 		return this.type;
 	}
 
+	public int getValue(){
+		return this.type.getType();
+	}
+
 	// Getters
 	public boolean isHeavy() {
 		return this.isHeavy;

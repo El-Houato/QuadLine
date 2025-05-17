@@ -48,7 +48,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			level.saveState();
 		}
 
-		if (isLevelSolved()) {
+		if (this.isLevelSolved() && label.isDirectAction()) {
 			return;
 		}
 		for (int k = 0; k < this.nodes.size(); k++) {
@@ -170,10 +170,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 
 		return new GraphLabel[] {
-				new GraphLabel(6, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.DIRECT_ROTATION),
-				new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_ROTATION)
+				new GraphLabel(6, 4, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(6, 4, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(4, 4, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+				new GraphLabel(4, 4, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION)
 		};
 
 		// return paths.toArray(GraphLabel[]::new);

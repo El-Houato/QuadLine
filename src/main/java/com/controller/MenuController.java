@@ -117,6 +117,10 @@ public class MenuController implements Observer, Observable {
             if (arg instanceof GameState) {
                 GameState mode = (GameState) arg;
                 this.gameEngine.changeGameState(mode);
+
+                if (mode == GameState.LEVEL_EDITOR_MODE) {
+                    // TODO (Ouahid) this.gameEngine.getNavigationView().setVisible(false);
+                }
             }
         }
 
