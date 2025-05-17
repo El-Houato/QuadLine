@@ -14,15 +14,13 @@ public class LevelManager {
 
     public static Level reloadCurrentLevel() {
         if (currentLevel != null) {
-            currentLevel.reloadLevel();
-        } 
-
-        // else {
-        //     System.out.println("No level loaded to reload.");
-        // }
+            int id = currentLevel.getLevelNumber();
+            currentLevel.createLevel(id);
+        } else {
+            System.out.println("No level loaded to reload.");
+        }
         return currentLevel;
     }
-    
 
     public static Level getCurrentLevel() {
         return currentLevel;

@@ -59,7 +59,7 @@ public final class QuadLineBacktracking {
 		this.treeModel = new DefaultTreeModel(rootNode);
 		this.tree = new JTree(treeModel);
 		
-		showTreeWindow();
+		// showTreeWindow();
 	}
 
 	private void showTreeWindow() {

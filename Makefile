@@ -48,6 +48,7 @@ compile.test:
 		\
 		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/segments/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/tiles/behaviour/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/tiles/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/*.java) \
 		\
@@ -82,6 +83,7 @@ compile.main:
 		\
 		$(wildcard $(SOURCE_PATH)/core/graph/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/segments/*.java) \
+		$(wildcard $(SOURCE_PATH)/core/tiles/behaviour/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/tiles/*.java) \
 		$(wildcard $(SOURCE_PATH)/core/*.java) \
 		\

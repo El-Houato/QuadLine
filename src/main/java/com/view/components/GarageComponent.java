@@ -53,7 +53,6 @@ public class GarageComponent {
 			}
 		}
 
-		g2d.setColor(Color.BLACK);
 		g2d.drawLine(drawX + 2 * gap, drawY - gap + 2, drawX + tileSize - gap, drawY - gap + 2);
 		g2d.drawLine(drawX + 2 * gap, drawY + 2 * gap + 3, drawX + tileSize - gap, drawY + 2 * gap + 3);
 

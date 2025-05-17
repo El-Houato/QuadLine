@@ -1,30 +1,44 @@
 package com.view.components;
 
-import com.core.tiles.Tile;
-import com.core.tiles.TriangleTile;
+import com.core.tiles.*;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class TileComponent {
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
-		g2d.setColor(Color.BLACK);
-		g2d.setStroke(new BasicStroke(2));
+	    g2d.setStroke(new BasicStroke(2));
+	    g2d.drawRect(coordX, coordY, tileSize, tileSize);
 
-		if (tile instanceof TriangleTile) {  
-			drawTriangle(g2d, coordX, coordY, tileSize, (TriangleTile)tile);
-		} else {
-			g2d.drawRect(coordX, coordY, tileSize, tileSize);
-		}
+	    ImageIcon tileIcon;
+	    if (tile instanceof ChameleonTile) {
+	        ChameleonTile chameleonTile = (ChameleonTile) tile;
+			if (chameleonTile.getCurrentTile() instanceof RotationTile) {
+	        	tileIcon = TileComponent.resizeImageIcon(chameleonTile.getCurrentTile().getIcon(), tileSize, tileSize);
+			} else {
+				tileIcon = TileComponent.resizeImageIcon(chameleonTile.getIcon(), tileSize, tileSize);
+			}
+		} else if (tile instanceof FragileTile) {
+			FragileTile fragileTile = (FragileTile) tile;
+			
+			g2d.setColor(getFragileTileColor(fragileTile));
 
-		ImageIcon tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
+			tileIcon = TileComponent.resizeImageIcon(fragileTile.getIcon(), tileSize, tileSize);
+		} else if(tile instanceof RotationTile){
+	        RotationTile rotatableTile = (RotationTile) tile;
+	        tileIcon = TileComponent.resizeImageIcon(rotatableTile.getIcon(), tileSize, tileSize);
+	    }
+		else {
+	        tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
+	    }
 
-		g2d.drawImage(
-			tileIcon.getImage(),
-			coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,
-			tileIcon.getIconWidth(), tileIcon.getIconHeight(),
-			tileIcon.getImageObserver()
-		);
+	    g2d.drawImage(
+	        tileIcon.getImage(),
+	        coordX + tileIcon.getIconWidth() + 5, coordY + tileIcon.getIconHeight() + 5,
+	        tileIcon.getIconWidth(),
+	        tileIcon.getIconHeight(),
+	        tileIcon.getImageObserver()
+	    );
 	}
 
 	private static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
@@ -50,6 +64,19 @@ public class TileComponent {
 		Image image = icon.getImage();
 		Image resizedImage = image.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
 		return new ImageIcon(resizedImage);
+	}
+
+	private static Color getFragileTileColor(FragileTile tile) {
+		switch (tile.getUsesLeft()) {
+			case 1: return Color.RED;
+			case 2: return Color.ORANGE;
+			case 3: return Color.YELLOW;
+			case 4: return Color.GREEN;
+			case 5: return Color.CYAN;
+			case 6: return Color.BLUE;
+			case 7: return Color.MAGENTA;
+			default: return Color.WHITE;
+		}
 	}
 
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {

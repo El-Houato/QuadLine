@@ -5,6 +5,7 @@ import java.util.List;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
+import javax.swing.text.View;
 
 import com.GameEngine.GameState;
 import com.util.Observable;
@@ -114,9 +115,11 @@ public class InformationView extends JPanel implements Observable {
         private int calculateTextAreaHeight(JTextArea textArea, int width) {
                 FontMetrics metrics = textArea.getFontMetrics(textArea.getFont());
                 int lineHeight = metrics.getHeight();
-                int textWidth = metrics.stringWidth(textArea.getText());
-                int lines = (int) Math.ceil((double) textWidth / width);
-                return lines * lineHeight;
+                View view = textArea.getUI().getRootView(textArea).getView(0);
+                view.setSize(width, Integer.MAX_VALUE);
+                int preferredHeight = (int) view.getPreferredSpan(View.Y_AXIS);
+
+                return Math.max(lineHeight, preferredHeight);
         }
 
         /**
@@ -331,7 +334,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A fixed location where Segments must be placed. Nothing happens when a Segment enters a Garage, but the level is only completed once all Segments are stored in Garages."));
 
                 this.garagesPanel.add(createRow(
-                                "assets/image/garages/.png",
+                                "assets/image/garages/lockedGarage.png",
                                 "Locked Garage",
                                 "A special Garage that remains closed until a KeySegment is used. Once unlocked, it behaves like a regular Garage and can store a Segment. The level cannot be completed unless all LockedGarages are unlocked."));
         }
@@ -346,7 +349,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A movable bar that must be guided into a Garage to complete the puzzle. It slides across the grid and relies entirely on the surrounding Tiles to change its path and reach the correct destination."));
 
                 this.segmentsPanel.add(createRow(
-                                "assets/image/segments/.png",
+                                "assets/image/segments/keySegment.png",
                                 "Key Segment",
                                 "A special key used to unlock a LockedGarage. Once the key is used, it disappears from play, preventing repeated access."));
         }
@@ -379,6 +382,12 @@ public class InformationView extends JPanel implements Observable {
                                 "assets/image/tiles/Chameleon.png",
                                 "Chameleon",
                                 "A shape-shifting tile that takes on the properties of the RotationTile, StrongTile, or WeakTile depending on how it's used. Each interaction changes its behavior, making it unpredictable and versatile."));
+
+                this.tilesPanel.add(createRow(
+                                "assets/image/tiles/FragileTile.png",
+                                "Fragile Tile",
+                                "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n 🟪 Magenta = 7 uses left \n 🟦 Blue = 6 uses left \n 🟦 Cyan = 5 uses left \n 🟩 Green = 4 uses left \n 🟨 Yellow = 3 uses left \n 🟧 Orange = 2 uses left \n 🟥 Red = 1 use left"));
+
         }
 
         /**

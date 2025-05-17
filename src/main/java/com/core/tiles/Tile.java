@@ -11,7 +11,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-public class Tile implements Observable, Verbose {
+public class Tile implements Observable, Verbose, Cloneable {
 	public enum Direction {
 		UP("UP"), DOWN("DOWN"), LEFT("LEFT"), RIGHT("RIGHT");
 
@@ -67,6 +67,7 @@ public class Tile implements Observable, Verbose {
 
 	protected ArrayList<QuadLineNode> nodes; // UP, LEFT, DOWN, RIGHT
 	private final List<Observer> observers = new ArrayList<>();
+	protected String type = "INERT";
 
 	public Tile(int i, int j, int sides) {
 		this.pos = new int[] { i, j }; // Set tile position
@@ -78,7 +79,7 @@ public class Tile implements Observable, Verbose {
 
 	// Getters
 	public String getType() {
-		return "INERT";
+		return this.type;
 	}
 
 	public int[] getPos() {
@@ -101,6 +102,10 @@ public class Tile implements Observable, Verbose {
 		return ImageLoader.getImage(getType());
 	}
 
+	public void setType(String t) {
+		this.type = t;
+	}
+
 	/**
 	 * Creates a new instance of a Segment array to avoid modyfing the
 	 * real Segment[] array without permission.
@@ -110,7 +115,7 @@ public class Tile implements Observable, Verbose {
 	public QuadLineNode[] getEdges() {
 		final QuadLineNode[] nodes = new QuadLineNode[this.sides];
 
-		for (int i = 0; i < this.sides; i++) {
+		for (int i = 0; i < this.nodes.size(); i++) {
 			nodes[i] = this.nodes.get(i);
 		}
 
@@ -187,10 +192,10 @@ public class Tile implements Observable, Verbose {
 
 	public List<int[]> getNodeOffsets() {
 		List<int[]> offsets = new ArrayList<>();
-		offsets.add(new int[]{-1, 0}); // left
-		offsets.add(new int[]{0, -1}); // up
-		offsets.add(new int[]{1, 0});  // right
-		offsets.add(new int[]{0, 1});  // down
+		offsets.add(new int[] { -1, 0 }); // left
+		offsets.add(new int[] { 0, -1 }); // up
+		offsets.add(new int[] { 1, 0 }); // right
+		offsets.add(new int[] { 0, 1 }); // down
 		return offsets;
 	}
 
@@ -198,5 +203,18 @@ public class Tile implements Observable, Verbose {
 	public List<Observer> getObservers() {
 		return observers;
 	}
-	
+
+	@Override
+	public Tile clone() {
+		try {
+			return (Tile) super.clone();
+		} catch (CloneNotSupportedException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public void copyFrom(Tile other) {
+	}
+
 }

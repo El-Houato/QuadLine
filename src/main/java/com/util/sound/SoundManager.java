@@ -6,7 +6,9 @@ import com.GameEngine.GameState;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -94,7 +96,7 @@ public class SoundManager {
         A_NEW_ERA_OF_EXAMINATION_BEGINS,
         THE_FRAGRANCE_OF_DARK_COFFEE,
         A_NEW_ERA_OF_RESEARCH,
-        //les musics des themes
+        // les musics des themes
         STEAMPUNK,
         PIXEL_ART,
         CARNIVAL,
@@ -305,7 +307,6 @@ public class SoundManager {
             if (loop) {
                 currentMusic.loop(Clip.LOOP_CONTINUOUSLY);
             }
-            // Réappliquer le volume à la nouvelle musique
             setMusicVolume(musicVolume);
 
             currentMusic.start();
@@ -443,23 +444,37 @@ public class SoundManager {
     }
 
     public static void playMusic() {
-        if (soundClips.isEmpty()) {
+        // List of musics allowed for this method
+        MusicScene[] allowed = {
+                MusicScene.STORY_MODE,
+                MusicScene.CHAPTER_1,
+                MusicScene.CHAPTER_2,
+                MusicScene.CHAPTER_3,
+                MusicScene.CHAPTER_4,
+                MusicScene.EXAMINATION_MODERATO,
+                MusicScene.EXAMINATION_ALLEGRO,
+                MusicScene.DEEP_EXAMINATION_MODERATO,
+                MusicScene.DEEP_EXAMINATION_ALLEGRO,
+                MusicScene.PRELUDE_TO_REFLEXION,
+                MusicScene.A_NEW_ERA_OF_EXAMINATION_BEGINS,
+                MusicScene.THE_FRAGRANCE_OF_DARK_COFFEE,
+                MusicScene.A_NEW_ERA_OF_RESEARCH
+        };
+
+        List<MusicScene> available = new ArrayList<>();
+        for (MusicScene scene : allowed) {
+            if (soundClips.containsKey(scene)) {
+                available.add(scene);
+            }
+        }
+
+        if (available.isEmpty()) {
             System.err.println("No music available to play.");
             return;
         }
 
-        // Limiter la plage des indices aléatoires entre 2 (3ème élément) et la taille
-        // de la liste - 1
-        int startIndex = 4; // Index de la 5ème musique
-        int endIndex = soundClips.size() - 1; // Index de la dernière musique
-
-        if (startIndex > endIndex) {
-            System.err.println("Not enough music available to select from index 2 to the end.");
-            return;
-        }
-
-        int randomIndex = startIndex + (int) (Math.random() * (endIndex - startIndex + 1));
-        MusicScene randomScene = (MusicScene) soundClips.keySet().toArray()[randomIndex];
+        int randomIndex = (int) (Math.random() * available.size());
+        MusicScene randomScene = available.get(randomIndex);
         playMusic(randomScene);
     }
 }

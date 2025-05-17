@@ -10,6 +10,8 @@ import com.util.sound.SoundManager;
 import com.view.HomeView;
 import com.util.sound.SoundManager.MusicScene;
 import com.view.MainMenuView;
+import com.view.ui.LoadingScreen;
+
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -94,7 +96,7 @@ public class SceneManager extends JFrame implements Observable {
         return this.prevGameState;
     }
 
-    public GameState getGameState(){
+    public GameState getGameState() {
         return this.gameState;
     }
 
@@ -108,5 +110,13 @@ public class SceneManager extends JFrame implements Observable {
         JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
         int width = (int) reader.read("settings.dimension.width");
         return width;
+    }
+
+    public void removeFromMainPanel(LoadingScreen loadingScreen) {
+        if (loadingScreen != null) {
+            this.mainPanel.remove(loadingScreen);
+            this.mainPanel.revalidate();
+            this.mainPanel.repaint();
+        }
     }
 }

@@ -61,6 +61,8 @@ public class GifPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        if (backgroundGif == null)
+            return;
         g.drawImage(backgroundGif.getImage(), 0, 0, getWidth(), getHeight(), this);
     }
 
@@ -72,6 +74,28 @@ public class GifPanel extends JPanel {
      */
     public void setImage(String backgroundPath) {
         backgroundGif = new ImageIcon(backgroundPath);
+
+        Image img = backgroundGif.getImage();
+        MediaTracker tracker = new MediaTracker(this);
+        tracker.addImage(img, 0);
+        try {
+            tracker.waitForID(0);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         repaint();
+    }
+
+    /**
+     * Returns the current background image or GIF of the panel.
+     * 
+     * @return The current background image or GIF.
+     */
+    public void disposeGif() {
+        if (backgroundGif != null) {
+            backgroundGif.getImage().flush();
+            backgroundGif = null;
+        }
     }
 }
