@@ -130,8 +130,8 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 				for (int i = 0; i < size; i++) {
 					for (int j = 0; j < size; j++) {
-						// final int coordX = i * LevelEditorView.this.tileSize;
-						// final int coordY = j * LevelEditorView.this.tileSize;
+						final int coordX = i * LevelEditorView.this.tileSize;
+						final int coordY = j * LevelEditorView.this.tileSize;
 
 						final Tile tile = LevelEditorView.this.model.getTile(i, j);
 
@@ -151,7 +151,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 								g2d,
 								k,
 								offsetX,
-								offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2,
+								(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) - 80,
 								edges[k],
 								LevelEditorView.this.tileSize,
 								edges[k].getCurrentContent()
