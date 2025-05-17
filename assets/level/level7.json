@@ -1,0 +1,126 @@
+{
+    "Segment1": {
+        "x": 7,
+        "y": 2,
+        "isHeavy": false,
+        "segmenttype": 0
+    },
+    "tile1": {
+        "i": 2,
+        "j": 1,
+        "tiletype": "rotation",
+        "directionType": "INDIRECT",
+		"fragile": {
+        	"usesLeft": 1
+    	},
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            }
+        ]
+    },
+    "tile2": {
+        "i": 3,
+        "j": 1,
+        "tiletype": "strongtranslation",
+        "direction": "UP",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            }
+        ]
+    },
+    "tile3": {
+        "i": 2,
+        "j": 2,
+        "tiletype": "weaktranslation",
+        "direction": "RIGHT",
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            }
+        ]
+    },
+    "tile4": {
+        "i": 2,
+        "j": 3,
+        "tiletype": "rotation",
+        "directionType": "INDIRECT",
+		"fragile": {
+        	"usesLeft": 1
+    	},
+        "sides": [
+            {
+                "type": 0,
+                "isGarage": true,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            },
+            {
+                "type": 0,
+                "isGarage": false,
+                "isLocked": false
+            }
+        ]
+    }
+}

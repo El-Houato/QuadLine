@@ -1,37 +1,70 @@
 package com.controller;
 
 import com.util.Observer;
-import com.util.Observable;
-import com.GameEngine;
-import com.SceneManager;
+import com.util.sound.SoundManager;
+import com.view.GameView;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.core.Level;
 import com.model.GameModel;
+import com.util.Observable;
 
-public class GameController implements Observer {
-    private GameEngine gameEngine;
-    private GameModel model;
-    private SceneManager manager;
+public class GameController implements Observer, Observable {
 
-    public GameController(GameModel model, GameEngine gameEngine) {
-        this.model = model;
-        this.gameEngine = gameEngine;
-        this.manager = gameEngine.getSceneManager();
-        this.model.addObserver(this);
-    }
+    private GameView gameView;
+    private GameModel gameModel;
 
-    public void setState(String newState) {
-        this.model.setState(newState);
+    private MenuController menuController;
 
-        if (newState.equals("Running")) {
+    private final List<Observer> observers = new ArrayList<>();
 
-        }
-    }
+    public GameController(GameModel gameModel, GameView gameView, MenuController menuController) {
+        this.gameView = gameView;
 
-    public void updateGame(float deltaTime) {
-        // Logique de mise à jour du jeu (mouvements, animations, etc.)
+        this.gameModel = gameModel;
+
+        this.menuController = menuController;
+        this.gameView.getMenuBar().addObserver(this.menuController);
     }
 
     @Override
     public void update(Observable o, Object arg, String action) {
-        
+        if (action.equals("EXECUTE")) {
+            Point coords = (Point) arg;
+            int x = coords.x;
+            int y = coords.y;
+
+            this.gameModel.execute(y, x);
+
+            // Notifie la vue pour qu'elle se mette à jour
+            this.gameView.repaint();
+        }
+        if (action.equals("LOAD_LEVEL") && arg instanceof Level) {
+            Level level = (Level) arg;
+            this.gameView.setLevelView(level, this);
+            this.gameView.repaint();
+            this.menuController.showInGame();
+            SoundManager.playMusic();
+        }
+
+        if (action.equals("GAME_WON")) {
+            this.menuController.showVictoryPopup();
+
+            // TODO : Vider les piles de l'UndoRedo
+            // this.gameEngine.getLevel().emptyRedo();
+            // this.gameEngine.getLevel().emptyUndo();
+        }
+
+        if (action.equals("LEVEL_RESET")) {
+            this.gameView.repaint();
+        }
+
+    }
+
+    @Override
+    public List<Observer> getObservers() {
+        return this.observers;
     }
 }

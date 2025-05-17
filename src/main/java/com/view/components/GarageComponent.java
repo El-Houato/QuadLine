@@ -1,6 +1,7 @@
 package com.view.components;
 
 import com.core.segments.SegmentType;
+import com.core.tiles.TriangleTile;
 import com.core.graph.QuadLineNode;
 
 import java.awt.*;
@@ -17,9 +18,6 @@ public class GarageComponent {
 		int tileSize,
 		SegmentType type
 	) {
-		final int x = horizontalLevelGap + ((edge.getJPos() + 1) / 2) * tileSize;
-		final int y = verticalLevelGap + ((edge.getIPos() + 1) / 2) * tileSize;
-
 		final int gap = 6;
 
 		// Center calculus
@@ -55,7 +53,6 @@ public class GarageComponent {
 			}
 		}
 
-		g2d.setColor(Color.BLACK);
 		g2d.drawLine(drawX + 2 * gap, drawY - gap + 2, drawX + tileSize - gap, drawY - gap + 2);
 		g2d.drawLine(drawX + 2 * gap, drawY + 2 * gap + 3, drawX + tileSize - gap, drawY + 2 * gap + 3);
 
@@ -93,4 +90,35 @@ public class GarageComponent {
 			default: return;
 		}
 	}
+	public static void paintTriangleGarageComponent(
+		Graphics2D g2d, 
+		int k, 
+		int baseX, 
+		int baseY, 
+		int tileSize, 
+		TriangleTile.Orientation orientation, 
+		SegmentType type
+	) {
+		Point[] points = SegmentComponent.getTriangleSegmentPoints(k, baseX, baseY, tileSize, orientation);
+		Point p1 = points[0];
+		Point p2 = points[1];
+
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double len = Math.sqrt(dx * dx + dy * dy);
+
+		if (len == 0) return; 
+
+		double offsetX = -dy / len * 4;
+		double offsetY = dx / len * 4;
+
+		Graphics2D gCopy = (Graphics2D) g2d.create();
+		gCopy.setColor(Color.BLACK);
+
+		gCopy.drawLine((int)(p1.x + offsetX), (int)(p1.y + offsetY), (int)(p2.x + offsetX), (int)(p2.y + offsetY));
+		gCopy.drawLine((int)(p1.x - offsetX), (int)(p1.y - offsetY), (int)(p2.x - offsetX), (int)(p2.y - offsetY));
+
+		gCopy.dispose();
+	}
+	
 }

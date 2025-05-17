@@ -2,5 +2,5 @@
 .idea/
 bin/
 bin-test/
-
+assets/save/settings.json
 **/*.class

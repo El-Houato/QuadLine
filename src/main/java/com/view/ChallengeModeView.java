@@ -58,6 +58,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
     private JButton nextButton; // Button to go to the next page
 
     private final List<Observer> observers = new ArrayList<>();
+    private JLabel title;
 
     /**
      * Constructs a new <b>ChallengeModeView</b> and initializes its components.
@@ -76,7 +77,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         mainPanel.setLayout(new BorderLayout());
         add(mainPanel, BorderLayout.CENTER);
 
-        JLabel title = new JLabel("Challenge Mode", JLabel.CENTER);
+        title = new JLabel("Challenge Mode", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
         centerPanel = new JPanel(new GridBagLayout());
@@ -223,7 +224,7 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
         int endLevel = Math.min(startLevel + LEVELS_PER_PAGE, NUMBER_OF_LEVELS);
 
         for (int i = startLevel; i < endLevel; i++) {
-            int levelNumber = i+1;
+            int levelNumber = i + 1;
             CustomButton button = new CustomButton("" + (levelNumber));
             button.setPreferredSize(new Dimension(80, 80));
             button.putClientProperty("action", (levelNumber));
@@ -259,12 +260,8 @@ public class ChallengeModeView extends JPanel implements Observable, ThemeObserv
             imagePanel.setBackgroundImage(newTheme.getBackgroundImage());
         }
 
-        Component northComponent = ((BorderLayout) getLayout()).getLayoutComponent(BorderLayout.NORTH);
-        if (northComponent instanceof JLabel) {
-            JLabel titleJLabel = (JLabel) northComponent;
-            titleJLabel.setForeground(newTheme.getTitleColor());
-            titleJLabel.setFont(newTheme.getTitleFont());
-        }
+        title.setForeground(newTheme.getTitleColor());
+        title.setFont(newTheme.getTitleFont());
 
         prevButton.setIcon(newTheme.getPrevButtonIcon());
         nextButton.setIcon(newTheme.getNextButtonIcon());

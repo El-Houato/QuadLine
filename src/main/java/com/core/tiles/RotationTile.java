@@ -14,6 +14,7 @@ public class RotationTile extends Tile {
 
 	public RotationTile(int i, int j, int sides, DirectionType directionType) {
 		super(i, j, sides);
+		this.type = "ROTATION";
 		this.directionType = directionType;
 	}
 
@@ -31,9 +32,8 @@ public class RotationTile extends Tile {
 
 	// Getters:
 	@Override
-	public String getType() {
-		return "ROTATION";
-	}
+	public String getType() { return this.type; }
+
 
 	@Override
 	public ImageIcon getIcon() {
@@ -80,9 +80,9 @@ public class RotationTile extends Tile {
 	@Override
 	public void execute(QuadLineGraph g) {
 		if(this.directionType == DirectionType.DIRECT) {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION));
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
 		} else {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION));
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION), true);
 		}
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}

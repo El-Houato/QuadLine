@@ -49,6 +49,7 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 				res = "STRONG-TRANSLATION-RIGHT";
 				break;
 		}
+		this.type = res;
 		return res;
 	}
 
@@ -174,7 +175,7 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 
 	@Override
 	public void execute(QuadLineGraph g) {
-		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION));
+		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION), true);
 		SoundManager.playSoundEffect(SoundEffect.TRANSLATION_SOUND_EFFECT);
 	}
 }
