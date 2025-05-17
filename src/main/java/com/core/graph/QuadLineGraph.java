@@ -211,13 +211,29 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 
 				if (label.isStrongTranslation() || label.isWeakTranslation()) {
 					int strongWeakIndex = label.isStrongTranslation() ? 1 : 0;
+					int tabIndex = -1;
 
-					int tabIndex = switch (processTranslationDirection(node.getIPos(), node.getJPos(), label)) {
-						case UP    -> 0;
-						case RIGHT -> 1;
-						case DOWN  -> 2;
-						case LEFT  -> 3;
-						default    -> -1;
+					switch (processTranslationDirection(node.getIPos(), node.getJPos(), label)) {
+						case UP   : {
+							tabIndex = 0;
+							break;
+						}
+						case RIGHT: {
+							tabIndex = 1;
+							break;
+						}
+						case DOWN : {
+							tabIndex = 2;
+							break;
+						}
+						case LEFT : {
+							tabIndex = 3;
+							break;
+						}
+						default   : {
+							tabIndex = -1;
+							break;
+						}
 					};
 
 					if (tabIndex != -1 && !isTranslationDirectionPresent[strongWeakIndex][tabIndex]) {
