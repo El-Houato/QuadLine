@@ -8,19 +8,43 @@ public interface Rotatable {
 
 	default void rotateRight() {
 		switch (this.getDirection()) {
-			case UP -> this.setDirection(Tile.Direction.RIGHT);
-			case RIGHT -> this.setDirection(Tile.Direction.DOWN);
-			case DOWN -> this.setDirection(Tile.Direction.LEFT);
-			case LEFT -> this.setDirection(Tile.Direction.UP);
+			case UP: {
+				this.setDirection(Tile.Direction.RIGHT);
+				break;
+			}
+			case RIGHT: {
+				this.setDirection(Tile.Direction.DOWN);
+				break;
+			}
+			case DOWN: {
+				this.setDirection(Tile.Direction.LEFT);
+				break;
+			}
+			case LEFT: {
+				this.setDirection(Tile.Direction.UP);
+				break;
+			}
 		}
 	}
 
 	default void rotateLeft() {
 		switch (this.getDirection()) {
-			case UP -> this.setDirection(Tile.Direction.LEFT);
-			case LEFT -> this.setDirection(Tile.Direction.DOWN);
-			case DOWN -> this.setDirection(Tile.Direction.RIGHT);
-			case RIGHT -> this.setDirection(Tile.Direction.UP);
+			case UP: {
+				this.setDirection(Tile.Direction.LEFT);
+				break;
+			}
+			case LEFT: {
+				this.setDirection(Tile.Direction.DOWN);
+				break;
+			}
+			case DOWN: {
+				this.setDirection(Tile.Direction.RIGHT);
+				break;
+			}
+			case RIGHT: {
+				this.setDirection(Tile.Direction.UP);
+				break;
+			}
 		}
 	}
 }
