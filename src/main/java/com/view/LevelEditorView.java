@@ -130,8 +130,8 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 				for (int i = 0; i < size; i++) {
 					for (int j = 0; j < size; j++) {
-						final int coordX = i * LevelEditorView.this.tileSize;
-						final int coordY = j * LevelEditorView.this.tileSize;
+						// final int coordX = i * LevelEditorView.this.tileSize;
+						// final int coordY = j * LevelEditorView.this.tileSize;
 
 						final Tile tile = LevelEditorView.this.model.getTile(i, j);
 
@@ -208,17 +208,23 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		popup.addSeparator();
 
 		// SECOND SECTION
-		JMenu rotateSubMenu = new JMenu("Rotate");
-		JMenuItem rotRight = new JMenuItem("Clockwise");
-		JMenuItem rotLeft = new JMenuItem("Counter clockwise");
+		Tile tile = this.model.getTile(i, j);
 
-		rotRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-right"));
-		rotLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-left"));
+		//! Comme on peut pas tourner les tiles rotation, sa sert à rien d'afficher, 
+		//! les options suivantes si la tile est une rotation
+		if(!(tile instanceof RotationTile)) {
+			JMenu rotateSubMenu = new JMenu("Rotate");
+			JMenuItem rotRight = new JMenuItem("Clockwise");
+			JMenuItem rotLeft = new JMenuItem("Counter clockwise");
 
-		rotateSubMenu.add(rotLeft);
-		rotateSubMenu.add(rotRight);
+			rotRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-right"));
+			rotLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "rotate-tile-left"));
 
-		popup.add(rotateSubMenu);
+			rotateSubMenu.add(rotLeft);
+			rotateSubMenu.add(rotRight);
+
+			popup.add(rotateSubMenu);	
+		}
 
 		JMenu addSegmentSubMenu = new JMenu("ADD/DEL Segment");
 		JMenuItem segmentTop = new JMenuItem("UP");
@@ -226,10 +232,29 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		JMenuItem segmentBottom = new JMenuItem("DOWN");
 		JMenuItem segmentLeft = new JMenuItem("LEFT");
 
-		segmentTop.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-up"));
-		segmentRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-right"));
-		segmentBottom.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-bottom"));
-		segmentLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toogle-segment-left"));
+	
+		JMenuItem toggleGarageItem = new JMenu("Toggle Garage");
+		JMenuItem GarageTop = new JMenuItem("UP");
+		JMenuItem GarageRight = new JMenuItem("RIGHT");
+		JMenuItem GarageBottom = new JMenuItem("DOWN");
+		JMenuItem GarageLeft = new JMenuItem("LEFT");
+
+		GarageTop.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-garage-up"));
+		GarageRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-garage-right"));
+		GarageBottom.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-garage-bottom"));
+		GarageLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-garage-left"));
+
+		toggleGarageItem.add(GarageTop);
+		toggleGarageItem.add(GarageRight);
+		toggleGarageItem.add(GarageBottom);
+		toggleGarageItem.add(GarageLeft);
+
+		popup.add(toggleGarageItem);
+
+		segmentTop.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-segment-up"));
+		segmentRight.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-segment-right"));
+		segmentBottom.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-segment-bottom"));
+		segmentLeft.addActionListener(e -> notifyObservers(this, new int[]{i, j}, "toggle-segment-left"));
 
 		addSegmentSubMenu.add(segmentTop);
 		addSegmentSubMenu.add(segmentRight);
@@ -296,21 +321,10 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			}
 		});
 
-		final JLabel linkedTile = new JLabel(
-			this.resizeIcon(new LinkedRotationTile(0, 0, 4, null).getIcon(), 35, 35)
-		);
-		linkedTile.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				notifyObservers(LevelEditorView.this, LinkedRotationTile.class, "item-selected");
-			}
-		});
-
 		this.inventorySection.add(rotTile1);
 		this.inventorySection.add(rotTile2);
 		this.inventorySection.add(weakTransTile);
 		this.inventorySection.add(strongTransTile);
-		this.inventorySection.add(linkedTile);
 	}
 
 	private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
