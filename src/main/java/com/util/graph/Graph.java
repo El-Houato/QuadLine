@@ -12,6 +12,7 @@ import java.util.HashMap;
  * @author Maxence ABRILE
  * @since 2025-03-22
  */
+@SuppressWarnings("rawtypes")
 public class Graph<T extends Node> {
 	protected ArrayList<T> nodes;
 
@@ -43,6 +44,7 @@ public class Graph<T extends Node> {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
+	@SuppressWarnings("unchecked")
 	public void addNode(int i, int j) {
 		final T node = (T) new Node(i, j);
 
@@ -75,6 +77,7 @@ public class Graph<T extends Node> {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
+	@SuppressWarnings("unchecked")
 	public void addNodes(T... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
 			if (this.nodeExists(nodes[i]))
@@ -92,6 +95,7 @@ public class Graph<T extends Node> {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
+	@SuppressWarnings("unchecked")
 	public void replaceNode(T newNode) {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			final T oldNode = this.nodes.get(k);
@@ -221,6 +225,7 @@ public class Graph<T extends Node> {
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
 	 */
+	@SuppressWarnings("unchecked")
 	public void bindNodes(T from, GraphLabel label, T to) {
 		from.bind(label, to);
 	}

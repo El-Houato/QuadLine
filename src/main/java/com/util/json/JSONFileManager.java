@@ -86,6 +86,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
      * @param key   The key (dot notation supported).
      * @param value The value to write.
      */
+    @SuppressWarnings("unchecked")
     public void writeLine(String key, Object value) {
         String[] keys = key.split("\\.");
         Map<String, Object> current = jsonObject;
@@ -95,7 +96,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
             if (!current.containsKey(keys[i]) || !(current.get(keys[i]) instanceof Map)) {
                 current.put(keys[i], new HashMap<>());
             }
-            current = (Map<String, Object>) current.get(keys[i]); // TODO: Check the cast
+            current = (Map<String, Object>) current.get(keys[i]);
         }
 
         // Mise à jour de la clé finale
@@ -123,6 +124,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
      * @param key  The key in dot notation.
      * @return The value found, or null if not present.
      */
+    @SuppressWarnings("unchecked")
     private Object readValueByKey(Map<String, Object> root, String key) {
         String[] keys = key.split("\\.");
         Map<String, Object> current = root;
@@ -138,7 +140,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
                 if (obj instanceof List) {
                     List<?> list = (List<?>) obj;
                     if (index < list.size()) {
-                        current = (Map<String, Object>) list.get(index);// TODO: Check the cast
+                        current = (Map<String, Object>) list.get(index);
                     } else {
                         return null;
                     }
@@ -148,7 +150,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
             } else {
                 Object obj = current.get(keyPart);
                 if (obj instanceof Map) {
-                    current = (Map<String, Object>) obj;// TODO: Check the cast
+                    current = (Map<String, Object>) obj;
                 } else {
                     return obj;
                 }
@@ -218,7 +220,8 @@ public class JSONFileManager implements JSONFileManagerInterface {
 
         if (obj instanceof Map) {
             StringBuilder sb = new StringBuilder("{\n");
-            Map<String, Object> map = (Map<String, Object>) obj; // TODO: Check the cast
+            @SuppressWarnings("unchecked")
+            Map<String, Object> map = (Map<String, Object>) obj;
             for (Map.Entry<String, Object> entry : map.entrySet()) {
                 sb.append(indentInner)
                         .append("\"").append(entry.getKey()).append("\": ")

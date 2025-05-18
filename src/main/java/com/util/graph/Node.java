@@ -15,6 +15,7 @@ import java.util.HashMap;
  * @since 2025-03-22
  */
 public class Node<T> implements Verbose {
+	@SuppressWarnings("unused")
 	private boolean hasContentChanged = false;
 
 	protected int[] coords;
