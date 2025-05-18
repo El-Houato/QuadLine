@@ -53,8 +53,9 @@ import com.core.graph.*;
  * @since 2025-03-22
  */
 public class WeakTranslationTile extends Tile implements Rotatable {
-	private Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
+	private Direction direction;
+	@SuppressWarnings("unused")
+	private DirectionType directionType = null;
 
 	public WeakTranslationTile(int i, int j, int sides, Direction dir) {
 		super(i, j, sides);

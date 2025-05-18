@@ -52,7 +52,7 @@ public class QuadLineGarageNode extends QuadLineNode {
 		String links = "";
 
 		for (GraphLabel key : this.paths.keySet()) {
-			final Node linkedNode = this.paths.get(key);
+			final Node<Segment> linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
 		}

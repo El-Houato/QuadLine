@@ -17,8 +17,6 @@ public class QuadLineNode extends Node<Segment> {
 		super(i, j);
 	}
 
-	// TODO: Maybe false, depends of if the level can have more segments than garage
-	// or not
 	public boolean isValid() {
 		return true;
 	}
@@ -42,7 +40,7 @@ public class QuadLineNode extends Node<Segment> {
 		String links = "";
 
 		for (GraphLabel key : this.paths.keySet()) {
-			final Node linkedNode = this.paths.get(key);
+			final Node<Segment> linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
 		}

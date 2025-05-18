@@ -56,8 +56,9 @@ import java.util.ArrayList;
  * @since 2025-03-22
  */
 public class StrongTranslationTile extends Tile implements Rotatable {
-	private Tile.Direction direction;
-	private Tile.DirectionType directionType = null;
+	private Direction direction;
+	@SuppressWarnings("unused")
+	private DirectionType directionType = null;
 
 	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);

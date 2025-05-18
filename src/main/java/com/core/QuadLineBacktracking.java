@@ -8,12 +8,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.ConcurrentHashMap;
-
 import java.util.List; // Interface
 import java.util.ArrayList;
-import java.util.Map; // Interface
-
 import java.lang.InterruptedException;
 import java.util.concurrent.ExecutionException;
 
@@ -27,7 +23,7 @@ import javax.swing.*;
 
 public final class QuadLineBacktracking {
 	// Memoisation var
-	private final Map<String, ArrayList<GraphLabel>> memo = new ConcurrentHashMap<>();
+	//private final Map<String, ArrayList<GraphLabel>> memo = new ConcurrentHashMap<>();
 
 	private final ExecutorService executor; // Used to execute eahc thread
 	private ArrayList<GraphLabel> bestSolution;
@@ -61,6 +57,7 @@ public final class QuadLineBacktracking {
 		// showTreeWindow();
 	}
 
+	@SuppressWarnings("unused")
 	private void showTreeWindow() {
 		SwingUtilities.invokeLater(() -> {
 			JFrame frame = new JFrame("Backtracking Tree");
@@ -221,7 +218,8 @@ public final class QuadLineBacktracking {
 		}
 
 		// MEMOISATION: Store the current solution
-		// TODO: Make it work to be usefull (not like this)
+		
+		@SuppressWarnings("unused")
 		final String key = generateKey(currentPath);
 
 		// Skip redundant work
