@@ -102,6 +102,18 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 				if (tile == null)
 					continue;
 
+				final int[] hintTile = this.level.getHintTile();
+
+				if (hintTile != null) {
+					if (i == hintTile[0] && j == hintTile[1]) {
+						g2d.setColor(Color.RED);
+					} else {
+						g2d.setColor(Color.BLACK);
+					}
+				} else {
+					g2d.setColor(Color.BLACK);
+				}
+
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 			}
 		}

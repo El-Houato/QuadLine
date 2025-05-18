@@ -121,10 +121,6 @@ public class MenuController implements Observer, Observable {
                 if (mode == GameState.LEVEL_EDITOR_MODE) {
                     // TODO (Ouahid) this.gameEngine.getNavigationView().setVisible(false);
                 }
-
-                if (action.equals("HINT")) {
-                    
-                }
             }
         }
 
