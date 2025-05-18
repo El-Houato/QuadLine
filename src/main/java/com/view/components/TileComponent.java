@@ -1,6 +1,7 @@
 package com.view.components;
 
 import com.core.tiles.*;
+import com.core.tiles.TriangleTile.Orientation;
 
 import javax.swing.*;
 import java.awt.*;
@@ -164,8 +165,9 @@ public class TileComponent {
 	 * @param tileSize The size of the tile.
 	 * @param tile     The triangle tile to draw.
 	 */
+	@SuppressWarnings("unused")
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {
-		TriangleTile.Orientation orientation = tile.getOrientation();
+		Orientation orientation = tile.getOrientation();
 
 		int[] xPoints = new int[3];
 		int[] yPoints = new int[3];

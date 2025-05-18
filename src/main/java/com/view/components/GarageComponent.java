@@ -10,14 +10,13 @@ import java.awt.geom.AffineTransform;
 public class GarageComponent {
 
 	public static void paintComponent(
-		Graphics2D g2d, 
-		int k, 
-		int horizontalLevelGap, 
-		int verticalLevelGap,
-		QuadLineNode edge,
-		int tileSize,
-		SegmentType type
-	) {
+			Graphics2D g2d,
+			int k,
+			int horizontalLevelGap,
+			int verticalLevelGap,
+			QuadLineNode edge,
+			int tileSize,
+			SegmentType type) {
 		final int gap = 6;
 
 		// Center calculus
@@ -26,8 +25,8 @@ public class GarageComponent {
 
 		AffineTransform old = g2d.getTransform();
 
-		int drawX = centerX - tileSize/2 - SegmentComponent.segHeight/2;
-		int drawY = centerY - tileSize/2 - SegmentComponent.segHeight/2;
+		int drawX = centerX - tileSize / 2 - SegmentComponent.segHeight / 2;
+		int drawY = centerY - tileSize / 2 - SegmentComponent.segHeight / 2;
 
 		switch (k) {
 			default:
@@ -56,8 +55,8 @@ public class GarageComponent {
 		g2d.drawLine(drawX + 2 * gap, drawY - gap + 2, drawX + tileSize - gap, drawY - gap + 2);
 		g2d.drawLine(drawX + 2 * gap, drawY + 2 * gap + 3, drawX + tileSize - gap, drawY + 2 * gap + 3);
 
-		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY - gap + 2, type);
-		GarageComponent.paintDots(g2d, drawX + (tileSize + gap )/2, drawY + 2 * gap + 3, type);
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap) / 2, drawY - gap + 2, type);
+		GarageComponent.paintDots(g2d, drawX + (tileSize + gap) / 2, drawY + 2 * gap + 3, type);
 
 		// Restore transform
 		g2d.setTransform(old);
@@ -87,18 +86,19 @@ public class GarageComponent {
 				return;
 			}
 
-			default: return;
+			default:
+				return;
 		}
 	}
+
 	public static void paintTriangleGarageComponent(
-		Graphics2D g2d, 
-		int k, 
-		int baseX, 
-		int baseY, 
-		int tileSize, 
-		TriangleTile.Orientation orientation, 
-		SegmentType type
-	) {
+			Graphics2D g2d,
+			int k,
+			int baseX,
+			int baseY,
+			int tileSize,
+			TriangleTile.Orientation orientation,
+			SegmentType type) {
 		Point[] points = SegmentComponent.getTriangleSegmentPoints(k, baseX, baseY, tileSize, orientation);
 		Point p1 = points[0];
 		Point p2 = points[1];
@@ -107,7 +107,8 @@ public class GarageComponent {
 		double dy = p2.y - p1.y;
 		double len = Math.sqrt(dx * dx + dy * dy);
 
-		if (len == 0) return; 
+		if (len == 0)
+			return;
 
 		double offsetX = -dy / len * 4;
 		double offsetY = dx / len * 4;
@@ -115,10 +116,10 @@ public class GarageComponent {
 		Graphics2D gCopy = (Graphics2D) g2d.create();
 		gCopy.setColor(Color.BLACK);
 
-		gCopy.drawLine((int)(p1.x + offsetX), (int)(p1.y + offsetY), (int)(p2.x + offsetX), (int)(p2.y + offsetY));
-		gCopy.drawLine((int)(p1.x - offsetX), (int)(p1.y - offsetY), (int)(p2.x - offsetX), (int)(p2.y - offsetY));
+		gCopy.drawLine((int) (p1.x + offsetX), (int) (p1.y + offsetY), (int) (p2.x + offsetX), (int) (p2.y + offsetY));
+		gCopy.drawLine((int) (p1.x - offsetX), (int) (p1.y - offsetY), (int) (p2.x - offsetX), (int) (p2.y - offsetY));
 
 		gCopy.dispose();
 	}
-	
+
 }

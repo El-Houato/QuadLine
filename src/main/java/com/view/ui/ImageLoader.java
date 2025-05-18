@@ -6,6 +6,7 @@ import java.util.Map;
 
 public class ImageLoader {
     private static final Map<String, ImageIcon> images = new HashMap<>();
+    @SuppressWarnings("unused")
     private static final String path = "assets/image/tiles/";
     static {
         images.put("INERT", new ImageIcon("assets/tiles/inert.png"));

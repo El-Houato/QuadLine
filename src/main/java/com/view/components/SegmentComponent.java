@@ -11,14 +11,13 @@ public class SegmentComponent {
 	public static final int segHeight = 12;
 
 	public static void paintComponent(
-		Graphics2D g2d, 
-		int k, 
-		int horizontalLevelGap, 
-		int verticalLevelGap,
-		QuadLineNode edge,
-		int tileSize,
-		Segment segment
-	) {
+			Graphics2D g2d,
+			int k,
+			int horizontalLevelGap,
+			int verticalLevelGap,
+			QuadLineNode edge,
+			int tileSize,
+			Segment segment) {
 		final int segLength = tileSize + segHeight;
 
 		// Center calculus
@@ -27,8 +26,8 @@ public class SegmentComponent {
 
 		AffineTransform old = g2d.getTransform();
 
-		int drawX = centerX - tileSize/2 - segHeight/2;
-		int drawY = centerY - tileSize/2 - segHeight/2;
+		int drawX = centerX - tileSize / 2 - segHeight / 2;
+		int drawY = centerY - tileSize / 2 - segHeight / 2;
 
 		switch (k) {
 			default:
@@ -57,31 +56,28 @@ public class SegmentComponent {
 		Color oldColor = g2d.getColor();
 
 		g2d.fillRect(
-			drawX,
-			drawY,
-			segLength,
-			segHeight
-		);
+				drawX,
+				drawY,
+				segLength,
+				segHeight);
 
 		if (segment.isHeavy()) {
 			g2d.setColor(Color.WHITE);
 
 			g2d.fillRect(
-				drawX + segHeight,
-				drawY + 3 * segHeight/8,
-				segLength - 2 * segHeight,
-				2 * segHeight/8
-			);
+					drawX + segHeight,
+					drawY + 3 * segHeight / 8,
+					segLength - 2 * segHeight,
+					2 * segHeight / 8);
 		}
 
 		g2d.setColor(oldColor);
 		SegmentComponent.paintDots(
-			g2d,
-			drawX + tileSize/2,
-			drawY,
-			segment.getType(),
-			oldColor
-		);
+				g2d,
+				drawX + tileSize / 2,
+				drawY,
+				segment.getType(),
+				oldColor);
 
 		// Restore transform
 		g2d.setTransform(old);
@@ -90,26 +86,24 @@ public class SegmentComponent {
 	private static void paintSquare(Graphics2D g2d, int x, int y) {
 		g2d.setColor(Color.BLACK);
 		g2d.fillRect(
-			x,
-			y,
-			segHeight,
-			segHeight
-		);
+				x,
+				y,
+				segHeight,
+				segHeight);
 
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(
-			x + segHeight/4,
-			y + segHeight/4,
-			segHeight/2,
-			segHeight/2
-		);
+				x + segHeight / 4,
+				y + segHeight / 4,
+				segHeight / 2,
+				segHeight / 2);
 	}
 
 	private static void paintDots(Graphics2D g2d, int x, int y, SegmentType type, Color color) {
 		switch (type) {
 			case TWO: {
-				SegmentComponent.paintSquare(g2d, x - segHeight/2, y);
-				SegmentComponent.paintSquare(g2d, x + segHeight/2, y);
+				SegmentComponent.paintSquare(g2d, x - segHeight / 2, y);
+				SegmentComponent.paintSquare(g2d, x + segHeight / 2, y);
 				return;
 			}
 			case THREE: {
@@ -121,11 +115,13 @@ public class SegmentComponent {
 				return;
 			}
 
-			default: return;
+			default:
+				return;
 		}
 	}
 
-	public static void paintTriangleSegmentComponent(Graphics2D g2d, int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation, Segment segment) {
+	public static void paintTriangleSegmentComponent(Graphics2D g2d, int k, int baseX, int baseY, int tileSize,
+			TriangleTile.Orientation orientation, Segment segment) {
 		g2d.setColor(Color.BLACK);
 		int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
 
@@ -185,16 +181,17 @@ public class SegmentComponent {
 		gCopy.drawLine(x1, y1, x2, y2);
 
 		if (segment.getType() != SegmentType.ZERO) {
-			//TODO adapter au differnts type de segments
+
 		}
 
 		gCopy.dispose();
 	}
 
-	public static Point[] getTriangleSegmentPoints(int k, int baseX, int baseY, int tileSize, TriangleTile.Orientation orientation) {
+	public static Point[] getTriangleSegmentPoints(int k, int baseX, int baseY, int tileSize,
+			TriangleTile.Orientation orientation) {
 		Point p1 = new Point();
 		Point p2 = new Point();
-	
+
 		if (orientation == TriangleTile.Orientation.UP) {
 			switch (k) {
 				case 0: // bas-gauche
@@ -212,23 +209,22 @@ public class SegmentComponent {
 			}
 		} else {
 			switch (k) {
-				case 0: 
-					p1.setLocation(baseX - tileSize / 2,  baseY + 2 * tileSize);
+				case 0:
+					p1.setLocation(baseX - tileSize / 2, baseY + 2 * tileSize);
 					p2.setLocation(baseX - tileSize, baseY + tileSize);
 					break;
-				case 1: 
-					p1.setLocation(baseX - tileSize /2, baseY + 2 * tileSize);
+				case 1:
+					p1.setLocation(baseX - tileSize / 2, baseY + 2 * tileSize);
 					p2.setLocation(baseX, baseY + tileSize);
 					break;
-				case 2: 
+				case 2:
 					p1.setLocation(baseX, baseY);
 					p2.setLocation(baseX + tileSize, baseY);
 					break;
 			}
 		}
-	
-		return new Point[]{p1, p2};
+
+		return new Point[] { p1, p2 };
 	}
-	
 
 }

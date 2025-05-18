@@ -175,7 +175,9 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 				for (int i = 0; i < size; i++) {
 					for (int j = 0; j < size; j++) {
+						@SuppressWarnings("unused")
 						final int coordX = i * LevelEditorView.this.tileSize;
+						@SuppressWarnings("unused")
 						final int coordY = j * LevelEditorView.this.tileSize;
 
 						final Tile tile = LevelEditorView.this.model.getTile(i, j);
@@ -226,6 +228,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		};
 
 		this.levelComponent.addMouseListener(new MouseAdapter() {
+			@SuppressWarnings("unused")
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				final int size = LevelEditorView.this.model.getSize();

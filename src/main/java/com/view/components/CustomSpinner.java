@@ -50,7 +50,8 @@ public class CustomSpinner<T> extends JPanel {
     private Function<T, String> valueFormatter; // Fonction pour formater les valeurs
 
     // Constructeur général avec action personnalisée et formatage
-    public CustomSpinner(List<T> values,T defaultValue, Consumer<T> valueChangedCallback, Function<T, String> valueFormatter) {
+    public CustomSpinner(List<T> values, T defaultValue, Consumer<T> valueChangedCallback,
+            Function<T, String> valueFormatter) {
         if (values == null || values.isEmpty()) {
             throw new IllegalArgumentException("The values list cannot be empty.");
         }
