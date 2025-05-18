@@ -32,7 +32,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public boolean isValid() {
-		if (this.currentContent == null || this.isLocked) return false;
+		if (this.currentContent == null || this.isLocked)
+			return false;
 
 		return this.currentContent.getType() == segmentTypeAccepted;
 	}
@@ -59,18 +60,20 @@ public class QuadLineGarageNode extends QuadLineNode {
 		return firstLine + "\n" + links;
 	}
 
-	public boolean getIsLocked() {return isLocked;}
+	public boolean getIsLocked() {
+		return isLocked;
+	}
 
-    public void clear() {
-        this.currentContent = null;
+	public void clear() {
+		this.currentContent = null;
 		this.isLocked = false;
-    }
+	}
 
 	@Override
 	public void copyFrom(QuadLineNode other) {
 		super.copyFrom(other);
 		if (other instanceof QuadLineGarageNode) {
-			QuadLineGarageNode garageOther = (QuadLineGarageNode)other ;
+			QuadLineGarageNode garageOther = (QuadLineGarageNode) other;
 			this.isLocked = garageOther.isLocked;
 			this.segmentTypeAccepted = garageOther.segmentTypeAccepted;
 		}
@@ -78,7 +81,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public QuadLineGarageNode deepCopy() {
-		QuadLineGarageNode copy = new QuadLineGarageNode(this.getIPos(), this.getJPos(), this.isLocked, this.segmentTypeAccepted);
+		QuadLineGarageNode copy = new QuadLineGarageNode(this.getIPos(), this.getJPos(), this.isLocked,
+				this.segmentTypeAccepted);
 		if (this.getCurrentContent() != null) {
 			copy.setContent((Segment) this.getCurrentContent().clone());
 		}

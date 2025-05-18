@@ -22,7 +22,7 @@ Chaque niveau se présente sous forme d'une grille où :
 | Nom complet      |
 |------------------|
 | Maxence ABRILE   |
-| Ouahid El Houat  |
+| Ouahid HOUAT  |
 | Mohamed IBRIR    |
 | Marc YOUNAN      |
 | Sarah El MAHBOUB |

@@ -59,15 +59,15 @@ public class QuadLineNode extends Node<Segment> {
 		QuadLineNode copy = new QuadLineNode(this.getIPos(), this.getJPos());
 		Segment segment = this.getCurrentContent();
 		if (segment != null) {
-			copy.setContent((Segment)segment.clone());
+			copy.setContent((Segment) segment.clone());
 		}
-	
+
 		return copy;
 	}
-	
+
 	public void copyFrom(QuadLineNode other) {
 		Segment segment = other.getCurrentContent();
-		this.setContent(segment != null ? (Segment)segment.clone() : null);
-	}	
-	
+		this.setContent(segment != null ? (Segment) segment.clone() : null);
+	}
+
 }

@@ -20,28 +20,29 @@ public class VictoryPopup extends JDialog {
     public VictoryPopup(JFrame parent) {
         super(parent, "Victoire !", true);
         SoundManager.stop();
-                SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
+        SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
         setUndecorated(true);
-        setBackground(new Color(0, 0, 0, 0)); 
+        setBackground(new Color(0, 0, 0, 0));
         setLayout(new BorderLayout());
 
         confettis = new ArrayList<>();
         generateConfettis(100);
-        
+
         JPanel mainPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2 = (Graphics2D) g;
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                
-                g2.setColor(new Color(0, 0, 0,100));
-                g2.fillRoundRect(5, 5, getWidth()-10, getHeight()-10, 30, 30);
 
-                GradientPaint gradient = new GradientPaint(0, 0, new Color(241, 196, 15), getWidth(), getHeight(), new Color(255, 223, 51));
+                g2.setColor(new Color(0, 0, 0, 100));
+                g2.fillRoundRect(5, 5, getWidth() - 10, getHeight() - 10, 30, 30);
+
+                GradientPaint gradient = new GradientPaint(0, 0, new Color(241, 196, 15), getWidth(), getHeight(),
+                        new Color(255, 223, 51));
                 g2.setPaint(gradient);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
-                
+
                 for (Confetti c : confettis) {
                     c.draw(g2);
                 }
@@ -167,7 +168,8 @@ public class VictoryPopup extends JDialog {
 
         public void update() {
             y += speedY;
-            if (y > 300) y = 0;
+            if (y > 300)
+                y = 0;
         }
 
         public void draw(Graphics2D g2) {

@@ -22,6 +22,22 @@ import com.core.graph.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 
+/**
+ * <h1>HomeView</h1>
+ * <p>
+ * The <b>HomeView</b> class represents the home screen of the game. It displays
+ * a loading animation while the game is initializing and then shows the main
+ * game interface.
+ * </p>
+ * 
+ * @see JPanel
+ * @see LoadingScreen
+ * @see GifPanel
+ * @see ThemeObserver
+ * @author Marc YOUNAN
+ * @author Ouahid HOUAT
+ * @version 3.4
+ */
 public class HomeView extends JPanel implements Observable, ThemeObserver {
     private GifPanel gifPanel;
     private final List<Observer> observers = new ArrayList<>();

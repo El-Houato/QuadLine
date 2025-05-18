@@ -9,18 +9,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 /**
  * Utility class for managing JSON files using Jackson.
  * <p>
- * The <b>JSONFileManager</b> provides methods to read, write, and create JSON files,
- * as well as to manipulate nested keys using dot notation. It supports automatic creation
+ * The <b>JSONFileManager</b> provides methods to read, write, and create JSON
+ * files,
+ * as well as to manipulate nested keys using dot notation. It supports
+ * automatic creation
  * of intermediate keys and handles both maps and lists in the JSON structure.
  * </p>
  * <ul>
- *   <li>Read and write values using dot notation keys (e.g., "tile1.i").</li>
- *   <li>Automatically creates intermediate objects when writing.</li>
- *   <li>Handles both maps and lists in the JSON structure.</li>
- *   <li>Pretty-prints JSON when saving to file.</li>
+ * <li>Read and write values using dot notation keys (e.g., "tile1.i").</li>
+ * <li>Automatically creates intermediate objects when writing.</li>
+ * <li>Handles both maps and lists in the JSON structure.</li>
+ * <li>Pretty-prints JSON when saving to file.</li>
  * </ul>
  *
  * <h3>Usage Example:</h3>
+ * 
  * <pre>
  * JSONFileManager manager = new JSONFileManager("level.json");
  * manager.create();
@@ -202,7 +205,8 @@ public class JSONFileManager implements JSONFileManagerInterface {
     }
 
     /**
-     * Converts the given object (Map, List, String, or primitive) to a pretty-printed JSON string.
+     * Converts the given object (Map, List, String, or primitive) to a
+     * pretty-printed JSON string.
      *
      * @param obj         The object to convert.
      * @param indentLevel The indentation level for pretty-printing.

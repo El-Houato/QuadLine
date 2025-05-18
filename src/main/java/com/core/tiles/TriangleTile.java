@@ -16,11 +16,18 @@ import com.view.ui.ImageLoader;
  * The tile has 3 nodes and an orientation (either UP or DOWN), which affects
  * how its node offsets are calculated and positioned.
  *
- * <p>When executed, it triggers a {@code DIRECT_CLOCKWISE_ROTATION} action on the associated
- * {@link QuadLineGraph} and plays a rotation sound.</p>
+ * <p>
+ * When executed, it triggers a {@code DIRECT_CLOCKWISE_ROTATION} action on the
+ * associated
+ * {@link QuadLineGraph} and plays a rotation sound.
+ * </p>
  * 
- * <p>The triangle can bind its nodes with both {@code INDIRECT_CLOCKWISE_ROTATION} and
- * {@code DIRECT_CLOCKWISE_ROTATION} links to simulate a rotational behavior in the graph.</p>
+ * <p>
+ * The triangle can bind its nodes with both {@code INDIRECT_CLOCKWISE_ROTATION}
+ * and
+ * {@code DIRECT_CLOCKWISE_ROTATION} links to simulate a rotational behavior in
+ * the graph.
+ * </p>
  * 
  * @author YourName
  */
@@ -29,7 +36,7 @@ public class TriangleTile extends Tile {
     /**
      * Possible orientations for the triangle tile, determining its node layout.
      */
-    public enum Orientation { 
+    public enum Orientation {
         UP("UP"), DOWN("DOWN");
 
         private final String value;
@@ -55,7 +62,8 @@ public class TriangleTile extends Tile {
     private final Orientation orientation;
 
     /**
-     * Constructs a {@code TriangleTile} at a specific grid location with the given orientation.
+     * Constructs a {@code TriangleTile} at a specific grid location with the given
+     * orientation.
      *
      * @param i           the i-position (column index)
      * @param j           the j-position (row index)
@@ -77,7 +85,8 @@ public class TriangleTile extends Tile {
     }
 
     /**
-     * Binds the triangle's nodes in the graph using both direct and indirect rotation actions.
+     * Binds the triangle's nodes in the graph using both direct and indirect
+     * rotation actions.
      *
      * @param g the graph to bind nodes to
      */
@@ -107,20 +116,21 @@ public class TriangleTile extends Tile {
     }
 
     /**
-     * Returns the node positions relative to the tile's position based on orientation.
+     * Returns the node positions relative to the tile's position based on
+     * orientation.
      *
      * @return list of int arrays representing node offsets
      */
     public List<int[]> getNodeOffsets() {
         List<int[]> offsets = new ArrayList<>();
         if (orientation == Orientation.UP) {
-            offsets.add(new int[]{0, 0});   // bottom-left
-            offsets.add(new int[]{2, 0});   // bottom-right
-            offsets.add(new int[]{1, -2});  // top-center
+            offsets.add(new int[] { 0, 0 }); // bottom-left
+            offsets.add(new int[] { 2, 0 }); // bottom-right
+            offsets.add(new int[] { 1, -2 }); // top-center
         } else {
-            offsets.add(new int[]{1, 2});   // bottom-center
-            offsets.add(new int[]{2, 0});   // top-right
-            offsets.add(new int[]{0, 0});   // top-left
+            offsets.add(new int[] { 1, 2 }); // bottom-center
+            offsets.add(new int[] { 2, 0 }); // top-right
+            offsets.add(new int[] { 0, 0 }); // top-left
         }
         return offsets;
     }

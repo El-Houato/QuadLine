@@ -32,8 +32,9 @@ public class RotationTile extends Tile {
 
 	// Getters:
 	@Override
-	public String getType() { return this.type; }
-
+	public String getType() {
+		return this.type;
+	}
 
 	@Override
 	public ImageIcon getIcon() {
@@ -55,34 +56,32 @@ public class RotationTile extends Tile {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			// DirectionType : INDIRECT
 			g.bindNodes(
-				this.nodes.get(k % this.sides),
-				new GraphLabel(i, j,
-					this.directionType == DirectionType.DIRECT 
-					? GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION
-					: GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION
-				),
-				this.nodes.get((k + 1) % this.sides)
-			);
+					this.nodes.get(k % this.sides),
+					new GraphLabel(i, j,
+							this.directionType == DirectionType.DIRECT
+									? GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION
+									: GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION),
+					this.nodes.get((k + 1) % this.sides));
 
 			// DirectionType : DIRECT
 			g.bindNodes(
-				this.nodes.get((k + 1) % this.sides),
-				new GraphLabel(i, j,
-					this.directionType == DirectionType.DIRECT
-					? GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION
-					: GraphLabel.Action.INDIRECT_COUNTER_CLOCKWISE_ROTATION
-				),
-				this.nodes.get(k % this.sides)
-			);
+					this.nodes.get((k + 1) % this.sides),
+					new GraphLabel(i, j,
+							this.directionType == DirectionType.DIRECT
+									? GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION
+									: GraphLabel.Action.INDIRECT_COUNTER_CLOCKWISE_ROTATION),
+					this.nodes.get(k % this.sides));
 		}
 	}
 
 	@Override
 	public void execute(QuadLineGraph g) {
-		if(this.directionType == DirectionType.DIRECT) {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
+		if (this.directionType == DirectionType.DIRECT) {
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+					true);
 		} else {
-			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION), true);
+			g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2,
+					GraphLabel.Action.DIRECT_COUNTER_CLOCKWISE_ROTATION), true);
 		}
 		SoundManager.playSoundEffect(SoundEffect.ROTATION_SOUND_EFFECT);
 	}

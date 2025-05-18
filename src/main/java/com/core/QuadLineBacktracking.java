@@ -25,7 +25,6 @@ import javax.swing.tree.DefaultMutableTreeNode;
 // For JTree
 import javax.swing.*;
 
-
 public final class QuadLineBacktracking {
 	// Memoisation var
 	private final Map<String, ArrayList<GraphLabel>> memo = new ConcurrentHashMap<>();
@@ -58,7 +57,7 @@ public final class QuadLineBacktracking {
 		this.rootNode = new DefaultMutableTreeNode("Start (DOWN-LEFT on RIGHT side)");
 		this.treeModel = new DefaultTreeModel(rootNode);
 		this.tree = new JTree(treeModel);
-		
+
 		// showTreeWindow();
 	}
 
@@ -73,7 +72,8 @@ public final class QuadLineBacktracking {
 	}
 
 	// Synchronized
-	private ArrayList<GraphLabel> synchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
+	private ArrayList<GraphLabel> synchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth,
+			DefaultMutableTreeNode parentNode) {
 		ArrayList<GraphLabel> best = null;
 
 		final GraphLabel[] paths;
@@ -117,7 +117,8 @@ public final class QuadLineBacktracking {
 	}
 
 	// Asynchronized
-	private ArrayList<GraphLabel> asynchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
+	private ArrayList<GraphLabel> asynchronizedBacktrack(ArrayList<GraphLabel> currentPath, int depth,
+			DefaultMutableTreeNode parentNode) {
 		ArrayList<Callable<ArrayList<GraphLabel>>> tasks = new ArrayList<>();
 
 		final GraphLabel[] paths;
@@ -159,13 +160,14 @@ public final class QuadLineBacktracking {
 					solution = result.get();
 				} catch (InterruptedException e) {
 					// Restore interruption state
-					Thread.currentThread().interrupt(); 
+					Thread.currentThread().interrupt();
 					e.printStackTrace();
 				} catch (ExecutionException e) {
 					e.printStackTrace();
 				}
 
-				if (solution == null) continue;
+				if (solution == null)
+					continue;
 
 				// Synchronized to not override the best solution by a worse one
 				synchronized (this.lock) {
@@ -183,7 +185,7 @@ public final class QuadLineBacktracking {
 
 	/**
 	 * Implements backtracking algorithm to solve any level with the best solution.
-	 * The best solution is defined by its size. A shorter solution is better than 
+	 * The best solution is defined by its size. A shorter solution is better than
 	 * a longer one.
 	 * It also uses memoisation making research lighter in terms of calculus and
 	 * getPossibleMoves() method to search all the moves having an impact on the
@@ -199,8 +201,9 @@ public final class QuadLineBacktracking {
 	 * @since 2025-05-07
 	 * 
 	 * @see QuadLineGraph#getPossibleMoves()
-	*/
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth, DefaultMutableTreeNode parentNode) {
+	 */
+	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth,
+			DefaultMutableTreeNode parentNode) {
 		// Checks if the maximum depth recursion is reached
 		if (depth < 0) {
 			return null;
@@ -224,8 +227,8 @@ public final class QuadLineBacktracking {
 		// Skip redundant work
 
 		// if (memo.containsKey(key)) {
-		// 	ArrayList<GraphLabel> cached = memo.get(key);
-		// 	if (cached != null) return cached;
+		// ArrayList<GraphLabel> cached = memo.get(key);
+		// if (cached != null) return cached;
 		// }
 
 		// Synchronized because graph CANNOT be modified twice at same time
@@ -234,7 +237,7 @@ public final class QuadLineBacktracking {
 				int solutionSize = currentPath.size();
 
 				if (solutionSize < this.bestDepthSoFar.get()) {
-					// Synchronized to store the new best solution without 
+					// Synchronized to store the new best solution without
 					// overriding it with a worse one by concurrency
 					synchronized (lock) {
 						if (this.bestSolution == null || solutionSize < bestSolution.size()) {
@@ -247,19 +250,20 @@ public final class QuadLineBacktracking {
 				// Makes a copy to avoid the same object to be modified
 				ArrayList<GraphLabel> solution = new ArrayList<>(currentPath);
 				// if (key != null && solution != null) {
-				// 	memo.put(key, solution);
+				// memo.put(key, solution);
 				// }
 				return solution;
 			}
 		}
 
 		ArrayList<GraphLabel> best;
-		/* 7 is an arbitrary empirically choosen value (20 secs for level 7).
+		/*
+		 * 7 is an arbitrary empirically choosen value (20 secs for level 7).
 		 * At 8 we reach more than 2 minutes and 30 secs and from 6 to 2 we reach:
 		 * 30, 40, 50 and more than 2 minutes 30 secs...
 		 * So... 7 is the best !
-		*/
-		if (depth < 7) { 
+		 */
+		if (depth < 7) {
 			// Synchronized backtrack
 			best = this.synchronizedBacktrack(currentPath, depth, parentNode);
 		} else {
@@ -293,13 +297,15 @@ public final class QuadLineBacktracking {
 	 * @since 2025-05-07
 	 * 
 	 * @see Level#backtrack()
-	*/
+	 */
 	public GraphLabel[] solve(int depth) {
 		// this.isBacktrackingRunning = true;
 
-		if (this.graph.isValid()) return new GraphLabel[0];
+		if (this.graph.isValid())
+			return new GraphLabel[0];
 
-		if (depth < 1) return new GraphLabel[0];
+		if (depth < 1)
+			return new GraphLabel[0];
 
 		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth, this.rootNode);
 

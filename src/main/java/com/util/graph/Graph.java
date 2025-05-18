@@ -11,13 +11,13 @@ import java.util.HashMap;
  *
  * @author Maxence ABRILE
  * @since 2025-03-22
-*/
+ */
 public class Graph<T extends Node> {
 	protected ArrayList<T> nodes;
 
 	/**
 	 * Constructs an empty graph.
-	*/
+	 */
 	public Graph() {
 		this.nodes = new ArrayList<T>();
 	}
@@ -28,8 +28,8 @@ public class Graph<T extends Node> {
 	 * @return ArrayList of nodes
 	 * 
 	 * @author Maxence ABRILE
- 	 * @since 2025-03-22
-	*/
+	 * @since 2025-03-22
+	 */
 	public ArrayList<T> getNodes() {
 		return nodes;
 	}
@@ -41,12 +41,13 @@ public class Graph<T extends Node> {
 	 * @param j Y-coordinate of the node
 	 * 
 	 * @author Maxence ABRILE
- 	 * @since 2025-03-22
-	*/
+	 * @since 2025-03-22
+	 */
 	public void addNode(int i, int j) {
 		final T node = (T) new Node(i, j);
 
-		if (this.nodeExists(node)) return;
+		if (this.nodeExists(node))
+			return;
 
 		this.nodes.add(node);
 	}
@@ -58,9 +59,10 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void addNode(T node) {
-		if (this.nodeExists(node)) return;
+		if (this.nodeExists(node))
+			return;
 
 		this.nodes.add(node);
 	}
@@ -72,11 +74,12 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void addNodes(T... nodes) {
 		for (int i = 0; i < nodes.length; i++) {
-			if (this.nodeExists(nodes[i])) continue;
-			
+			if (this.nodeExists(nodes[i]))
+				continue;
+
 			this.nodes.add(nodes[i]);
 		}
 	}
@@ -88,7 +91,7 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void replaceNode(T newNode) {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			final T oldNode = this.nodes.get(k);
@@ -106,20 +109,21 @@ public class Graph<T extends Node> {
 				newNode.setPaths(paths);
 
 				// Replace old node by the new one
-				// if (newNode instanceof QuadLineGarageNode) this.nodes.set(k, (QuadLineGarageNode) newNode);
+				// if (newNode instanceof QuadLineGarageNode) this.nodes.set(k,
+				// (QuadLineGarageNode) newNode);
 				// if (newNode instanceof QuadLineNode)
 				this.nodes.set(k, newNode);
 
 				// this.nodes.set(k, newNode);
 
-
 				// Update references in connected nodes
 				for (GraphLabel path : paths.keySet()) {
 					// System.out.println(path.toString());
-					
+
 					if (!path.isDirectAction()) {
 						T back_cell = paths.get(path);
-						if (back_cell == null) continue;
+						if (back_cell == null)
+							continue;
 
 						back_cell.getPaths().put(path.getReversedAction(), newNode);
 					}
@@ -139,11 +143,11 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public Node getNodeByCoords(int i, int j) {
 		for (int k = 0; k < this.nodes.size(); k++) {
 			final T node = this.nodes.get(k);
-			
+
 			if (node.getCoords()[0] == i && node.getCoords()[1] == j) {
 				return node;
 			}
@@ -159,7 +163,7 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public ArrayList<T> getNodesByYAxis(int x) {
 		final ArrayList<T> nodes = new ArrayList<T>();
 
@@ -181,7 +185,7 @@ public class Graph<T extends Node> {
 	 *
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public ArrayList<T> getNodesByXAxis(int y) {
 		final ArrayList<T> nodes = new ArrayList<T>();
 
@@ -202,7 +206,7 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void removeNode(T node) {
 		this.nodes.remove(node);
 	}
@@ -210,13 +214,13 @@ public class Graph<T extends Node> {
 	/**
 	 * Creates a directed connection (edge) between two nodes.
 	 *
-	 * @param from The starting node
+	 * @param from  The starting node
 	 * @param label The label representing the edge
-	 * @param to The destination node
+	 * @param to    The destination node
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public void bindNodes(T from, GraphLabel label, T to) {
 		from.bind(label, to);
 	}
@@ -229,10 +233,11 @@ public class Graph<T extends Node> {
 	 * 
 	 * @author Maxence ABRILE
 	 * @since 2025-03-22
-	*/
+	 */
 	public boolean nodeExists(T node) {
 		for (int i = 0; i < this.nodes.size(); i++) {
-			if (this.nodes.get(i).equals(node)) return true;
+			if (this.nodes.get(i).equals(node))
+				return true;
 		}
 		return false;
 	}

@@ -60,7 +60,6 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
     private Map<String, Theme> availableThemes;
 
-
     // List of screen sizes
     private final ArrayList<Dimension> screenSizes = new ArrayList<>(
             List.of(

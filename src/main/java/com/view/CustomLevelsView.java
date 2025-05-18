@@ -19,9 +19,9 @@ import com.util.Observer;
 import com.view.components.CustomButton;
 
 /**
- * <h1>SurvivalModeView</h1>
+ * <h1>CustomLevelsView</h1>
  * <p>
- * The <b>SurvivalModeView</b> class represents the UI for the survival mode of
+ * The <b>CustomLevelsView</b> class represents the UI for the survival mode of
  * the game. It provides options for players to choose between different
  * survival modes, such as Tactical Mode and Blitz Mode.
  * </p>
@@ -37,26 +37,27 @@ import com.view.components.CustomButton;
  * <h2>Usage Example:</h2>
  * 
  * <pre>
- * SurvivalModeView survivalModeView = new SurvivalModeView();
+ * CustomLevelsView customLevelView = new CustomLevelsView();
  * JFrame frame = new JFrame();
- * frame.add(survivalModeView);
+ * frame.add(customLevelView);
  * frame.setSize(800, 600);
  * frame.setVisible(true);
  * </pre>
  * 
- * @author
- * @version 1.0
+ * @author Mohamed Ibrir
+ * @author Ouahid HOUAT
+ * @version 2.0
  */
-public class SurvivalModeView extends JPanel implements Observable {
+public class CustomLevelsView extends JPanel implements Observable {
 
     private final List<Observer> observers = new ArrayList<>();
     private JPanel centerPanel;
     private JScrollPane scrollPane;
 
     /**
-     * Constructs a new <b>SurvivalModeView</b> and initializes its components.
+     * Constructs a new <b>CustomLevelsView</b> and initializes its components.
      */
-    public SurvivalModeView() {
+    public CustomLevelsView() {
         this.setLayout(new BorderLayout());
 
         JLabel title = new JLabel("Survival Mode", JLabel.CENTER);
@@ -98,7 +99,8 @@ public class SurvivalModeView extends JPanel implements Observable {
     }
 
     /**
-     * Recharge la liste des niveaux disponibles depuis le dossier assets/levelfromeditor.
+     * Recharge la liste des niveaux disponibles depuis le dossier
+     * assets/levelfromeditor.
      * À appeler à chaque fois que la vue doit être affichée.
      */
     public void refreshLevelList() {

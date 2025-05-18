@@ -14,17 +14,24 @@ import javax.swing.JOptionPane;
 /**
  * <h1>LevelEditorController</h1>
  * <p>
- * The <b>LevelEditorController</b> class acts as the controller for the level editor module.
- * It manages the interactions between the LevelEditorView (GUI) and the LevelEditorModel (data and logic).
- * This controller listens to user actions from the view, updates the model accordingly,
- * and ensures that changes are reflected in the view and other parts of the application.
+ * The <b>LevelEditorController</b> class acts as the controller for the level
+ * editor module.
+ * It manages the interactions between the LevelEditorView (GUI) and the
+ * LevelEditorModel (data and logic).
+ * This controller listens to user actions from the view, updates the model
+ * accordingly,
+ * and ensures that changes are reflected in the view and other parts of the
+ * application.
  * </p>
  * <h2>Main Responsibilities:</h2>
  * <ul>
- *   <li>Handles tile selection, placement, rotation, and deletion events from the view</li>
- *   <li>Manages segment and garage toggling on tiles</li>
- *   <li>Handles saving of custom levels and updates the survival mode view when a new level is saved</li>
- *   <li>Implements the <code>Observer</code> interface to react to view events</li>
+ * <li>Handles tile selection, placement, rotation, and deletion events from the
+ * view</li>
+ * <li>Manages segment and garage toggling on tiles</li>
+ * <li>Handles saving of custom levels and updates the survival mode view when a
+ * new level is saved</li>
+ * <li>Implements the <code>Observer</code> interface to react to view
+ * events</li>
  * </ul>
  *
  * @author Maxence ABRILE
@@ -38,13 +45,15 @@ public class LevelEditorController implements Observer {
 	private GameEngine gameEngine;
 
 	/**
-     * Constructs a LevelEditorController that links the given model, view, and game engine.
-     * Registers itself as an observer of the view to handle user actions.
-     *
-     * @param model      The LevelEditorModel containing the level data and logic.
-     * @param view       The LevelEditorView providing the GUI for the editor.
-     * @param gameEngine The main GameEngine instance (used to update other views, etc.).
-     */
+	 * Constructs a LevelEditorController that links the given model, view, and game
+	 * engine.
+	 * Registers itself as an observer of the view to handle user actions.
+	 *
+	 * @param model      The LevelEditorModel containing the level data and logic.
+	 * @param view       The LevelEditorView providing the GUI for the editor.
+	 * @param gameEngine The main GameEngine instance (used to update other views,
+	 *                   etc.).
+	 */
 	public LevelEditorController(LevelEditorModel model, LevelEditorView view, GameEngine gameEngine) {
 		this.gameEngine = gameEngine;
 		this.model = model;
@@ -53,14 +62,16 @@ public class LevelEditorController implements Observer {
 	}
 
 	/**
-     * Handles notifications from the LevelEditorView.
-     * Processes user actions such as tile selection, placement, rotation, segment/garage toggling, and saving.
-     * Updates the model accordingly and refreshes the survival mode view when a new level is saved.
-     *
-     * @param o      The observable object (should be the LevelEditorView).
-     * @param arg    Optional argument (e.g., tile class or grid position).
-     * @param action The action string describing the user event.
-     */
+	 * Handles notifications from the LevelEditorView.
+	 * Processes user actions such as tile selection, placement, rotation,
+	 * segment/garage toggling, and saving.
+	 * Updates the model accordingly and refreshes the survival mode view when a new
+	 * level is saved.
+	 *
+	 * @param o      The observable object (should be the LevelEditorView).
+	 * @param arg    Optional argument (e.g., tile class or grid position).
+	 * @param action The action string describing the user event.
+	 */
 	@Override
 	public void update(Observable o, Object arg, String action) {
 		if (o instanceof LevelEditorView) {
@@ -76,10 +87,11 @@ public class LevelEditorController implements Observer {
 			if (action.equals("level-saved")) {
 				String fileName = JOptionPane.showInputDialog(null, "Level name:");
 
-				if (fileName == null) return; // If no names, abort
+				if (fileName == null)
+					return; // If no names, abort
 
 				this.model.saveLevel(fileName);
-                this.gameEngine.getSurvivalModeView().refreshLevelList(); //! Nouvelle ligne
+				this.gameEngine.getSurvivalModeView().refreshLevelList(); // ! Nouvelle ligne
 			}
 
 			if (arg instanceof int[]) {
@@ -115,19 +127,19 @@ public class LevelEditorController implements Observer {
 					this.model.toggleSegmentLeft(pos[0], pos[1]);
 				}
 
-				if(action.equals("toggle-garage-up")) {
+				if (action.equals("toggle-garage-up")) {
 					this.model.toggleGarageUp(pos[0], pos[1]);
 				}
 
-				if(action.equals("toggle-garage-right")) {
+				if (action.equals("toggle-garage-right")) {
 					this.model.toggleGarageRight(pos[0], pos[1]);
 				}
 
-				if(action.equals("toggle-garage-bottom")) {
+				if (action.equals("toggle-garage-bottom")) {
 					this.model.toggleGarageBottom(pos[0], pos[1]);
 				}
 
-				if(action.equals("toggle-garage-left")) {
+				if (action.equals("toggle-garage-left")) {
 					this.model.toggleGarageLeft(pos[0], pos[1]);
 				}
 

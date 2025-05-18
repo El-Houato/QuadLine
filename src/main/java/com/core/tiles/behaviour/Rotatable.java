@@ -4,6 +4,7 @@ import com.core.tiles.Tile;
 
 public interface Rotatable {
 	public Tile.Direction getDirection();
+
 	public void setDirection(Tile.Direction dir);
 
 	default void rotateRight() {

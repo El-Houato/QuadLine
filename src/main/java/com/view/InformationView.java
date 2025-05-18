@@ -386,7 +386,7 @@ public class InformationView extends JPanel implements Observable {
                 this.tilesPanel.add(createRow(
                                 "assets/image/tiles/FragileTile.png",
                                 "Fragile Tile",
-                                "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n 🟪 Magenta = 7 uses left \n 🟦 Blue = 6 uses left \n 🟦 Cyan = 5 uses left \n 🟩 Green = 4 uses left \n 🟨 Yellow = 3 uses left \n 🟧 Orange = 2 uses left \n 🟥 Red = 1 use left"));
+                                "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n Magenta = 7 uses left \n Blue = 6 uses left \n  Cyan = 5 uses left \n  Green = 4 uses left \n Yellow = 3 uses left \n Orange = 2 uses left \n Red = 1 use left"));
 
         }
 

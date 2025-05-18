@@ -5,18 +5,18 @@ import javax.swing.ImageIcon;
 
 public abstract class TileDecorator extends Tile {
     protected Tile decoratedTile;
-    
+
     public TileDecorator(Tile tile) {
         super(tile.getIPos(), tile.getJPos(), tile.sides);
         this.decoratedTile = tile;
         this.nodes = tile.getNodes();
     }
-    
+
     @Override
     public String getType() {
         return this.decoratedTile.getType();
     }
-    
+
     @Override
     public ImageIcon getIcon() {
         ImageIcon icon = decoratedTile.getIcon();
@@ -24,15 +24,15 @@ public abstract class TileDecorator extends Tile {
     }
 
     @Override
-    public void setType(String t){
+    public void setType(String t) {
         this.decoratedTile.setType(t);
     }
-    
+
     @Override
     public void bind(QuadLineGraph g) {
         this.decoratedTile.bind(g);
     }
-    
+
     @Override
     public void execute(QuadLineGraph g) {
         this.decoratedTile.execute(g);

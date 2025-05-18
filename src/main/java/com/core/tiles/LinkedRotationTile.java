@@ -4,35 +4,46 @@ import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
 
 /**
- * A specialized tile that, when executed, performs a rotation on itself and a linked tile.
- * The rotation is applied through indirect and direct graph bindings to simulate rotational behavior
- * between connected nodes. This tile type is useful for creating dynamic interactions in a grid-based
+ * A specialized tile that, when executed, performs a rotation on itself and a
+ * linked tile.
+ * The rotation is applied through indirect and direct graph bindings to
+ * simulate rotational behavior
+ * between connected nodes. This tile type is useful for creating dynamic
+ * interactions in a grid-based
  * system where one tile’s action affects another.
  * 
- * <p>When bound to a graph, this tile establishes bi-directional rotation links (both direct and indirect)
- * between its nodes. If another tile is linked via {@code linkedTile}, the same type of links will be 
- * established for that tile as well.</p>
+ * <p>
+ * When bound to a graph, this tile establishes bi-directional rotation links
+ * (both direct and indirect)
+ * between its nodes. If another tile is linked via {@code linkedTile}, the same
+ * type of links will be
+ * established for that tile as well.
+ * </p>
  * 
- * <p>Executing this tile causes it to trigger a {@code DIRECT_ROTATION} action on both itself and the 
- * linked tile (if any), allowing for synchronized behavior.</p>
+ * <p>
+ * Executing this tile causes it to trigger a {@code DIRECT_ROTATION} action on
+ * both itself and the
+ * linked tile (if any), allowing for synchronized behavior.
+ * </p>
  * 
  * @author Marc Younan
  */
 public class LinkedRotationTile extends Tile {
-    
+
     /**
      * A reference to another tile that should be rotated in sync with this tile.
      */
     private Tile linkedTile;
 
     /**
-     * Constructs a {@code LinkedRotationTile} with the specified position, number of sides,
+     * Constructs a {@code LinkedRotationTile} with the specified position, number
+     * of sides,
      * and a tile to link to for simultaneous rotation.
      *
-     * @param i the i-position in the grid
-     * @param j the j-position in the grid
+     * @param i     the i-position in the grid
+     * @param j     the j-position in the grid
      * @param sides the number of sides (nodes) for this tile
-     * @param t the tile to link for rotation
+     * @param t     the tile to link for rotation
      */
     public LinkedRotationTile(int i, int j, int sides, Tile t) {
         super(i, j, sides);
@@ -54,7 +65,7 @@ public class LinkedRotationTile extends Tile {
     }
 
     /**
-     * Binds this tile (and the linked tile, if present) to the provided graph using 
+     * Binds this tile (and the linked tile, if present) to the provided graph using
      * rotation-related actions. Each pair of adjacent nodes is linked with both
      * {@code DIRECT_ROTATION} and {@code INDIRECT_ROTATION} actions.
      *
@@ -67,16 +78,14 @@ public class LinkedRotationTile extends Tile {
 
         for (int k = 0; k < this.nodes.size(); k++) {
             g.bindNodes(
-                this.nodes.get(k % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
-                this.nodes.get((k + 1) % this.sides)
-            );
+                    this.nodes.get(k % this.sides),
+                    new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
+                    this.nodes.get((k + 1) % this.sides));
 
             g.bindNodes(
-                this.nodes.get((k + 1) % this.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
-                this.nodes.get(k % this.sides)
-            );
+                    this.nodes.get((k + 1) % this.sides),
+                    new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+                    this.nodes.get(k % this.sides));
         }
 
         if (linkedTile != null) {
@@ -89,38 +98,39 @@ public class LinkedRotationTile extends Tile {
      *
      * @param g the graph to bind to
      */
-    private void bindLinkedTile(QuadLineGraph g){
+    private void bindLinkedTile(QuadLineGraph g) {
         final int i = linkedTile.pos[0] * 2;
         final int j = linkedTile.pos[1] * 2;
         for (int k = 0; k < linkedTile.nodes.size(); k++) {
             g.bindNodes(
-                linkedTile.nodes.get(k % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
-                linkedTile.nodes.get((k + 1) % linkedTile.sides)
-            );
+                    linkedTile.nodes.get(k % linkedTile.sides),
+                    new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
+                    linkedTile.nodes.get((k + 1) % linkedTile.sides));
 
             g.bindNodes(
-                linkedTile.nodes.get((k + 1) % linkedTile.sides),
-                new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
-                linkedTile.nodes.get(k % linkedTile.sides)
-            );
+                    linkedTile.nodes.get((k + 1) % linkedTile.sides),
+                    new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
+                    linkedTile.nodes.get(k % linkedTile.sides));
         }
     }
 
     /**
-     * Executes a {@code DIRECT_ROTATION} action on this tile and the linked tile (if one exists).
+     * Executes a {@code DIRECT_ROTATION} action on this tile and the linked tile
+     * (if one exists).
      * This allows coordinated rotation effects in the graph.
      *
      * @param g the graph where the rotation is executed
      */
     @Override
     public void execute(QuadLineGraph g) {
-        final GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION);
+        final GraphLabel actionLabel = new GraphLabel(this.pos[0] * 2, this.pos[1] * 2,
+                GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION);
         g.execute(actionLabel, true);
 
         if (linkedTile != null) {
-            g.execute(new GraphLabel(linkedTile.pos[0]*2, linkedTile.pos[1] * 2, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
-            
+            g.execute(new GraphLabel(linkedTile.pos[0] * 2, linkedTile.pos[1] * 2,
+                    GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
+
         }
     }
 }

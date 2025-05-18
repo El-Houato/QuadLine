@@ -14,17 +14,22 @@ import com.core.graph.*;
 /**
  * Represents a weak translation tile in the game grid.
  * <p>
- * A <b>WeakTranslationTile</b> is a special tile that, when activated, applies a weak translation
- * action to the segments in the grid. The direction of the translation is determined by the
+ * A <b>WeakTranslationTile</b> is a special tile that, when activated, applies
+ * a weak translation
+ * action to the segments in the grid. The direction of the translation is
+ * determined by the
  * {@link Tile.Direction} provided at construction (UP, DOWN, LEFT, RIGHT).
  * </p>
  * <ul>
- *   <li>Each direction determines how the tile binds its nodes to the graph and how the translation propagates.</li>
- *   <li>The tile can be drawn with a specific icon depending on its direction.</li>
- *   <li>When executed, the tile triggers a weak translation action.</li>
+ * <li>Each direction determines how the tile binds its nodes to the graph and
+ * how the translation propagates.</li>
+ * <li>The tile can be drawn with a specific icon depending on its
+ * direction.</li>
+ * <li>When executed, the tile triggers a weak translation action.</li>
  * </ul>
  * 
  * <h3>Usage Example:</h3>
+ * 
  * <pre>
  * WeakTranslationTile tile = new WeakTranslationTile(2, 3, 4, Tile.Direction.LEFT);
  * tile.execute(graph);
@@ -32,11 +37,15 @@ import com.core.graph.*;
  * 
  * <h3>Methods:</h3>
  * <ul>
- *   <li>{@link #getDirection()} : Returns the direction of the tile.</li>
- *   <li>{@link #getType()} : Returns a string representing the type and direction of the tile.</li>
- *   <li>{@link #getIcon()} : Returns the icon associated with the tile's direction.</li>
- *   <li>{@link #bind(QuadLineGraph)} : Binds the tile's nodes to the graph according to its direction.</li>
- *   <li>{@link #execute(QuadLineGraph)} : Executes the weak translation action.</li>
+ * <li>{@link #getDirection()} : Returns the direction of the tile.</li>
+ * <li>{@link #getType()} : Returns a string representing the type and direction
+ * of the tile.</li>
+ * <li>{@link #getIcon()} : Returns the icon associated with the tile's
+ * direction.</li>
+ * <li>{@link #bind(QuadLineGraph)} : Binds the tile's nodes to the graph
+ * according to its direction.</li>
+ * <li>{@link #execute(QuadLineGraph)} : Executes the weak translation
+ * action.</li>
  * </ul>
  * 
  * @author Maxence ABRILE
@@ -44,7 +53,7 @@ import com.core.graph.*;
  * @since 2025-03-22
  */
 public class WeakTranslationTile extends Tile implements Rotatable {
-    private Tile.Direction direction;
+	private Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
 
 	public WeakTranslationTile(int i, int j, int sides, Direction dir) {
@@ -56,7 +65,7 @@ public class WeakTranslationTile extends Tile implements Rotatable {
 	public WeakTranslationTile(int i, int j, int sides) {
 		this(i, j, sides, Tile.Direction.RIGHT);
 	}
-    
+
 	public Tile.Direction getDirection() {
 		return this.direction;
 	}
@@ -86,12 +95,12 @@ public class WeakTranslationTile extends Tile implements Rotatable {
 		return ImageLoader.getImage(getType());
 	}
 
-    // Setters
+	// Setters
 	public void setDirection(Tile.Direction dir) {
 		this.direction = dir;
 	}
 
-    @Override
+	@Override
 	public void bind(QuadLineGraph g) {
 
 		final int i = this.pos[0] * 2;

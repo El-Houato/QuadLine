@@ -69,7 +69,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
     private BufferedImage navBarBackground;
 
-    private JPanel navContainer ;
+    private JPanel navContainer;
 
     public NavigationView() {
         setLayout(new BorderLayout());
@@ -90,7 +90,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
                 super.paintComponent(g);
                 if (navBarBackground != null) {
                     g.drawImage(navBarBackground, 0, 0, getWidth(), getHeight(), this);
-                } 
+                }
             }
         };
         navContainer.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
@@ -112,36 +112,30 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
         // Initialize buttons
         homeButton = createButton(
-            "assets/image/buttons/HomeButton.svg",
-            GameState.TITLE_SCREEN,
-            handCursorAdapter
-        );
+                "assets/image/buttons/HomeButton.svg",
+                GameState.TITLE_SCREEN,
+                handCursorAdapter);
         storyModeButton = createButton(
-            "assets/image/buttons/StoryButton.svg",
-            GameState.STORY_MODE,
-            handCursorAdapter
-        );
+                "assets/image/buttons/StoryButton.svg",
+                GameState.STORY_MODE,
+                handCursorAdapter);
         challengeModeButton = createButton(
-            "assets/image/buttons/TrialButton.svg",
-            GameState.CHALLENGE_MODE,
-            handCursorAdapter
-        );
+                "assets/image/buttons/TrialButton.svg",
+                GameState.CHALLENGE_MODE,
+                handCursorAdapter);
         survivalModeButton = createButton(
-            "assets/image/buttons/RushButton.svg",
-            GameState.SURVIVAL_MODE,
-            handCursorAdapter
-        );
+                "assets/image/buttons/RushButton.svg",
+                GameState.SURVIVAL_MODE,
+                handCursorAdapter);
         settingsButton = createButton(
-            "assets/image/buttons/SettingsButton.svg",
-            GameState.SETTINGS_STATE,
-            handCursorAdapter
-        );
+                "assets/image/buttons/SettingsButton.svg",
+                GameState.SETTINGS_STATE,
+                handCursorAdapter);
 
         levelEditorButton = createButton(
-            "assets/image/buttons/CreativeButton.svg",
-            GameState.LEVEL_EDITOR_MODE,
-            handCursorAdapter
-        );
+                "assets/image/buttons/CreativeButton.svg",
+                GameState.LEVEL_EDITOR_MODE,
+                handCursorAdapter);
 
         // Button panel
         JPanel buttonPanel = new JPanel(new GridBagLayout());
@@ -220,13 +214,14 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
             e.printStackTrace();
         }
     }
+
     private class HoverWrapper extends JPanel {
         private int offsetY = 0;
 
         public HoverWrapper(SVGButton button) {
             setLayout(new BorderLayout());
             setOpaque(false);
-        
+
             add(button, BorderLayout.CENTER);
 
             // Hover animation

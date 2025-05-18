@@ -49,7 +49,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			level.saveState();
 		}
 
-		if (this.isLevelSolved() && label.isDirectAction()) return;
+		if (this.isLevelSolved() && label.isDirectAction())
+			return;
 
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
@@ -118,7 +119,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	public boolean isValid() {
 		for (QuadLineNode node : this.nodes) {
 
-			if (!node.isValid()) return false;
+			if (!node.isValid())
+				return false;
 		}
 
 		return true;
@@ -160,7 +162,7 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * - Rotation
 	 * - ...
 	 * 
-	 * So, we'll get every move a segment can do or more 
+	 * So, we'll get every move a segment can do or more
 	 * precisley, every position where a segment can be
 	 * thrown by its node.
 	 * Moreover, for some Duplicate State Pruning optimisation
@@ -173,9 +175,9 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public GraphLabel[] getPossibleMoves(ArrayList<GraphLabel> currentPath) {
-		boolean[][] isTranslationDirectionPresent = new boolean[][]{
-			{false, false, false, false}, 	// Weak (TOP, RIGHT, BOTTOM, LEFT)
-			{false, false, false, false}  	// Strong (TOP, RIGHT, BOTTOM, LEFT)
+		boolean[][] isTranslationDirectionPresent = new boolean[][] {
+				{ false, false, false, false }, // Weak (TOP, RIGHT, BOTTOM, LEFT)
+				{ false, false, false, false } // Strong (TOP, RIGHT, BOTTOM, LEFT)
 		};
 
 		for (GraphLabel action : currentPath) {
@@ -185,17 +187,19 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		Set<GraphLabel> paths = new HashSet<>();
 
 		for (QuadLineNode node : this.nodes) {
-			if (!node.hasContent()) continue;
+			if (!node.hasContent())
+				continue;
 
 			for (GraphLabel label : node.getPathKeys()) {
-				if (!label.isDirectAction()) continue;
+				if (!label.isDirectAction())
+					continue;
 
 				if (label.isStrongTranslation() || label.isWeakTranslation()) {
 					int strongWeakIndex = label.isStrongTranslation() ? 1 : 0;
 					int tabIndex = -1;
 
 					switch (processTranslationDirection(node.getIPos(), node.getJPos(), label)) {
-						case UP   : {
+						case UP: {
 							tabIndex = 0;
 							break;
 						}
@@ -203,19 +207,20 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 							tabIndex = 1;
 							break;
 						}
-						case DOWN : {
+						case DOWN: {
 							tabIndex = 2;
 							break;
 						}
-						case LEFT : {
+						case LEFT: {
 							tabIndex = 3;
 							break;
 						}
-						default   : {
+						default: {
 							tabIndex = -1;
 							break;
 						}
-					};
+					}
+					;
 
 					if (tabIndex != -1 && !isTranslationDirectionPresent[strongWeakIndex][tabIndex]) {
 						paths.add(label);
@@ -236,7 +241,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return paths.toArray(GraphLabel[]::new);
 	}
 
-
 	public Tile.Direction processTranslationDirection(final int startI, final int startJ, final GraphLabel label) {
 		// i = line = Y ; j = column = X
 		final int x0 = startJ;
@@ -245,14 +249,17 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		final int x1 = label.getCoords()[0]; // column
 		final int y1 = label.getCoords()[1]; // line
 
-		if (x0 < x1) return Tile.Direction.RIGHT;
-		if (x0 > x1) return Tile.Direction.LEFT;
-		if (y0 < y1) return Tile.Direction.DOWN;
-		if (y0 > y1) return Tile.Direction.UP;
+		if (x0 < x1)
+			return Tile.Direction.RIGHT;
+		if (x0 > x1)
+			return Tile.Direction.LEFT;
+		if (y0 < y1)
+			return Tile.Direction.DOWN;
+		if (y0 > y1)
+			return Tile.Direction.UP;
 
 		return null;
 	}
-
 
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");

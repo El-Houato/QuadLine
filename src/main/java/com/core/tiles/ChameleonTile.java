@@ -220,7 +220,7 @@ public class ChameleonTile extends Tile {
             ChameleonTile otherChameleonTile = (ChameleonTile) other;
             this.currentState = otherChameleonTile.currentState;
             this.currentTile = otherChameleonTile.currentTile;
-            
+
         }
     }
 }

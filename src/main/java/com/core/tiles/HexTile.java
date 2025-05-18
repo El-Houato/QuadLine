@@ -41,12 +41,12 @@ public class HexTile extends Tile {
     @Override
     public List<int[]> getNodeOffsets() {
         List<int[]> offsets = new ArrayList<>();
-        offsets.add(new int[]{-1, -1}); // 0: Top-Left
-        offsets.add(new int[]{1, -1});  // 1: Top-Right
-        offsets.add(new int[]{2, 0});   // 2: Right
-        offsets.add(new int[]{1, 1});   // 3: Bottom-Right
-        offsets.add(new int[]{-1, 1});  // 4: Bottom-Left
-        offsets.add(new int[]{-2, 0});  // 5: Left
+        offsets.add(new int[] { -1, -1 }); // 0: Top-Left
+        offsets.add(new int[] { 1, -1 }); // 1: Top-Right
+        offsets.add(new int[] { 2, 0 }); // 2: Right
+        offsets.add(new int[] { 1, 1 }); // 3: Bottom-Right
+        offsets.add(new int[] { -1, 1 }); // 4: Bottom-Left
+        offsets.add(new int[] { -2, 0 }); // 5: Left
         return offsets;
     }
 
@@ -64,8 +64,8 @@ public class HexTile extends Tile {
             QuadLineNode toCW = this.nodes.get((k + 1) % 6);
             QuadLineNode toACW = this.nodes.get((k + 5) % 6);
 
-            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION), toCW);  // CW
-            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), toACW);   // ACW
+            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION), toCW); // CW
+            g.bindNodes(from, new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), toACW); // ACW
         }
     }
 

@@ -23,7 +23,7 @@ public class ImageLoader {
         images.put("HEX", new ImageIcon("assets/image/tiles/HEX.png"));
         images.put("LINKED_ROTATION", new ImageIcon("assets/image/tiles/LINKED_ROTATION.png"));
     }
-    
+
     public static ImageIcon getImage(String type) {
         return images.getOrDefault(type, null);
     }

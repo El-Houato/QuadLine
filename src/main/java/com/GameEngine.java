@@ -6,7 +6,6 @@ import com.util.*;
 import com.util.theme.*;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.Level;
 import com.model.*;
 import com.view.*;
 import com.controller.*;
@@ -38,11 +37,11 @@ public class GameEngine implements Observer {
     private LevelEditorModel levelEditorModel;
 
     // private InGameMenuBarView menuBarView;
-    
+
     private HomeView homeView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
-    private SurvivalModeView survivalModeView;
+    private CustomLevelsView customLevelView;
     private NavigationView navigationView;
     private SettingsView settingsView;
     private LevelEditorView levelEditorView;
@@ -95,13 +94,13 @@ public class GameEngine implements Observer {
     private void instanciateAllViews() {
         this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
-        this.survivalModeView = new SurvivalModeView();
+        this.customLevelView = new CustomLevelsView();
         this.settingsView = new SettingsView(this.sceneManager, this.themeManager);
         this.homeView = this.sceneManager.getHomeView();
         this.informationView = new InformationView();
         this.levelEditorView = new LevelEditorView(this.levelEditorModel);
         this.navigationView = new NavigationView();
-        
+
         this.navigationView.setVisible(false);
         this.gameView = new GameView();
     }
@@ -109,7 +108,7 @@ public class GameEngine implements Observer {
     private void addAllPanels() {
         this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
-        this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
+        this.sceneManager.addToMainPanel(this.customLevelView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
         this.sceneManager.addToMainPanel(this.levelEditorView, GameState.LEVEL_EDITOR_MODE.toString());
@@ -135,7 +134,7 @@ public class GameEngine implements Observer {
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
-        this.survivalModeView.addObserver(this.menuController);
+        this.customLevelView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
         this.informationView.addObserver(this.menuController);
         this.navigationView.addObserver(this.menuController);
@@ -191,8 +190,8 @@ public class GameEngine implements Observer {
         return challengeModeView;
     }
 
-    public SurvivalModeView getSurvivalModeView() {
-        return survivalModeView;
+    public CustomLevelsView getSurvivalModeView() {
+        return customLevelView;
     }
 
     public MenuController getMenuController() {
