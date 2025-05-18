@@ -53,7 +53,7 @@ public class GameController implements Observer, Observable {
         if (action.equals("GAME_WON")) {
             this.menuController.showVictoryPopup();
 
-            // TODO : Vider les piles de l'UndoRedo
+            
             // this.gameEngine.getLevel().emptyRedo();
             // this.gameEngine.getLevel().emptyUndo();
         }

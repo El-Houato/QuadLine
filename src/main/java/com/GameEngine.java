@@ -51,6 +51,8 @@ public class GameEngine implements Observer {
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
+
+    @SuppressWarnings("unused")
     private LevelEditorController levelEditorController;
 
     private ThemeManager themeManager;

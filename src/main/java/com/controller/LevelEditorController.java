@@ -72,6 +72,7 @@ public class LevelEditorController implements Observer {
 	 * @param arg    Optional argument (e.g., tile class or grid position).
 	 * @param action The action string describing the user event.
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public void update(Observable o, Object arg, String action) {
 		if (o instanceof LevelEditorView) {

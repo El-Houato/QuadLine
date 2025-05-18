@@ -305,7 +305,7 @@ public class Level implements Observable, Verbose {
 			if (tileType == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-			int nbSides = tileType.equals("triangle") ? 3 : 4; // TODO : a readapter pour les hexagonales
+			int nbSides = tileType.equals("triangle") ? 3 : 4;
 			// Stock the value of "isGarage" wich is the first element and "isLocked" wich
 			// is the second element.
 			boolean sides[][] = new boolean[nbSides][3];
@@ -351,7 +351,18 @@ public class Level implements Observable, Verbose {
 	 * @return true if the property is set to true for the side, false otherwise.
 	 */
 	private boolean checkSideProperty(JSONFileManager reader, String baseKey, int index, String propertyKey) {
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		Object sidesObj = reader.read(baseKey + ".sides");
+		List<Map<String, Object>> sides = null;
+		if (sidesObj instanceof List<?>) {
+			sides = new ArrayList<>();
+			for (Object item : (List<?>) sidesObj) {
+				if (item instanceof Map<?, ?>) {
+					@SuppressWarnings("unchecked")
+					Map<String, Object> side = (Map<String, Object>) item;
+					sides.add(side);
+				}
+			}
+		}
 
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);
@@ -377,7 +388,18 @@ public class Level implements Observable, Verbose {
 	 * @return The segment type as an integer, or 0 if not specified.
 	 */
 	private int GarageType(JSONFileManager reader, String baseKey, int index) {
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		Object sidesObj = reader.read(baseKey + ".sides");
+		List<Map<String, Object>> sides = null;
+		if (sidesObj instanceof List<?>) {
+			sides = new ArrayList<>();
+			for (Object item : (List<?>) sidesObj) {
+				if (item instanceof Map<?, ?>) {
+					@SuppressWarnings("unchecked")
+					Map<String, Object> side = (Map<String, Object>) item;
+					sides.add(side);
+				}
+			}
+		}
 
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);

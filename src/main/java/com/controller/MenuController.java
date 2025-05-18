@@ -211,8 +211,6 @@ public class MenuController implements Observer, Observable {
             }
         }
 
-        // ! REVOIR
-        // TODO: Refaire fonctionner les boutons undo Redo
         // if (action.equals("UPDATE_MOVE")) {
         // if (arg instanceof JButton) {
         // JButton button = (JButton) arg;
@@ -226,8 +224,7 @@ public class MenuController implements Observer, Observable {
         // this.gameEngine.getLevelDisplay().repaint();
         // }
         // }
-        // ! REVOIR
-        // TODO: Refaire fonctionner l'affichage du temps
+        
         // if (action.equals("TIME_UPDATED")) {
         // if (this.gameEngine.getLevelDisplay().getMenuBar() != null) {
         // this.gameEngine.getLevelDisplay().getMenuBar().updateTimeLabel();
