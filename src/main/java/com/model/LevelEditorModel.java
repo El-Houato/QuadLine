@@ -29,11 +29,6 @@ public class LevelEditorModel implements Observable {
 		this.level = new Level(this.size);
 	}
 
-	public LevelEditorModel(int levelNumber) {
-		this.level = new Level(this.size);
-		this.level.createLevel(levelNumber);
-	}
-
 	// Getters
 	public int getSize() { return this.size; }
 	

@@ -154,7 +154,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 										g2d,
 										k,
 										offsetX,
-										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2)+8,
+										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) + 8,
 										edges[k],
 										tileSize,
 										((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
@@ -167,7 +167,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 									g2d,
 									k,
 									offsetX,
-									(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2)+8,
+									(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) + 8,
 									edges[k],
 									LevelEditorView.this.tileSize,
 									edges[k].getCurrentContent()

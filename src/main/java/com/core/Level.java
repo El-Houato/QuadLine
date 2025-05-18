@@ -40,13 +40,14 @@ import javax.swing.Timer;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
-	private int levelNumber;
+	private String levelName;
 	private final Deque<LevelState> undo = new ArrayDeque<>();
 	private final Deque<LevelState> redo = new ArrayDeque<>();
 
 	private int[] hintTile;
 
 	private boolean isBacktrackingRunning = false;
+	private boolean isEditorLevel = false;
 
 	// Timer properties
 	private long elapsedTime;
@@ -108,8 +109,8 @@ public class Level implements Observable, Verbose {
 	// 	this.redo = redo;
 	// }
 
-	public int getLevelNumber() {
-		return this.levelNumber;
+	public String getLevelName() {
+		return this.levelName;
 	}
 
 	/**
@@ -219,9 +220,10 @@ public class Level implements Observable, Verbose {
 		this.graph.replaceNode(newNode);
 	}
 
-	public void createLevel(int levelNumber) {
-		this.levelNumber = levelNumber;
-		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+	public void createLevel(String name) {
+		this.levelName = name;
+		this.isEditorLevel = false;
+		JSONFileManager reader = new JSONFileManager("assets/level/" + name);
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
@@ -229,9 +231,21 @@ public class Level implements Observable, Verbose {
 
 		this.bindTiles();
 
-		System.out.println("Level created");
+		//this.displaySolution(this.solve(15));
+	}
 
-		this.displaySolution(this.solve(15));
+	public void createLevelEditor(String name) {
+		this.levelName = name;
+		this.isEditorLevel = true;
+		JSONFileManager reader = new JSONFileManager("assets/levelfromeditor/" + name);
+
+		loadTiles(reader);
+		linkRotationTiles(reader);
+		loadSegments(reader);
+
+		this.bindTiles();
+
+		//this.displaySolution(this.solve(15));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
@@ -389,6 +403,7 @@ public class Level implements Observable, Verbose {
 	public void execute(int y, int x) {
 		if (x >= this.tiles.length || y >= this.tiles.length) return;
 		if (x < 0 || y < 0) return;
+		if (this.tiles[y][x] == null) return; //! Nouvelle vérification
 
 		this.tiles[y][x].execute(this.graph);
 
@@ -526,12 +541,18 @@ public class Level implements Observable, Verbose {
 	public void resetLevel() {
 		this.tiles = new Tile[getSize()][getSize()];
 		this.graph = new QuadLineGraph(this);
+
 		// this.undo.clear();
 		// this.redo.clear();
+
 		this.elapsedTime = 0;
 		this.timer.restart();
-		createLevel(this.levelNumber);
-		notifyObservers(this, null, "LEVEL_RESET");
+
+		if (isEditorLevel) {
+			notifyObservers(this, null, "LEVEL_EDITOR_RESET");
+		} else {
+			notifyObservers(this, null, "LEVEL_RESET");
+		}
 	}
 
 	public void save(String fileName, Tile[][] tiles) {

@@ -6,16 +6,19 @@ import com.util.Observable;
 
 import com.model.LevelEditorModel;
 import com.view.LevelEditorView;
-
+import com.GameEngine;
 import com.core.tiles.*;
 
 import javax.swing.JOptionPane;
 
 public class LevelEditorController implements Observer {
+
 	private LevelEditorModel model;
 	private LevelEditorView view;
+	private GameEngine gameEngine;
 
-	public LevelEditorController(LevelEditorModel model, LevelEditorView view) {
+	public LevelEditorController(LevelEditorModel model, LevelEditorView view, GameEngine gameEngine) {
+		this.gameEngine = gameEngine;
 		this.model = model;
 		this.view = view;
 		this.view.addObserver(this);
@@ -39,6 +42,7 @@ public class LevelEditorController implements Observer {
 				if (fileName == null) return; // If no names, abort
 
 				this.model.saveLevel(fileName);
+                this.gameEngine.getSurvivalModeView().refreshLevelList(); //! Nouvelle ligne
 			}
 
 			if (arg instanceof int[]) {

@@ -42,6 +42,14 @@ public class GameModel implements Observer, Observable, Verbose {
 		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
 	}
 
+	public void loadLevelEditor(String name) {
+		this.currentLevel = LevelManager.loadLevelEditor(name);
+		if (this.currentLevel != null) {
+			this.currentLevel.addObserver(this);
+		}
+		notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
+	}
+
 	public void notifyWin() {
 		SoundManager.stop();
 		SoundManager.playSoundEffect(SoundEffect.WIN_SOUND_EFFECT);
@@ -78,6 +86,11 @@ public class GameModel implements Observer, Observable, Verbose {
 			this.currentLevel = LevelManager.reloadCurrentLevel();
 			this.notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
 		}
+
+		if (action.equals("LEVEL_EDITOR_RESET")) {
+			this.currentLevel = LevelManager.reloadCurrentLevelEditor();
+			this.notifyObservers(this, this.currentLevel, "LOAD_LEVEL");
+    	}
 
 		// if (action.equals("UPDATE_MOVE")) {
 		// this.notifyObservers(this, null, "UPDATE_MOVE");
