@@ -4,8 +4,49 @@ import com.core.tiles.*;
 
 import javax.swing.*;
 import java.awt.*;
-
+/**
+ * Utility class for rendering tiles in the game grid.
+ * <p>
+ * The <b>TileComponent</b> provides static methods to draw different types of tiles,
+ * including fragile tiles and triangle tiles, with appropriate colors and icons.
+ * It also handles resizing icons to fit within a tile and drawing custom shapes.
+ * </p>
+ * <ul>
+ *   <li>Draws tiles with their icons and special backgrounds (e.g., fragile tiles).</li>
+ *   <li>Draws triangle tiles with orientation-aware polygons.</li>
+ *   <li>Resizes icons to fit within the tile area.</li>
+ *   <li>Provides color logic for fragile tiles based on their remaining uses.</li>
+ * </ul>
+ *
+ * <h3>Usage Example:</h3>
+ * <pre>
+ * TileComponent.paintComponent(g2d, x, y, tileSize, tile);
+ * </pre>
+ *
+ * <h3>Methods:</h3>
+ * <ul>
+ *   <li>{@link #paintComponent(Graphics2D, int, int, int, Tile)} : Draws the tile at the specified position.</li>
+ *   <li>{@link #resizeImageIcon(ImageIcon, int, int)} : Resizes an icon to fit within the tile.</li>
+ *   <li>{@link #FragileTileColor(FragileTile)} : Returns the color for a fragile tile based on its uses left.</li>
+ *   <li>{@link #drawTriangle(Graphics2D, int, int, int, TriangleTile)} : Draws a triangle tile with the correct orientation.</li>
+ * </ul>
+ * @author Maxence ABRILE
+ * @author Mohamed IBRIR
+ * @author Sarah El MAHBOUB
+ * 
+ */
 public class TileComponent {
+
+	/**
+     * Draws the given tile at the specified position and size.
+     * Handles special rendering for fragile and triangle tiles, and draws the tile's icon.
+     *
+     * @param g2d      The graphics context.
+     * @param coordX   The X coordinate of the tile's top-left corner.
+     * @param coordY   The Y coordinate of the tile's top-left corner.
+     * @param tileSize The size of the tile (width and height).
+     * @param tile     The tile to draw.
+     */
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
 	    g2d.setStroke(new BasicStroke(2));
 	    g2d.drawRect(coordX, coordY, tileSize, tileSize);
@@ -41,6 +82,14 @@ public class TileComponent {
 	    );
 	}
 
+	/**
+     * Resizes the given ImageIcon to fit within the specified cell width and height.
+     *
+     * @param icon      The icon to resize.
+     * @param cellWidth The width of the cell.
+     * @param cellHeight The height of the cell.
+     * @return The resized ImageIcon, or the original if resizing is not possible.
+     */
 	private static ImageIcon resizeImageIcon(ImageIcon icon, int cellWidth, int cellHeight) {
 		if (icon == null) return null;
 
@@ -66,6 +115,12 @@ public class TileComponent {
 		return new ImageIcon(resizedImage);
 	}
 
+	/**
+     * Returns the color to use for a fragile tile, based on its remaining uses.
+     *
+     * @param tile The fragile tile.
+     * @return The color corresponding to the number of uses left.
+     */
 	private static Color getFragileTileColor(FragileTile tile) {
 		switch (tile.getUsesLeft()) {
 			case 1: return Color.RED;
@@ -79,6 +134,15 @@ public class TileComponent {
 		}
 	}
 
+	/**
+     * Draws a triangle tile with the correct orientation.
+     *
+     * @param g2d      The graphics context.
+     * @param coordX   The X coordinate of the tile's top-left corner.
+     * @param coordY   The Y coordinate of the tile's top-left corner.
+     * @param tileSize The size of the tile.
+     * @param tile     The triangle tile to draw.
+     */
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {
 		TriangleTile.Orientation orientation = tile.getOrientation();
 	

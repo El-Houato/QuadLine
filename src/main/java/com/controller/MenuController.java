@@ -197,6 +197,12 @@ public class MenuController implements Observer, Observable {
                     }
                 }.execute();
             }
+        
+            if(arg instanceof String) {
+                String name = (String) arg;
+                
+                this.gameModel.loadLevelEditor(name);
+            }
         }
         
         if (action.equals("GAME_FINISHED")) {

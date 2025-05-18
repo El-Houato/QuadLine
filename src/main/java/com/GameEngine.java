@@ -76,7 +76,7 @@ public class GameEngine implements Observer {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.gameController = new GameController(this.model, this.gameView, this.menuController);
-        this.levelEditorController = new LevelEditorController(this.levelEditorModel, this.levelEditorView);
+        this.levelEditorController = new LevelEditorController(this.levelEditorModel, this.levelEditorView, this);
 
         // * CORE
         // this.level = null;

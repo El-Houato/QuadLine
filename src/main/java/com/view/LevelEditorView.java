@@ -24,6 +24,35 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h1>LevelEditorView</h1>
+ * <p>
+ * The <b>LevelEditorView</b> class represents the graphical view for the level editor.
+ * It allows users to create, modify, and save custom levels through an interactive GUI.
+ * </p>
+ * <h2>Main Features:</h2>
+ * <ul>
+ *   <li>Displays the level grid and placed tiles</li>
+ *   <li>Inventory of tiles to place (rotation, translation, etc.)</li>
+ *   <li>Handles clicks for placing, deleting, or modifying tiles</li>
+ *   <li>Context menu for advanced tile actions</li>
+ *   <li>Save button for the current level</li>
+ *   <li>Implements <code>Observer</code> and <code>Observable</code> for communication with the model and controller</li>
+ * </ul>
+ *
+ * <h2>Usage Example:</h2>
+ * <pre>
+ * LevelEditorModel model = new LevelEditorModel();
+ * LevelEditorView editorView = new LevelEditorView(model);
+ * JFrame frame = new JFrame();
+ * frame.add(editorView);
+ * frame.setVisible(true);
+ * </pre>
+ *
+ * @author Maxence ABRILE
+ * @author Mohamed IBRIR
+ * @version 1.0
+ */
 public class LevelEditorView extends JPanel implements Observer, Observable, HitboxDebug {
 	private final List<Observer> observers = new ArrayList<>();
 
@@ -35,6 +64,11 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 	private final int tileSize = 74;
 
+	/**
+     * Constructs the level editor view and initializes its graphical components.
+     *
+     * @param model The level editor model to observe and manipulate.
+     */
 	public LevelEditorView(LevelEditorModel model) {
 		this.model = model;
 		this.model.addObserver(this);
@@ -79,6 +113,10 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		// add(loadButton);
 	}
 
+	/**
+     * Initializes the display area for the level grid and handles tile rendering.
+     * Adds a MouseListener to handle clicks on the grid (placement, deletion, context menu).
+     */
 	private void initLevelComponent() {
 		final int size = LevelEditorView.this.model.getSize();
 
@@ -88,6 +126,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			(size + 1) * LevelEditorView.this.tileSize
 		));
 
+		
 		this.levelComponent	= new JPanel() {
 			@Override
 			protected void paintComponent(Graphics g) {
@@ -147,14 +186,13 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 
 							if (edges[k] == null) continue;
 
-							//! Préparation de l'affichage des garages
 							if (edges[k] instanceof QuadLineGarageNode){
 									g2d.setColor(new Color(0, 0, 0));
 									GarageComponent.paintComponent(
 										g2d,
 										k,
 										offsetX,
-										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2)+8,
+										(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) + 8,
 										edges[k],
 										tileSize,
 										((QuadLineGarageNode) edges[k]).getSegmentTypeAccepted()
@@ -167,7 +205,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 									g2d,
 									k,
 									offsetX,
-									(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2)+8,
+									(offsetY - LevelEditorView.this.tileSize/2 + SegmentComponent.segHeight/2) + 8,
 									edges[k],
 									LevelEditorView.this.tileSize,
 									edges[k].getCurrentContent()
@@ -211,6 +249,14 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		this.levelSection.add(this.levelComponent, BorderLayout.CENTER);
 	}
 
+	/**
+     * Displays a context menu (right-click) on a tile in the grid, offering actions
+     * such as rotation, adding/removing segments, garage management, or tile deletion.
+     *
+     * @param point The click position in the component.
+     * @param i     The row index of the tile.
+     * @param j     The column index of the tile.
+     */
 	private void displayMenuPanel(Point point, int i, int j) {
 		JPopupMenu popup = new JPopupMenu();
 
@@ -227,8 +273,6 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		// SECOND SECTION
 		Tile tile = this.model.getTile(i, j);
 
-		//! Comme on peut pas tourner les tiles rotation, sa sert à rien d'afficher, 
-		//! les options suivantes si la tile est une rotation
 		if(!(tile instanceof RotationTile)) {
 			JMenu rotateSubMenu = new JMenu("Rotate");
 			JMenuItem rotRight = new JMenuItem("Clockwise");
@@ -293,6 +337,10 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		popup.show(levelComponent, point.x, point.y);
 	}
 
+	/**
+     * Initializes the inventory bar containing the different tiles available for placement in the grid.
+     * Adds a MouseListener to each tile for selection.
+     */
 	private void initInventory() {
 		this.inventorySection.setLayout(new FlowLayout());
 
@@ -344,12 +392,28 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		this.inventorySection.add(strongTransTile);
 	}
 
+	/**
+     * Resizes an icon to the specified size.
+     *
+     * @param icon  The icon to resize.
+     * @param width Target width.
+     * @param height Target height.
+     * @return The resized icon.
+     */
 	private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
         Image img = icon.getImage();
         Image resizedImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(resizedImg);
     }
 
+	/**
+     * Updates the view according to notifications from the model.
+     * Refreshes the grid display if a tile has been modified.
+     *
+     * @param o      The observable that emitted the notification.
+     * @param arg    Optional argument (e.g., coordinates or tile type).
+     * @param action Action to perform (e.g., "tile-updated", "current-tile-updated").
+     */
 	@Override
 	public void update(Observable o, Object arg, String action) {
 		if (o instanceof LevelEditorModel) {

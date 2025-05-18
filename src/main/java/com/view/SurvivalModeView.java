@@ -6,11 +6,13 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 
 import com.util.Observable;
 import com.util.Observer;
@@ -48,6 +50,8 @@ import com.view.components.CustomButton;
 public class SurvivalModeView extends JPanel implements Observable {
 
     private final List<Observer> observers = new ArrayList<>();
+    private JPanel centerPanel;
+    private JScrollPane scrollPane;
 
     /**
      * Constructs a new <b>SurvivalModeView</b> and initializes its components.
@@ -55,44 +59,75 @@ public class SurvivalModeView extends JPanel implements Observable {
     public SurvivalModeView() {
         this.setLayout(new BorderLayout());
 
-        // Title for the survival mode
         JLabel title = new JLabel("Survival Mode", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
 
-        // Button for Tactical Mode
-        CustomButton tacticalButton = new CustomButton("Tactical Mode");
-        tacticalButton.setPreferredSize(new Dimension(200, 50));
-        /*
-         * TODO: Implement TacticalModeView so that the player can play the Tactical
-         * mode
-         * tacticalButton.addActionListener(l -> manager.showScene("TacticalModeView"));
-         */
+        centerPanel = new JPanel(new GridBagLayout());
 
-        // Button for Blitz Mode
-        CustomButton blitzButton = new CustomButton("Blitz Mode");
-        blitzButton.setPreferredSize(new Dimension(200, 50));
-        /*
-         * TODO: Implement BlitzModeView so that the player can play the Blitz mode
-         * blitzButton.addActionListener(l -> manager.showScene("BlitzModeView"));
-         */
+        scrollPane = new JScrollPane(centerPanel);
+        scrollPane.setBorder(null); // Optionnel : enlève la bordure
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16); // Pour un scroll plus fluide
 
-        // Center panel to hold the buttons
-        JPanel centerPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10); // Spacing between buttons
+        gbc.insets = new Insets(10, 10, 10, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        // Add Tactical Mode button
         gbc.gridy = 0;
-        centerPanel.add(tacticalButton, gbc);
 
-        // Add Blitz Mode button
-        gbc.gridy = 1;
-        centerPanel.add(blitzButton, gbc);
+        // Lister les fichiers json du dossier assets/levelfromeditor
+        File levelsDir = new File("assets/levelfromeditor");
+        File[] levelFiles = levelsDir.listFiles((dir, name) -> name.endsWith(".json"));
 
-        // Add components to the main panel
+        if (levelFiles != null) {
+            for (File file : levelFiles) {
+                String levelName = file.getName().replace(".json", "");
+                CustomButton levelButton = new CustomButton(levelName);
+                levelButton.setPreferredSize(new Dimension(250, 50));
+                levelButton.addActionListener(e -> notifyObservers(this, file.getName(), "LOAD_LEVEL"));
+                centerPanel.add(levelButton, gbc);
+                gbc.gridy++;
+            }
+        } else {
+            JLabel noLevelLabel = new JLabel("Aucun niveau trouvé dans le dossier éditeur.");
+            centerPanel.add(noLevelLabel, gbc);
+        }
+
         this.add(title, BorderLayout.NORTH);
-        this.add(centerPanel, BorderLayout.CENTER);
+        this.add(scrollPane, BorderLayout.CENTER);
+
+        refreshLevelList();
+    }
+
+    /**
+     * Recharge la liste des niveaux disponibles depuis le dossier assets/levelfromeditor.
+     * À appeler à chaque fois que la vue doit être affichée.
+     */
+    public void refreshLevelList() {
+        centerPanel.removeAll();
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridy = 0;
+
+        File levelsDir = new File("assets/levelfromeditor");
+        File[] levelFiles = levelsDir.listFiles((dir, name) -> name.endsWith(".json"));
+
+        if (levelFiles != null && levelFiles.length > 0) {
+            for (File file : levelFiles) {
+                String levelName = file.getName().replace(".json", "");
+                CustomButton levelButton = new CustomButton(levelName);
+                levelButton.setPreferredSize(new Dimension(250, 50));
+                levelButton.addActionListener(e -> notifyObservers(this, file.getName(), "LOAD_LEVEL"));
+                centerPanel.add(levelButton, gbc);
+                gbc.gridy++;
+            }
+        } else {
+            JLabel noLevelLabel = new JLabel("Aucun niveau trouvé dans le dossier éditeur.");
+            centerPanel.add(noLevelLabel, gbc);
+        }
+
+        centerPanel.revalidate();
+        centerPanel.repaint();
     }
 
     /**
