@@ -632,15 +632,15 @@ public class Level implements Observable, Verbose {
 	}
 
 	/**
-     * Réinitialise le niveau courant à son état initial.
+     * Resets the current level to its initial state.
      * <p>
-     * Réinstancie la matrice des tiles et le graphe, remet le temps écoulé à zéro et redémarre le timer.
-     * Notifie ensuite les observers avec l'action appropriée selon l'origine du niveau :
+     * Reinstantiates the tile matrix and the graph, resets the elapsed time to zero, and restarts the timer.
+     * Then notifies observers with the appropriate action depending on the level origin:
      * <ul>
-     *   <li><b>LEVEL_EDITOR_RESET</b> si le niveau provient de l'éditeur (assets/levelfromeditor)</li>
-     *   <li><b>LEVEL_RESET</b> sinon (niveau classique)</li>
+     *   <li><b>LEVEL_EDITOR_RESET</b> if the level comes from the editor (assets/levelfromeditor)</li>
+     *   <li><b>LEVEL_RESET</b> otherwise (classic level)</li>
      * </ul>
-     * Cette notification permet au modèle et à la vue de recharger le niveau depuis la bonne source.
+     * This notification allows the model and view to reload the level from the correct source.
      * </p>
      */
 	public void resetLevel() {
@@ -661,15 +661,15 @@ public class Level implements Observable, Verbose {
 	}
 
 	/**
-     * Sauvegarde l'état du niveau courant dans un fichier JSON dans le dossier assets/levelfromeditor.
+     * Saves the current level state to a JSON file in the assets/levelfromeditor directory.
      * <p>
-     * Pour chaque tile non nulle, enregistre ses propriétés (position, type, direction, etc.)
-     * ainsi que les propriétés de chaque côté (garage, verrouillage, type de segment accepté).
-     * Les segments présents sur les noeuds sont également sauvegardés avec leur position et type.
+     * For each non-null tile, saves its properties (position, type, direction, etc.)
+     * as well as the properties of each side (garage, locked, accepted segment type).
+     * Segments present on nodes are also saved with their position and type.
      * </p>
      *
-     * @param fileName Le nom du fichier (sans extension .json) dans lequel sauvegarder le niveau.
-     * @param tiles    La matrice des tiles à sauvegarder.
+     * @param fileName The name of the file (without the .json extension) in which to save the level.
+     * @param tiles    The matrix of tiles to save.
      */
 	public void save(String fileName, Tile[][] tiles) {
 		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/" + fileName + ".json");
