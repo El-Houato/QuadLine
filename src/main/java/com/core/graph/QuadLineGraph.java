@@ -49,9 +49,8 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 			level.saveState();
 		}
 
-		if (this.isLevelSolved() && label.isDirectAction()) {
-			return;
-		}
+		if (this.isLevelSolved() && label.isDirectAction()) return;
+
 		for (int k = 0; k < this.nodes.size(); k++) {
 			QuadLineNode currentNode = this.nodes.get(k);
 			Segment segment = currentNode.getCurrentContent();

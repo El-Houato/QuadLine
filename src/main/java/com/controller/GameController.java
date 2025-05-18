@@ -27,6 +27,7 @@ public class GameController implements Observer, Observable {
 
         this.menuController = menuController;
         this.gameView.getMenuBar().addObserver(this.menuController);
+        this.gameView.getMenuBar().addObserver(this);
     }
 
     @Override
@@ -55,6 +56,15 @@ public class GameController implements Observer, Observable {
             // TODO : Vider les piles de l'UndoRedo
             // this.gameEngine.getLevel().emptyRedo();
             // this.gameEngine.getLevel().emptyUndo();
+        }
+
+        if (action.equals("HINT")) {
+            System.out.println("HINTING");
+            this.gameModel.askHint();
+        }
+
+        if (action.equals("HINT_FOUND")) {
+            this.gameView.rerender();
         }
 
         if (action.equals("LEVEL_RESET")) {

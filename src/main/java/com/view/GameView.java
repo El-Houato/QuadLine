@@ -74,6 +74,10 @@ public class GameView extends JPanel implements Observable {
 		return observers;
 	}
 
+	public void rerender() {
+		this.levelView.repaint();
+	}
+
 	public void setLevelView(Level level, GameController gameController) {
 		if (this.levelView != null) {
 			this.remove(this.levelView);

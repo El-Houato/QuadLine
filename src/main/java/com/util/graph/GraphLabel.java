@@ -74,6 +74,7 @@ public class GraphLabel {
 
 	public int getId() { return this.id; }
 	public int[] getCoords() { return new int[]{this.i, this.j}; }
+	public int[] getRealCoords() { return new int[]{this.j/2, this.i/2}; }
 
 	/**
 	 * Checks if this GraphLabel is equal to another object.
@@ -148,6 +149,9 @@ public class GraphLabel {
 			case DIRECT_CLOCKWISE_ROTATION: 
 				return new GraphLabel(this.i, this.j, Action.INDIRECT_CLOCKWISE_ROTATION);
 
+			case DIRECT_COUNTER_CLOCKWISE_ROTATION: 
+				return new GraphLabel(this.i, this.j, Action.INDIRECT_COUNTER_CLOCKWISE_ROTATION);
+
 			case DIRECT_WEAK_TRANSLATION:
 				return new GraphLabel(this.i, this.j, Action.INDIRECT_WEAK_TRANSLATION);
 
@@ -156,6 +160,9 @@ public class GraphLabel {
 
 			case INDIRECT_CLOCKWISE_ROTATION: 
 				return new GraphLabel(this.i, this.j, Action.DIRECT_CLOCKWISE_ROTATION);
+
+			case INDIRECT_COUNTER_CLOCKWISE_ROTATION: 
+				return new GraphLabel(this.i, this.j, Action.DIRECT_COUNTER_CLOCKWISE_ROTATION);
 
 			case INDIRECT_WEAK_TRANSLATION:
 				return new GraphLabel(this.i, this.j, Action.DIRECT_WEAK_TRANSLATION);
@@ -180,6 +187,7 @@ public class GraphLabel {
 	public boolean isDirectAction() {
 		switch (this.action) {
 			case DIRECT_CLOCKWISE_ROTATION: 
+			case DIRECT_COUNTER_CLOCKWISE_ROTATION: 
 			case DIRECT_WEAK_TRANSLATION:
 			case DIRECT_STRONG_TRANSLATION: return true;
 			default: return false;

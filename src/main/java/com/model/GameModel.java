@@ -11,6 +11,7 @@ import java.util.List;
 
 import com.LevelManager;
 import com.core.Level;
+import com.util.graph.GraphLabel;
 
 public class GameModel implements Observer, Observable, Verbose {
 	private Level currentLevel;
@@ -23,6 +24,7 @@ public class GameModel implements Observer, Observable, Verbose {
 
 	public void execute(int y, int x) {
 		this.currentLevel.execute(y, x);
+		this.currentLevel.setHintTile(null);
 	}
 
 	public void resetLevel() {
@@ -32,6 +34,8 @@ public class GameModel implements Observer, Observable, Verbose {
 
 	public void loadLevel(int levelNumber) {
 		this.currentLevel = LevelManager.loadLevel(levelNumber);
+		this.currentLevel.setHintTile(null);
+
 		if (this.currentLevel != null) {
 			this.currentLevel.addObserver(this);
 		}
@@ -51,6 +55,17 @@ public class GameModel implements Observer, Observable, Verbose {
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
+	}
+
+	public void askHint() {
+		GraphLabel[] hintTile = this.currentLevel.solve(15);
+
+		System.out.println("SOLUTION SIZE " + hintTile.length);
+		if (hintTile.length == 0 || hintTile == null) return;
+
+		notifyObservers(this, null, "HINT_FOUND");
+
+		this.currentLevel.setHintTile(hintTile[0].getRealCoords());
 	}
 
 	@Override

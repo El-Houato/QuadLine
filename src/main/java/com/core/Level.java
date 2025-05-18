@@ -44,6 +44,8 @@ public class Level implements Observable, Verbose {
 	private final Deque<LevelState> undo = new ArrayDeque<>();
 	private final Deque<LevelState> redo = new ArrayDeque<>();
 
+	private int[] hintTile;
+
 	private boolean isBacktrackingRunning = false;
 
 	// Timer properties
@@ -77,6 +79,8 @@ public class Level implements Observable, Verbose {
 		return this.tiles[i][j];
 	}
 
+	public int[] getHintTile() { return this.hintTile; }
+
 	// public Deque<LevelState> getUndo() {
 	// 	return this.undo;
 	// }
@@ -97,6 +101,8 @@ public class Level implements Observable, Verbose {
 	public void setTile(Tile tile, int i, int j) {
 		this.tiles[i][j] = tile;
 	}
+
+	public void setHintTile(int[] hintTile) { this.hintTile = hintTile; System.out.println("SETTING"); }
 
 	// public void setRedo(Stack<GraphLabel> redo) {
 	// 	this.redo = redo;
@@ -225,7 +231,7 @@ public class Level implements Observable, Verbose {
 
 		System.out.println("Level created");
 
-		this.displaySolution(this.solve(20));
+		this.displaySolution(this.solve(15));
 	}
 
 	private void loadTiles(JSONFileManager reader) {
