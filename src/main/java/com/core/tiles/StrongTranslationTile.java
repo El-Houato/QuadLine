@@ -13,6 +13,38 @@ import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
 
+/**
+ * Represents a strong translation tile in the game grid.
+ * <p>
+ * A <b>StrongTranslationTile</b> is a special tile that, when activated, applies a strong translation
+ * action to the segments in the grid. The direction of the translation is determined by the
+ * {@link Tile.Direction} provided at construction (UP, DOWN, LEFT, RIGHT).
+ * </p>
+ * <ul>
+ *   <li>Each direction determines how the tile binds its nodes to the graph and how the translation propagates.</li>
+ *   <li>The tile can be drawn with a specific icon depending on its direction.</li>
+ *   <li>When executed, the tile triggers a strong translation action and plays a sound effect.</li>
+ * </ul>
+ * 
+ * <h3>Usage Example:</h3>
+ * <pre>
+ * StrongTranslationTile tile = new StrongTranslationTile(2, 3, 4, Tile.Direction.UP);
+ * tile.execute(graph);
+ * </pre>
+ * 
+ * <h3>Methods:</h3>
+ * <ul>
+ *   <li>{@link #getDirection()} : Returns the direction of the tile.</li>
+ *   <li>{@link #getType()} : Returns a string representing the type and direction of the tile.</li>
+ *   <li>{@link #getIcon()} : Returns the icon associated with the tile's direction.</li>
+ *   <li>{@link #bind(QuadLineGraph)} : Binds the tile's nodes to the graph according to its direction.</li>
+ *   <li>{@link #execute(QuadLineGraph)} : Executes the strong translation action and plays a sound.</li>
+ * </ul>
+ * 
+ * @author Maxence ABRILE
+ * @author Mohamed IBRIR
+ * @since 2025-03-22
+ */
 public class StrongTranslationTile extends Tile implements Rotatable {
 	private Tile.Direction direction;
 	private Tile.DirectionType directionType = null;
