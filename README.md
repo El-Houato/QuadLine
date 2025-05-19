@@ -14,6 +14,7 @@ Chaque niveau se présente sous forme d'une grille où :
 - Le joueur peut déplacer des segments via des boutons ou des flèches.
 - L’objectif est de faire correspondre les positions à une forme cible.
 - Une logique de "pas" limite ou valorise le nombre de mouvements.
+![alt text](image.png)
 
 ---
 
@@ -22,7 +23,7 @@ Chaque niveau se présente sous forme d'une grille où :
 | Nom complet      |
 |------------------|
 | Maxence ABRILE   |
-| Ouahid HOUAT  |
+| Ouahid HOUAT     |
 | Mohamed IBRIR    |
 | Marc YOUNAN      |
 | Sarah El MAHBOUB |
