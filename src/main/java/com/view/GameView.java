@@ -16,6 +16,38 @@ import com.util.Observer;
 import com.view.components.LevelViewComponent;
 import com.view.components.MenuBarComponent;
 
+/**
+ * <h1>GameView</h1>
+ * <p>
+ * The <b>GameView</b> class is the main panel for displaying the game
+ * interface.
+ * It contains the menu bar and the level view, and manages their layout and
+ * updates.
+ * This class implements the {@link Observable} interface to allow controllers
+ * and other
+ * components to observe user actions and view changes.
+ * </p>
+ *
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Displays a customizable menu bar for in-game actions and navigation.</li>
+ * <li>Displays the current level using a {@link LevelViewComponent}.</li>
+ * <li>Supports dynamic replacement of the level view when the level
+ * changes.</li>
+ * <li>Implements the observer pattern for MVC architecture.</li>
+ * </ul>
+ *
+ * <h2>Usage:</h2>
+ * <p>
+ * Instantiate <code>GameView</code> and add it to your main application frame.
+ * Use {@link #setLevelView(Level, GameController)} to update the displayed
+ * level.
+ * Register observers to react to user actions.
+ * </p>
+ *
+ * @author Ouahid HOUAT
+ * @version 1.0
+ */
 public class GameView extends JPanel implements Observable {
 
 	private LevelViewComponent levelView;
@@ -26,6 +58,9 @@ public class GameView extends JPanel implements Observable {
 
 	private final List<Observer> observers = new ArrayList<>();
 
+	/**
+	 * Constructs a GameView with a menu bar and a placeholder level view.
+	 */
 	public GameView() {
 		this.menuBar = new MenuBarComponent();
 
@@ -63,21 +98,43 @@ public class GameView extends JPanel implements Observable {
 	// return buttonPanel;
 	// }
 
+	/**
+	 * Returns a resized version of the given icon.
+	 *
+	 * @param icon The original ImageIcon.
+	 * @return The resized ImageIcon.
+	 */
 	public ImageIcon resizedIcon(ImageIcon icon) {
 		Image imageRedim = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
 		ImageIcon newIcon = new ImageIcon(imageRedim);
 		return newIcon;
 	}
 
+	/**
+	 * Returns the list of observers registered to this view.
+	 *
+	 * @return The list of observers.
+	 */
 	@Override
 	public List<Observer> getObservers() {
 		return observers;
 	}
 
+	/**
+	 * Repaints the level view component.
+	 */
 	public void rerender() {
 		this.levelView.repaint();
 	}
 
+	/**
+	 * Sets the level view to display a new level, removing the old one if present.
+	 * Registers the given game controller as an observer to the new level view.
+	 *
+	 * @param level          The {@link Level} to display.
+	 * @param gameController The {@link GameController} to observe the new level
+	 *                       view.
+	 */
 	public void setLevelView(Level level, GameController gameController) {
 		if (this.levelView != null) {
 			this.remove(this.levelView);
@@ -96,6 +153,11 @@ public class GameView extends JPanel implements Observable {
 		this.repaint();
 	}
 
+	/**
+	 * Returns the menu bar component.
+	 *
+	 * @return The {@link MenuBarComponent}.
+	 */
 	public MenuBarComponent getMenuBar() {
 		return this.menuBar;
 	}
