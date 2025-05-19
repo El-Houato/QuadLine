@@ -1,14 +1,16 @@
 package com.core.graph;
 
-import com.util.graph.*;
 import java.util.HashSet;
 import java.util.Set;
 
 import java.util.ArrayList;
 
 import com.core.Level;
-import com.core.segments.*;
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 import com.core.tiles.Tile;
+import com.util.graph.Graph;
+import com.util.graph.GraphLabel;
 
 /**
  * QuadLineGraph class extends a Graph with QuadLineNodes

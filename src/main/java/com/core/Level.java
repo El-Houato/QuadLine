@@ -1,26 +1,36 @@
 package com.core;
 
-import com.util.Observable;
-import com.util.Observer;
-import com.util.json.JSONFileManager;
-import com.util.Verbose;
-
-import com.core.segments.*;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashMap;
-
-import com.util.graph.*;
-import com.core.graph.*;
-import com.core.tiles.*;
-import com.core.tiles.Tile.Direction;
-import com.core.tiles.Tile.DirectionType;
-import com.core.tiles.TriangleTile.Orientation;
-
 import java.util.List;
 import java.util.Map;
+
 import javax.swing.Timer;
+
+import com.core.graph.QuadLineGarageNode;
+import com.core.graph.QuadLineGraph;
+import com.core.graph.QuadLineNode;
+import com.core.graph.QuadLineTeleportationNode;
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
+import com.core.tiles.ChameleonTile;
+import com.core.tiles.FragileTile;
+import com.core.tiles.LinkedRotationTile;
+import com.core.tiles.RotationTile;
+import com.core.tiles.StrongTranslationTile;
+import com.core.tiles.Tile;
+import com.core.tiles.Tile.Direction;
+import com.core.tiles.Tile.DirectionType;
+import com.core.tiles.TriangleTile;
+import com.core.tiles.TriangleTile.Orientation;
+import com.core.tiles.WeakTranslationTile;
+import com.util.Observable;
+import com.util.Observer;
+import com.util.Verbose;
+import com.util.graph.GraphLabel;
+import com.util.json.JSONFileManager;
 
 /**
  * Describes an in game Level (instantiated by the GameModel)

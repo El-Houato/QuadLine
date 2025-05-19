@@ -7,7 +7,7 @@ import com.util.Observable;
 import com.model.LevelEditorModel;
 import com.view.LevelEditorView;
 import com.GameEngine;
-import com.core.tiles.*;
+import com.core.tiles.Tile;
 
 import javax.swing.JOptionPane;
 

@@ -1,8 +1,8 @@
 package com.core.graph;
 
-import com.util.graph.*;
-
 import com.core.segments.Segment;
+import com.util.graph.GraphLabel;
+import com.util.graph.Node;
 
 /**
  * Main node type of the game.

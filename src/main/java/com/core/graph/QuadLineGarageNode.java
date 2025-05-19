@@ -1,9 +1,10 @@
 package com.core.graph;
 
-import com.util.graph.*;
 import com.core.segments.Segment;
 
 import com.core.segments.SegmentType;
+import com.util.graph.GraphLabel;
+import com.util.graph.Node;
 
 /**
  * A node representing the garage (where segments have to go)
