@@ -112,7 +112,6 @@ public class Level implements Observable, Verbose {
 
 	public void setHintTile(int[] hintTile) {
 		this.hintTile = hintTile;
-		System.out.println("SETTING");
 	}
 
 	// public void setRedo(Stack<GraphLabel> redo) {
@@ -199,13 +198,7 @@ public class Level implements Observable, Verbose {
 
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
-		// System.out.println("Checking node at (" + i + ", " + j + ")");
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
-		// if (node != null) {
-		// System.out.println("Found existing node!");
-		// } else {
-		// System.out.println("No node found, creating new one.");
-		// }
 
 		if (isGarage && node instanceof QuadLineGarageNode)
 			return node;

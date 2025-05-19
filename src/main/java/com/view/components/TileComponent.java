@@ -63,7 +63,11 @@ public class TileComponent {
 	 */
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
 		g2d.setStroke(new BasicStroke(2));
-		g2d.drawRect(coordX, coordY, tileSize, tileSize);
+		if (tile instanceof TriangleTile) {  
+			drawTriangle(g2d, coordX, coordY, tileSize, (TriangleTile)tile);
+		} else {
+			g2d.drawRect(coordX, coordY, tileSize, tileSize);
+		}
 
 		ImageIcon tileIcon;
 		if (tile instanceof ChameleonTile) {
@@ -82,7 +86,7 @@ public class TileComponent {
 		} else if (tile instanceof RotationTile) {
 			RotationTile rotatableTile = (RotationTile) tile;
 			tileIcon = TileComponent.resizeImageIcon(rotatableTile.getIcon(), tileSize, tileSize);
-		} else {
+		}else {
 			tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
 		}
 

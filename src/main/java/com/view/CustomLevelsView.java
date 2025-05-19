@@ -1,8 +1,10 @@
 package com.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -13,6 +15,9 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 
 import com.util.Observable;
 import com.util.Observer;
@@ -53,6 +58,7 @@ public class CustomLevelsView extends JPanel implements Observable {
     private final List<Observer> observers = new ArrayList<>();
     private JPanel centerPanel;
     private JScrollPane scrollPane;
+    private BufferedImage backgroundImage;
 
     /**
      * Constructs a new <b>CustomLevelsView</b> and initializes its components.
@@ -60,8 +66,15 @@ public class CustomLevelsView extends JPanel implements Observable {
     public CustomLevelsView() {
         this.setLayout(new BorderLayout());
 
-        JLabel title = new JLabel("Survival Mode", JLabel.CENTER);
+        try {
+        backgroundImage = ImageIO.read(new File("assets/image/CustomLevel.png"));
+        } catch (Exception e) {
+            e.printStackTrace(); 
+        }
+
+        JLabel title = new JLabel("Custom Level", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 32));
+        title.setForeground(Color.WHITE);
 
         centerPanel = new JPanel(new GridBagLayout());
 
@@ -94,6 +107,10 @@ public class CustomLevelsView extends JPanel implements Observable {
 
         this.add(title, BorderLayout.NORTH);
         this.add(scrollPane, BorderLayout.CENTER);
+        centerPanel.setOpaque(false);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+        title.setOpaque(false);
 
         refreshLevelList();
     }
@@ -142,4 +159,11 @@ public class CustomLevelsView extends JPanel implements Observable {
         return observers;
     }
 
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
 }

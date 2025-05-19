@@ -139,7 +139,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 	 * @since 2025-03-22
 	 */
 	public boolean isValidSolution(final ArrayList<GraphLabel> paths) {
-		// System.out.println("START: isValidSolution");
 		for (int i = 0; i < paths.size(); i++) {
 			this.execute(paths.get(i), false);
 		}
@@ -149,8 +148,6 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		for (int i = paths.size() - 1; i >= 0; i--) {
 			this.execute(paths.get(i).getReversedAction(), false);
 		}
-
-		// System.out.println("END: isValidSolution");
 		return isValidSolution;
 	}
 

@@ -277,7 +277,6 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 		// FIRST SECTION
 		JMenuItem infoItem = new JMenuItem("Afficher infos");
 		infoItem.addActionListener(e -> {
-			// System.out.println("Afficher infos de la tuile cliquée");
 		});
 
 		popup.add(infoItem);
@@ -431,12 +430,9 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 			if (action.equals("tile-updated")) {
 				this.levelComponent.repaint();
 			}
-
-			// if (arg instanceof Tile) {
 			if (action.equals("current-tile-updated")) {
 				System.out.println("current-tile-updated");
 			}
-			// }
 		}
 	}
 

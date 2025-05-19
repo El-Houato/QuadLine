@@ -55,13 +55,14 @@ import com.view.components.SVGButton;
  * </pre>
  * 
  * @author Ouahid HOUAT
- * @version 1.0
+ * @author Marc Younan
+ * @version 2.6
  */
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
 
     private SVGButton homeButton;
-    private SVGButton storyModeButton;
+    //private SVGButton storyModeButton;
     private SVGButton challengeModeButton;
     private SVGButton survivalModeButton;
     private SVGButton settingsButton;
@@ -115,10 +116,10 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
                 "assets/image/buttons/HomeButton.svg",
                 GameState.TITLE_SCREEN,
                 handCursorAdapter);
-        storyModeButton = createButton(
+        /*storyModeButton = createButton(
                 "assets/image/buttons/StoryButton.svg",
                 GameState.STORY_MODE,
-                handCursorAdapter);
+                handCursorAdapter);*/
         challengeModeButton = createButton(
                 "assets/image/buttons/TrialButton.svg",
                 GameState.CHALLENGE_MODE,
@@ -149,20 +150,22 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         gbc.gridx = 0;
         buttonPanel.add(new HoverWrapper(homeButton), gbc);
 
-        gbc.gridx = 1;
-        buttonPanel.add(new HoverWrapper(storyModeButton), gbc);
+        //gbc.gridx = 1; 
+        //buttonPanel.add(new HoverWrapper(storyModeButton), gbc); storyMode button removed 
 
-        gbc.gridx = 2;
+        gbc.gridx = 1;
         buttonPanel.add(new HoverWrapper(challengeModeButton), gbc);
 
-        gbc.gridx = 3;
+        gbc.gridx = 2;
         buttonPanel.add(new HoverWrapper(survivalModeButton), gbc);
+
+        gbc.gridx = 3;
+        buttonPanel.add(new HoverWrapper(levelEditorButton), gbc);
 
         gbc.gridx = 4;
         buttonPanel.add(new HoverWrapper(settingsButton), gbc);
 
-        gbc.gridx = 5;
-        buttonPanel.add(new HoverWrapper(levelEditorButton), gbc);
+        
 
         navigationBar.add(buttonPanel);
         this.add(navContainer, BorderLayout.SOUTH);
@@ -202,7 +205,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
     @Override
     public void onThemeChanged(Theme theme) {
         homeButton.setIcon(theme.getHomeButtonIconPath());
-        storyModeButton.setIcon(theme.getStoryButtonIconPath());
+        //storyModeButton.setIcon(theme.getStoryButtonIconPath());
         challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
         survivalModeButton.setIcon(theme.getSurvivalButtonIconPath());
         settingsButton.setIcon(theme.getSettingsButtonIconPath());

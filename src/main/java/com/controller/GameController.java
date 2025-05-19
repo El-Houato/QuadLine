@@ -113,7 +113,6 @@ public class GameController implements Observer, Observable {
         }
 
         if (action.equals("HINT")) {
-            System.out.println("HINTING");
             this.gameModel.askHint();
         }
 
