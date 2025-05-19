@@ -1,25 +1,36 @@
 package com.view;
 
-import javax.swing.*;
-
-import java.awt.*;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingWorker;
 
 import com.GameEngine.GameState;
 import com.LevelManager;
 import com.core.Level;
+import com.core.graph.QuadLineGarageNode;
+import com.core.graph.QuadLineNode;
+import com.core.segments.Segment;
+import com.core.tiles.Tile;
 import com.util.Observable;
 import com.util.Observer;
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
-import com.view.components.*;
+import com.view.components.GarageComponent;
+import com.view.components.GifPanel;
+import com.view.components.SegmentComponent;
+import com.view.components.TileComponent;
 import com.view.ui.LoadingScreen;
-import com.core.segments.*;
-import com.core.tiles.Tile;
-import com.core.graph.*;
 
-import java.awt.event.MouseEvent;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.event.MouseAdapter;
 
 /**

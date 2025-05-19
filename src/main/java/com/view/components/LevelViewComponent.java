@@ -7,18 +7,27 @@ import com.util.Observer;
 import com.core.Level;
 import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
-
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 import com.core.tiles.Tile;
 import com.core.tiles.TriangleTile;
-import com.core.segments.*;
 
 import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.Timer;
 
-import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.awt.Point;
+import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +58,7 @@ import java.util.List;
  * </p>
  *
  * @author Ouahid HOUAT
- * @author  Marc YOUNAN
+ * @author Marc YOUNAN
  * @version 1.1
  */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {

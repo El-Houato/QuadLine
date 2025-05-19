@@ -1,9 +1,10 @@
 package com.view.components;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
+
 import com.core.graph.QuadLineNode;
 import com.core.tiles.TriangleTile;
-
-import java.awt.*;
 
 public class NodeComponent {
 

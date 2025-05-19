@@ -50,8 +50,8 @@ import java.util.List;
  * @version 1.6
  */
 public class ChallengeModeView extends JPanel implements Observable, ThemeObserver {
-    private final int NUMBER_OF_LEVELS = 100; // Total number of levels
-    private final int LEVELS_PER_PAGE = 20; // Levels per page
+    private final int NUMBER_OF_LEVELS = 20; // Total number of levels
+    private final int LEVELS_PER_PAGE = 10; // Levels per page
     private final int LEVELS_PER_ROW = 5; // Levels per row
     private int currentPage = 0; // Current page index
     private JPanel centerPanel; // Panel to hold level buttons

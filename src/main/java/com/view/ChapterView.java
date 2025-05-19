@@ -1,7 +1,11 @@
 package com.view;
 
 import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 import com.LevelManager;
 import com.util.Observable;
@@ -9,7 +13,15 @@ import com.util.Observer;
 import com.view.components.CustomButton;
 import com.view.components.GifPanel;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Image;
+import java.awt.Insets;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
@@ -68,7 +80,7 @@ public class ChapterView extends JPanel implements Observable {
 
         // Set dynamic title
         title = new JLabel("Chapter " + (this.chapterId + 1), JLabel.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 32));
+        title.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 32));
         title.setForeground(Color.WHITE);
 
         // Set dynamic background
@@ -143,7 +155,7 @@ public class ChapterView extends JPanel implements Observable {
      */
     private void updateNavigationButtons() {
         leftButton.setVisible(chapterId > 0);
-        rightButton.setVisible(chapterId < 5); 
+        rightButton.setVisible(chapterId < 5);
     }
 
     /**
