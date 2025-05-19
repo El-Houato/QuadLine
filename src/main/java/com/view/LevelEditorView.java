@@ -431,7 +431,7 @@ public class LevelEditorView extends JPanel implements Observer, Observable, Hit
 				this.levelComponent.repaint();
 			}
 			if (action.equals("current-tile-updated")) {
-				System.out.println("current-tile-updated");
+				// System.out.println("current-tile-updated");
 			}
 		}
 	}

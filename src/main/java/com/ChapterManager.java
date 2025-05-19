@@ -29,7 +29,6 @@ import com.util.Observer;
  * <pre>
  * ChapterManager chapterManager = new ChapterManager();
  * ChapterModel currentChapter = chapterManager.getCurrentChapter();
- * System.out.println("Current Chapter: " + currentChapter.getTitle());
  * </pre>
  * 
  * @author

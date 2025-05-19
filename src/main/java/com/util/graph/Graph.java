@@ -105,7 +105,7 @@ public class Graph<T extends Node> {
 
 				HashMap<GraphLabel, T> paths = oldNode.getPaths();
 
-				System.out.println(paths);
+				// System.out.println(paths);
 
 				// paths.forEach((key, value) -> System.out.println(key + " : " + value));
 

@@ -216,7 +216,7 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         themeComboBox.setMaximumSize(new Dimension(200, 30));
         themeComboBox.setAlignmentX(CENTER_ALIGNMENT);
         themeComboBox.addActionListener(e -> {
-            System.out.println((String) themeComboBox.getSelectedItem());
+            // System.out.println((String) themeComboBox.getSelectedItem());
             String selected = (String) themeComboBox.getSelectedItem();
             Theme selectedTheme = availableThemes.get(selected);
             this.themeManager.setTheme(selectedTheme);

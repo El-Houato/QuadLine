@@ -58,7 +58,7 @@ public class LevelManager {
             String id = currentLevel.getLevelName();
             currentLevel.createLevel(id);
         } else {
-            System.out.println("No level loaded to reload.");
+            // System.out.println("No level loaded to reload.");
         }
         return currentLevel;
     }
@@ -86,7 +86,7 @@ public class LevelManager {
             String id = currentLevel.getLevelName();
             currentLevel.createLevelEditor(id);
         } else {
-            System.out.println("No levelEditor loaded to reload.");
+            // System.out.println("No levelEditor loaded to reload.");
         }
         return currentLevel;
     }

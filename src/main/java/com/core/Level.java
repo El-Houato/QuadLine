@@ -587,14 +587,14 @@ public class Level implements Observable, Verbose {
 	// Displaying methods
 	public void displaySolution(GraphLabel[] solution) {
 		if (solution.length == 0) {
-			System.out.println("NO SOLUTION FOUND.");
+			// System.out.println("NO SOLUTION FOUND.");
 			return;
 		}
 
-		System.out.println("SOLUTION:");
+		// System.out.println("SOLUTION:");
 
 		for (GraphLabel label : solution) {
-			System.out.println("\t- " + label.toString());
+			// System.out.println("\t- " + label.toString());
 		}
 	}
 
