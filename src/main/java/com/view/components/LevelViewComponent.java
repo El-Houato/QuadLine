@@ -23,6 +23,34 @@ import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h1>LevelViewComponent</h1>
+ * <p>
+ * The <b>LevelViewComponent</b> class is a custom Swing component responsible
+ * for rendering
+ * the game grid, tiles, segments, and handling user interactions (such as
+ * clicks) on the grid.
+ * It observes the game model and notifies observers when user actions occur.
+ * </p>
+ *
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Dynamically centers the grid within the component, regardless of window
+ * size.</li>
+ * <li>Handles tile and segment rendering, including hints and animations.</li>
+ * <li>Notifies observers on user interactions (e.g., tile clicks).</li>
+ * <li>Supports animated transitions for visual feedback.</li>
+ * </ul>
+ *
+ * <h2>Usage:</h2>
+ * <p>
+ * Instantiate with a {@link Level} and add to your main game view. Register
+ * observers to react to user actions.
+ * </p>
+ *
+ * @author Ouahid HOUAT
+ * @version 1.1
+ */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
 
@@ -36,6 +64,11 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private static final int GRID_VERTICAL_OFFSET = 100;
 
+	/**
+	 * Constructs a LevelViewComponent for the given level.
+	 *
+	 * @param level The {@link Level} to display.
+	 */
 	public LevelViewComponent(Level level) {
 		this.level = level;
 		int size = level.getSize();
@@ -57,21 +90,40 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		this.animate();
 	}
 
+	/**
+	 * Constructs a placeholder LevelViewComponent (no level loaded).
+	 */
 	public LevelViewComponent() {
 		this.setLayout(new BorderLayout());
 		JLabel placeholder = new JLabel("No level loaded", JLabel.CENTER);
 		this.add(placeholder, BorderLayout.CENTER);
 	}
 
+	/**
+	 * Sets the current level to display and repaints the component.
+	 *
+	 * @param level The {@link Level} to display.
+	 */
 	public void setLevel(Level level) {
 		this.level = level;
 		repaint();
 	}
 
+	/**
+	 * Returns the cell size used for rendering.
+	 *
+	 * @return The cell size in pixels.
+	 */
 	public int getCellSize() {
 		return 100;
 	}
 
+	/**
+	 * Paints the component, including the background, grid, tiles, segments, and
+	 * hints.
+	 *
+	 * @param g The {@link Graphics} context.
+	 */
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -232,6 +284,9 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		}
 	}
 
+	/**
+	 * Starts the animation for opacity transitions.
+	 */
 	public void animate() {
 		if (isAnimating)
 			return;
@@ -253,6 +308,10 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		animationTimer.start();
 	}
 
+	/**
+	 * Adds mouse click listeners to handle user interactions on the grid.
+	 * Notifies observers with the clicked cell coordinates.
+	 */
 	private void clickListeners() {
 		final int size = this.level.getSize();
 		final int tileSize = 75;
@@ -283,6 +342,11 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		});
 	}
 
+	/**
+	 * Returns the list of observers registered to this component.
+	 *
+	 * @return The list of observers.
+	 */
 	@Override
 	public List<Observer> getObservers() {
 		return this.observers;
