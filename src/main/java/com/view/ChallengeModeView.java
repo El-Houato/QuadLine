@@ -46,7 +46,8 @@ import java.util.List;
  * </pre>
  * 
  * @author Ouahid HOUAT
- * @version 1.0
+ * @author Marc YOUNAN
+ * @version 1.6
  */
 public class ChallengeModeView extends JPanel implements Observable, ThemeObserver {
     private final int NUMBER_OF_LEVELS = 100; // Total number of levels

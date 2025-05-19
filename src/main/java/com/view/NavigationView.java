@@ -55,14 +55,14 @@ import com.view.components.SVGButton;
  * </pre>
  * 
  * @author Ouahid HOUAT
- * @author Marc Younan
+ * @author Marc YOUNAN
  * @version 2.6
  */
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
 
     private SVGButton homeButton;
-    //private SVGButton storyModeButton;
+    // private SVGButton storyModeButton;
     private SVGButton challengeModeButton;
     private SVGButton survivalModeButton;
     private SVGButton settingsButton;
@@ -116,10 +116,12 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
                 "assets/image/buttons/HomeButton.svg",
                 GameState.TITLE_SCREEN,
                 handCursorAdapter);
-        /*storyModeButton = createButton(
-                "assets/image/buttons/StoryButton.svg",
-                GameState.STORY_MODE,
-                handCursorAdapter);*/
+        /*
+         * storyModeButton = createButton(
+         * "assets/image/buttons/StoryButton.svg",
+         * GameState.STORY_MODE,
+         * handCursorAdapter);
+         */
         challengeModeButton = createButton(
                 "assets/image/buttons/TrialButton.svg",
                 GameState.CHALLENGE_MODE,
@@ -150,8 +152,9 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         gbc.gridx = 0;
         buttonPanel.add(new HoverWrapper(homeButton), gbc);
 
-        //gbc.gridx = 1; 
-        //buttonPanel.add(new HoverWrapper(storyModeButton), gbc); storyMode button removed 
+        // gbc.gridx = 1;
+        // buttonPanel.add(new HoverWrapper(storyModeButton), gbc); storyMode button
+        // removed
 
         gbc.gridx = 1;
         buttonPanel.add(new HoverWrapper(challengeModeButton), gbc);
@@ -164,8 +167,6 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
 
         gbc.gridx = 4;
         buttonPanel.add(new HoverWrapper(settingsButton), gbc);
-
-        
 
         navigationBar.add(buttonPanel);
         this.add(navContainer, BorderLayout.SOUTH);
@@ -205,7 +206,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
     @Override
     public void onThemeChanged(Theme theme) {
         homeButton.setIcon(theme.getHomeButtonIconPath());
-        //storyModeButton.setIcon(theme.getStoryButtonIconPath());
+        // storyModeButton.setIcon(theme.getStoryButtonIconPath());
         challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
         survivalModeButton.setIcon(theme.getSurvivalButtonIconPath());
         settingsButton.setIcon(theme.getSettingsButtonIconPath());
@@ -218,9 +219,24 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         }
     }
 
+    /**
+     * A wrapper panel that adds a hover effect to an {@link SVGButton}, creating a
+     * floating animation.
+     * When the mouse enters the button area, the button shifts upwards slightly to
+     * indicate interactivity.
+     * When the mouse exits, it returns to its original position.
+     * 
+     * @author Marc Younan
+     */
     private class HoverWrapper extends JPanel {
         private int offsetY = 0;
 
+        /**
+         * Constructs a HoverWrapper around the specified {@code SVGButton}.
+         * The wrapper adds a mouse listener to apply a vertical translation on hover.
+         *
+         * @param button the SVGButton to wrap and apply the hover animation to
+         */
         public HoverWrapper(SVGButton button) {
             setLayout(new BorderLayout());
             setOpaque(false);
@@ -244,6 +260,12 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
             button.addMouseListener(hoverEffect);
         }
 
+        /**
+         * Paints the component with a vertical offset if the mouse is hovering,
+         * creating a "floating" animation effect.
+         *
+         * @param g the {@code Graphics} object to protect
+         */
         @Override
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g;

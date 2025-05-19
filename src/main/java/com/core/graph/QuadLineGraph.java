@@ -13,13 +13,23 @@ import com.util.graph.Graph;
 import com.util.graph.GraphLabel;
 
 /**
- * QuadLineGraph class extends a Graph with QuadLineNodes
- * So it's a graph with more functions like execute and using only Nodes and
- * Segements
- * 
+ * The {@code QuadLineGraph} class extends a generic {@link Graph} using {@link QuadLineNode} elements.
+ * It represents the main data structure for the game, providing additional logic such as
+ * movement execution and validation of the graph state.
+ *
+ * This class is specifically designed for use in the QuadLine game, where segments are moved across
+ * nodes based on directional labels (actions), and it interacts closely with a {@link Level} instance.
+ *
+ * @see Graph
+ * @see QuadLineNode
+ * @see GraphLabel
+ * @see Segment
+ * @see Level
+ *
  * @author Maxence ABRILE
- * @author Sarah El MAHBOUB
+ * @author Sarah EL MAHBOUB
  * @author Mohamed IBRIR
+ * @author Marc YOUNAN
  * @since 2025-03-22
  */
 public class QuadLineGraph extends Graph<QuadLineNode> {
@@ -240,6 +250,15 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return paths.toArray(GraphLabel[]::new);
 	}
 
+	/**
+	 * Determines the direction of a translation move based on the starting position and
+	 * the coordinates in the given {@link GraphLabel}.
+	 *
+	 * @param startI The starting row index (Y).
+	 * @param startJ The starting column index (X).
+	 * @param label The action label indicating the target coordinates.
+	 * @return The {@link Tile.Direction} of the translation, or {@code null} if undefined.
+	 */
 	public Tile.Direction processTranslationDirection(final int startI, final int startJ, final GraphLabel label) {
 		// i = line = Y ; j = column = X
 		final int x0 = startJ;
@@ -260,6 +279,10 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		return null;
 	}
 
+	/**
+	 * Prints all the nodes in the graph to the console.
+	 * Primarily used for debugging.
+	 */
 	public void display() {
 		System.out.println("---------- Graph nodes ----------");
 		for (int i = 0; i < this.nodes.size(); i++) {
@@ -276,6 +299,9 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 	}
 
+	/**
+	 * Clears the content of all nodes in the graph, including garage-specific resets.
+	 */
 	public void clear() {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {
@@ -287,6 +313,13 @@ public class QuadLineGraph extends Graph<QuadLineNode> {
 		}
 	}
 
+	/**
+	 * Checks if the level is solved.
+	 * The level is considered solved if all {@link QuadLineGarageNode} elements
+	 * are in a valid state.
+	 *
+	 * @return {@code true} if the level is solved; {@code false} otherwise.
+	 */
 	public boolean isLevelSolved() {
 		for (QuadLineNode node : this.nodes) {
 			if (node instanceof QuadLineGarageNode) {

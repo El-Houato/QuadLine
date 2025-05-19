@@ -53,9 +53,6 @@ public class GameView extends JPanel implements Observable {
 	private LevelViewComponent levelView;
 	private MenuBarComponent menuBar;
 
-	// !private JButton undo;
-	// !private JButton redo;
-
 	private final List<Observer> observers = new ArrayList<>();
 
 	/**

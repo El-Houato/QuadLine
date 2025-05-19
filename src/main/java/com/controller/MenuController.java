@@ -59,6 +59,7 @@ import com.view.ui.VictoryPopup;
  * </ol>
  *
  * @author Ouahid HOUAT
+ * @author Marc YOUNAN
  * @version 3.1
  */
 public class MenuController implements Observer, Observable {

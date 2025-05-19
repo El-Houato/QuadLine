@@ -37,7 +37,8 @@ import java.util.List;
  * frame.setVisible(true);
  * </pre>
  * 
- * @author
+ * @author Ouahid HOUAT
+ * @author Marc Younan
  * @version 1.0
  */
 public class StoryModeView extends JPanel implements Observable {

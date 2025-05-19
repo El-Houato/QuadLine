@@ -49,6 +49,7 @@ import java.util.List;
  * </p>
  *
  * @author Ouahid HOUAT
+ * @author  Marc YOUNAN
  * @version 1.1
  */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {

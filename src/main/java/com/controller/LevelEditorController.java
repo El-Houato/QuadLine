@@ -92,7 +92,7 @@ public class LevelEditorController implements Observer {
 					return; // If no names, abort
 
 				this.model.saveLevel(fileName);
-				this.gameEngine.getSurvivalModeView().refreshLevelList(); // ! Nouvelle ligne
+				this.gameEngine.getSurvivalModeView().refreshLevelList(); 
 			}
 
 			if (arg instanceof int[]) {

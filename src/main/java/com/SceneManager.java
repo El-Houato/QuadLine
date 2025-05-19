@@ -50,7 +50,8 @@ import java.util.List;
  * </p>
  *
  * @author Ouahid HOUAT
- * @version 1.0
+ * @author Marc YOUNAN
+ * @version 2.0
  */
 public class SceneManager extends JFrame implements Observable {
     private final List<Observer> observers = new ArrayList<>();

@@ -249,8 +249,6 @@ public class Level implements Observable, Verbose {
 		loadSegments(reader);
 
 		this.bindTiles();
-
-		// this.displaySolution(this.solve(15));
 	}
 
 	/**
@@ -277,8 +275,6 @@ public class Level implements Observable, Verbose {
 		loadSegments(reader);
 
 		this.bindTiles();
-
-		// this.displaySolution(this.solve(15));
 	}
 
 	/**
@@ -542,7 +538,7 @@ public class Level implements Observable, Verbose {
 		if (x < 0 || y < 0)
 			return;
 		if (this.tiles[y][x] == null)
-			return; // ! Nouvelle vérification
+			return;
 
 		this.tiles[y][x].execute(this.graph);
 

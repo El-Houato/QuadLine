@@ -36,8 +36,6 @@ public class GameEngine implements Observer {
     private GameModel model;
     private LevelEditorModel levelEditorModel;
 
-    // private InGameMenuBarView menuBarView;
-
     private HomeView homeView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;

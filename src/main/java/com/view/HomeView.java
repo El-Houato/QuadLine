@@ -34,6 +34,7 @@ import java.awt.event.MouseAdapter;
  * @see LoadingScreen
  * @see GifPanel
  * @see ThemeObserver
+ * 
  * @author Marc YOUNAN
  * @author Ouahid HOUAT
  * @version 3.4

@@ -262,6 +262,15 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         return exitPanel;
     }
 
+    /**
+     * Creates a custom-styled {@link JSlider} with a dark theme and a specified initial value.
+     * <p>
+     * The slider ranges from 0 to 100, with major ticks every 25 units and visible labels.
+     * It features a dark background, white foreground text, and a modern font for a clean look.
+     *
+     * @param initialValue the initial value of the slider (between 0 and 100)
+     * @return a styled {@code JSlider} component ready for use in a user interface
+     */
     private JSlider createStyledSlider(int initialValue) {
         JSlider slider = new JSlider(0, 100, initialValue);
         slider.setDoubleBuffered(true);
@@ -341,6 +350,12 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         repaint();
     }
 
+    /**
+     * Returns the name (key) of the given theme by comparing its class with entries in the available themes map.
+     *
+     * @param theme the theme instance whose name is to be retrieved
+     * @return the name of the matching theme, or "Default" if no match is found
+     */
     private String getThemeName(Theme theme) {
         return availableThemes.entrySet()
                 .stream()
@@ -350,6 +365,13 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
                 .orElse("Default");
     }
 
+    /**
+     * Returns the screen size from a predefined list that exactly matches the current screen dimensions.
+     * <p>
+     * If no exact match is found, returns the first size in the list as a fallback.
+     *
+     * @return the matching {@code Dimension} object or a default one
+    */
     private Dimension getMatchingDimensionFromList() {
         Dimension current = new Dimension(readWidth(), readHeight());
         for (Dimension dim : screenSizes) {
@@ -360,6 +382,13 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         return screenSizes.get(0); // fallback
     }
 
+    /**
+     * Saves the given screen width and height into a JSON settings file.
+     * The values are written under the keys "settings.dimension.width" and "settings.dimension.height".
+     *
+     * @param width  the screen width to save
+     * @param height the screen height to save
+     */
     private void SaveDimension(int width, int height) {
         JSONFileManager writer = new JSONFileManager("assets/save/settings.json");
         writer.loadFile();
@@ -367,12 +396,22 @@ public class SettingsView extends JPanel implements Observable, ThemeObserver {
         writer.writeLine("settings.dimension.height", height);
     }
 
+    /**
+     * Reads the saved screen height from the JSON settings file.
+     *
+     * @return the saved screen height
+     */
     private static int readHeight() {
         JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
         int height = (int) reader.read("settings.dimension.height");
         return height;
     }
 
+    /**
+     * Reads the saved screen width from the JSON settings file.
+     *
+     * @return the saved screen width
+     */
     private static int readWidth() {
         JSONFileManager reader = new JSONFileManager("assets/save/settings.json");
         int width = (int) reader.read("settings.dimension.width");
