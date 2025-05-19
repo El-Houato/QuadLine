@@ -5,34 +5,25 @@ import javax.swing.ImageIcon;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.graph.QuadLineGraph;
-import com.core.graph.QuadLineNode;
-import com.core.tiles.behaviour.Rotatable;
+import com.core.graph.*;
 
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
-
 /**
  * Represents a strong translation tile in the game grid.
  * <p>
- * A <b>StrongTranslationTile</b> is a special tile that, when activated,
- * applies a strong translation
- * action to the segments in the grid. The direction of the translation is
- * determined by the
+ * A <b>StrongTranslationTile</b> is a special tile that, when activated, applies a strong translation
+ * action to the segments in the grid. The direction of the translation is determined by the
  * {@link Tile.Direction} provided at construction (UP, DOWN, LEFT, RIGHT).
  * </p>
  * <ul>
- * <li>Each direction determines how the tile binds its nodes to the graph and
- * how the translation propagates.</li>
- * <li>The tile can be drawn with a specific icon depending on its
- * direction.</li>
- * <li>When executed, the tile triggers a strong translation action and plays a
- * sound effect.</li>
+ *   <li>Each direction determines how the tile binds its nodes to the graph and how the translation propagates.</li>
+ *   <li>The tile can be drawn with a specific icon depending on its direction.</li>
+ *   <li>When executed, the tile triggers a strong translation action and plays a sound effect.</li>
  * </ul>
  * 
  * <h3>Usage Example:</h3>
- * 
  * <pre>
  * StrongTranslationTile tile = new StrongTranslationTile(2, 3, 4, Tile.Direction.UP);
  * tile.execute(graph);
@@ -40,41 +31,48 @@ import java.util.ArrayList;
  * 
  * <h3>Methods:</h3>
  * <ul>
- * <li>{@link #getDirection()} : Returns the direction of the tile.</li>
- * <li>{@link #getType()} : Returns a string representing the type and direction
- * of the tile.</li>
- * <li>{@link #getIcon()} : Returns the icon associated with the tile's
- * direction.</li>
- * <li>{@link #bind(QuadLineGraph)} : Binds the tile's nodes to the graph
- * according to its direction.</li>
- * <li>{@link #execute(QuadLineGraph)} : Executes the strong translation action
- * and plays a sound.</li>
+ *   <li>{@link #getDirection()} : Returns the direction of the tile.</li>
+ *   <li>{@link #getType()} : Returns a string representing the type and direction of the tile.</li>
+ *   <li>{@link #getIcon()} : Returns the icon associated with the tile's direction.</li>
+ *   <li>{@link #bind(QuadLineGraph)} : Binds the tile's nodes to the graph according to its direction.</li>
+ *   <li>{@link #execute(QuadLineGraph)} : Executes the strong translation action and plays a sound.</li>
  * </ul>
  * 
  * @author Maxence ABRILE
  * @author Mohamed IBRIR
  * @since 2025-03-22
  */
-public class StrongTranslationTile extends Tile implements Rotatable {
-	private Direction direction;
-	@SuppressWarnings("unused")
-	private DirectionType directionType = null;
+public class StrongTranslationTile extends Tile {
+	private final Tile.Direction direction;
 
+	/**
+     * Constructs a StrongTranslationTile with the specified position, number of sides, and direction.
+     *
+     * @param i        The row index of the tile.
+     * @param j        The column index of the tile.
+     * @param sides    The number of sides for the tile.
+     * @param dir      The direction of the translation (UP, DOWN, LEFT, RIGHT).
+     */
 	public StrongTranslationTile(int i, int j, int sides, Tile.Direction dir) {
 		super(i, j, sides);
 
 		this.direction = dir;
 	}
 
-	public StrongTranslationTile(int i, int j, int sides) {
-		this(i, j, sides, Tile.Direction.RIGHT);
-	}
-
-	// Getters
+	/**
+     * Returns the direction of the tile.
+     *
+     * @return The direction (UP, DOWN, LEFT, or RIGHT).
+     */
 	public Tile.Direction getDirection() {
 		return this.direction;
 	}
 
+	/**
+     * Returns a string representing the type and direction of the tile.
+     *
+     * @return The type string (e.g., "STRONG-TRANSLATION-UP").
+     */
 	@Override
 	public String getType() {
 		String res = "";
@@ -96,17 +94,22 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 		return res;
 	}
 
+	/**
+     * Returns the icon associated with the tile's direction.
+     *
+     * @return The ImageIcon for this tile.
+     */
 	@Override
 	public ImageIcon getIcon() {
 		return ImageLoader.getImage(getType());
 	}
 
-	// Setters
-	public void setDirection(Tile.Direction dir) {
-		this.direction = dir;
-	}
-
-	// Strong translation tile logic
+	/**
+     * Binds the tile's nodes to the graph according to its direction.
+     * This determines how the strong translation action will propagate in the grid.
+     *
+     * @param g The QuadLineGraph to bind nodes to.
+     */
 	@Override
 	public void bind(QuadLineGraph g) {
 		final int i = this.pos[0] * 2;
@@ -163,8 +166,6 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 			}
 		}
 
-		// Three loops for binding sides nodes and nodes
-		// For middle nodes
 		int size = nodes.size();
 		for (int k = 0; k < size; k++) {
 			QuadLineNode first = nodes.get(k % size);
@@ -181,7 +182,6 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 					first);
 		}
 
-		// Side 0 (Left or Top)
 		size = sideNodes0.size();
 		for (int k = 0; k < size; k++) {
 			QuadLineNode first = sideNodes0.get(k % size);
@@ -198,7 +198,6 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 					first);
 		}
 
-		// Side 1 (Right or Bottom)
 		size = sideNodes1.size();
 		for (int k = 0; k < size; k++) {
 			QuadLineNode first = sideNodes1.get(k % size);
@@ -216,6 +215,11 @@ public class StrongTranslationTile extends Tile implements Rotatable {
 		}
 	}
 
+	/**
+     * Executes the strong translation action on the graph at this tile's position and plays a sound effect.
+     *
+     * @param g The QuadLineGraph on which to execute the action.
+     */
 	@Override
 	public void execute(QuadLineGraph g) {
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_STRONG_TRANSLATION), true);
