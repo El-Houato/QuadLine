@@ -7,9 +7,9 @@ import java.util.ArrayList;
 
 import javax.swing.ImageIcon;
 
+import com.core.graph.QuadLineGraph;
+import com.core.graph.QuadLineNode;
 import com.core.tiles.behaviour.Rotatable;
-
-import com.core.graph.*;
 
 /**
  * Represents a weak translation tile in the game grid.

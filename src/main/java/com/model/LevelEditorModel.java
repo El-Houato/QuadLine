@@ -7,10 +7,12 @@ import com.util.Observable;
 // Own packages core
 import com.core.Level;
 import com.core.graph.QuadLineNode;
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 import com.core.graph.QuadLineGarageNode;
-import com.core.tiles.*;
+import com.core.tiles.RotationTile;
+import com.core.tiles.Tile;
 import com.core.tiles.behaviour.Rotatable;
-import com.core.segments.*;
 
 // Java utils
 import java.util.ArrayList;

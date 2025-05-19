@@ -1,13 +1,20 @@
 package com.util.theme;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 /**
  * The {@code ChristmasTheme} class implements the {@link Theme} interface
- * and provides a festive Christmas-themed style and assets for the user interface.
+ * and provides a festive Christmas-themed style and assets for the user
+ * interface.
  * <p>
- * It features traditional Christmas colors, decorative fonts, and themed button icons
+ * It features traditional Christmas colors, decorative fonts, and themed button
+ * icons
  * to create a cheerful holiday atmosphere in the application.
  * </p>
  */
@@ -71,7 +78,7 @@ public class ChristmasTheme implements Theme {
     @Override
     public Icon getPrevButtonIcon() {
         return new ImageIcon(new ImageIcon("assets/image/buttons/christmasLeft.png")
-            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
+                .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     /**
@@ -82,7 +89,7 @@ public class ChristmasTheme implements Theme {
     @Override
     public Icon getNextButtonIcon() {
         return new ImageIcon(new ImageIcon("assets/image/buttons/christmasRight.png")
-            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
+                .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     /**
