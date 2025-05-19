@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LevelState {
-	private final List<QuadLineNode> savedNodes;
+    private final List<QuadLineNode> savedNodes;
     private final Tile[][] savedTiles;
 
-	public LevelState(List<QuadLineNode> currentNodes, Tile[][] currentTiles) {
+    public LevelState(List<QuadLineNode> currentNodes, Tile[][] currentTiles) {
         this.savedNodes = deepCopyNodes(currentNodes);
         this.savedTiles = deepCopyTiles(currentTiles);
     }

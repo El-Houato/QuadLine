@@ -1,8 +1,8 @@
 package com.core.graph;
 
-import com.util.graph.*;
-
 import com.core.segments.Segment;
+import com.util.graph.GraphLabel;
+import com.util.graph.Node;
 
 /**
  * Main node type of the game.
@@ -17,8 +17,6 @@ public class QuadLineNode extends Node<Segment> {
 		super(i, j);
 	}
 
-	// TODO: Maybe false, depends of if the level can have more segments than garage
-	// or not
 	public boolean isValid() {
 		return true;
 	}
@@ -42,7 +40,7 @@ public class QuadLineNode extends Node<Segment> {
 		String links = "";
 
 		for (GraphLabel key : this.paths.keySet()) {
-			final Node linkedNode = this.paths.get(key);
+			final Node<Segment> linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
 		}
@@ -59,15 +57,15 @@ public class QuadLineNode extends Node<Segment> {
 		QuadLineNode copy = new QuadLineNode(this.getIPos(), this.getJPos());
 		Segment segment = this.getCurrentContent();
 		if (segment != null) {
-			copy.setContent((Segment)segment.clone());
+			copy.setContent((Segment) segment.clone());
 		}
-	
+
 		return copy;
 	}
-	
+
 	public void copyFrom(QuadLineNode other) {
 		Segment segment = other.getCurrentContent();
-		this.setContent(segment != null ? (Segment)segment.clone() : null);
-	}	
-	
+		this.setContent(segment != null ? (Segment) segment.clone() : null);
+	}
+
 }

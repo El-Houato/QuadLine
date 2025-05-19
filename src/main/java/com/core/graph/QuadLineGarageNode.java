@@ -1,9 +1,10 @@
 package com.core.graph;
 
-import com.util.graph.*;
 import com.core.segments.Segment;
 
 import com.core.segments.SegmentType;
+import com.util.graph.GraphLabel;
+import com.util.graph.Node;
 
 /**
  * A node representing the garage (where segments have to go)
@@ -32,7 +33,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public boolean isValid() {
-		if (this.currentContent == null || this.isLocked) return false;
+		if (this.currentContent == null || this.isLocked)
+			return false;
 
 		return this.currentContent.getType() == segmentTypeAccepted;
 	}
@@ -51,7 +53,7 @@ public class QuadLineGarageNode extends QuadLineNode {
 		String links = "";
 
 		for (GraphLabel key : this.paths.keySet()) {
-			final Node linkedNode = this.paths.get(key);
+			final Node<Segment> linkedNode = this.paths.get(key);
 
 			links += "\t" + key + " -> Node: (" + linkedNode.getIPos() + ", " + linkedNode.getJPos() + ")\n";
 		}
@@ -59,18 +61,20 @@ public class QuadLineGarageNode extends QuadLineNode {
 		return firstLine + "\n" + links;
 	}
 
-	public boolean getIsLocked() {return isLocked;}
+	public boolean getIsLocked() {
+		return isLocked;
+	}
 
-    public void clear() {
-        this.currentContent = null;
+	public void clear() {
+		this.currentContent = null;
 		this.isLocked = false;
-    }
+	}
 
 	@Override
 	public void copyFrom(QuadLineNode other) {
 		super.copyFrom(other);
 		if (other instanceof QuadLineGarageNode) {
-			QuadLineGarageNode garageOther = (QuadLineGarageNode)other ;
+			QuadLineGarageNode garageOther = (QuadLineGarageNode) other;
 			this.isLocked = garageOther.isLocked;
 			this.segmentTypeAccepted = garageOther.segmentTypeAccepted;
 		}
@@ -78,7 +82,8 @@ public class QuadLineGarageNode extends QuadLineNode {
 
 	@Override
 	public QuadLineGarageNode deepCopy() {
-		QuadLineGarageNode copy = new QuadLineGarageNode(this.getIPos(), this.getJPos(), this.isLocked, this.segmentTypeAccepted);
+		QuadLineGarageNode copy = new QuadLineGarageNode(this.getIPos(), this.getJPos(), this.isLocked,
+				this.segmentTypeAccepted);
 		if (this.getCurrentContent() != null) {
 			copy.setContent((Segment) this.getCurrentContent().clone());
 		}

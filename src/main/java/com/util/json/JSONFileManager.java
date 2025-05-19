@@ -1,10 +1,46 @@
 package com.util.json;
 
-import java.io.*;
-import java.nio.file.*;
-import java.util.*;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+/**
+ * Utility class for managing JSON files using Jackson.
+ * <p>
+ * The <b>JSONFileManager</b> provides methods to read, write, and create JSON
+ * files,
+ * as well as to manipulate nested keys using dot notation. It supports
+ * automatic creation
+ * of intermediate keys and handles both maps and lists in the JSON structure.
+ * </p>
+ * <ul>
+ * <li>Read and write values using dot notation keys (e.g., "tile1.i").</li>
+ * <li>Automatically creates intermediate objects when writing.</li>
+ * <li>Handles both maps and lists in the JSON structure.</li>
+ * <li>Pretty-prints JSON when saving to file.</li>
+ * </ul>
+ *
+ * <h3>Usage Example:</h3>
+ * 
+ * <pre>
+ * JSONFileManager manager = new JSONFileManager("level.json");
+ * manager.create();
+ * manager.writeLine("tile1.i", 2);
+ * Object value = manager.read("tile1.i");
+ * </pre>
+ *
+ * @author Mohamed IBRIR
+ * @since 2025-03-22
+ */
 
 interface JSONFileManagerInterface {
     Object read(String key);
@@ -19,12 +55,22 @@ public class JSONFileManager implements JSONFileManagerInterface {
     private final ObjectMapper objectMapper;
     private Map<String, Object> jsonObject;
 
+    /**
+     * Constructs a JSONFileManager for the specified file path.
+     * Initializes the internal JSON object as an empty map.
+     *
+     * @param path The path to the JSON file to manage.
+     */
     public JSONFileManager(String path) {
         this.path = path;
         this.objectMapper = new ObjectMapper();
         this.jsonObject = new HashMap<>();
     }
 
+    /**
+     * Initializes a new empty JSON object and creates the file if necessary.
+     * Also creates any missing parent directories for the file.
+     */
     public void create() {
         this.jsonObject = new HashMap<>();
         Path filePath = Paths.get(this.path);
@@ -39,8 +85,15 @@ public class JSONFileManager implements JSONFileManagerInterface {
         }
     }
 
-    // ! Ecriture
-
+    /**
+     * Writes a value to the JSON structure at the specified key.
+     * Supports dot notation for nested keys (e.g., "tile1.i").
+     * Automatically creates intermediate objects if they do not exist.
+     *
+     * @param key   The key (dot notation supported).
+     * @param value The value to write.
+     */
+    @SuppressWarnings("unchecked")
     public void writeLine(String key, Object value) {
         String[] keys = key.split("\\.");
         Map<String, Object> current = jsonObject;
@@ -50,7 +103,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
             if (!current.containsKey(keys[i]) || !(current.get(keys[i]) instanceof Map)) {
                 current.put(keys[i], new HashMap<>());
             }
-            current = (Map<String, Object>) current.get(keys[i]); // TODO: Check the cast
+            current = (Map<String, Object>) current.get(keys[i]);
         }
 
         // Mise à jour de la clé finale
@@ -58,13 +111,27 @@ public class JSONFileManager implements JSONFileManagerInterface {
         this.saveToFile();
     }
 
-    // ! Lecture
-
+    /**
+     * Reads a value from the JSON file using the specified key.
+     * Supports dot notation for nested keys (e.g., "tile1.i").
+     *
+     * @param key The key (dot notation supported).
+     * @return The value found, or null if not present.
+     */
     public Object read(String key) {
         this.open();
         return readValueByKey(this.jsonObject, key);
     }
 
+    /**
+     * Reads a value from the provided root map using a dot notation key.
+     * Supports array access with brackets (e.g., "array[0].key").
+     *
+     * @param root The root map.
+     * @param key  The key in dot notation.
+     * @return The value found, or null if not present.
+     */
+    @SuppressWarnings("unchecked")
     private Object readValueByKey(Map<String, Object> root, String key) {
         String[] keys = key.split("\\.");
         Map<String, Object> current = root;
@@ -80,7 +147,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
                 if (obj instanceof List) {
                     List<?> list = (List<?>) obj;
                     if (index < list.size()) {
-                        current = (Map<String, Object>) list.get(index);// TODO: Check the cast
+                        current = (Map<String, Object>) list.get(index);
                     } else {
                         return null;
                     }
@@ -90,7 +157,7 @@ public class JSONFileManager implements JSONFileManagerInterface {
             } else {
                 Object obj = current.get(keyPart);
                 if (obj instanceof Map) {
-                    current = (Map<String, Object>) obj;// TODO: Check the cast
+                    current = (Map<String, Object>) obj;
                 } else {
                     return obj;
                 }
@@ -99,6 +166,10 @@ public class JSONFileManager implements JSONFileManagerInterface {
         return current.get(keys[keys.length - 1]);
     }
 
+    /**
+     * Opens and loads the JSON file into memory.
+     * If the file does not exist or is invalid, initializes an empty JSON object.
+     */
     private void open() {
         ObjectMapper objectMapper = new ObjectMapper();
 
@@ -112,7 +183,10 @@ public class JSONFileManager implements JSONFileManagerInterface {
         }
     }
 
-    // Chargement du fichier JSON existant
+    /**
+     * Loads the JSON file into memory.
+     * If the file does not exist, initializes an empty JSON object.
+     */
     public void loadFile() {
         File file = new File(this.path);
         if (file.exists()) {
@@ -128,8 +202,9 @@ public class JSONFileManager implements JSONFileManagerInterface {
         }
     }
 
-    // !Save
-
+    /**
+     * Saves the current JSON object to the file, pretty-printed.
+     */
     private void saveToFile() {
         try (FileWriter writer = new FileWriter(this.path)) {
             writer.write(toJsonString(this.jsonObject, 0));
@@ -138,13 +213,22 @@ public class JSONFileManager implements JSONFileManagerInterface {
         }
     }
 
+    /**
+     * Converts the given object (Map, List, String, or primitive) to a
+     * pretty-printed JSON string.
+     *
+     * @param obj         The object to convert.
+     * @param indentLevel The indentation level for pretty-printing.
+     * @return The JSON string representation of the object.
+     */
     private String toJsonString(Object obj, int indentLevel) {
         String indent = "\t".repeat(indentLevel);
         String indentInner = "\t".repeat(indentLevel + 1);
 
         if (obj instanceof Map) {
             StringBuilder sb = new StringBuilder("{\n");
-            Map<String, Object> map = (Map<String, Object>) obj; // TODO: Check the cast
+            @SuppressWarnings("unchecked")
+            Map<String, Object> map = (Map<String, Object>) obj;
             for (Map.Entry<String, Object> entry : map.entrySet()) {
                 sb.append(indentInner)
                         .append("\"").append(entry.getKey()).append("\": ")
@@ -171,23 +255,6 @@ public class JSONFileManager implements JSONFileManagerInterface {
             return "\"" + obj + "\"";
         } else {
             return obj.toString();
-        }
-    }
-
-    public static void main(String[] args) {
-        JSONFileManager manager = new JSONFileManager("assets/save/data.json");
-
-        manager.loadFile();
-        // Écriture directe d'une ligne spécifique
-        manager.writeLine("chapter2.level5", true);
-        manager.writeLine("chapter3.level3", true);
-
-        for (int i = 1; i < 11; i++) {
-            if (i % 2 == 0) {
-                continue;
-            } else {
-                manager.writeLine("chapter4.level" + i, true);
-            }
         }
     }
 }

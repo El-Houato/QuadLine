@@ -3,6 +3,9 @@ package com.view;
 import java.util.ArrayList;
 import java.util.List;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
 import javax.swing.text.View;
@@ -89,8 +92,7 @@ public class InformationView extends JPanel implements Observable {
                                 for (Component rowComponent : row.getComponents()) {
                                         if (rowComponent instanceof JTextArea) {
                                                 JTextArea textArea = (JTextArea) rowComponent;
-                                                if (textArea.getText().length() > 0) { // Ajuster uniquement les
-                                                                                       // descriptions
+                                                if (textArea.getText().length() > 0) {
                                                         int preferredWidth = availableWidth / 3;
                                                         int preferredHeight = calculateTextAreaHeight(textArea,
                                                                         preferredWidth);
@@ -128,7 +130,7 @@ public class InformationView extends JPanel implements Observable {
          */
         private void instanciateAllComponents() {
                 // =========================
-                // North Panel - Style amélioré
+                // North Panel
                 // =========================
                 this.northPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT)) {
                         @Override
@@ -137,18 +139,17 @@ public class InformationView extends JPanel implements Observable {
                                 Graphics2D g2 = (Graphics2D) g.create();
                                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-                                // Dégradé de couleur bleu foncé
+                                // Dark Blue Gradient effect
                                 GradientPaint gp = new GradientPaint(
                                                 0, 0, new Color(70, 70, 90),
                                                 0, getHeight(), new Color(50, 50, 70));
                                 g2.setPaint(gp);
                                 g2.fillRect(0, 0, getWidth(), getHeight());
 
-                                // Bordure inférieure avec effet 3D
                                 g2.setColor(new Color(100, 100, 120));
                                 g2.fillRect(0, getHeight() - 3, getWidth(), 3);
 
-                                // Ombre portée subtile
+                                // A little shadow effect
                                 g2.setColor(new Color(0, 0, 0, 50));
                                 g2.fillRect(0, getHeight(), getWidth(), 5);
 
@@ -159,7 +160,7 @@ public class InformationView extends JPanel implements Observable {
                 northPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
                 // =========================
-                // Main Panel - Style amélioré
+                // Main Panel
                 // =========================
                 this.mainPanel = new JPanel(new BorderLayout()) {
                         @Override
@@ -168,7 +169,6 @@ public class InformationView extends JPanel implements Observable {
                                 Graphics2D g2 = (Graphics2D) g.create();
                                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-                                // Fond avec dégradé et coins arrondis
                                 int arc = 20;
                                 GradientPaint gp = new GradientPaint(
                                                 0, 0, new Color(60, 60, 80),
@@ -176,11 +176,9 @@ public class InformationView extends JPanel implements Observable {
                                 g2.setPaint(gp);
                                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
 
-                                // Bordure avec effet 3D
                                 g2.setColor(new Color(100, 100, 120));
                                 g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
 
-                                // Ombre intérieure pour profondeur
                                 g2.setColor(new Color(255, 255, 255, 20));
                                 g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, arc, arc);
 
@@ -191,7 +189,7 @@ public class InformationView extends JPanel implements Observable {
                 mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
                 // =========================
-                // Personnalisation JTabbedPane
+                // Custom JTabbedPane
                 // =========================
                 this.tabbedPane = new JTabbedPane();
                 this.tabbedPane.setUI(new BasicTabbedPaneUI() {
@@ -245,7 +243,7 @@ public class InformationView extends JPanel implements Observable {
                 });
 
                 // =========================
-                // ScrollPanes & UI Perso
+                // ScrollPanes & Custom UI
                 // =========================
                 this.tilesTab = new JScrollPane();
                 this.tilesTab.getVerticalScrollBar().setUI(new CustomScrollBarUI());
@@ -263,7 +261,7 @@ public class InformationView extends JPanel implements Observable {
                 this.garagesTab.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
                 // =========================
-                // Panels pour les contenus des onglets
+                // Panels for the tabs
                 // =========================
                 this.tilesPanel = new JPanel();
                 this.tilesPanel.setLayout(new BoxLayout(tilesPanel, BoxLayout.Y_AXIS));
@@ -281,7 +279,7 @@ public class InformationView extends JPanel implements Observable {
                 this.segmentsTab.setViewportView(segmentsPanel);
                 this.garagesTab.setViewportView(garagesPanel);
 
-                // Bouton Close avec style amélioré
+                // Close Button with more style
                 JButton closeButton = new JButton("Close");
                 closeButton.setPreferredSize(new Dimension(100, 35));
                 closeButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
@@ -291,12 +289,12 @@ public class InformationView extends JPanel implements Observable {
                                 BorderFactory.createLineBorder(new Color(60, 90, 150), 2),
                                 BorderFactory.createEmptyBorder(5, 15, 5, 15)));
                 closeButton.setFocusPainted(false);
-                closeButton.addMouseListener(new java.awt.event.MouseAdapter() {
-                        public void mouseEntered(java.awt.event.MouseEvent evt) {
+                closeButton.addMouseListener(new MouseAdapter() {
+                        public void mouseEntered(MouseEvent evt) {
                                 closeButton.setBackground(new Color(100, 140, 220));
                         }
 
-                        public void mouseExited(java.awt.event.MouseEvent evt) {
+                        public void mouseExited(MouseEvent evt) {
                                 closeButton.setBackground(new Color(80, 120, 200));
                         }
                 });
@@ -334,7 +332,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A fixed location where Segments must be placed. Nothing happens when a Segment enters a Garage, but the level is only completed once all Segments are stored in Garages."));
 
                 this.garagesPanel.add(createRow(
-                                "assets/image/garages/.png",
+                                "assets/image/garages/lockedGarage.png",
                                 "Locked Garage",
                                 "A special Garage that remains closed until a KeySegment is used. Once unlocked, it behaves like a regular Garage and can store a Segment. The level cannot be completed unless all LockedGarages are unlocked."));
         }
@@ -349,7 +347,7 @@ public class InformationView extends JPanel implements Observable {
                                 "A movable bar that must be guided into a Garage to complete the puzzle. It slides across the grid and relies entirely on the surrounding Tiles to change its path and reach the correct destination."));
 
                 this.segmentsPanel.add(createRow(
-                                "assets/image/segments/.png",
+                                "assets/image/segments/keySegment.png",
                                 "Key Segment",
                                 "A special key used to unlock a LockedGarage. Once the key is used, it disappears from play, preventing repeated access."));
         }
@@ -386,7 +384,7 @@ public class InformationView extends JPanel implements Observable {
                 this.tilesPanel.add(createRow(
                                 "assets/image/tiles/FragileTile.png",
                                 "Fragile Tile",
-                                "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n 🟪 Magenta = 7 uses left \n 🟦 Blue = 6 uses left \n 🟦 Cyan = 5 uses left \n 🟩 Green = 4 uses left \n 🟨 Yellow = 3 uses left \n 🟧 Orange = 2 uses left \n 🟥 Red = 1 use left"));
+                                "A tile that can be any type of tile but has the particularity of having only a limited number of use(s). When the tile has reached its limit, it becomes unusable. \n \n The color guide: \n \n Magenta = 7 uses left \n Blue = 6 uses left \n  Cyan = 5 uses left \n  Green = 4 uses left \n Yellow = 3 uses left \n Orange = 2 uses left \n Red = 1 use left"));
 
         }
 

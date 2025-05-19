@@ -1,20 +1,27 @@
 package com.view.components;
-import javax.swing.*;
+
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.JButton;
 
 import com.util.ThemeObserver;
 import com.util.theme.Theme;
 
-import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-
 public class CustomButton extends JButton implements ThemeObserver {
 
-    private Color color1 = new Color(175, 115, 85);    
-    private Color color2 = new Color(110, 70, 50);     
-    
-    private Color hoverColor1 = new Color(200, 140, 100); 
-    private Color hoverColor2 = new Color(130, 85, 60);   
+    private Color color1 = new Color(175, 115, 85);
+    private Color color2 = new Color(110, 70, 50);
+
+    private Color hoverColor1 = new Color(200, 140, 100);
+    private Color hoverColor2 = new Color(130, 85, 60);
 
     private boolean hovered = false;
 

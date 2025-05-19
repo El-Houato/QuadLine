@@ -1,27 +1,36 @@
 package com.core;
 
-import com.util.Observable;
-import com.util.Observer;
-import com.util.json.JSONFileManager;
-import com.util.Verbose;
-
-import com.core.segments.*;
-
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
-
-import com.util.graph.*;
-import com.core.graph.*;
-import com.core.tiles.*;
-import com.core.tiles.Tile.Direction;
-import com.core.tiles.Tile.DirectionType;
-import com.core.tiles.TriangleTile.Orientation;
-
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.Timer;
+
+import com.core.graph.QuadLineGarageNode;
+import com.core.graph.QuadLineGraph;
+import com.core.graph.QuadLineNode;
+import com.core.graph.QuadLineTeleportationNode;
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
+import com.core.tiles.ChameleonTile;
+import com.core.tiles.FragileTile;
+import com.core.tiles.LinkedRotationTile;
+import com.core.tiles.RotationTile;
+import com.core.tiles.StrongTranslationTile;
+import com.core.tiles.Tile;
+import com.core.tiles.Tile.Direction;
+import com.core.tiles.Tile.DirectionType;
+import com.core.tiles.TriangleTile;
+import com.core.tiles.TriangleTile.Orientation;
+import com.core.tiles.WeakTranslationTile;
+import com.util.Observable;
+import com.util.Observer;
+import com.util.Verbose;
+import com.util.graph.GraphLabel;
+import com.util.json.JSONFileManager;
 
 /**
  * Describes an in game Level (instantiated by the GameModel)
@@ -36,9 +45,14 @@ import javax.swing.Timer;
 public class Level implements Observable, Verbose {
 	private Tile[][] tiles;
 	private QuadLineGraph graph;
-	private int levelNumber;
+	private String levelName;
 	private final Deque<LevelState> undo = new ArrayDeque<>();
 	private final Deque<LevelState> redo = new ArrayDeque<>();
+
+	private int[] hintTile;
+
+	private boolean isBacktrackingRunning = false;
+	private boolean isEditorLevel = false;
 
 	// Timer properties
 	private long elapsedTime;
@@ -54,36 +68,58 @@ public class Level implements Observable, Verbose {
 		timer.start();
 	}
 
+	// Getters
 	public QuadLineGraph getGraph() {
 		return this.graph;
 	}
 
+	public Tile[][] getTiles() {
+		return this.tiles;
+	}
+
 	public int getSize() {
-		return tiles.length;
+		return this.tiles.length;
 	}
 
 	public Tile getTile(int i, int j) {
-		return tiles[i][j];
+		return this.tiles[i][j];
 	}
 
-	public Deque<LevelState> getUndo() {
-		return this.undo;
+	public int[] getHintTile() {
+		return this.hintTile;
 	}
 
-	public Deque<LevelState> getRedo() {
-		return this.redo;
+	// public Deque<LevelState> getUndo() {
+	// return this.undo;
+	// }
+
+	// public Deque<LevelState> getRedo() {
+	// return this.redo;
+	// }
+
+	// public void emptyUndo() {
+	// this.undo.clear();
+	// }
+
+	// public void emptyRedo() {
+	// this.redo.clear();
+	// }
+
+	// Setters
+	public void setTile(Tile tile, int i, int j) {
+		this.tiles[i][j] = tile;
 	}
 
-	public void emptyUndo() {
-		this.undo.clear();
+	public void setHintTile(int[] hintTile) {
+		this.hintTile = hintTile;
 	}
 
-	public void emptyRedo() {
-		this.redo.clear();
-	}
+	// public void setRedo(Stack<GraphLabel> redo) {
+	// this.redo = redo;
+	// }
 
-	public int getLevelNumber() {
-		return this.levelNumber;
+	public String getLevelName() {
+		return this.levelName;
 	}
 
 	/**
@@ -128,9 +164,13 @@ public class Level implements Observable, Verbose {
 	 * 
 	 * 
 	 * @author Marc YOUNAN
-	 * @since 2025-05-3
+	 * @author Ouahid HOUAT
+	 * @author Sarah El MAHBOUB
+	 * @author Mohamed IBRIR
+	 * @author Maxence ABRILE
+	 * @since 2025-05-03
 	 */
-	private void addTile(Tile tile, boolean sides[][], int[] types) {
+	public void addTile(Tile tile, boolean sides[][], int[] types) {
 		final int i = tile.getIPos() * 2;
 		final int j = tile.getJPos() * 2;
 
@@ -158,13 +198,7 @@ public class Level implements Observable, Verbose {
 
 	/* Made by ChatGPT */
 	private QuadLineNode getOrCreateNode(int i, int j, boolean isGarage, boolean isLocked, int segmentTypeAccepted) {
-		System.out.println("Checking node at (" + i + ", " + j + ")");
 		QuadLineNode node = this.graph.getNodeByCoords(i, j);
-		if (node != null) {
-			System.out.println("Found existing node!");
-		} else {
-			System.out.println("No node found, creating new one.");
-		}
 
 		if (isGarage && node instanceof QuadLineGarageNode)
 			return node;
@@ -178,7 +212,7 @@ public class Level implements Observable, Verbose {
 		return res;
 	}
 
-	private void replaceNode(QuadLineNode newNode) {
+	public void replaceNode(QuadLineNode newNode) {
 		for (Tile[] tileRow : this.tiles) {
 			for (Tile tile : tileRow) {
 				if (tile == null)
@@ -191,9 +225,24 @@ public class Level implements Observable, Verbose {
 		this.graph.replaceNode(newNode);
 	}
 
-	public void createLevel(int levelNumber) {
-		this.levelNumber = levelNumber;
-		JSONFileManager reader = new JSONFileManager("assets/level/level" + levelNumber + ".json");
+	/**
+	 * Loads and initializes the level from the JSON file corresponding to the given
+	 * level name.
+	 * <p>
+	 * This method sets the current level name, creates a JSONFileManager for the
+	 * level file,
+	 * and sequentially loads all tiles, links rotation tiles, and loads segments as
+	 * defined in the file.
+	 * After loading, it binds all tiles to the graph structure.
+	 * </p>
+	 *
+	 * @param name The number of the level to load (corresponds to "assets/level/" +
+	 *             name).
+	 */
+	public void createLevel(String name) {
+		this.levelName = name;
+		this.isEditorLevel = false;
+		JSONFileManager reader = new JSONFileManager("assets/level/" + name);
 
 		loadTiles(reader);
 		linkRotationTiles(reader);
@@ -202,6 +251,42 @@ public class Level implements Observable, Verbose {
 		this.bindTiles();
 	}
 
+	/**
+	 * Loads and initializes the level edited from the JSON file corresponding to
+	 * the given level name.
+	 * <p>
+	 * This method sets the current level name, creates a JSONFileManager for the
+	 * level file,
+	 * and sequentially loads all tiles, links rotation tiles, and loads segments as
+	 * defined in the file.
+	 * After loading, it binds all tiles to the graph structure.
+	 * </p>
+	 *
+	 * @param name The number of the level to load (corresponds to "assets/level/" +
+	 *             name).
+	 */
+	public void createLevelEditor(String name) {
+		this.levelName = name;
+		this.isEditorLevel = true;
+		JSONFileManager reader = new JSONFileManager("assets/levelfromeditor/" + name);
+
+		loadTiles(reader);
+		linkRotationTiles(reader);
+		loadSegments(reader);
+
+		this.bindTiles();
+	}
+
+	/**
+	 * Loads all tiles from the JSON file using the provided JSONFileManager.
+	 * For each tile entry, reads its properties (position, type, direction,
+	 * orientation, etc.),
+	 * constructs the corresponding Tile object, and adds it to the grid.
+	 * Handles fragile tiles and per-side properties (garage, locked, type).
+	 * 
+	 * @param reader The JSONFileManager to read tile data from.
+	 * @throws RuntimeException if a tile entry is invalid or missing required data.
+	 */
 	private void loadTiles(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
@@ -219,7 +304,7 @@ public class Level implements Observable, Verbose {
 			if (tileType == null) {
 				throw new RuntimeException("Invalid tile data in level file.");
 			}
-			int nbSides = tileType.equals("triangle") ? 3 : 4; // TODO : a readapter pour les hexagonales
+			int nbSides = tileType.equals("triangle") ? 3 : 4;
 			// Stock the value of "isGarage" wich is the first element and "isLocked" wich
 			// is the second element.
 			boolean sides[][] = new boolean[nbSides][3];
@@ -249,8 +334,34 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
+	/**
+	 * Checks if a specific property is set for a given side of a tile in the JSON
+	 * file.
+	 * <p>
+	 * Reads the "sides" array for the tile, retrieves the side at the given index,
+	 * and returns the boolean value of the specified property key (e.g.,
+	 * "isGarage", "isLocked").
+	 * Returns false if the side or property is not present.
+	 *
+	 * @param reader      The JSONFileManager to read from.
+	 * @param baseKey     The base key for the tile (e.g., "tile1").
+	 * @param index       The index of the side to check.
+	 * @param propertyKey The property key to look for (e.g., "isGarage").
+	 * @return true if the property is set to true for the side, false otherwise.
+	 */
 	private boolean checkSideProperty(JSONFileManager reader, String baseKey, int index, String propertyKey) {
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		Object sidesObj = reader.read(baseKey + ".sides");
+		List<Map<String, Object>> sides = null;
+		if (sidesObj instanceof List<?>) {
+			sides = new ArrayList<>();
+			for (Object item : (List<?>) sidesObj) {
+				if (item instanceof Map<?, ?>) {
+					@SuppressWarnings("unchecked")
+					Map<String, Object> side = (Map<String, Object>) item;
+					sides.add(side);
+				}
+			}
+		}
 
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);
@@ -262,8 +373,32 @@ public class Level implements Observable, Verbose {
 		return false;
 	}
 
+	/**
+	 * Retrieves the segment type accepted by a garage for a given side of a tile
+	 * from the JSON file.
+	 * <p>
+	 * Reads the "sides" array for the tile, retrieves the side at the given index,
+	 * and returns the integer value of the "type" property if present.
+	 * Returns 0 if the side or property is not present.
+	 *
+	 * @param reader  The JSONFileManager to read from.
+	 * @param baseKey The base key for the tile (e.g., "tile1").
+	 * @param index   The index of the side to check.
+	 * @return The segment type as an integer, or 0 if not specified.
+	 */
 	private int GarageType(JSONFileManager reader, String baseKey, int index) {
-		List<Map<String, Object>> sides = (List<Map<String, Object>>) reader.read(baseKey + ".sides");
+		Object sidesObj = reader.read(baseKey + ".sides");
+		List<Map<String, Object>> sides = null;
+		if (sidesObj instanceof List<?>) {
+			sides = new ArrayList<>();
+			for (Object item : (List<?>) sidesObj) {
+				if (item instanceof Map<?, ?>) {
+					@SuppressWarnings("unchecked")
+					Map<String, Object> side = (Map<String, Object>) item;
+					sides.add(side);
+				}
+			}
+		}
 
 		if (sides != null && index >= 0 && index < sides.size()) {
 			Map<String, Object> side = sides.get(index);
@@ -275,6 +410,25 @@ public class Level implements Observable, Verbose {
 		return 0;
 	}
 
+	/**
+	 * Creates a Tile object of the appropriate subclass based on the tile type and
+	 * properties.
+	 * <p>
+	 * Instantiates the correct Tile subclass (e.g., StrongTranslationTile,
+	 * RotationTile, etc.)
+	 * using the provided type, position, direction, direction type, and
+	 * orientation.
+	 * Returns null if the tile type is not recognized or required data is missing.
+	 *
+	 * @param tileType      The type of the tile as a string (e.g.,
+	 *                      "strongtranslation").
+	 * @param i             The row index of the tile.
+	 * @param j             The column index of the tile.
+	 * @param direction     The direction string (may be null for some types).
+	 * @param directionType The direction type string (may be null for some types).
+	 * @param orientation   The orientation string (for triangle tiles).
+	 * @return The created Tile object, or null if the type is not recognized.
+	 */
 	private Tile createTile(String tileType, int i, int j, String direction, String directionType, String orientation) {
 		switch (tileType) {
 			case "strongtranslation":
@@ -288,16 +442,21 @@ public class Level implements Observable, Verbose {
 			case "weaktranslation":
 				return new WeakTranslationTile(i, j, 4, Direction.fromInt(direction));
 			case "chameleon":
-				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.DIRECT);
+				return new ChameleonTile(i, j, 4, Direction.fromInt(direction), DirectionType.fromInt(directionType));
 			case "triangle":
-				if (orientation != null) {
+				if (orientation != null)
 					return new TriangleTile(i, j, Orientation.fromInt(orientation));
-				}
 			default:
 				return null;
 		}
 	}
 
+	/**
+	 * Loads and links all LinkedRotationTiles after all tiles have been created.
+	 * For each tile with a "linkedTo" property, sets its linked tile reference.
+	 * 
+	 * @param reader The JSONFileManager to read linking data from.
+	 */
 	private void linkRotationTiles(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
@@ -323,6 +482,14 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
+	/**
+	 * Loads all segments from the JSON file using the provided JSONFileManager.
+	 * For each segment entry, reads its position and type, and places it on the
+	 * corresponding node in the graph.
+	 * 
+	 * @param reader The JSONFileManager to read segment data from.
+	 * @throws RuntimeException if a segment cannot be placed (node not found).
+	 */
 	private void loadSegments(JSONFileManager reader) {
 		int index = 1;
 		while (true) {
@@ -339,10 +506,17 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
+	/**
+	 * Places a segment of the given type at the specified node coordinates in the
+	 * graph.
+	 * 
+	 * @param x           The x-coordinate of the node.
+	 * @param y           The y-coordinate of the node.
+	 * @param segmenttype The type of the segment to place.
+	 * @throws RuntimeException if no node is found at the given coordinates.
+	 */
 	private void placeSegment(int x, int y, int segmenttype) {
 		QuadLineNode targetNode = this.graph.getNodeByCoords(x, y);
-		System.out.println("placeSegment");
-		System.out.println("targeted node : " + targetNode + " " + x + " " + y);
 		if (targetNode != null) {
 			targetNode.setContent(new Segment(SegmentType.fromValue(segmenttype), false)); // On place le segment
 		} else {
@@ -359,11 +533,28 @@ public class Level implements Observable, Verbose {
 	 * @since 2025-03-22
 	 */
 	public void execute(int y, int x) {
+		if (x >= this.tiles.length || y >= this.tiles.length)
+			return;
+		if (x < 0 || y < 0)
+			return;
+		if (this.tiles[y][x] == null)
+			return;
+
 		this.tiles[y][x].execute(this.graph);
-		if (graph.isLevelSolved()) {
+
+		if (this.isBacktrackingRunning)
+			return; // Avoind finishing game by the backtracking
+
+		if (this.graph.isValid()) {
 			this.stopTimer();
 			notifyObservers(this, null, "GAME_WON");
 		}
+	}
+
+	public boolean isCompleted() {
+		if (this.isBacktrackingRunning)
+			return false; // Avoind finishing game by the backtracking
+		return this.graph.isValid();
 	}
 
 	/**
@@ -383,76 +574,27 @@ public class Level implements Observable, Verbose {
 		}
 	}
 
-	/**
-	 * Implements backtracking algorithm to solve any level.
-	 * It also uses memoisation making research lighter in terms of calculus and
-	 * getPossibleMoves() method to search all the moves having an impact on the
-	 * game.
-	 * 
-	 * @param currentPath ArrayList<GraphLabel>
-	 * @param depth       int (maximum recursion depth)
-	 * 
-	 * @return ArrayList<GraphLabel> (solution, can be null)
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 * 
-	 * @see QuadLineGraph#getPossibleMoves()
-	 */
-	private ArrayList<GraphLabel> backtrack(ArrayList<GraphLabel> currentPath, int depth) {
-		if (depth < 0)
-			return null;
-
-		if (this.graph.isValidSolution(currentPath))
-			return currentPath;
-
-		for (GraphLabel path : this.graph.getPossibleMoves()) {
-			currentPath.add(path);
-
-			final ArrayList<GraphLabel> result = this.backtrack(currentPath, depth - 1);
-			if (result != null) {
-				return result;
-			}
-
-			currentPath.remove(currentPath.size() - 1);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Solves any level with backtracking using the above method.
-	 * 
-	 * @param depth int (maximum recursion depth)
-	 * 
-	 * @return GraphLabel[] (solution, sometimes empty but never null)
-	 * 
-	 * @author Maxence ABRILE
-	 * @since 2025-03-22
-	 * 
-	 * @see Level#backtrack()
-	 */
 	public GraphLabel[] solve(int depth) {
-		if (this.graph.isValid())
-			return new GraphLabel[0];
-		if (depth < 1)
-			return new GraphLabel[0];
+		this.isBacktrackingRunning = true;
 
-		ArrayList<GraphLabel> solution = this.backtrack(new ArrayList<>(), depth);
-		return (solution != null) ? solution.toArray(new GraphLabel[0]) : new GraphLabel[0];
+		QuadLineBacktracking backtracker = new QuadLineBacktracking(this.graph);
+		final GraphLabel[] solution = backtracker.solve(depth);
+
+		this.isBacktrackingRunning = false;
+		return solution;
 	}
 
 	// Displaying methods
 	public void displaySolution(GraphLabel[] solution) {
 		if (solution.length == 0) {
-			System.out.println("NO SOLUTION FOUND.");
+			// System.out.println("NO SOLUTION FOUND.");
 			return;
 		}
 
-		System.out.println("SOLUTION:");
+		// System.out.println("SOLUTION:");
 
 		for (GraphLabel label : solution) {
-			System.out.println("\t- " + label.toString());
+			// System.out.println("\t- " + label.toString());
 		}
 	}
 
@@ -533,15 +675,135 @@ public class Level implements Observable, Verbose {
 		return observers;
 	}
 
+	/**
+	 * Resets the current level to its initial state.
+	 * <p>
+	 * Reinstantiates the tile matrix and the graph, resets the elapsed time to
+	 * zero, and restarts the timer.
+	 * Then notifies observers with the appropriate action depending on the level
+	 * origin:
+	 * <ul>
+	 * <li><b>LEVEL_EDITOR_RESET</b> if the level comes from the editor
+	 * (assets/levelfromeditor)</li>
+	 * <li><b>LEVEL_RESET</b> otherwise (classic level)</li>
+	 * </ul>
+	 * This notification allows the model and view to reload the level from the
+	 * correct source.
+	 * </p>
+	 */
 	public void resetLevel() {
 		this.tiles = new Tile[getSize()][getSize()];
 		this.graph = new QuadLineGraph(this);
+
 		// this.undo.clear();
 		// this.redo.clear();
+
 		this.elapsedTime = 0;
 		this.timer.restart();
-		createLevel(this.levelNumber);
-		notifyObservers(this, null, "LEVEL_RESET");
+
+		if (isEditorLevel) {
+			notifyObservers(this, null, "LEVEL_EDITOR_RESET");
+		} else {
+			notifyObservers(this, null, "LEVEL_RESET");
+		}
 	}
 
+	/**
+	 * Saves the current level state to a JSON file in the assets/levelfromeditor
+	 * directory.
+	 * <p>
+	 * For each non-null tile, saves its properties (position, type, direction,
+	 * etc.)
+	 * as well as the properties of each side (garage, locked, accepted segment
+	 * type).
+	 * Segments present on nodes are also saved with their position and type.
+	 * </p>
+	 *
+	 * @param fileName The name of the file (without the .json extension) in which
+	 *                 to save the level.
+	 * @param tiles    The matrix of tiles to save.
+	 */
+	public void save(String fileName, Tile[][] tiles) {
+		JSONFileManager manager = new JSONFileManager("assets/levelfromeditor/" + fileName + ".json");
+
+		manager.create();
+		int tileindex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null)
+					continue;
+
+				Map<String, Object> tileData = new HashMap<>();
+				tileData.put("i", i);
+				tileData.put("j", j);
+
+				if (tile instanceof RotationTile) {
+					tileData.put("tiletype", "rotation");
+					tileData.put("directionType", ((RotationTile) tile).getDirectionTypeString());
+				} else if (tile instanceof WeakTranslationTile) {
+					tileData.put("tiletype", "weaktranslation");
+					tileData.put("direction", ((WeakTranslationTile) tile).getDirection().toString());
+				} else if (tile instanceof StrongTranslationTile) {
+					tileData.put("tiletype", "strongtranslation");
+					tileData.put("direction", ((StrongTranslationTile) tile).getDirection().toString());
+				}
+
+				List<Map<String, Object>> sides = new ArrayList<>();
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if (edge == null)
+						continue;
+					Map<String, Object> sideData = new HashMap<>();
+					if (edge instanceof QuadLineGarageNode) {
+						QuadLineGarageNode garageNode = (QuadLineGarageNode) edge;
+						sideData.put("isGarage", true);
+						sideData.put("isLocked", garageNode.getIsLocked());
+						if (garageNode.getSegmentTypeAccepted() == SegmentType.ZERO) {
+							sideData.put("type", 0);
+						} else if (garageNode.getSegmentTypeAccepted() == SegmentType.ONE) {
+							sideData.put("type", 1);
+						} else if (garageNode.getSegmentTypeAccepted() == SegmentType.TWO) {
+							sideData.put("type", 2);
+						} else if (garageNode.getSegmentTypeAccepted() == SegmentType.THREE) {
+							sideData.put("type", 3);
+						} else if (garageNode.getSegmentTypeAccepted() == SegmentType.KEY) {
+							sideData.put("type", 4);
+						}
+					} else {
+						sideData.put("isGarage", false);
+						sideData.put("isLocked", false);
+						sideData.put("type", 0);
+					}
+					sides.add(sideData);
+				}
+				tileData.put("sides", sides);
+
+				manager.writeLine("tile" + tileindex, tileData);
+				tileindex++;
+			}
+		}
+		int segmentIndex = 1;
+		for (int i = 0; i < tiles.length; i++) {
+			for (int j = 0; j < tiles[i].length; j++) {
+				Tile tile = tiles[i][j];
+				if (tile == null)
+					continue;
+				QuadLineNode[] edges = tile.getEdges();
+				for (QuadLineNode edge : edges) {
+					if (edge == null)
+						continue;
+					if (edge.getCurrentContent() != null) {
+						Segment segment = (Segment) edge.getCurrentContent();
+						Map<String, Object> segmentData = new HashMap<>();
+						segmentData.put("x", edge.getIPos());
+						segmentData.put("y", edge.getJPos());
+						segmentData.put("segmenttype", segment.getValue());
+						segmentData.put("isHeavy", segment.isHeavy());
+						manager.writeLine("Segment" + segmentIndex++, segmentData);
+					}
+				}
+			}
+		}
+	}
 }

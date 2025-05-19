@@ -11,31 +11,31 @@ import java.util.function.Function;
 /**
  * <h1>CustomSpinner</h1>
  * <p>
- * The <b>CustomSpinner</b> class is a custom component that allows users to
- * cycle
- * through a list of values using increment and decrement buttons. It supports
- * customizable actions and value formatting.
+ * The <b>CustomSpinner</b> class is a generic, customizable spinner component
+ * that allows users
+ * to cycle through a list of values using increment and decrement buttons. It
+ * supports
+ * custom value formatting and callback actions on value change.
  * </p>
- * 
+ *
  * <h2>Features:</h2>
  * <ul>
- * <li>Customizable value formatting.</li>
- * <li>Callback support for value changes.</li>
- * <li>Stylized buttons and labels for a modern UI.</li>
+ * <li>Customizable value formatting via a formatter function.</li>
+ * <li>Callback support for value changes via a consumer.</li>
+ * <li>Stylized buttons and labels for a modern UI appearance.</li>
  * </ul>
- * 
+ *
  * <h2>Usage Example:</h2>
  * 
  * <pre>
- * List<String> values = Arrays.asList("Option 1", "Option 2", "Option 3");
- * CustomSpinner<String> spinner = new CustomSpinner<>(
+ * List&lt;String&gt; values = Arrays.asList("Option 1", "Option 2", "Option 3");
+ * CustomSpinner&lt;String&gt; spinner = new CustomSpinner&lt;&gt;(
  *         values,
  *         value -> System.out.println("Selected value: " + value),
  *         String::toUpperCase);
  * </pre>
- * 
+ *
  * @param <T> The type of values displayed in the spinner.
- * 
  * @author Ouahid HOUAT
  * @version 1.0
  */
@@ -46,11 +46,21 @@ public class CustomSpinner<T> extends JPanel {
     private JButton decrementButton;
     private JButton incrementButton;
     private T currentValue;
-    private Consumer<T> valueChangedCallback; // Action à exécuter lors du changement de valeur
-    private Function<T, String> valueFormatter; // Fonction pour formater les valeurs
+    private Consumer<T> valueChangedCallback; // Action to execute when value changes
+    private Function<T, String> valueFormatter; // Function to format values
 
-    // Constructeur général avec action personnalisée et formatage
-    public CustomSpinner(List<T> values,T defaultValue, Consumer<T> valueChangedCallback, Function<T, String> valueFormatter) {
+    /**
+     * Constructs a CustomSpinner with a list of values, a default value, a
+     * callback, and a formatter.
+     *
+     * @param values               The list of values to display in the spinner.
+     * @param defaultValue         The default selected value.
+     * @param valueChangedCallback The callback to execute when the value changes.
+     * @param valueFormatter       The function to format the value for display.
+     * @throws IllegalArgumentException if the values list is null or empty.
+     */
+    public CustomSpinner(List<T> values, T defaultValue, Consumer<T> valueChangedCallback,
+            Function<T, String> valueFormatter) {
         if (values == null || values.isEmpty()) {
             throw new IllegalArgumentException("The values list cannot be empty.");
         }
@@ -59,12 +69,12 @@ public class CustomSpinner<T> extends JPanel {
         this.valueFormatter = valueFormatter != null ? valueFormatter : Object::toString;
         this.currentValue = values.get(currentValueIndex);
 
-        // Trouver l'index correspondant à la valeur par défaut
+        // Find the index corresponding to the default value
         int index = values.indexOf(defaultValue);
         this.currentValueIndex = index >= 0 ? index : 0;
         this.currentValue = values.get(currentValueIndex);
 
-        // Création et style du label
+        // Create and style the label
         valueLabel = new JLabel(this.valueFormatter.apply(currentValue), JLabel.CENTER);
         valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
         valueLabel.setForeground(Color.WHITE);
@@ -92,7 +102,7 @@ public class CustomSpinner<T> extends JPanel {
 
     /**
      * Updates the current value based on the direction and notifies the callback.
-     * 
+     *
      * @param changeDirection The direction of the change (-1 for decrement, 1 for
      *                        increment).
      */
@@ -112,7 +122,7 @@ public class CustomSpinner<T> extends JPanel {
 
     /**
      * Creates a stylized button with custom colors and hover effects.
-     * 
+     *
      * @param text The text to display on the button.
      * @return A stylized <code>JButton</code>.
      */
@@ -145,7 +155,7 @@ public class CustomSpinner<T> extends JPanel {
 
     /**
      * Returns the label displaying the current value.
-     * 
+     *
      * @return The <code>JLabel</code> displaying the current value.
      */
     public JLabel getValueLabel() {
@@ -154,7 +164,7 @@ public class CustomSpinner<T> extends JPanel {
 
     /**
      * Returns the decrement button.
-     * 
+     *
      * @return The <code>JButton</code> for decrementing the value.
      */
     public JButton getDecrementButton() {
@@ -163,7 +173,7 @@ public class CustomSpinner<T> extends JPanel {
 
     /**
      * Returns the increment button.
-     * 
+     *
      * @return The <code>JButton</code> for incrementing the value.
      */
     public JButton getIncrementButton() {

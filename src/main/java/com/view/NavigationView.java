@@ -55,20 +55,22 @@ import com.view.components.SVGButton;
  * </pre>
  * 
  * @author Ouahid HOUAT
- * @version 1.0
+ * @author Marc YOUNAN
+ * @version 2.6
  */
 public class NavigationView extends JPanel implements Observable, ThemeObserver {
     private final List<Observer> observers = new ArrayList<>();
 
     private SVGButton homeButton;
-    private SVGButton storyModeButton;
+    // private SVGButton storyModeButton;
     private SVGButton challengeModeButton;
     private SVGButton survivalModeButton;
     private SVGButton settingsButton;
+    private SVGButton levelEditorButton;
 
     private BufferedImage navBarBackground;
 
-    private JPanel navContainer ;
+    private JPanel navContainer;
 
     public NavigationView() {
         setLayout(new BorderLayout());
@@ -89,7 +91,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
                 super.paintComponent(g);
                 if (navBarBackground != null) {
                     g.drawImage(navBarBackground, 0, 0, getWidth(), getHeight(), this);
-                } 
+                }
             }
         };
         navContainer.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
@@ -110,13 +112,32 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         };
 
         // Initialize buttons
-        homeButton = createButton("assets/image/buttons/HomeButton.svg", GameState.TITLE_SCREEN, handCursorAdapter);
-        storyModeButton = createButton("assets/image/buttons/StoryButton.svg", GameState.STORY_MODE, handCursorAdapter);
-        challengeModeButton = createButton("assets/image/buttons/TrialButton.svg", GameState.CHALLENGE_MODE,
+        homeButton = createButton(
+                "assets/image/buttons/HomeButton.svg",
+                GameState.TITLE_SCREEN,
                 handCursorAdapter);
-        survivalModeButton = createButton("assets/image/buttons/RushButton.svg", GameState.SURVIVAL_MODE,
+        /*
+         * storyModeButton = createButton(
+         * "assets/image/buttons/StoryButton.svg",
+         * GameState.STORY_MODE,
+         * handCursorAdapter);
+         */
+        challengeModeButton = createButton(
+                "assets/image/buttons/TrialButton.svg",
+                GameState.CHALLENGE_MODE,
                 handCursorAdapter);
-        settingsButton = createButton("assets/image/buttons/SettingsButton.svg", GameState.SETTINGS_STATE,
+        survivalModeButton = createButton(
+                "assets/image/buttons/RushButton.svg",
+                GameState.SURVIVAL_MODE,
+                handCursorAdapter);
+        settingsButton = createButton(
+                "assets/image/buttons/SettingsButton.svg",
+                GameState.SETTINGS_STATE,
+                handCursorAdapter);
+
+        levelEditorButton = createButton(
+                "assets/image/buttons/CreativeButton.svg",
+                GameState.LEVEL_EDITOR_MODE,
                 handCursorAdapter);
 
         // Button panel
@@ -131,14 +152,18 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
         gbc.gridx = 0;
         buttonPanel.add(new HoverWrapper(homeButton), gbc);
 
-        gbc.gridx = 1;
-        buttonPanel.add(new HoverWrapper(storyModeButton), gbc);
+        // gbc.gridx = 1;
+        // buttonPanel.add(new HoverWrapper(storyModeButton), gbc); storyMode button
+        // removed
 
-        gbc.gridx = 2;
+        gbc.gridx = 1;
         buttonPanel.add(new HoverWrapper(challengeModeButton), gbc);
 
-        gbc.gridx = 3;
+        gbc.gridx = 2;
         buttonPanel.add(new HoverWrapper(survivalModeButton), gbc);
+
+        gbc.gridx = 3;
+        buttonPanel.add(new HoverWrapper(levelEditorButton), gbc);
 
         gbc.gridx = 4;
         buttonPanel.add(new HoverWrapper(settingsButton), gbc);
@@ -181,7 +206,7 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
     @Override
     public void onThemeChanged(Theme theme) {
         homeButton.setIcon(theme.getHomeButtonIconPath());
-        storyModeButton.setIcon(theme.getStoryButtonIconPath());
+        // storyModeButton.setIcon(theme.getStoryButtonIconPath());
         challengeModeButton.setIcon(theme.getChallengeButtonIconPath());
         survivalModeButton.setIcon(theme.getSurvivalButtonIconPath());
         settingsButton.setIcon(theme.getSettingsButtonIconPath());
@@ -193,13 +218,29 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
             e.printStackTrace();
         }
     }
+
+    /**
+     * A wrapper panel that adds a hover effect to an {@link SVGButton}, creating a
+     * floating animation.
+     * When the mouse enters the button area, the button shifts upwards slightly to
+     * indicate interactivity.
+     * When the mouse exits, it returns to its original position.
+     * 
+     * @author Marc Younan
+     */
     private class HoverWrapper extends JPanel {
         private int offsetY = 0;
 
+        /**
+         * Constructs a HoverWrapper around the specified {@code SVGButton}.
+         * The wrapper adds a mouse listener to apply a vertical translation on hover.
+         *
+         * @param button the SVGButton to wrap and apply the hover animation to
+         */
         public HoverWrapper(SVGButton button) {
             setLayout(new BorderLayout());
             setOpaque(false);
-        
+
             add(button, BorderLayout.CENTER);
 
             // Hover animation
@@ -219,6 +260,12 @@ public class NavigationView extends JPanel implements Observable, ThemeObserver 
             button.addMouseListener(hoverEffect);
         }
 
+        /**
+         * Paints the component with a vertical offset if the mouse is hovering,
+         * creating a "floating" animation effect.
+         *
+         * @param g the {@code Graphics} object to protect
+         */
         @Override
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g;

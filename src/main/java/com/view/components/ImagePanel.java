@@ -7,16 +7,17 @@ import javax.swing.JPanel;
 /**
  * <h1>ImagePanel</h1>
  * <p>
- * The <b>ImagePanel</b> class is a custom JPanel that allows displaying an image
+ * The <b>ImagePanel</b> class is a custom JPanel that allows displaying an
+ * image
  * as the background of the panel. The image is automatically resized to fit
  * the dimensions of the panel.
  * </p>
  * 
  * <h2>Features:</h2>
  * <ul>
- *   <li>Supports setting a background image.</li>
- *   <li>Automatically resizes the image to fit the panel's dimensions.</li>
- *   <li>Provides a method to update the background image dynamically.</li>
+ * <li>Supports setting a background image.</li>
+ * <li>Automatically resizes the image to fit the panel's dimensions.</li>
+ * <li>Provides a method to update the background image dynamically.</li>
  * </ul>
  * 
  * @author Ouahid HOUAT
@@ -36,7 +37,8 @@ public class ImagePanel extends JPanel {
     }
 
     /**
-     * Paints the component by drawing the background image, resized to fit the panel.
+     * Paints the component by drawing the background image, resized to fit the
+     * panel.
      * 
      * @param g The <code>Graphics</code> object used for painting.
      */

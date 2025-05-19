@@ -16,15 +16,42 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import java.awt.*;
-
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.awt.event.MouseAdapter;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <h1>LevelViewComponent</h1>
+ * <p>
+ * The <b>LevelViewComponent</b> class is a custom Swing component responsible
+ * for rendering
+ * the game grid, tiles, segments, and handling user interactions (such as
+ * clicks) on the grid.
+ * It observes the game model and notifies observers when user actions occur.
+ * </p>
+ *
+ * <h2>Features:</h2>
+ * <ul>
+ * <li>Dynamically centers the grid within the component, regardless of window
+ * size.</li>
+ * <li>Handles tile and segment rendering, including hints and animations.</li>
+ * <li>Notifies observers on user interactions (e.g., tile clicks).</li>
+ * <li>Supports animated transitions for visual feedback.</li>
+ * </ul>
+ *
+ * <h2>Usage:</h2>
+ * <p>
+ * Instantiate with a {@link Level} and add to your main game view. Register
+ * observers to react to user actions.
+ * </p>
+ *
+ * @author Ouahid HOUAT
+ * @author  Marc YOUNAN
+ * @version 1.1
+ */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
 
@@ -36,6 +63,13 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private final List<Observer> observers = new ArrayList<>();
 
+	private static final int GRID_VERTICAL_OFFSET = 100;
+
+	/**
+	 * Constructs a LevelViewComponent for the given level.
+	 *
+	 * @param level The {@link Level} to display.
+	 */
 	public LevelViewComponent(Level level) {
 		this.level = level;
 		int size = level.getSize();
@@ -57,21 +91,40 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		this.animate();
 	}
 
+	/**
+	 * Constructs a placeholder LevelViewComponent (no level loaded).
+	 */
 	public LevelViewComponent() {
 		this.setLayout(new BorderLayout());
 		JLabel placeholder = new JLabel("No level loaded", JLabel.CENTER);
 		this.add(placeholder, BorderLayout.CENTER);
 	}
 
+	/**
+	 * Sets the current level to display and repaints the component.
+	 *
+	 * @param level The {@link Level} to display.
+	 */
 	public void setLevel(Level level) {
 		this.level = level;
 		repaint();
 	}
 
+	/**
+	 * Returns the cell size used for rendering.
+	 *
+	 * @return The cell size in pixels.
+	 */
 	public int getCellSize() {
 		return 100;
 	}
 
+	/**
+	 * Paints the component, including the background, grid, tiles, segments, and
+	 * hints.
+	 *
+	 * @param g The {@link Graphics} context.
+	 */
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -83,14 +136,13 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
-
-		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
-
 		final int tileSize = 75;
 
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
+		final int gridWidth = size * tileSize + (size + 1);
+		final int gridHeight = size * tileSize + (size + 1);
+
+		final int horizontalLevelGap = (getWidth() - gridWidth) / 2;
+		final int verticalLevelGap = (getHeight() - gridHeight) / 2 + GRID_VERTICAL_OFFSET;
 
 		ArrayList<QuadLineNode> visitedNodes = new ArrayList<QuadLineNode>();
 		for (int i = 0; i < size; i++) {
@@ -102,6 +154,18 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 				if (tile == null)
 					continue;
+
+				final int[] hintTile = this.level.getHintTile();
+
+				if (hintTile != null) {
+					if (i == hintTile[0] && j == hintTile[1]) {
+						g2d.setColor(Color.RED);
+					} else {
+						g2d.setColor(Color.BLACK);
+					}
+				} else {
+					g2d.setColor(Color.BLACK);
+				}
 
 				TileComponent.paintComponent(g2d, coordX, coordY, tileSize, tile);
 			}
@@ -117,7 +181,6 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 				final int coordX = horizontalLevelGap + j * tileSize;
 				final int coordY = verticalLevelGap + i * tileSize;
 
-				// Calculate segment coords
 				QuadLineNode[] edges = tile.getEdges();
 
 				for (int k = 0; k < edges.length; k++) {
@@ -222,6 +285,9 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		}
 	}
 
+	/**
+	 * Starts the animation for opacity transitions.
+	 */
 	public void animate() {
 		if (isAnimating)
 			return;
@@ -243,22 +309,25 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		animationTimer.start();
 	}
 
+	/**
+	 * Adds mouse click listeners to handle user interactions on the grid.
+	 * Notifies observers with the clicked cell coordinates.
+	 */
 	private void clickListeners() {
 		final int size = this.level.getSize();
-
-		final int WINDOW_WIDTH = (int) (1920 * 0.6);
-		final int WINDOW_HEIGHT = (int) (1080 * 0.6);
-
 		final int tileSize = 75;
-
-		final int horizontalLevelGap = (WINDOW_WIDTH - size * tileSize - (size + 1)) / 2;
-		final int verticalLevelGap = (WINDOW_HEIGHT - size * tileSize - (size + 1)) / 2;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (isAnimating)
 					return;
+
+				final int gridWidth = size * tileSize + (size + 1);
+				final int gridHeight = size * tileSize + (size + 1);
+
+				final int horizontalLevelGap = (getWidth() - gridWidth) / 2;
+				final int verticalLevelGap = (getHeight() - gridHeight) / 2 + GRID_VERTICAL_OFFSET;
 
 				Point clickCoords = e.getPoint();
 
@@ -274,9 +343,13 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		});
 	}
 
+	/**
+	 * Returns the list of observers registered to this component.
+	 *
+	 * @return The list of observers.
+	 */
 	@Override
 	public List<Observer> getObservers() {
 		return this.observers;
 	}
-
 }

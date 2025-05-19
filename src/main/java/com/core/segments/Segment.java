@@ -6,9 +6,9 @@ package com.core.segments;
  * 
  * @author Maxence ABRILE
  * @author Mohamed IBRIR
- * @since 2025-03-22 
-*/
-public class Segment implements Cloneable{
+ * @since 2025-03-22
+ */
+public class Segment implements Cloneable {
 	private final SegmentType type;
 	private final boolean isHeavy;
 
@@ -17,8 +17,12 @@ public class Segment implements Cloneable{
 		this.isHeavy = isHeavy;
 	}
 
-	public SegmentType getType(){
+	public SegmentType getType() {
 		return this.type;
+	}
+
+	public int getValue() {
+		return this.type.getType();
 	}
 
 	// Getters
@@ -28,10 +32,10 @@ public class Segment implements Cloneable{
 
 	@Override
 	public Segment clone() {
-	    try {
-	        return (Segment) super.clone();
-	    } catch (CloneNotSupportedException e) {
-	        throw new AssertionError();
-	    }
+		try {
+			return (Segment) super.clone();
+		} catch (CloneNotSupportedException e) {
+			throw new AssertionError();
+		}
 	}
 }

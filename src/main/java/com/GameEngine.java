@@ -2,26 +2,15 @@ package com;
 
 import javax.swing.SwingUtilities;
 
-import com.controller.ChapterController;
-import com.controller.GameController;
-import com.controller.MenuController;
-import com.model.GameModel;
-import com.util.Observable;
-import com.util.Observer;
+import com.util.*;
+import com.util.theme.*;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.util.theme.ThemeManager;
-import com.view.ChallengeModeView;
-import com.view.GameView;
-import com.view.HomeView;
-import com.view.InformationView;
-import com.view.SettingsView;
-import com.view.NavigationView;
-import com.view.StoryModeView;
-import com.view.SurvivalModeView;
+import com.model.*;
+import com.view.*;
+import com.controller.*;
 
 public class GameEngine implements Observer {
-
     public enum GameState {
         HOME_PAGE,
         TITLE_SCREEN,
@@ -37,27 +26,32 @@ public class GameEngine implements Observer {
         CHAPTER_5,
         LOADING_SCREEN,
         SETTINGS_STATE,
-        INFORMATION_STATE;
-
+        INFORMATION_STATE,
+        LEVEL_EDITOR_MODE;
     }
 
     private ChapterManager chapterManager;
     private SceneManager sceneManager;
 
     private GameModel model;
+    private LevelEditorModel levelEditorModel;
 
     private HomeView homeView;
     private StoryModeView storyModeView;
     private ChallengeModeView challengeModeView;
-    private SurvivalModeView survivalModeView;
+    private CustomLevelsView customLevelView;
     private NavigationView navigationView;
     private SettingsView settingsView;
+    private LevelEditorView levelEditorView;
     private InformationView informationView;
     private GameView gameView;
 
     private MenuController menuController;
     private ChapterController chapterController;
     private GameController gameController;
+
+    @SuppressWarnings("unused")
+    private LevelEditorController levelEditorController;
 
     private ThemeManager themeManager;
     private int currentLevelNumber;
@@ -69,6 +63,7 @@ public class GameEngine implements Observer {
         this.chapterManager = new ChapterManager();
         // * MODEL
         this.model = new GameModel();
+        this.levelEditorModel = new LevelEditorModel();
 
         // * THEME
         this.themeManager = new ThemeManager();
@@ -80,6 +75,10 @@ public class GameEngine implements Observer {
         this.menuController = new MenuController(this);
         this.chapterController = new ChapterController(this);
         this.gameController = new GameController(this.model, this.gameView, this.menuController);
+        this.levelEditorController = new LevelEditorController(this.levelEditorModel, this.levelEditorView, this);
+
+        // * CORE
+        // this.level = null;
 
         // * OBSERVERS
         addAllObservers();
@@ -95,11 +94,13 @@ public class GameEngine implements Observer {
     private void instanciateAllViews() {
         this.storyModeView = new StoryModeView(this.chapterManager.getCurrentChapterIndex());
         this.challengeModeView = new ChallengeModeView();
-        this.survivalModeView = new SurvivalModeView();
+        this.customLevelView = new CustomLevelsView();
         this.settingsView = new SettingsView(this.sceneManager, this.themeManager);
         this.homeView = this.sceneManager.getHomeView();
         this.informationView = new InformationView();
+        this.levelEditorView = new LevelEditorView(this.levelEditorModel);
         this.navigationView = new NavigationView();
+
         this.navigationView.setVisible(false);
         this.gameView = new GameView();
     }
@@ -107,9 +108,10 @@ public class GameEngine implements Observer {
     private void addAllPanels() {
         this.sceneManager.addToMainPanel(this.storyModeView, GameState.STORY_MODE.toString());
         this.sceneManager.addToMainPanel(this.challengeModeView, GameState.CHALLENGE_MODE.toString());
-        this.sceneManager.addToMainPanel(this.survivalModeView, GameState.SURVIVAL_MODE.toString());
+        this.sceneManager.addToMainPanel(this.customLevelView, GameState.SURVIVAL_MODE.toString());
         this.sceneManager.addToSouthPanel(this.navigationView);
         this.sceneManager.addToMainPanel(this.settingsView, GameState.SETTINGS_STATE.toString());
+        this.sceneManager.addToMainPanel(this.levelEditorView, GameState.LEVEL_EDITOR_MODE.toString());
         this.sceneManager.addToMainPanel(this.informationView, GameState.INFORMATION_STATE.toString());
         this.sceneManager.addToMainPanel(this.gameView, GameState.IN_GAME.toString());
 
@@ -132,10 +134,11 @@ public class GameEngine implements Observer {
         this.storyModeView.getChapterView().addObserver(this.chapterController);
         this.storyModeView.getChapterView().addObserver(this.menuController);
         this.challengeModeView.addObserver(this.menuController);
-        this.survivalModeView.addObserver(this.menuController);
+        this.customLevelView.addObserver(this.menuController);
         this.settingsView.addObserver(this.menuController);
         this.informationView.addObserver(this.menuController);
         this.navigationView.addObserver(this.menuController);
+        this.levelEditorView.addObserver(this.menuController);
 
         this.themeManager.addObserver(this.challengeModeView);
         this.themeManager.addObserver(this.navigationView);
@@ -187,8 +190,8 @@ public class GameEngine implements Observer {
         return challengeModeView;
     }
 
-    public SurvivalModeView getSurvivalModeView() {
-        return survivalModeView;
+    public CustomLevelsView getSurvivalModeView() {
+        return customLevelView;
     }
 
     public MenuController getMenuController() {
@@ -215,5 +218,4 @@ public class GameEngine implements Observer {
     public void update(Observable o, Object arg, String action) {
 
     }
-
 }
