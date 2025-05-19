@@ -1,7 +1,9 @@
 package com.util.theme;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import javax.swing.Icon;
 
 public interface Theme {
     // Nom du theme

@@ -1,12 +1,17 @@
 package com.util.theme;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 public class ValentineTheme implements Theme {
 
     @Override
-    public String getThemeName(){
+    public String getThemeName() {
         return "Valentine";
     }
 
@@ -16,7 +21,7 @@ public class ValentineTheme implements Theme {
     }
 
     @Override
-    public String getHomeBackgroundImage(){
+    public String getHomeBackgroundImage() {
         return "assets/image/ValentineHomeBackground.gif";
     }
 
@@ -33,13 +38,13 @@ public class ValentineTheme implements Theme {
     @Override
     public Icon getPrevButtonIcon() {
         return new ImageIcon(new ImageIcon("assets/image/buttons/valentineLeft.png")
-            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
+                .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     @Override
     public Icon getNextButtonIcon() {
         return new ImageIcon(new ImageIcon("assets/image/buttons/valentineRight.png")
-            .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
+                .getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH));
     }
 
     @Override
@@ -56,7 +61,7 @@ public class ValentineTheme implements Theme {
     public Font getButtonFont() {
         return new Font("Verdana", Font.PLAIN, 20);
     }
-    
+
     @Override
     public String getHomeButtonIconPath() {
         return "assets/image/buttons/HomeButton.svg";
@@ -102,8 +107,8 @@ public class ValentineTheme implements Theme {
         return new Color(255, 192, 203);
     }
 
-    @Override 
-    public String getNavbarBackgroundPath(){
+    @Override
+    public String getNavbarBackgroundPath() {
         return "assets/image/ValentinenavBar.png";
     }
 }
