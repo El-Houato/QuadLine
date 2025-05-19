@@ -94,8 +94,9 @@ Cette approche permet de résoudre dynamiquement n’importe quel niveau, tant q
 ### 2. Cloner et lancer le projet
 
 ```bash
-git clone https://github.com/votre-utilisateur/QuadLine-Java.git
-cd QuadLine-Java
+git clone https://moule.informatique.univ-paris-diderot.fr/abrile/2025-yj1-b.git
+
+cd 2025-yj1-b 
 
 # Run
 make
