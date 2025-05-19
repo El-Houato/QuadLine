@@ -5,8 +5,8 @@ import javax.swing.ImageIcon;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
-import com.core.graph.*;
-
+import com.core.graph.QuadLineGraph;
+import com.core.graph.QuadLineNode;
 import com.core.tiles.behaviour.Rotatable;
 
 import com.view.ui.ImageLoader;

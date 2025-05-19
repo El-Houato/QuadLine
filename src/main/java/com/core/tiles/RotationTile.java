@@ -1,13 +1,12 @@
 package com.core.tiles;
 
+import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.view.ui.ImageLoader;
 
 import javax.swing.ImageIcon;
-
-import com.core.graph.*;
 
 public class RotationTile extends Tile {
 	private DirectionType directionType;
