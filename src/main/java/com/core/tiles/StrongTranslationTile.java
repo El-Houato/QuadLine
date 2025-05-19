@@ -60,6 +60,19 @@ public class StrongTranslationTile extends Tile {
 	}
 
 	/**
+     * Constructs a StrongTranslationTile with the specified position, number of sides, and direction.
+     *
+     * @param i        The row index of the tile.
+     * @param j        The column index of the tile.
+     * @param sides    The number of sides for the tile.
+     */
+	public StrongTranslationTile(int i, int j, int sides) {
+		super(i, j, sides);
+
+		this.direction = Direction.RIGHT;
+	}
+
+	/**
      * Returns the direction of the tile.
      *
      * @return The direction (UP, DOWN, LEFT, or RIGHT).
