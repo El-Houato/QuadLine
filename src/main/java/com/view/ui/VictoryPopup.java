@@ -70,7 +70,7 @@ public class VictoryPopup extends JDialog {
         mainPanel.setLayout(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JLabel message = new JLabel("Congratulations! Level Completed!", SwingConstants.CENTER);
+        JLabel message = new JLabel("Level Completed!", SwingConstants.CENTER);
         message.setFont(new Font("Segoe UI", Font.BOLD, 22));
         message.setForeground(Color.WHITE);
 
