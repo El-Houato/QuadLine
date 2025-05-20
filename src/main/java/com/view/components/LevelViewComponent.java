@@ -59,7 +59,7 @@ import java.util.List;
  *
  * @author Ouahid HOUAT
  * @author Marc YOUNAN
- * @version 1.1
+ * @version 1.2
  */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
@@ -72,7 +72,7 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	private static final int GRID_VERTICAL_OFFSET = 100;
+	private static int GRID_VERTICAL_OFFSET;
 
 	/**
 	 * Constructs a LevelViewComponent for the given level.
@@ -125,7 +125,31 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	 * @return The cell size in pixels.
 	 */
 	public int getCellSize() {
-		return 100;
+		return computeTileSize();
+	}
+
+	/**
+	 * Dynamically computes the tile size based on the current window width.
+	 * Also sets the vertical offset for centering the grid.
+	 *
+	 * @return The computed tile size in pixels.
+	 */
+	private int computeTileSize() {
+		int w = getWidth();
+		if (w < 900) {
+			GRID_VERTICAL_OFFSET = 100;
+			return 40;
+		}
+		if (w < 1300) {
+			GRID_VERTICAL_OFFSET = 120;
+			return 50;
+		}
+		if (w < 1900) {
+			GRID_VERTICAL_OFFSET = 150;
+			return 55;
+		}
+		// GRID_VERTICAL_OFFSET = 140;
+		return 70;
 	}
 
 	/**
@@ -145,7 +169,7 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
-		final int tileSize = 75;
+		int tileSize = computeTileSize();
 
 		final int gridWidth = size * tileSize + (size + 1);
 		final int gridHeight = size * tileSize + (size + 1);
@@ -324,13 +348,14 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	 */
 	private void clickListeners() {
 		final int size = this.level.getSize();
-		final int tileSize = 75;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (isAnimating)
 					return;
+
+				final int tileSize = computeTileSize();
 
 				final int gridWidth = size * tileSize + (size + 1);
 				final int gridHeight = size * tileSize + (size + 1);
