@@ -1,7 +1,11 @@
 package com.view.components;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.MediaTracker;
+
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
 
 /**
  * <h1>GifPanel</h1>

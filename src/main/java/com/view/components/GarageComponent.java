@@ -4,8 +4,11 @@ import com.core.segments.SegmentType;
 import com.core.tiles.TriangleTile;
 import com.core.graph.QuadLineNode;
 
-import java.awt.*;
+
 import java.awt.geom.AffineTransform;
+import java.awt.Graphics2D;
+import java.awt.Color;
+import java.awt.Point;
 
 public class GarageComponent {
 

@@ -1,10 +1,14 @@
 package com.view.components;
 
-import com.core.segments.*;
 import com.core.tiles.TriangleTile;
 import com.core.graph.QuadLineNode;
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.geom.AffineTransform;
 
 public class SegmentComponent {

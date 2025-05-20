@@ -8,8 +8,6 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
-import javax.swing.text.View;
-
 import com.GameEngine.GameState;
 import com.util.Observable;
 import com.util.Observer;
@@ -116,12 +114,32 @@ public class InformationView extends JPanel implements Observable {
          */
         private int calculateTextAreaHeight(JTextArea textArea, int width) {
                 FontMetrics metrics = textArea.getFontMetrics(textArea.getFont());
-                int lineHeight = metrics.getHeight();
-                View view = textArea.getUI().getRootView(textArea).getView(0);
-                view.setSize(width, Integer.MAX_VALUE);
-                int preferredHeight = (int) view.getPreferredSpan(View.Y_AXIS);
+                String text = textArea.getText();
+                if (text == null || text.isEmpty()) {
+                        return metrics.getHeight();
+                }
 
-                return Math.max(lineHeight, preferredHeight);
+                int lines = 0;
+                for (String paragraph : text.split("\n")) {
+                        int lineWidth = 0;
+                        int lastSpace = -1;
+                        int start = 0;
+                        for (int i = 0; i < paragraph.length(); i++) {
+                                char c = paragraph.charAt(i);
+                                if (c == ' ') lastSpace = i;
+                                lineWidth += metrics.charWidth(c);
+                                if (lineWidth > width) {
+                                        lines++;
+                                        if (lastSpace >= start) {
+                                                i = lastSpace;
+                                        }
+                                        start = i + 1;
+                                        lineWidth = 0;
+                                }
+                        }
+                        lines++;
+                }
+                return lines * metrics.getHeight();
         }
 
         /**

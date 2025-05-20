@@ -585,6 +585,7 @@ public class Level implements Observable, Verbose {
 	}
 
 	// Displaying methods
+	@SuppressWarnings("unused")
 	public void displaySolution(GraphLabel[] solution) {
 		if (solution.length == 0) {
 			// System.out.println("NO SOLUTION FOUND.");
