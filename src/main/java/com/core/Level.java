@@ -467,17 +467,39 @@ public class Level implements Observable, Verbose {
 			int i = (int) reader.read(baseKey + ".i");
 			int j = (int) reader.read(baseKey + ".j");
 
-			Integer linkedTo = (Integer) reader.read(baseKey + ".linkedTo");
-			if (linkedTo != null && this.tiles[i][j] instanceof LinkedRotationTile) {
-				int linkedI = (int) reader.read("tile" + linkedTo + ".i");
-				int linkedJ = (int) reader.read("tile" + linkedTo + ".j");
+			Object linkedToRaw = reader.read(baseKey + ".linkedTo");
 
-				Tile linkedTile = this.tiles[linkedI][linkedJ];
-				if (linkedTile != null) {
-					((LinkedRotationTile) this.tiles[i][j]).setLinkedTile(linkedTile);
+			if (linkedToRaw != null && this.tiles[i][j] instanceof LinkedRotationTile) {
+				LinkedRotationTile linkedTile = (LinkedRotationTile) this.tiles[i][j];
+				if (linkedToRaw instanceof List<?>) {
+					List<?> linkedList = (List<?>) linkedToRaw;
+					for (Object obj : linkedList) {
+						if (obj instanceof Integer) {
+							int linkedIndex = (Integer) obj;
+							String linkedKey = "tile" + linkedIndex;
+							Integer linkedI = (Integer) reader.read(linkedKey + ".i");
+							Integer linkedJ = (Integer) reader.read(linkedKey + ".j");
+							if (linkedI != null && linkedJ != null) {
+								Tile tile = this.tiles[linkedI][linkedJ];
+								if (tile != null) {
+									linkedTile.addLinkedTile(tile);
+								}
+							}
+						}
+					}
+				} else if (linkedToRaw instanceof Integer) {
+					int linkedIndex = (Integer) linkedToRaw;
+					String linkedKey = "tile" + linkedIndex;
+					Integer linkedI = (Integer) reader.read(linkedKey + ".i");
+					Integer linkedJ = (Integer) reader.read(linkedKey + ".j");
+					if (linkedI != null && linkedJ != null) {
+						Tile tile = this.tiles[linkedI][linkedJ];
+						if (tile != null) {
+							linkedTile.addLinkedTile(tile);
+						}
+					}
 				}
 			}
-
 			index++;
 		}
 	}
