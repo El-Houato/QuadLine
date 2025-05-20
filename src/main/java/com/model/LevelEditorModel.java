@@ -331,23 +331,27 @@ public class LevelEditorModel implements Observable {
 			if (adjascentTile == null)
 				this.level.replaceNode(new QuadLineNode(j * 2 - 1, i * 2));
 		}
-
-		if (i + 1 < size) {
-			adjascentTile = this.level.getTile(j, i - 1);
-			if (adjascentTile == null)
-				this.level.replaceNode(new QuadLineNode(j * 2, i * 2 - 1));
-		}
-
 		if (j + 1 < size) {
 			adjascentTile = this.level.getTile(j + 1, i);
 			if (adjascentTile == null)
 				this.level.replaceNode(new QuadLineNode(j * 2 + 1, i * 2));
 		}
-
 		if (i - 1 >= 0) {
+			adjascentTile = this.level.getTile(j, i - 1);
+			if (adjascentTile == null)
+				this.level.replaceNode(new QuadLineNode(j * 2, i * 2 - 1));
+		}
+		if (i + 1 < size) {
 			adjascentTile = this.level.getTile(j, i + 1);
 			if (adjascentTile == null)
 				this.level.replaceNode(new QuadLineNode(j * 2, i * 2 + 1));
+		}
+
+		if (adjascentTile != null) {
+			adjascentTile.setEdge(0, new QuadLineNode(j * 2 - 1, i * 2));
+			adjascentTile.setEdge(1, new QuadLineNode(j * 2, i * 2 - 1));
+			adjascentTile.setEdge(2, new QuadLineNode(j * 2 + 1, i * 2));
+			adjascentTile.setEdge(3, new QuadLineNode(j * 2, i * 2 + 1));
 		}
 	}
 
