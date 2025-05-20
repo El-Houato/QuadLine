@@ -178,7 +178,6 @@ public class TileComponent {
 	 * @param tileSize The size of the tile.
 	 * @param tile     The triangle tile to draw.
 	 */
-	@SuppressWarnings("unused")
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {
 		Orientation orientation = tile.getOrientation();
 
