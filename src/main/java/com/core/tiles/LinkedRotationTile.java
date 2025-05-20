@@ -1,5 +1,8 @@
 package com.core.tiles;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.core.graph.QuadLineGraph;
 import com.util.graph.GraphLabel;
 
@@ -31,9 +34,9 @@ import com.util.graph.GraphLabel;
 public class LinkedRotationTile extends Tile {
 
     /**
-     * A reference to another tile that should be rotated in sync with this tile.
+     * A reference to other tiles that should be rotated in sync with this tile.
      */
-    private Tile linkedTile;
+    private List<Tile> linkedTiles = new ArrayList<>();
 
     /**
      * Constructs a {@code LinkedRotationTile} with the specified position, number
@@ -43,13 +46,14 @@ public class LinkedRotationTile extends Tile {
      * @param i     the i-position in the grid
      * @param j     the j-position in the grid
      * @param sides the number of sides (nodes) for this tile
-     * @param t     the tile to link for rotation
+     * @param linkedTiles     the tiles to link for rotation
      */
-    public LinkedRotationTile(int i, int j, int sides, Tile t) {
+    public LinkedRotationTile(int i, int j, int sides, List<Tile> linkedTiles) {
         super(i, j, sides);
-        this.linkedTile = t;
+        this.linkedTiles = linkedTiles != null ? linkedTiles : new ArrayList<>();
         this.type = "LINKED_ROTATION";
     }
+
 
     public LinkedRotationTile(int i, int j, int sides) {
         this(i, j, sides, null);
@@ -60,9 +64,12 @@ public class LinkedRotationTile extends Tile {
      *
      * @param linkedTile the tile to link
      */
-    public void setLinkedTile(Tile linkedTile) {
-        this.linkedTile = linkedTile;
+    public void addLinkedTile(Tile tile) {
+        if (tile != null && !linkedTiles.contains(tile)) {
+            linkedTiles.add(tile);
+        }
     }
+
 
     /**
      * Binds this tile (and the linked tile, if present) to the provided graph using
@@ -88,8 +95,8 @@ public class LinkedRotationTile extends Tile {
                     this.nodes.get(k % this.sides));
         }
 
-        if (linkedTile != null) {
-            bindLinkedTile(g);
+        for (Tile tile : linkedTiles) {
+            bindLinkedTile(g, tile);
         }
     }
 
@@ -98,19 +105,20 @@ public class LinkedRotationTile extends Tile {
      *
      * @param g the graph to bind to
      */
-    private void bindLinkedTile(QuadLineGraph g) {
-        final int i = linkedTile.pos[0] * 2;
-        final int j = linkedTile.pos[1] * 2;
-        for (int k = 0; k < linkedTile.nodes.size(); k++) {
+    private void bindLinkedTile(QuadLineGraph g, Tile tile) {
+        final int i = tile.pos[0] * 2;
+        final int j = tile.pos[1] * 2;
+
+        for (int k = 0; k < tile.nodes.size(); k++) {
             g.bindNodes(
-                    linkedTile.nodes.get(k % linkedTile.sides),
+                    tile.nodes.get(k % tile.sides),
                     new GraphLabel(i, j, GraphLabel.Action.INDIRECT_CLOCKWISE_ROTATION),
-                    linkedTile.nodes.get((k + 1) % linkedTile.sides));
+                    tile.nodes.get((k + 1) % tile.sides));
 
             g.bindNodes(
-                    linkedTile.nodes.get((k + 1) % linkedTile.sides),
+                    tile.nodes.get((k + 1) % tile.sides),
                     new GraphLabel(i, j, GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION),
-                    linkedTile.nodes.get(k % linkedTile.sides));
+                    tile.nodes.get(k % tile.sides));
         }
     }
 
@@ -127,10 +135,9 @@ public class LinkedRotationTile extends Tile {
                 GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION);
         g.execute(actionLabel, true);
 
-        if (linkedTile != null) {
-            g.execute(new GraphLabel(linkedTile.pos[0] * 2, linkedTile.pos[1] * 2,
-                    GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
-
-        }
+        for (Tile tile : linkedTiles) {
+            g.execute(new GraphLabel(tile.pos[0] * 2, tile.pos[1] * 2,
+                GraphLabel.Action.DIRECT_CLOCKWISE_ROTATION), true);
+        }   
     }
 }
