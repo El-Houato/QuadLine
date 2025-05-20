@@ -469,10 +469,13 @@ public class Level implements Observable, Verbose {
 
 			Object linkedToRaw = reader.read(baseKey + ".linkedTo");
 
-			if (linkedToRaw != null && this.tiles[i][j] instanceof LinkedRotationTile linkedTile) {
-				if (linkedToRaw instanceof List<?> linkedList) {
+			if (linkedToRaw != null && this.tiles[i][j] instanceof LinkedRotationTile) {
+				LinkedRotationTile linkedTile = (LinkedRotationTile) this.tiles[i][j];
+				if (linkedToRaw instanceof List<?>) {
+					List<?> linkedList = (List<?>) linkedToRaw;
 					for (Object obj : linkedList) {
-						if (obj instanceof Integer linkedIndex) {
+						if (obj instanceof Integer) {
+							int linkedIndex = (Integer) obj;
 							String linkedKey = "tile" + linkedIndex;
 							Integer linkedI = (Integer) reader.read(linkedKey + ".i");
 							Integer linkedJ = (Integer) reader.read(linkedKey + ".j");
@@ -484,8 +487,8 @@ public class Level implements Observable, Verbose {
 							}
 						}
 					}
-				}
-				else if (linkedToRaw instanceof Integer linkedIndex) {
+				} else if (linkedToRaw instanceof Integer) {
+					int linkedIndex = (Integer) linkedToRaw;
 					String linkedKey = "tile" + linkedIndex;
 					Integer linkedI = (Integer) reader.read(linkedKey + ".i");
 					Integer linkedJ = (Integer) reader.read(linkedKey + ".j");

@@ -1,4 +1,5 @@
 {
+
 	"tile20": {
 		"directionType": "DIRECT",
 		"i": 3,
@@ -436,7 +437,7 @@
 			{
 				"isLocked": false,
 				"type": 0,
-				"isGarage": false
+				"isGarage": true
 			},
 			{
 				"isLocked": false,
@@ -698,5 +699,11 @@
 		],
 		"j": 0,
 		"tiletype": "rotation"
+	},
+	"Segment1": {
+		"x": 6,
+		"y": 1,
+		"isHeavy": false,
+		"segmenttype": 0
 	}
 }
