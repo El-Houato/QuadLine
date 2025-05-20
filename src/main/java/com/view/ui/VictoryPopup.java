@@ -1,13 +1,29 @@
 package com.view.ui;
 
-import javax.swing.*;
-
+import java.awt.Font;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.util.Random;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.Timer;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -192,7 +208,8 @@ public class VictoryPopup extends JDialog {
 
     /**
      * Inner class representing a piece of confetti.
-     * Each confetti moves downward and wraps back to the top when reaching the bottom.
+     * Each confetti moves downward and wraps back to the top when reaching the
+     * bottom.
      * 
      * @author Marc YOUNAN
      */
@@ -203,7 +220,8 @@ public class VictoryPopup extends JDialog {
         Color color;
 
         /**
-         * Constructs a confetti piece at a specified position with random size, speed, and color.
+         * Constructs a confetti piece at a specified position with random size, speed,
+         * and color.
          *
          * @param x initial x position
          * @param y initial y position

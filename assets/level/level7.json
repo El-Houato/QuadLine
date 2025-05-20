@@ -9,9 +9,9 @@
         "i": 2,
         "j": 1,
         "tiletype": "rotation",
-        "directionType": "INDIRECT",
+        "directionType": "DIRECT",
 		"fragile": {
-        	"usesLeft": 1
+        	"usesLeft": 3
     	},
         "sides": [
             {
@@ -98,7 +98,7 @@
         "tiletype": "rotation",
         "directionType": "INDIRECT",
 		"fragile": {
-        	"usesLeft": 1
+        	"usesLeft": 3
     	},
         "sides": [
             {

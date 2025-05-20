@@ -7,18 +7,27 @@ import com.util.Observer;
 import com.core.Level;
 import com.core.graph.QuadLineGarageNode;
 import com.core.graph.QuadLineNode;
-
+import com.core.segments.Segment;
+import com.core.segments.SegmentType;
 import com.core.tiles.Tile;
 import com.core.tiles.TriangleTile;
-import com.core.segments.*;
 
 import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.Timer;
 
-import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.awt.Point;
+import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,8 +58,8 @@ import java.util.List;
  * </p>
  *
  * @author Ouahid HOUAT
- * @author  Marc YOUNAN
- * @version 1.1
+ * @author Marc YOUNAN
+ * @version 1.2
  */
 public class LevelViewComponent extends JPanel implements Observable, Verbose, HitboxDebug {
 	private Level level;
@@ -63,7 +72,7 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 
 	private final List<Observer> observers = new ArrayList<>();
 
-	private static final int GRID_VERTICAL_OFFSET = 100;
+	private static int GRID_VERTICAL_OFFSET;
 
 	/**
 	 * Constructs a LevelViewComponent for the given level.
@@ -116,7 +125,31 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	 * @return The cell size in pixels.
 	 */
 	public int getCellSize() {
-		return 100;
+		return computeTileSize();
+	}
+
+	/**
+	 * Dynamically computes the tile size based on the current window width.
+	 * Also sets the vertical offset for centering the grid.
+	 *
+	 * @return The computed tile size in pixels.
+	 */
+	private int computeTileSize() {
+		int w = getWidth();
+		if (w < 900) {
+			GRID_VERTICAL_OFFSET = 100;
+			return 40;
+		}
+		if (w < 1300) {
+			GRID_VERTICAL_OFFSET = 120;
+			return 50;
+		}
+		if (w < 1900) {
+			GRID_VERTICAL_OFFSET = 150;
+			return 55;
+		}
+		// GRID_VERTICAL_OFFSET = 140;
+		return 70;
 	}
 
 	/**
@@ -136,7 +169,7 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		final int size = this.level.getSize();
-		final int tileSize = 75;
+		int tileSize = computeTileSize();
 
 		final int gridWidth = size * tileSize + (size + 1);
 		final int gridHeight = size * tileSize + (size + 1);
@@ -315,13 +348,14 @@ public class LevelViewComponent extends JPanel implements Observable, Verbose, H
 	 */
 	private void clickListeners() {
 		final int size = this.level.getSize();
-		final int tileSize = 75;
 
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (isAnimating)
 					return;
+
+				final int tileSize = computeTileSize();
 
 				final int gridWidth = size * tileSize + (size + 1);
 				final int gridHeight = size * tileSize + (size + 1);

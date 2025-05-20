@@ -1,10 +1,18 @@
 package com.view.components;
 
-import com.core.tiles.*;
-import com.core.tiles.TriangleTile.Orientation;
+import java.awt.BasicStroke;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.Color;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.ImageIcon;
+
+import com.core.tiles.ChameleonTile;
+import com.core.tiles.FragileTile;
+import com.core.tiles.RotationTile;
+import com.core.tiles.Tile;
+import com.core.tiles.TriangleTile;
+import com.core.tiles.TriangleTile.Orientation;
 
 /**
  * Utility class for rendering tiles in the game grid.
@@ -64,8 +72,8 @@ public class TileComponent {
 	 */
 	public static void paintComponent(Graphics2D g2d, int coordX, int coordY, int tileSize, Tile tile) {
 		g2d.setStroke(new BasicStroke(2));
-		if (tile instanceof TriangleTile) {  
-			drawTriangle(g2d, coordX, coordY, tileSize, (TriangleTile)tile);
+		if (tile instanceof TriangleTile) {
+			drawTriangle(g2d, coordX, coordY, tileSize, (TriangleTile) tile);
 		} else {
 			g2d.drawRect(coordX, coordY, tileSize, tileSize);
 		}
@@ -87,7 +95,7 @@ public class TileComponent {
 		} else if (tile instanceof RotationTile) {
 			RotationTile rotatableTile = (RotationTile) tile;
 			tileIcon = TileComponent.resizeImageIcon(rotatableTile.getIcon(), tileSize, tileSize);
-		}else {
+		} else {
 			tileIcon = TileComponent.resizeImageIcon(tile.getIcon(), tileSize, tileSize);
 		}
 
@@ -170,7 +178,6 @@ public class TileComponent {
 	 * @param tileSize The size of the tile.
 	 * @param tile     The triangle tile to draw.
 	 */
-	@SuppressWarnings("unused")
 	private static void drawTriangle(Graphics2D g2d, int coordX, int coordY, int tileSize, TriangleTile tile) {
 		Orientation orientation = tile.getOrientation();
 

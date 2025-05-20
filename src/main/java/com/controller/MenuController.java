@@ -91,7 +91,7 @@ public class MenuController implements Observer, Observable {
         this.manager = this.gameEngine.getSceneManager();
         this.gameModel = this.gameEngine.getGameModel();
         this.challengeModeView = this.gameEngine.getChallengeModeView();
-        loadingScreen = new LoadingScreen();
+        this.loadingScreen = new LoadingScreen();
     }
 
     /**
@@ -198,6 +198,13 @@ public class MenuController implements Observer, Observable {
                                     "Erreur lors du chargement du niveau : " + e.getMessage(),
                                     "Erreur",
                                     JOptionPane.ERROR_MESSAGE);
+                            manager.removeFromMainPanel(loadingScreen);
+                            manager.showScene(GameState.TITLE_SCREEN);
+                            manager.gameState = GameState.TITLE_SCREEN;
+                            SoundManager.playMusic(MusicScene.TITLE_SCREEN);
+                            if (!gameEngine.getNavigationView().isVisible()) {
+                                gameEngine.getNavigationView().setVisible(true);
+                            }
                         }
                     }
                 }.execute();

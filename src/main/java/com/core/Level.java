@@ -604,6 +604,7 @@ public class Level implements Observable, Verbose {
 	}
 
 	// Displaying methods
+	@SuppressWarnings("unused")
 	public void displaySolution(GraphLabel[] solution) {
 		if (solution.length == 0) {
 			// System.out.println("NO SOLUTION FOUND.");
@@ -817,7 +818,19 @@ public class Level implements Observable, Verbose {
 						Map<String, Object> segmentData = new HashMap<>();
 						segmentData.put("x", edge.getIPos());
 						segmentData.put("y", edge.getJPos());
-						segmentData.put("segmenttype", segment.getValue());
+
+						if (segment.getType() == SegmentType.ZERO) {
+							segmentData.put("segmenttype", 0);
+						} else if (segment.getType() == SegmentType.ONE) {
+							segmentData.put("segmenttype", 1);
+						} else if (segment.getType() == SegmentType.TWO) {
+							segmentData.put("segmenttype", 2);
+						} else if (segment.getType() == SegmentType.THREE) {
+							segmentData.put("segmenttype", 3);
+						} else if (segment.getType() == SegmentType.KEY) {
+							segmentData.put("segmenttype", 4);
+						}
+
 						segmentData.put("isHeavy", segment.isHeavy());
 						manager.writeLine("Segment" + segmentIndex++, segmentData);
 					}

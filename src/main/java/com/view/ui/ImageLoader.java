@@ -1,8 +1,10 @@
 package com.view.ui;
 
-import javax.swing.*;
+
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.swing.ImageIcon;
 
 /**
  * Utility class for loading and caching image icons used in the UI.

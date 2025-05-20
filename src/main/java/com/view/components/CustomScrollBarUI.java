@@ -1,8 +1,17 @@
 package com.view.components;
 
-import javax.swing.*;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.RenderingHints;
+import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.plaf.basic.BasicScrollBarUI;
-import java.awt.*;
+
 
 /**
  * <h1>CustomScrollBarUI</h1>
