@@ -375,7 +375,7 @@ public class InformationView extends JPanel implements Observable {
          */
         private void fillTilesPanelContent() {
                 this.tilesPanel.add(createRow(
-                                "assets/image/tiles/ROTATION.png",
+                                "assets/image/tiles/ROTATION_DIRECT.png",
                                 "Rotation Tile",
                                 "This tile rotates when activated, changing the direction of anything that interacts with it."));
 
