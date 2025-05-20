@@ -6,7 +6,7 @@ import com.util.graph.GraphLabel;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
 import com.core.graph.*;
-
+import com.core.tiles.behaviour.Rotatable;
 import com.view.ui.ImageLoader;
 
 import java.util.ArrayList;
@@ -42,8 +42,9 @@ import java.util.ArrayList;
  * @author Mohamed IBRIR
  * @since 2025-03-22
  */
-public class StrongTranslationTile extends Tile {
-	private final Tile.Direction direction;
+public class StrongTranslationTile extends Tile implements Rotatable {
+
+	private Direction direction;
 
 	/**
      * Constructs a StrongTranslationTile with the specified position, number of sides, and direction.
@@ -79,6 +80,16 @@ public class StrongTranslationTile extends Tile {
      */
 	public Tile.Direction getDirection() {
 		return this.direction;
+	}
+
+	/**
+	 * Sets the direction of the tile.
+	 *
+	 * @param dir The new direction (UP, DOWN, LEFT, or RIGHT).
+	 */
+	@Override
+	public void setDirection(Direction dir) {
+		this.direction = dir;
 	}
 
 	/**

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import javax.swing.ImageIcon;
 
 import com.core.graph.*;
+import com.core.tiles.behaviour.Rotatable;
 
 /**
  * Represents a weak translation tile in the game grid.
@@ -41,9 +42,9 @@ import com.core.graph.*;
  * @author Mohamed IBRIR
  * @since 2025-03-22
  */
-public class WeakTranslationTile extends Tile {
+public class WeakTranslationTile extends Tile implements Rotatable{
 
-	private final Direction direction;
+	private Direction direction;
 
 	/**
      * Constructs a WeakTranslationTile with the specified position, number of sides, and direction.
@@ -79,6 +80,16 @@ public class WeakTranslationTile extends Tile {
      */
 	public Tile.Direction getDirection() {
 		return this.direction;
+	}
+
+	/**
+	 * Sets the direction of the tile.
+	 *
+	 * @param dir The new direction (UP, DOWN, LEFT, or RIGHT).
+	 */
+	@Override
+	public void setDirection(Direction dir) {
+		this.direction = dir;
 	}
 
 	/**
@@ -181,5 +192,4 @@ public class WeakTranslationTile extends Tile {
 	public void execute(QuadLineGraph g) {
 		g.execute(new GraphLabel(this.pos[0] * 2, this.pos[1] * 2, GraphLabel.Action.DIRECT_WEAK_TRANSLATION), true);
 	}
-
 }
