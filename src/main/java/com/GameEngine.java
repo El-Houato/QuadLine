@@ -2,7 +2,6 @@ package com;
 
 import javax.swing.SwingUtilities;
 
-import com.util.*;
 import com.util.theme.*;
 import com.util.sound.SoundManager;
 import com.util.sound.SoundManager.SoundEffect;
@@ -10,7 +9,7 @@ import com.model.*;
 import com.view.*;
 import com.controller.*;
 
-public class GameEngine implements Observer {
+public class GameEngine {
     public enum GameState {
         HOME_PAGE,
         TITLE_SCREEN,
@@ -143,10 +142,6 @@ public class GameEngine implements Observer {
         this.themeManager.addObserver(this.challengeModeView);
         this.themeManager.addObserver(this.navigationView);
         this.themeManager.addObserver(this.homeView);
-
-        this.menuController.addObserver(this);
-        this.chapterController.addObserver(this);
-        this.gameController.addObserver(this);
     }
 
     public void changeGameState(GameState arg) {
@@ -214,8 +209,4 @@ public class GameEngine implements Observer {
         return this.model;
     }
 
-    @Override
-    public void update(Observable o, Object arg, String action) {
-
-    }
 }
