@@ -93,8 +93,6 @@ public class GameController implements Observer, Observable {
             int y = coords.y;
 
             this.gameModel.execute(y, x);
-
-            // Notifie la vue pour qu'elle se mette à jour
             this.gameView.repaint();
         }
         if (action.equals("LOAD_LEVEL") && arg instanceof Level) {
